@@ -1,7 +1,6 @@
-import electronConfigs from './webpack.electron';
+import electronConfigs from "./webpack.electron";
+import reactConfigs from "./webpack.react";
 
-const config = [
-    electronConfigs
-];
+const config = [electronConfigs, reactConfigs];
 
 export default config;
