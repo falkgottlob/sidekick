@@ -1,7 +1,7 @@
 {
   "name": "sidekick-electron",
   "version": "1.0.0",
-  "description": "This is the new side kick app, hybrid desktop application used to host 3rd party code.",
+  "description": "This is the new sidekick app, a hybrid desktop application used to host third party code.",
   "main": "./dist/main.js",
   "scripts": {
     "react:dev": "webpack serve --mode=development --config webpack.react.ts",
@@ -10,7 +10,7 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "Commure",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "dependencies": {},
   "devDependencies": {
     "@types/react": "^17.0.11",

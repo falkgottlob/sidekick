@@ -6,7 +6,6 @@ const createWindow = (): void => {
     width: 800,
     height: 600,
     webPreferences: {
-      nodeIntegration: true,
       devTools: process.env.NODE_ENV !== "production"
     }
   });
