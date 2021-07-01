@@ -17,7 +17,10 @@ const config: Configuration[] = [
         {
           test: /\.ts$/,
           include: /src/,
-          exclude: /node_modules/,
+          exclude: [
+            '/src/preload/',
+            '/node_modules/',
+          ],
           use: [{ loader: "ts-loader" }]
         },
         {
@@ -36,16 +39,32 @@ const config: Configuration[] = [
     }
   }, 
   {
-    entry: './src/preload-window.js',
+    entry: './src/preload/preload-window.ts',
     target: 'electron-preload',
+    module: {
+      rules: [
+        {
+          test: /\.ts$/,
+          use: [{ loader: "ts-loader" }]
+        },
+      ]
+    },
     output: {
       path: path.join(__dirname, 'dist'),
       filename: 'preload-window.js'
     }
   },
   {
-    entry: './src/preload-view.js',
+    entry: './src/preload/preload-view.ts',
     target: 'electron-preload',
+    module: {
+      rules: [
+        {
+          test: /\.ts$/,
+          use: [{ loader: "ts-loader" }]
+        },
+      ]
+    },
     output: {
       path: path.join(__dirname, 'dist'),
       filename: 'preload-view.js'
