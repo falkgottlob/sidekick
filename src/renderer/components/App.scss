@@ -1,5 +1,7 @@
 .app-wrapper {
-  color: red;
   text-align: center;
-  padding: 10px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
 }
