@@ -21,8 +21,8 @@ This project uses .nvmrc.
 ```sh
 nvm use
 ```
-* If you don't have nvm installed, make sure you install it before
 
+- If you don't have nvm installed, make sure you install it before
 
 3. Install dependencies using yarn.
 
@@ -35,6 +35,13 @@ yarn
 ```sh
 yarn start
 ```
+
+### Bluejay
+
+When pulling new changes to `bluejay` (the native module associated with Sidekick),
+you will need to run `yarn upgrade bluejay` in the root directory to force `yarn`
+to build and use new changes to that package. This is something that we should
+improve in the future.
 
 ## Packaging
 

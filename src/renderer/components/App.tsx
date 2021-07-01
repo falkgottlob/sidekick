@@ -1,5 +1,5 @@
 import React from "react";
-import "./app.scss";
+import "./App.scss";
 
 export const App = () => {
   return <div className="app-wrapper">Hello from the new app</div>;

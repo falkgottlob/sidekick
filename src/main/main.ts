@@ -1,5 +1,9 @@
 import { app, BrowserWindow } from "electron";
+import { sumArray } from "bluejay";
+
 let win: Electron.BrowserWindow | null;
+
+console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
 
 const createWindow = (): void => {
   win = new BrowserWindow({
