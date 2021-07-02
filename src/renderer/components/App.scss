@@ -1,7 +1,9 @@
 .app-wrapper {
+  box-sizing: border-box;
   text-align: center;
-  width: 300px;
+  width: 360px;
   display: flex;
   flex-direction: column;
   height: 100vh;
+  padding: 20px;
 }

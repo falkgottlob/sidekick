@@ -1,16 +1,17 @@
-import { app, BrowserWindow, BrowserView, ipcMain } from "electron";
+import { app, BrowserWindow, BrowserView, ipcMain, Notification } from "electron";
 import * as path from "path";
 
 let win: Electron.BrowserWindow | null;
 let view: Electron.BrowserView | null;
 let isExtended = false;
 
-const sidebarWidth = 300;
+const sidebarWidth = 360;
 const sidebarHeight = 800;
 const extendedWidth = 1200;
 const defaultWebPreferences = {
   nodeIntegration: false,
   contextIsolation: true,
+  sandbox: true,
 }
 
 const createWindow = (): void => {
@@ -25,7 +26,13 @@ const createWindow = (): void => {
   });
   if (process.env.NODE_ENV === "development") {
     win.loadURL("http://localhost:9000");
-    //win.webContents.openDevTools({mode: 'undocked'});
+
+    // Show Sidecar app at the left side of the window
+    // win.loadURL("https://sidecar.dev.aks.commure.com/smart/sidecar");
+    // win.loadURL("https://fend.local.commure.com:3030/smart/sidecar");
+    
+    // Show devtools for the window Renderer process 
+    // win.webContents.openDevTools({mode: 'undocked'});
   } else {
     win.loadFile("src/index.html");
   }
@@ -38,10 +45,10 @@ const toggleView = (): void => {
     win?.setBrowserView(null);
   } else {
     isExtended = true;
-    win?.setBounds({ width: extendedWidth });
+    win?.setBounds({ width: extendedWidth }, true);
     // Local dummy React app
-    // openBrowserView('http://localhost:3000');
-    openBrowserView('https://commure.com/');
+    openBrowserView('http://localhost:3000');
+    // openBrowserView('https://commure.com/');
   }
 };
 
@@ -63,15 +70,25 @@ const openBrowserView = (url: string) => {
     width: (win?.getBounds().width || extendedWidth) - sidebarWidth,
     height: win?.getBounds().height || sidebarHeight
   })
-  view.webContents.openDevTools({mode: 'undocked'});
+  // Show devtools for the enmbedded app process 
+  // view.webContents.openDevTools({mode: 'undocked'});
   win?.center();
 }
 
 app.on("ready", createWindow);
 
 ipcMain.on("ping", (_, appName, message) => {
-  console.log("From: ", appName, " - ", message);
+  console.log("Ping From: ", appName, " - ", message);
 });
+
+ipcMain.on("show-notification", (_, appName, message) => {
+  const notification = {
+    title: `${appName} Notification`,
+    body: message
+  }
+  new Notification(notification).show();
+});
+
 
 ipcMain.on("send-message", (_, message) => {
   console.log("Sending sidecar message: ", message);
