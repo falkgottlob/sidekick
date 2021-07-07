@@ -25,8 +25,8 @@ const config: Configuration = {
       },
       {
         test: /\.node$/,
-        loader: "node-loader",
-      },
+        loader: "node-loader"
+      }
     ]
   },
   node: {
