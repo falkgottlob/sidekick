@@ -5,11 +5,11 @@
   "main": "./dist/main.js",
   "scripts": {
     "react:dev": "webpack serve --mode=development --config webpack.react.ts",
+    "format": "prettier --write src/** *.{json,js,ts} && cd bluejay && cargo fmt",
     "electron:dev": "nodemon",
-    "bluejay": "yarn --cwd bluejay build && yarn install",
     "start": "concurrently --kill-others \"yarn react:dev\" \"yarn electron:dev\"",
     "test": "concurrently \"yarn test:unit\"",
-    "test:unit": "jest"
+    "test:unit": "jest src/**"
   },
   "author": "Commure",
   "license": "UNLICENSED",
