@@ -1,4 +1,10 @@
-import { app, BrowserWindow, BrowserView, ipcMain, Notification } from "electron";
+import {
+  app,
+  BrowserWindow,
+  BrowserView,
+  ipcMain,
+  Notification
+} from "electron";
 import * as path from "path";
 import { sumArray } from "bluejay";
 
@@ -12,8 +18,8 @@ const extendedWidth = 1200;
 const defaultWebPreferences = {
   nodeIntegration: false,
   contextIsolation: true,
-  sandbox: true,
-}
+  sandbox: true
+};
 
 console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
 
@@ -33,8 +39,8 @@ const createWindow = (): void => {
     // Show Sidecar app at the left side of the window
     // win.loadURL("https://sidecar.dev.aks.commure.com/smart/sidecar");
     // win.loadURL("https://fend.local.commure.com:3030/smart/sidecar");
-    
-    // Show devtools for the window Renderer process 
+
+    // Show devtools for the window Renderer process
     // win.webContents.openDevTools({mode: 'undocked'});
   } else {
     win.loadFile("src/index.html");
@@ -50,33 +56,33 @@ const toggleView = (): void => {
     isExtended = true;
     win?.setBounds({ width: extendedWidth }, true);
     // Local dummy React app
-    openBrowserView('http://localhost:3000');
+    openBrowserView("http://localhost:3000");
     // openBrowserView('https://commure.com/');
   }
 };
 
 const openBrowserView = (url: string) => {
   if (!view) {
-    view = new BrowserView({ 
-      webPreferences: { 
-        ...defaultWebPreferences, 
-        preload: path.resolve(path.join(__dirname, "preload-view.js")), 
-      } 
+    view = new BrowserView({
+      webPreferences: {
+        ...defaultWebPreferences,
+        preload: path.resolve(path.join(__dirname, "preload-view.js"))
+      }
     });
     view.setAutoResize({ width: true, height: true });
     view.webContents.loadURL(url);
   }
   win?.setBrowserView(view);
-  view.setBounds({ 
+  view.setBounds({
     x: sidebarWidth,
     y: 0,
     width: (win?.getBounds().width || extendedWidth) - sidebarWidth,
     height: win?.getBounds().height || sidebarHeight
-  })
-  // Show devtools for the enmbedded app process 
+  });
+  // Show devtools for the enmbedded app process
   // view.webContents.openDevTools({mode: 'undocked'});
   win?.center();
-}
+};
 
 app.on("ready", createWindow);
 
@@ -88,14 +94,13 @@ ipcMain.on("show-notification", (_, appName, message) => {
   const notification = {
     title: `${appName} Notification`,
     body: message
-  }
+  };
   new Notification(notification).show();
 });
 
-
 ipcMain.on("send-message", (_, message) => {
   console.log("Sending sidecar message: ", message);
-  view?.webContents.send('main-event', "First message!");
+  view?.webContents.send("main-event", "First message!");
 });
 
 ipcMain.on("toggle-view", () => {
@@ -110,6 +115,6 @@ app.on("window-all-closed", function () {
 
 app.on("activate", () => {
   if (BrowserWindow.getAllWindows().length === 0) {
-      createWindow();
+    createWindow();
   }
 });
