@@ -4,11 +4,12 @@
   "description": "This is the new sidekick app, a hybrid desktop application used to host third party code.",
   "main": "./dist/main.js",
   "scripts": {
+    "demo-app:dev": "cd demo-app && yarn start",
     "electron:dev": "nodemon",
     "format": "prettier --write src/** *.{json,ts} && cd bluejay && cargo fmt",
     "react:dev": "webpack serve --mode=development --config webpack.react.ts",
     "scan": "electronegativity --electron-version 13.1.4 --input dist/",
-    "start": "concurrently --kill-others \"yarn react:dev\" \"yarn electron:dev\"",
+    "start": "concurrently --kill-others \"yarn react:dev\" \"yarn electron:dev\" \"yarn demo-app:dev\"",
     "test": "concurrently \"yarn test:unit\"",
     "test:unit": "jest src/**"
   },
