@@ -1,5 +1,6 @@
 import { app, BrowserWindow, BrowserView, ipcMain, Notification } from "electron";
 import * as path from "path";
+import { sumArray } from "bluejay";
 
 let win: Electron.BrowserWindow | null;
 let view: Electron.BrowserView | null;
@@ -13,6 +14,8 @@ const defaultWebPreferences = {
   contextIsolation: true,
   sandbox: true,
 }
+
+console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
 
 const createWindow = (): void => {
   win = new BrowserWindow({

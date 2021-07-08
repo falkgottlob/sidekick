@@ -19,13 +19,17 @@ const config: Configuration[] = [
           include: /src/,
           exclude: [
             '/src/preload/',
-            '/node_modules/',
+            /node_modules/
           ],
           use: [{ loader: "ts-loader" }]
         },
         {
           test: /\.s[ac]ss$/i,
           use: ["style-loader", "css-loader", "sass-loader"]
+        },
+        {
+          test: /\.node$/,
+          loader: "node-loader"
         }
       ]
     },
@@ -37,7 +41,7 @@ const config: Configuration[] = [
       path: __dirname + "/dist",
       filename: "main.js"
     }
-  }, 
+  },
   {
     entry: './src/preload/preload-window.ts',
     target: 'electron-preload',
