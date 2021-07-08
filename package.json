@@ -5,7 +5,7 @@
   "main": "./dist/main.js",
   "scripts": {
     "react:dev": "webpack serve --mode=development --config webpack.react.ts",
-    "format": "prettier --write src/** *.{json,js,ts} && cd bluejay && cargo fmt",
+    "format": "prettier --write src/** *.{json,ts} && cd bluejay && cargo fmt",
     "electron:dev": "nodemon",
     "start": "concurrently --kill-others \"yarn react:dev\" \"yarn electron:dev\"",
     "test": "concurrently \"yarn test:unit\"",
@@ -15,6 +15,7 @@
   "license": "UNLICENSED",
   "dependencies": {},
   "devDependencies": {
+    "@arkweid/lefthook": "^0.7.6",
     "@types/jest": "^26.0.23",
     "@types/react": "^17.0.11",
     "@types/react-dom": "^17.0.8",
