@@ -12,6 +12,7 @@ let win: Electron.BrowserWindow | null;
 let view: Electron.BrowserView | null;
 let isExtended = false;
 
+let messagesCounter = 0;
 const sidebarWidth = 360;
 const sidebarHeight = 800;
 const extendedWidth = 1200;
@@ -100,7 +101,8 @@ ipcMain.on("show-notification", (_, appName, message) => {
 
 ipcMain.on("send-message", (_, message) => {
   console.log("Sending sidecar message: ", message);
-  view?.webContents.send("main-event", "First message!");
+  messagesCounter++;
+  view?.webContents.send("main-event", `${message} : ${messagesCounter}`);
 });
 
 ipcMain.on("toggle-view", () => {
