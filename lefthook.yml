@@ -39,3 +39,5 @@ pre-push:
       run: yarn format
     test:
       run: yarn test:unit
+    # scan:
+    #   run: yarn scan

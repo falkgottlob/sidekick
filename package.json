@@ -4,9 +4,10 @@
   "description": "This is the new sidekick app, a hybrid desktop application used to host third party code.",
   "main": "./dist/main.js",
   "scripts": {
-    "react:dev": "webpack serve --mode=development --config webpack.react.ts",
-    "format": "prettier --write src/** *.{json,ts} && cd bluejay && cargo fmt",
     "electron:dev": "nodemon",
+    "format": "prettier --write src/** *.{json,ts} && cd bluejay && cargo fmt",
+    "react:dev": "webpack serve --mode=development --config webpack.react.ts",
+    "scan": "electronegativity --electron-version 13.1.4 --input dist/",
     "start": "concurrently --kill-others \"yarn react:dev\" \"yarn electron:dev\"",
     "test": "concurrently \"yarn test:unit\"",
     "test:unit": "jest src/**"
@@ -16,6 +17,7 @@
   "dependencies": {},
   "devDependencies": {
     "@arkweid/lefthook": "^0.7.6",
+    "@doyensec/electronegativity": "^1.9.1",
     "@types/jest": "^26.0.23",
     "@types/react": "^17.0.11",
     "@types/react-dom": "^17.0.8",
