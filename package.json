@@ -7,12 +7,27 @@
     "react:dev": "webpack serve --mode=development --config webpack.react.ts",
     "electron:dev": "nodemon",
     "start": "concurrently --kill-others \"yarn react:dev\" \"yarn electron:dev\"",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "concurrently \"yarn build:electron\" \"yarn build:react\"",
+    "build:electron": "webpack --config webpack.electron.ts --mode=production",
+    "build:react": "webpack --config webpack.react.ts --mode=production",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "package": "yarn build && electron-forge package",
+    "make": "yarn build && electron-forge make"
   },
   "author": "Commure",
   "license": "UNLICENSED",
-  "dependencies": {},
+  "dependencies": {
+    "electron-squirrel-startup": "^1.0.0",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2"
+  },
   "devDependencies": {
+    "@electron-forge/cli": "^6.0.0-beta.57",
+    "@electron-forge/maker-dmg": "^6.0.0-beta.57",
+    "@electron-forge/maker-pkg": "^6.0.0-beta.57",
+    "@electron-forge/maker-squirrel": "^6.0.0-beta.57",
+    "@electron-forge/maker-wix": "^6.0.0-beta.57",
+    "@electron-forge/maker-zip": "^6.0.0-beta.57",
     "@types/react": "^17.0.11",
     "@types/react-dom": "^17.0.8",
     "bluejay": "./bluejay",
@@ -23,8 +38,6 @@
     "node-loader": "^2.0.0",
     "nodemon": "^2.0.8",
     "prettier": "2.3.2",
-    "react": "^17.0.2",
-    "react-dom": "^17.0.2",
     "sass": "^1.35.1",
     "sass-loader": "^12.1.0",
     "style-loader": "^3.0.0",
@@ -41,5 +54,8 @@
       "package.json",
       "dist/**"
     ]
+  },
+  "config": {
+    "forge": "./forge.config.js"
   }
 }
