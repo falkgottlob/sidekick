@@ -9,7 +9,8 @@
     "format": "prettier --write src/** *.{json,ts} && cd bluejay && cargo fmt",
     "react:dev": "webpack serve --mode=development --config webpack.react.ts",
     "scan": "electronegativity --electron-version 13.1.4 --input dist/",
-    "start": "concurrently --kill-others \"yarn react:dev\" \"yarn electron:dev\" \"yarn demo-app:dev\"",
+    "start": "concurrently --kill-others \"yarn react:dev\" \"yarn electron:dev\"",
+    "start:demo": "yarn start \"yarn demo-app:dev\"",
     "test": "concurrently \"yarn test:unit\"",
     "test:unit": "jest src/**"
   },

@@ -2,6 +2,8 @@ import logo from "./logo.svg";
 import "./App.css";
 import React, { useEffect, useState } from "react";
 
+const appName = "Demo App";
+
 function App() {
   const [messagesList, setMessagesList] = useState([]);
   useEffect(() => {
@@ -12,11 +14,11 @@ function App() {
   });
 
   const sendMessage = message => {
-    window.electron?.pingMain("React Test App", message);
+    window.electron?.pingMain(appName, message);
   };
 
   const showNotification = message => {
-    window.electron?.showNotification("React Test App", message);
+    window.electron?.showNotification(appName, message);
   };
 
   return (
