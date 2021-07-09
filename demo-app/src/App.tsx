@@ -1,23 +1,29 @@
-import logo from "./logo.svg";
-import "./App.css";
 import React, { useEffect, useState } from "react";
+import logo from './logo.svg';
+import './App.css';
+
+declare global {
+  interface Window {
+    electron:any;
+  }
+}
 
 const appName = "Demo App";
 
 function App() {
-  const [messagesList, setMessagesList] = useState([]);
+  const [messagesList, setMessagesList] = useState<Array<string>>([]);
   useEffect(() => {
-    window.electron?.recieveMessage("main-event", (...args) => {
+    window.electron?.recieveMessage("main-event", (...args: Array<string>) => {
       console.log("Event from Main: ", args);
       setMessagesList([...messagesList.slice(-2), args[0]]);
     });
   });
 
-  const sendMessage = message => {
+  const sendMessage = (message: string) => {
     window.electron?.pingMain(appName, message);
   };
 
-  const showNotification = message => {
+  const showNotification = (message: string) => { 
     window.electron?.showNotification(appName, message);
   };
 
