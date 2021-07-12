@@ -20,17 +20,15 @@
   "author": "Commure",
   "license": "UNLICENSED",
   "dependencies": {
-    "electron-squirrel-startup": "^1.0.0",
     "react": "^17.0.2",
     "react-dom": "^17.0.2"
   },
   "devDependencies": {
-    "@electron-forge/cli": "^6.0.0-beta.57",
-    "@electron-forge/maker-dmg": "^6.0.0-beta.57",
-    "@electron-forge/maker-pkg": "^6.0.0-beta.57",
-    "@electron-forge/maker-wix": "^6.0.0-beta.57",
     "@arkweid/lefthook": "^0.7.6",
     "@doyensec/electronegativity": "^1.9.1",
+    "@electron-forge/cli": "^6.0.0-beta.57",
+    "@electron-forge/maker-dmg": "^6.0.0-beta.57",
+    "@electron-forge/maker-wix": "^6.0.0-beta.57",
     "@types/jest": "^26.0.23",
     "@types/react": "^17.0.11",
     "@types/react-dom": "^17.0.8",
