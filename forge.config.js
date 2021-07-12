@@ -9,14 +9,14 @@ module.exports = {
         format: "ULFO",
         platforms: ["darwin"]
       }
-    },/* 
-    {
-      name: "@electron-forge/maker-pkg",
-      config: {}
-    }, */
+    },
     {
       name: "@electron-forge/maker-wix",
-      config: {}
+      config: {
+        ui: {
+          template: `<UIRef Id="WixUI_Minimal" />`
+        }
+      }
     }
   ]
 };
