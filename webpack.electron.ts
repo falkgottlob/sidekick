@@ -40,7 +40,7 @@ const config: Configuration[] = [
     }
   },
   {
-    entry: { 
+    entry: {
       "preload-window": "./src/preload/preload-window.ts",
       "preload-view": "./src/preload/preload-view.ts"
     },
@@ -57,7 +57,7 @@ const config: Configuration[] = [
       path: path.join(__dirname, "dist"),
       filename: "[name].js"
     }
-  },
+  }
 ];
 
 export default config;
