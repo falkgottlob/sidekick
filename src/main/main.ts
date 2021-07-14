@@ -102,7 +102,7 @@ ipcMain.on("show-notification", (_, appName, message) => {
 ipcMain.on("send-message", (_, message) => {
   console.log("Sending sidecar message: ", message);
   messagesCounter++;
-  view?.webContents.send("main-event", `${message} : ${messagesCounter}`);
+  view?.webContents.send("main-event", `${message} - ${messagesCounter}`);
 });
 
 ipcMain.on("toggle-view", () => {
