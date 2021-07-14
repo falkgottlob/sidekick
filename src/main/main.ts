@@ -72,7 +72,6 @@ const openBrowserView = (url: string) => {
     });
     view.setAutoResize({ width: true, height: true });
     view.webContents.loadURL(url);
-    //view.webContents.session.setPreloads([path.resolve(path.join(__dirname, "preload-view.js"))]);
   }
   win?.setBrowserView(view);
   view.setBounds({
