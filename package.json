@@ -14,13 +14,17 @@
   },
   "author": "Commure",
   "license": "UNLICENSED",
-  "dependencies": {},
+  "dependencies": {
+    "google-auth-library": "^7.3.0",
+    "uuid": "^3.4.0"
+  },
   "devDependencies": {
     "@arkweid/lefthook": "^0.7.6",
     "@doyensec/electronegativity": "^1.9.1",
     "@types/jest": "^26.0.23",
     "@types/react": "^17.0.11",
     "@types/react-dom": "^17.0.8",
+    "@types/uuid": "^8.3.1",
     "bluejay": "./bluejay",
     "concurrently": "^6.2.0",
     "css-loader": "^5.2.6",

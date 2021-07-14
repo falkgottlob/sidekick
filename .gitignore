@@ -17,3 +17,6 @@ lerna-debug.log*
 .DS_Store
 
 # Windows specific files
+
+#bluejay output
+bluejay/target/*
