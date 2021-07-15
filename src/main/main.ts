@@ -7,7 +7,6 @@ import {
 } from "electron";
 import * as path from "path";
 import { sumArray } from "bluejay";
-import * as path from "path";
 
 let win: Electron.BrowserWindow | null;
 let view: Electron.BrowserView | null;
