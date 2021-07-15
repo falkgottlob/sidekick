@@ -7,7 +7,12 @@ import {
 } from "electron";
 import * as path from "path";
 import { sumArray } from "bluejay";
-import { getAuthUrl, getOAuthClient, getToken } from "./googleAuth";
+import {
+  getAuthUrl,
+  getOAuthClient,
+  getToken,
+  authRequestUrl
+} from "./googleAuth";
 
 let mainWindow: Electron.BrowserWindow | null;
 export let authWindow: Electron.BrowserWindow | null;
@@ -121,14 +126,13 @@ app.on("window-all-closed", function () {
     app.quit();
   }
 });
+app.on("activate", () => {
+  if (BrowserWindow.getAllWindows().length === 0) {
+    createWindow();
+  }
+});
 
 const createAuthWindow = (): void => {
-  const queryParams = new URL(authUrl).searchParams;
-  console.log("queryParams", queryParams);
-
-  const code = queryParams.get("code");
-  console.log("getAuthenticatedClient -> code", code);
-
   authWindow = new BrowserWindow({
     width: 800,
     height: 600,
@@ -145,6 +149,19 @@ const createAuthWindow = (): void => {
 app.whenReady().then(() => {
   createAuthWindow();
   authWindow?.show();
+  // Before redirect
+  // authWindow?.webContents.on("did-start-navigation", function (event, authUrl) {
+  //   const queryParams = new URL(authUrl).searchParams;
+  //   const code = queryParams.get("code");
+  //   console.log("getAuthenticatedClient -> code", code);
+  // });
+  // Redirect event
+  // authWindow?.webContents.on("will-redirect", function (event, authUrl) {
+  //   const queryParams = new URL(authUrl).searchParams;
+  //   const code = queryParams.get("code");
+  //   console.log("getAuthenticatedClient -> code", code);
+  // });
+  // After redirect
   authWindow?.webContents.on(
     "did-redirect-navigation",
     async function (event, authUrl) {
@@ -160,7 +177,7 @@ app.whenReady().then(() => {
   );
 });
 
-// NOTE: what I think we can do if we are able to use electron in react (I think we need babel for that)
+// NOTE: what I think we can do something like if we are able to use electron in react (I think we need babel for that)
 // const authWithGoogle = async () => {
 //   if (app.isReady()) {
 //     createAuthWindow();
@@ -184,8 +201,3 @@ app.whenReady().then(() => {
 //   const result: boolean | undefined = await authWithGoogle();
 //   return result;
 // });
-app.on("activate", () => {
-  if (BrowserWindow.getAllWindows().length === 0) {
-    createWindow();
-  }
-});

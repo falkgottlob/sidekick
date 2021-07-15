@@ -15,7 +15,11 @@ const config = {
     alias: {
       ["@"]: path.resolve(__dirname, "src")
     },
-    extensions: [".tsx", ".ts", ".js"]
+    extensions: [".tsx", ".ts", ".js"],
+    fallback: {
+      fs: false,
+      path: require.resolve("path-browserify") //if you want to use this module also don't forget npm i crypto-browserify
+    }
   },
   module: {
     rules: [

@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
-import logo from './logo.svg';
-import './App.css';
+// import logo from './logo.svg';
+import "./App.css";
 
 declare global {
   interface Window {
-    electron:any;
+    electron: any;
   }
 }
 
@@ -23,14 +23,14 @@ function App() {
     window.electron?.pingMain(appName, message);
   };
 
-  const showNotification = (message: string) => { 
+  const showNotification = (message: string) => {
     window.electron?.showNotification(appName, message);
   };
 
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
+        {/* <img src={logo} className="App-logo" alt="logo" /> */}
         <p>Last 3 messages from main:</p>
         <ul>
           {messagesList.length > 0 ? (
