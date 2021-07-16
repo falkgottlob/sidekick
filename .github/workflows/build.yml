@@ -14,6 +14,7 @@ jobs:
         run: yarn
       - name: Run test
         run: yarn test
+
   windows-build:
     needs: test
     runs-on: windows-latest
@@ -40,6 +41,12 @@ jobs:
         run: yarn --froze-lockfile
       - name: Build installer
         run: yarn make
+      - name: "Upload Artifact"
+        uses: actions/upload-artifact@v2
+        with:
+          path: out/make/*
+          name: Windows Build
+          retention-days: 3
 
   macos-build:
     needs: test
@@ -54,3 +61,9 @@ jobs:
         run: yarn
       - name: Build installer
         run: yarn make
+      - name: "Upload Artifact"
+        uses: actions/upload-artifact@v2
+        with:
+          path: out/make/*
+          name: macOS Build
+          retention-days: 3
