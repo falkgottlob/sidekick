@@ -7,15 +7,10 @@ import {
 } from "electron";
 import * as path from "path";
 import { sumArray } from "bluejay";
-import {
-  getAuthUrl,
-  getOAuthClient,
-  getToken,
-  authRequestUrl
-} from "./googleAuth";
+import { getAuthUrl, getOAuthClient, getToken } from "./googleAuth";
 
 let mainWindow: Electron.BrowserWindow | null;
-export let authWindow: Electron.BrowserWindow | null;
+let authWindow: Electron.BrowserWindow | null;
 
 let view: Electron.BrowserView | null;
 let isExtended = false;
@@ -31,8 +26,6 @@ const defaultWebPreferences = {
 };
 
 console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
-const oAuthClient = getOAuthClient();
-const authUrl = getAuthUrl(oAuthClient);
 
 const createWindow = (): void => {
   mainWindow = new BrowserWindow({
@@ -132,49 +125,42 @@ app.on("activate", () => {
   }
 });
 
-const createAuthWindow = (): void => {
+const createAuthWindow = async () => {
   authWindow = new BrowserWindow({
     width: 800,
     height: 600,
     show: false
   });
 
+  const oAuthClient = getOAuthClient();
+  const codeChallenge = await oAuthClient.generateCodeVerifierAsync();
+  const authUrl = getAuthUrl(oAuthClient, codeChallenge);
+
   authWindow.webContents.loadURL(authUrl);
 
   authWindow.on("closed", function () {
     authWindow?.destroy();
   });
-};
 
-app.whenReady().then(() => {
-  createAuthWindow();
-  authWindow?.show();
-  // Before redirect
-  // authWindow?.webContents.on("did-start-navigation", function (event, authUrl) {
-  //   const queryParams = new URL(authUrl).searchParams;
-  //   const code = queryParams.get("code");
-  //   console.log("getAuthenticatedClient -> code", code);
-  // });
-  // Redirect event
-  // authWindow?.webContents.on("will-redirect", function (event, authUrl) {
-  //   const queryParams = new URL(authUrl).searchParams;
-  //   const code = queryParams.get("code");
-  //   console.log("getAuthenticatedClient -> code", code);
-  // });
-  // After redirect
-  authWindow?.webContents.on(
+  authWindow.webContents.on(
     "did-redirect-navigation",
     async function (event, authUrl) {
       const queryParams = new URL(authUrl).searchParams;
       const code = queryParams.get("code");
       console.log("getAuthenticatedClient -> code", code);
       if (code) {
-        await getToken(oAuthClient, code).catch(e => {
+        await getToken(oAuthClient, codeChallenge, code).catch(e => {
           console.log(e);
         });
       }
     }
   );
+
+  authWindow.show();
+};
+
+app.whenReady().then(() => {
+  createAuthWindow();
 });
 
 // NOTE: what I think we can do something like if we are able to use electron in react (I think we need babel for that)
