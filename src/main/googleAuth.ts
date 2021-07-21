@@ -20,7 +20,7 @@ export function getAuthUrl(
 ) {
   return client.generateAuthUrl({
     access_type: "offline",
-    scope: "https://www.googleapis.com/auth/userinfo.profile",
+    scope: ["email", "profile"],
     code_challenge: codeChallenge.codeChallenge,
     code_challenge_method: CodeChallengeMethod.S256
   });
