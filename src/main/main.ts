@@ -28,7 +28,7 @@ ipcMain.on("send-message", (_, message) =>
   windowManager?.sendMessageToApp(message)
 );
 
-ipcMain.on("toggle-view", _ => windowManager?.toggleAppView());
+ipcMain.on("toggle-view", () => windowManager?.toggleAppView());
 
 app.on("window-all-closed", function () {
   if (process.platform != "darwin") {

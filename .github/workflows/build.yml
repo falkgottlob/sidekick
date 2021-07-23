@@ -14,6 +14,14 @@ jobs:
         run: yarn
       - name: Run test
         run: yarn test
+      - name: Lint
+        run: yarn lint
+      - name: Type-checking
+        run: yarn tsc
+      - name: Electonegativity
+        run: yarn scan
+      - name: Formatting
+        run: yarn format:check
 
   windows-build:
     needs: test

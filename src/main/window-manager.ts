@@ -15,7 +15,7 @@ const APP_URL = "http://localhost:3000";
 
 export default class WindowManager {
   private window: BrowserWindow | undefined;
-  private appView: Electron.BrowserView | undefined;
+  private appView: BrowserView | undefined;
   private isAppViewOpened = false;
 
   constructor() {}
