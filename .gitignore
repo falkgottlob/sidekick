@@ -1,5 +1,10 @@
 node_modules
+
+#Compiled output
 dist
+
+#Build folder
+out/
 
 # Logs
 logs

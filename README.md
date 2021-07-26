@@ -22,18 +22,59 @@ This project uses .nvmrc.
 nvm use
 ```
 
-- If you don't have nvm installed, make sure you install it before
+If you don't have nvm installed and you are running a MAC with Homebrew installed. Run this command to install nvm `brew install nvm`.
 
-3. Install dependencies using yarn.
+3. Install rust following the [onboarding documentation](https://onboarding.commure.com/setup/setup.html) section under **Rust**. Needed to install BlueJay.
+
+4. Install dependencies using yarn. 
 
 ```sh
 yarn
 ```
 
-4. Run with live reload server
+If you do not have yarn you can install yarn by running `npm install yarn`
+
+If you run into issues check the [Troubleshooting Guide](#troubleshooting-guide) below
+
+5. Run with live reload server
 
 ```sh
 yarn start
+```
+
+### Troubleshooting Guide
+
+When trying to run `yarn` and you have recently migrated from MacOS Catalina to BigSure you may get errors like these
+
+```sh
+No receipt for 'com.apple.pkg.CLTools_Executables' found at '/'.
+
+No receipt for 'com.apple.pkg.DeveloperToolsCLILeo' found at '/'.
+
+No receipt for 'com.apple.pkg.DeveloperToolsCLI' found at '/'.
+
+gyp: No Xcode or CLT version detected!
+gyp ERR! configure error
+```
+
+If you have already installed Xcode command line tools try these steps. The second one worked for me on Mac OS Bigsur recently upgraded from BigSur
+
+```sh
+sudo xcode-select --reset
+```
+
+If the above command doesn't work then follow these steps. The tried and true paradigm of uninstall & reinstall, or turn it off and back on technique (this worked for me):
+
+```sh
+xcode-select --print-path
+```
+
+Take a note of the path Xcode command line tools are installed in and then run this command to uninstall
+
+```sh
+sudo rm -rf <Path printed out from above command>
+# Reinstall
+xcode-select --install
 ```
 
 ### Bluejay

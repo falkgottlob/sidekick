@@ -1,11 +1,4 @@
-import {
-  app,
-  BrowserWindow,
-  BrowserView,
-  ipcMain,
-  Notification
-} from "electron";
-import * as path from "path";
+import { app, BrowserWindow, ipcMain, Notification } from "electron";
 import { sumArray } from "bluejay";
 import { getAuthUrl, getOAuthClient, getToken } from "./googleAuth";
 
@@ -24,77 +17,21 @@ const defaultWebPreferences = {
   contextIsolation: true,
   sandbox: true
 };
+import WindowManager from "./window-manager";
+
+const windowManager = new WindowManager();
 
 console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
 
 const createWindow = (): void => {
-  mainWindow = new BrowserWindow({
-    width: sidebarWidth,
-    height: sidebarHeight,
-    webPreferences: {
-      ...defaultWebPreferences,
-      preload: path.resolve(path.join(__dirname, "preload-window.js")),
-      devTools: process.env.NODE_ENV !== "production"
-    }
-  });
-  if (process.env.NODE_ENV === "development") {
-    mainWindow.loadURL("http://localhost:9000");
-    // mainWindow.webContents.openDevTools();
-    mainWindow.loadURL("http://localhost:9000");
-
-    // Show Sidecar app at the left side of the window
-    // win.loadURL("https://sidecar.dev.aks.commure.com/smart/sidecar");
-    // win.loadURL("https://fend.local.commure.com:3030/smart/sidecar");
-
-    // Show devtools for the window Renderer process
-    // win.webContents.openDevTools({mode: 'undocked'});
-  } else {
-    mainWindow.loadURL(`file://${path.join(__dirname, "../dist/index.html")}`);
-  }
-};
-
-const toggleView = (): void => {
-  if (isExtended) {
-    isExtended = false;
-    mainWindow?.setBounds({ width: sidebarWidth });
-    mainWindow?.setBrowserView(null);
-  } else {
-    isExtended = true;
-    mainWindow?.setBounds({ width: extendedWidth }, true);
-    // Local dummy React app
-    openBrowserView("http://localhost:3000");
-    // openBrowserView('https://commure.com/');
-  }
-};
-
-const openBrowserView = (url: string) => {
-  if (!view) {
-    view = new BrowserView({
-      webPreferences: {
-        ...defaultWebPreferences,
-        preload: path.resolve(path.join(__dirname, "preload-view.js"))
-      }
-    });
-    view.setAutoResize({ width: true, height: true });
-    view.webContents.loadURL(url);
-  }
-  mainWindow?.setBrowserView(view);
-  view.setBounds({
-    x: sidebarWidth,
-    y: 0,
-    width: (mainWindow?.getBounds().width || extendedWidth) - sidebarWidth,
-    height: mainWindow?.getBounds().height || sidebarHeight
-  });
-  // Show devtools for the enmbedded app process
-  // view.webContents.openDevTools({mode: 'undocked'});
-  mainWindow?.center();
+  windowManager.initializeWindow();
 };
 
 app.on("ready", createWindow);
 
-ipcMain.on("ping", (_, appName, message) => {
-  console.log("Ping From: ", appName, " - ", message);
-});
+ipcMain.on("ping", (_, appName, message) =>
+  console.log("Ping From: ", appName, " - ", message)
+);
 
 ipcMain.on("show-notification", (_, appName, message) => {
   const notification = {
@@ -104,15 +41,11 @@ ipcMain.on("show-notification", (_, appName, message) => {
   new Notification(notification).show();
 });
 
-ipcMain.on("send-message", (_, message) => {
-  console.log("Sending sidecar message: ", message);
-  messagesCounter++;
-  view?.webContents.send("main-event", `${message} - ${messagesCounter}`);
-});
+ipcMain.on("send-message", (_, message) =>
+  windowManager?.sendMessageToApp(message)
+);
 
-ipcMain.on("toggle-view", () => {
-  toggleView();
-});
+ipcMain.on("toggle-view", () => windowManager?.toggleAppView());
 
 app.on("window-all-closed", function () {
   if (process.platform != "darwin") {
@@ -120,6 +53,8 @@ app.on("window-all-closed", function () {
   }
 });
 app.on("activate", () => {
+  // On macOS it's common to re-create a window in the app when the
+  // dock icon is clicked and there are no other windows open.
   if (BrowserWindow.getAllWindows().length === 0) {
     createWindow();
   }
