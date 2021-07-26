@@ -40,6 +40,7 @@ const config: Configuration[] = [
     }
   },
   {
+    mode: "development",
     entry: {
       "preload-window": "./src/preload/preload-window.ts",
       "preload-view": "./src/preload/preload-view.ts"
