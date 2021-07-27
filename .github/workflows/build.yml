@@ -65,13 +65,26 @@ jobs:
         with:
           node-version: 14
           cache: "yarn"
+      - name: dirs
+        run: ls -a
+      - name: add certs
+        run: chmod +x scripts/add-osx-cert.sh && ./scripts/add-osx-cert.sh
+        env:
+          CERT_OSX: ${{ secrets.CERT_OSX}}
+          CERT_PWD: ${{ secrets.CERT_PWD}}
+      - name: installed certs
+        run: security find-identity -v
       - name: Install dependencies
         run: yarn
       - name: Build installer
         run: yarn make
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_ID_PASSWORD: ${{ secrets.APPLE_PWD }}
       - name: "Upload Artifact"
         uses: actions/upload-artifact@v2
         with:
           path: out/make/*
           name: macOS Build
           retention-days: 3
+
