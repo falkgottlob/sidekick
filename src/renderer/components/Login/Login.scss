@@ -1,0 +1,20 @@
+.login-wrapper {
+  box-sizing: border-box;
+  text-align: center;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 20px;
+  font-family: "Inter";
+
+  .login-button {
+    &-google {
+      margin-top: 50%;
+      width: 328px;
+      height: 42px;
+      border: none;
+      border-radius: 4px;
+    }
+  }
+}
