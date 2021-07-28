@@ -9,10 +9,13 @@ const Titlebar: React.FC = () => {
 
   return (
     <div className={BASE_CLASS}>
-      <button onClick={handleToggleView} className={`${BASE_CLASS}_collapse-button`}>
+      <button
+        onClick={handleToggleView}
+        className={`${BASE_CLASS}_collapse-button`}
+      >
         <IconCollapse size={16} />
       </button>
-      <IconCommure className={`${BASE_CLASS}_commure-logo`}/>
+      <IconCommure className={`${BASE_CLASS}_commure-logo`} />
       <button className={`${BASE_CLASS}_settings-button`}>
         <IconSettings size={16} />
       </button>
