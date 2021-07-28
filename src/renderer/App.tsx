@@ -1,5 +1,7 @@
 import React from "react";
-import "./App.scss";
+import Titlebar from "./components/Titlebar";
+
+import "./styles/all.scss";
 
 const handleToggleView = () => {
   // @ts-ignore: Unreachable code error
@@ -13,10 +15,13 @@ const handleSendEvent = () => {
 
 export const App = () => {
   return (
-    <div className="app-wrapper">
-      <h1>SideKick App</h1>
-      <button onClick={handleToggleView}>Toggle view</button>
-      <button onClick={handleSendEvent}>Send message to Apps</button>
+    <div className="sidekick-body">
+      <Titlebar />
+      <div>
+        <h1>SideKick App</h1>
+        <button onClick={handleToggleView}>Toggle view</button>
+        <button onClick={handleSendEvent}>Send message to Apps</button>
+      </div>
     </div>
   );
 };
