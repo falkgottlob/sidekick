@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-// import logo from './logo.svg';
+import logo from "./logo.svg";
 import "./App.css";
 
 declare global {
@@ -30,7 +30,7 @@ function App() {
   return (
     <div className="App">
       <header className="App-header">
-        {/* <img src={logo} className="App-logo" alt="logo" /> */}
+        <img src={logo} className="App-logo" alt="logo" />
         <p>Last 3 messages from main:</p>
         <ul>
           {messagesList.length > 0 ? (
