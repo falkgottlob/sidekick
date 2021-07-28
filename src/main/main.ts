@@ -1,6 +1,9 @@
 import { app, BrowserWindow, ipcMain, Notification } from "electron";
 import { sumArray } from "bluejay";
 import WindowManager from "./window-manager";
+import dotenv from "dotenv";
+
+dotenv.config(); //Load environment variables at root
 
 const windowManager = new WindowManager();
 
