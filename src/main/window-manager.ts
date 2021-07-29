@@ -12,9 +12,8 @@ const SIDECAR_WIDTH = 360;
 const SIDECAR_HEIGHT = 800;
 const EXTENDED_WIDTH = 1200;
 
-const SIDECAR_URL = "http://localhost:9000?appView";
+export const SIDECAR_URL = "http://localhost:9000";
 const APP_URL = "http://localhost:3000";
-const GOOGLE_LOGIN_URL = "http://localhost:9000?googleLogin";
 
 export default class WindowManager {
   private window: BrowserWindow | undefined;
@@ -40,7 +39,7 @@ export default class WindowManager {
         }
       });
       if (process.env.NODE_ENV === "development") {
-        this.window.loadURL(GOOGLE_LOGIN_URL);
+        this.window.loadURL(SIDECAR_URL);
         // Show devtools for main window
         this.window.webContents.openDevTools({ mode: "undocked" });
       } else {
@@ -63,7 +62,7 @@ export default class WindowManager {
     }
   }
   switchMainView() {
-    this.window?.loadURL(SIDECAR_URL);
+    this.window?.show();
     this.googleAuthWindow?.hide();
   }
   sendMessageToApp(message: string) {
@@ -98,7 +97,7 @@ export default class WindowManager {
       width: SIDECAR_WIDTH,
       height: SIDECAR_HEIGHT
     });
-
+    this.window?.hide();
     const oAuthClient = getOAuthClient();
     const codeChallenge = await oAuthClient.generateCodeVerifierAsync();
     const authUrl = getAuthUrl(oAuthClient, codeChallenge);

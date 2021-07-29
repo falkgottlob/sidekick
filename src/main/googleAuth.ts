@@ -3,14 +3,13 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
-
-const redirectUri = "http://localhost:9000";
+import { SIDECAR_URL } from "./window-manager";
 
 export function getOAuthClient() {
   return new OAuth2Client({
     clientId: process.env.GOOGLE_CLIENT_ID!,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-    redirectUri
+    redirectUri: SIDECAR_URL
   });
 }
 
