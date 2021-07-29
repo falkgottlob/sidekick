@@ -1,4 +1,4 @@
-import { BrowserView, BrowserWindow, screen } from "electron";
+import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
 
 import { APP_URL, DEFAULT_WEB_PREFERENCES, SIDECAR_URL } from "./constants";
@@ -12,17 +12,16 @@ export default class WindowManager {
   private window: BrowserWindow | undefined;
   private appView: BrowserView | undefined;
   private isAppViewOpened = false;
-  screenSize: Electron.Size | undefined;
+  _screenSize: Size | undefined;
 
   constructor() {}
 
-  setScreenSize() {
-    this.screenSize = screen.getPrimaryDisplay().workAreaSize;
+  get screenSize() {
+    this._screenSize ??= screen.getPrimaryDisplay().workAreaSize;
+    return this._screenSize;
   }
 
   initializeWindow() {
-    this.setScreenSize();
-
     if (this.window && !this.window.isVisible) {
       this.window.close();
       this.window = undefined;
@@ -55,14 +54,11 @@ export default class WindowManager {
   toggleAppView() {
     if (this.isAppViewOpened) {
       this.isAppViewOpened = false;
-      this.window?.setBounds({ ...getSidecarBounds(this.screenSize) }, true);
+      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
       this.window?.setBrowserView(null);
     } else {
       this.isAppViewOpened = true;
-      this.window?.setBounds(
-        { ...getSidecarExtendedBounds(this.screenSize) },
-        true
-      );
+      this.window?.setBounds(getSidecarExtendedBounds(this.screenSize), true);
       this.openBrowserView();
     }
   }
@@ -83,9 +79,7 @@ export default class WindowManager {
       this.appView.webContents.loadURL(APP_URL);
     }
     this.window?.setBrowserView(this.appView);
-    this.appView.setBounds({
-      ...getAppViewBounds(this.screenSize)
-    });
+    this.appView.setBounds(getAppViewBounds(this.screenSize));
     // Show devtools for the enmbedded app process
     // view.webContents.openDevTools({mode: 'undocked'});
   }
