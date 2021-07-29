@@ -1,9 +1,10 @@
 import React, { Component } from "react";
 import { RouteComponentProps } from "react-router";
-import { BrowserRouter as Router, Route } from "react-router-dom";
+import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
 
 import { App } from "./App/App";
 import { GoogleLogin } from "./Login";
+import "../styles/all.scss";
 
 type ViewOptions = {
   [key: string]: JSX.Element;
@@ -24,12 +25,24 @@ class ViewManager extends Component {
 
   render() {
     return (
-      <Router>
-        <div>
-          <Route path="/" component={ViewManager.View} />
-        </div>
-      </Router>
+      <div className="app-wrapper">
+        <Router>
+          <div>
+            <Route path="/" component={ViewManager.View} />
+          </div>
+        </Router>
+      </div>
     );
   }
 }
 export default ViewManager;
+// render() {
+//   return (
+//     <Router>
+//       <Switch>
+//         <Route path="/googleLogin" component={GoogleLogin} />
+//         <Route path="/appView" component={App} />
+//       </Switch>
+//     </Router>
+//   );
+// }
