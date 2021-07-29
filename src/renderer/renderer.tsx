@@ -1,5 +1,5 @@
 import React from "react";
 import ReactDOM from "react-dom";
-import ViewManager from "@/renderer/components/ViewManager";
+import App from "@/renderer/App";
 
-ReactDOM.render(<ViewManager />, document.getElementById("root"));
+ReactDOM.render(<App />, document.getElementById("root"));

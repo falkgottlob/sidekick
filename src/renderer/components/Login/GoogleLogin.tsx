@@ -1,9 +1,6 @@
 import React, { useState } from "react";
-import IconGoogle from "../Icons/IconGoogle";
-
-const startLogin = () => {
-  window.electron?.initiateGoogleAuth();
-};
+import { useHistory } from "react-router-dom";
+import IconGoogleMultiColor from "../Icons/IconGoogleMultiColor";
 
 const welcomMessage = "Kickstart your clinical workflows with Commure Sidekick";
 const acceptMessage = (
@@ -16,10 +13,15 @@ const acceptMessage = (
 );
 
 export const GoogleLogin: React.FC = () => {
+  let history = useHistory();
   const [areTermsAccepted, setTermsAccepted] = useState(false);
+
   const handleOptionChange = () => {
-    setTermsAccepted(true);
-    console.log("WORKING BUTTON");
+    areTermsAccepted ? setTermsAccepted(false) : setTermsAccepted(true);
+  };
+  const startLogin = () => {
+    window.electron?.initiateGoogleAuth();
+    history.replace("/appView");
   };
   return (
     <div className="login-wrapper">
@@ -30,16 +32,18 @@ export const GoogleLogin: React.FC = () => {
         onClick={startLogin}
         disabled={!areTermsAccepted}
       >
-        <IconGoogle size={16} className="google-logo" />
-        Login with Google
+        <div>
+          <IconGoogleMultiColor size={16} className="google-logo" />
+          Sign in with Google
+        </div>
       </button>
 
       <form className="accept-commure-conditions">
-        <div className="radio">
+        <div className="checkbox-container">
           <label>
             <input
-              className="radio_button"
-              type="radio"
+              className="checkbox"
+              type="checkbox"
               value="acceptConditions"
               onChange={() => {
                 handleOptionChange();

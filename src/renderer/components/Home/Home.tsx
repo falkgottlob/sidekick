@@ -1,5 +1,4 @@
 import React from "react";
-import "./App.scss";
 
 const handleToggleView = () => {
   // @ts-ignore: Unreachable code error
@@ -11,7 +10,7 @@ const handleSendEvent = () => {
   window.electron?.sendEventToApps("Message from Sidecar");
 };
 
-export const App = () => {
+export const Home = () => {
   return (
     <div className="app-wrapper">
       <h1>SideKick App</h1>
