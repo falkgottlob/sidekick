@@ -116,6 +116,7 @@ export default class WindowManager {
             })
             .then(() => {
               initiateAppSwitch();
+              // TODO: store token in openChannel
             });
         }
       }
