@@ -10,7 +10,7 @@ const handleSendEvent = () => {
   window.electron?.sendEventToApps("Message from Sidecar");
 };
 
-export const Home = () => {
+export const Home: React.FC = () => {
   return (
     <div className="app-wrapper">
       <h1>SideKick App</h1>

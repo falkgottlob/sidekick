@@ -1,43 +1,29 @@
 import React, { useState } from "react";
-import { useHistory } from "react-router-dom";
-import IconGoogleMultiColor from "../Icons/IconGoogleMultiColor";
+
+import { IconGoogleMultiColor } from "../Icons";
+import { Conditions } from "./Conditions";
+import { LoginButton } from "./LoginButton";
 
 const welcomMessage = "Kickstart your clinical workflows with Commure Sidekick";
-const acceptMessage = (
-  <>
-    To continue, click the box to agree to our
-    <button className="documentation-link">
-      Terms and Conditions
-    </button> and <button className="documentation-link">Privacy Policy</button>
-  </>
-);
 
-export const GoogleLogin: React.FC = () => {
-  let history = useHistory();
+export const Login: React.FC = () => {
   const [areTermsAccepted, setTermsAccepted] = useState(false);
 
   const handleOptionChange = () => {
     areTermsAccepted ? setTermsAccepted(false) : setTermsAccepted(true);
   };
-  const startLogin = () => {
-    window.electron?.initiateGoogleAuth();
-    history.replace("/appView");
-  };
+
   return (
     <div className="login-wrapper">
       <p className="welcome-text">{welcomMessage}</p>
-
-      <button
-        className="login-button_google"
-        onClick={startLogin}
+      <LoginButton
         disabled={!areTermsAccepted}
-      >
-        <div>
-          <IconGoogleMultiColor size={16} className="google-logo" />
-          Sign in with Google
-        </div>
-      </button>
-
+        icon={<IconGoogleMultiColor className="google-logo" size={16} />}
+        loginCallback={() => {
+          window.electron?.initiateGoogleAuth();
+        }}
+        text="Sign in with Google"
+      />
       <form className="accept-commure-conditions">
         <div className="checkbox-container">
           <label>
@@ -49,7 +35,7 @@ export const GoogleLogin: React.FC = () => {
                 handleOptionChange();
               }}
             />
-            {acceptMessage}
+            <Conditions />
           </label>
         </div>
       </form>
