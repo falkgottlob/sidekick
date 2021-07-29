@@ -1,20 +1,12 @@
 import React from "react";
+import { SvgProps } from "@/renderer/types";
 
-type IconProps = {
-  size?: number;
-  fill?: string;
-  className?: string;
-};
-
-const IconSettings: React.FC<IconProps> = ({
-  size = 30,
+export const IconSettings: React.FC<SvgProps> = ({
   fill = "#FFFFFF",
   className
 }) => {
   return (
     <svg
-      width={size}
-      height={size}
       viewBox="0 0 16 16"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -37,5 +29,3 @@ const IconSettings: React.FC<IconProps> = ({
     </svg>
   );
 };
-
-export default IconSettings;

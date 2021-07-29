@@ -1,20 +1,12 @@
 import React from "react";
+import { SvgProps } from "@/renderer/types";
 
-type IconProps = {
-  size?: number;
-  fill?: string;
-  className?: string;
-};
-
-const IconCollapse: React.FC<IconProps> = ({
-  size = 30,
+export const IconCollapse: React.FC<SvgProps> = ({
   fill = "#FFFFFF",
   className
 }) => {
   return (
     <svg
-      width={size}
-      height={size}
       viewBox="0 0 14 15"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -29,5 +21,3 @@ const IconCollapse: React.FC<IconProps> = ({
     </svg>
   );
 };
-
-export default IconCollapse;

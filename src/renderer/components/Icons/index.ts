@@ -1,5 +1,3 @@
-import IconCollapse from "./IconCollapse";
-import IconCommure from "./IconCommure";
-import IconSettings from "./IconSettings";
-
-export { IconCollapse, IconCommure, IconSettings };
+export * from "./IconCollapse";
+export * from "./IconCommure";
+export * from "./IconSettings";

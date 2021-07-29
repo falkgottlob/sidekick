@@ -2,7 +2,7 @@ import React from "react";
 import { IconCollapse, IconCommure, IconSettings } from "../Icons";
 
 const BASE_CLASS = "sidekick-titlebar";
-const Titlebar: React.FC = () => {
+export const Titlebar: React.FC = () => {
   const handleToggleView = () => {
     window.electron?.toggleView();
   };
@@ -13,14 +13,12 @@ const Titlebar: React.FC = () => {
         onClick={handleToggleView}
         className={`${BASE_CLASS}_collapse-button`}
       >
-        <IconCollapse size={16} />
+        <IconCollapse className={`${BASE_CLASS}_collapse-icon`} />
       </button>
       <IconCommure className={`${BASE_CLASS}_commure-logo`} />
       <button className={`${BASE_CLASS}_settings-button`}>
-        <IconSettings size={16} />
+        <IconSettings className={`${BASE_CLASS}_settings-icon`} />
       </button>
     </div>
   );
 };
-
-export default Titlebar;

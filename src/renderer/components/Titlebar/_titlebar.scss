@@ -13,4 +13,15 @@
     border-color: transparent;
     padding: 0px;
   }
+
+  &_collapse-icon,
+  &_settings-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  &_commure-logo {
+    width: 90px;
+    height: 12px;
+  }
 }

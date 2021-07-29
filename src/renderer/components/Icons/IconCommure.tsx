@@ -1,15 +1,12 @@
 import React from "react";
+import { SvgProps } from "@/renderer/types";
 
-type IconProps = {
-  fill?: string;
-  className?: string;
-};
-
-const IconCommure: React.FC<IconProps> = ({ fill = "#FFFFFF", className }) => {
+export const IconCommure: React.FC<SvgProps> = ({
+  fill = "#FFFFFF",
+  className
+}) => {
   return (
     <svg
-      width={90}
-      height={12}
       viewBox="0 0 90 12"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -60,5 +57,3 @@ const IconCommure: React.FC<IconProps> = ({ fill = "#FFFFFF", className }) => {
     </svg>
   );
 };
-
-export default IconCommure;
