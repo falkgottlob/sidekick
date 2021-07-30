@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Notification } from "electron";
+import { app, BrowserWindow, ipcMain, Notification, shell } from "electron";
 import { sumArray } from "bluejay";
 import WindowManager from "./window-manager";
 import dotenv from "dotenv";
@@ -38,7 +38,7 @@ ipcMain.on("openGoogleAuthWindow", () => {
 });
 
 ipcMain.on("openDocument", (_, documentLink) =>
-  windowManager?.launchDocumentLink(_, documentLink)
+  shell.openExternal(documentLink)
 );
 
 app.on("window-all-closed", function () {
