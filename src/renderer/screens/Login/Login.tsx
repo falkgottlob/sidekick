@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import { IconGoogleMultiColor } from "../Icons";
+import { Icons } from "@/renderer/components";
 import { Conditions } from "./Conditions";
 import { LoginButton } from "./LoginButton";
 
@@ -18,7 +18,7 @@ export const Login: React.FC = () => {
       <p className="welcome-text">{welcomMessage}</p>
       <LoginButton
         disabled={!areTermsAccepted}
-        icon={<IconGoogleMultiColor className="google-logo" size={16} />}
+        icon={<Icons.IconGoogleMultiColor className="google-logo" size={16} />}
         loginCallback={() => {
           window.electron?.initiateGoogleAuth();
         }}
