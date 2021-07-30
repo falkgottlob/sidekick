@@ -2,6 +2,7 @@ import { BrowserView, BrowserWindow } from "electron";
 import { getToken, getAuthUrl, getOAuthClient } from "./googleAuth";
 import { initiateAppSwitch } from "./main";
 import * as path from "path";
+import { IpcMainEvent } from "electron/main";
 
 const defaultWebPreferences = {
   nodeIntegration: false,
@@ -68,7 +69,15 @@ export default class WindowManager {
   sendMessageToApp(message: string) {
     this.appView?.webContents.send("main-event", message);
   }
-
+  launchDocumentLink(_: IpcMainEvent, documentLink: string) {
+    const documentView = new BrowserWindow({
+      webPreferences: {
+        ...defaultWebPreferences
+      }
+    });
+    documentView.setBounds({ x: 0, y: 0, width: 800, height: 800 });
+    documentView.webContents.loadURL(documentLink);
+  }
   private openBrowserView() {
     if (!this.appView) {
       this.appView = new BrowserView({

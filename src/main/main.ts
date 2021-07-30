@@ -37,6 +37,10 @@ ipcMain.on("openGoogleAuthWindow", () => {
   windowManager?.createGoogleAuthWindow();
 });
 
+ipcMain.on("openDocument", (_, documentLink) =>
+  windowManager?.launchDocumentLink(_, documentLink)
+);
+
 app.on("window-all-closed", function () {
   if (process.platform != "darwin") {
     app.quit();
