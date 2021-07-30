@@ -1,7 +1,7 @@
 import React from "react";
+import { SvgProps } from "@/renderer/types";
 
-type GoogleMulticolorIconProps = { size?: number; className?: string };
-const IconGoogleMultiColor: React.FC<GoogleMulticolorIconProps> = ({
+const IconGoogleMultiColor: React.FC<SvgProps & { size?: number }> = ({
   size = 30,
   className
 }) => {

@@ -1,28 +1,26 @@
-import { BrowserView, BrowserWindow } from "electron";
-import { getToken, getAuthUrl, getOAuthClient } from "./googleAuth";
-import { initiateAppSwitch } from "./main";
+import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
 import { IpcMainEvent } from "electron/main";
 
-const defaultWebPreferences = {
-  nodeIntegration: false,
-  contextIsolation: true,
-  sandbox: true
-};
-const SIDECAR_WIDTH = 360;
-const SIDECAR_HEIGHT = 800;
-const EXTENDED_WIDTH = 1200;
-
-export const SIDECAR_URL = "http://localhost:9000";
-const APP_URL = "http://localhost:3000";
+import { APP_URL, DEFAULT_WEB_PREFERENCES, SIDECAR_URL } from "./constants";
+import {
+  getAppViewBounds,
+  getSidecarBounds,
+  getSidecarExtendedBounds
+} from "./helpers";
 
 export default class WindowManager {
   private window: BrowserWindow | undefined;
-  private googleAuthWindow: BrowserWindow | undefined;
   private appView: BrowserView | undefined;
   private isAppViewOpened = false;
+  _screenSize: Size | undefined;
 
   constructor() {}
+
+  get screenSize() {
+    this._screenSize ??= screen.getPrimaryDisplay().workAreaSize;
+    return this._screenSize;
+  }
 
   initializeWindow() {
     if (this.window && !this.window.isVisible) {
@@ -31,13 +29,16 @@ export default class WindowManager {
     }
     if (!this.window) {
       this.window = new BrowserWindow({
-        width: SIDECAR_WIDTH,
-        height: SIDECAR_HEIGHT,
+        ...getSidecarBounds(this.screenSize),
         webPreferences: {
-          ...defaultWebPreferences,
+          ...DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-window.js")),
           devTools: process.env.NODE_ENV !== "production"
-        }
+        },
+        alwaysOnTop: true,
+        resizable: false,
+        frame: false,
+        roundedCorners: false
       });
       if (process.env.NODE_ENV === "development") {
         this.window.loadURL(SIDECAR_URL);
@@ -50,21 +51,22 @@ export default class WindowManager {
       }
     }
   }
-
+  hideMainWindow() {
+    this.window?.hide();
+  }
+  showMainWindow() {
+    this.window?.show();
+  }
   toggleAppView() {
     if (this.isAppViewOpened) {
       this.isAppViewOpened = false;
-      this.window?.setBounds({ width: SIDECAR_WIDTH });
+      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
       this.window?.setBrowserView(null);
     } else {
       this.isAppViewOpened = true;
-      this.window?.setBounds({ width: EXTENDED_WIDTH }, true);
+      this.window?.setBounds(getSidecarExtendedBounds(this.screenSize), true);
       this.openBrowserView();
     }
-  }
-  switchMainView() {
-    this.window?.show();
-    this.googleAuthWindow?.hide();
   }
   sendMessageToApp(message: string) {
     this.appView?.webContents.send("main-event", message);
@@ -73,7 +75,7 @@ export default class WindowManager {
     if (!this.appView) {
       this.appView = new BrowserView({
         webPreferences: {
-          ...defaultWebPreferences,
+          ...DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-view.js"))
         }
       });
@@ -81,46 +83,8 @@ export default class WindowManager {
       this.appView.webContents.loadURL(APP_URL);
     }
     this.window?.setBrowserView(this.appView);
-    this.appView.setBounds({
-      x: SIDECAR_WIDTH,
-      y: 0,
-      width: (this.window?.getBounds().width || EXTENDED_WIDTH) - SIDECAR_WIDTH,
-      height: this.window?.getBounds().height || SIDECAR_HEIGHT
-    });
+    this.appView.setBounds(getAppViewBounds(this.screenSize));
     // Show devtools for the enmbedded app process
     // view.webContents.openDevTools({mode: 'undocked'});
-    this.window?.center();
   }
-
-  createGoogleAuthWindow = async () => {
-    this.googleAuthWindow = new BrowserWindow({
-      width: SIDECAR_WIDTH,
-      height: SIDECAR_HEIGHT
-    });
-    this.window?.hide();
-
-    const oAuthClient = getOAuthClient();
-    const codeChallenge = await oAuthClient.generateCodeVerifierAsync();
-    const authUrl = getAuthUrl(oAuthClient, codeChallenge);
-
-    this.googleAuthWindow.webContents.loadURL(authUrl);
-
-    this.googleAuthWindow.webContents.on(
-      "did-redirect-navigation",
-      async function (event, authUrl) {
-        const queryParams = new URL(authUrl).searchParams;
-        const code = queryParams.get("code");
-        if (code) {
-          await getToken(oAuthClient, codeChallenge, code)
-            .catch(e => {
-              console.log(e);
-            })
-            .then(() => {
-              initiateAppSwitch();
-              // TODO: store token in openChannel
-            });
-        }
-      }
-    );
-  };
 }

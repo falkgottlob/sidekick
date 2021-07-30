@@ -1,8 +1,7 @@
 import React from "react";
 import { HashRouter, Route, Switch } from "react-router-dom";
 
-import { Home } from "./components/Home/Home";
-import { Login } from "./components/Login/Login";
+import { Home, Login } from "@/renderer/screens";
 
 import "./styles/all.scss";
 

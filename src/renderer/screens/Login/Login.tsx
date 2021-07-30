@@ -1,26 +1,23 @@
 import React, { useState } from "react";
 
-import { IconGoogleMultiColor } from "../Icons";
+import { Icons } from "@/renderer/components";
 import { Conditions } from "./Conditions";
 import { LoginButton } from "./LoginButton";
 
-const welcomMessage = "Kickstart your clinical workflows with Commure Sidekick";
+const welcomeMessage =
+  "Kickstart your clinical workflows with Commure Sidekick";
 
 export const Login: React.FC = () => {
   const [areTermsAccepted, setTermsAccepted] = useState(false);
 
-  const handleOptionChange = () => {
-    areTermsAccepted ? setTermsAccepted(false) : setTermsAccepted(true);
-  };
-
   return (
     <div className="login-wrapper">
-      <p className="welcome-text">{welcomMessage}</p>
+      <p className="welcome-text">{welcomeMessage}</p>
       <LoginButton
         disabled={!areTermsAccepted}
-        icon={<IconGoogleMultiColor className="google-logo" size={16} />}
+        icon={<Icons.IconGoogleMultiColor className="google-logo" size={16} />}
         loginCallback={() => {
-          window.electron?.initiateGoogleAuth();
+          window.electron!.initiateGoogleAuth();
         }}
         text="Sign in with Google"
       />
@@ -32,7 +29,7 @@ export const Login: React.FC = () => {
               type="checkbox"
               value="acceptConditions"
               onChange={() => {
-                handleOptionChange();
+                setTermsAccepted(!areTermsAccepted);
               }}
             />
             <Conditions />

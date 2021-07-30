@@ -2,12 +2,12 @@ import React from "react";
 
 const handleToggleView = () => {
   // @ts-ignore: Unreachable code error
-  window.electron?.toggleView();
+  window.electron!.toggleView();
 };
 
 const handleSendEvent = () => {
   // @ts-ignore: Unreachable code error
-  window.electron?.sendEventToApps("Message from Sidecar");
+  window.electron!.sendEventToApps("Message from Sidecar");
 };
 
 export const Home: React.FC = () => {

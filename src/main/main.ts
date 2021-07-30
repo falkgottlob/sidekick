@@ -1,7 +1,9 @@
 import { app, BrowserWindow, ipcMain, Notification, shell } from "electron";
-import { sumArray } from "bluejay";
-import WindowManager from "./window-manager";
 import dotenv from "dotenv";
+import { sumArray } from "bluejay";
+
+import WindowManager from "./window-manager";
+import { createGoogleAuthWindow } from "./googleAuth";
 
 dotenv.config(); //Load environment variables at root
 
@@ -34,7 +36,7 @@ ipcMain.on("send-message", (_, message) =>
 ipcMain.on("toggle-view", () => windowManager?.toggleAppView());
 
 ipcMain.on("openGoogleAuthWindow", () => {
-  windowManager?.createGoogleAuthWindow();
+  createGoogleAuthWindow();
 });
 
 ipcMain.on("openDocument", (_, documentLink) =>
@@ -54,6 +56,9 @@ app.on("activate", () => {
   }
 });
 
-export const initiateAppSwitch = () => {
-  windowManager?.switchMainView();
+export const showMainWindow = () => {
+  windowManager?.showMainWindow();
+};
+export const hideMainWindow = () => {
+  windowManager?.hideMainWindow();
 };
