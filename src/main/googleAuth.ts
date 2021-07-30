@@ -3,7 +3,9 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
-import { SIDECAR_URL } from "./window-manager";
+import { BrowserWindow } from "electron";
+import { SIDECAR_URL, SIDECAR_WIDTH, SIDECAR_HEIGHT } from "./constants";
+import { showMainWindow, hideMainWindow } from "./main";
 
 export function getOAuthClient() {
   return new OAuth2Client({
@@ -42,3 +44,36 @@ export async function getToken(
 
   return oAuth2Client;
 }
+
+export const createGoogleAuthWindow = async () => {
+  const googleAuthWindow = new BrowserWindow({
+    width: SIDECAR_WIDTH,
+    height: SIDECAR_HEIGHT
+  });
+  hideMainWindow();
+
+  const oAuthClient = getOAuthClient();
+  const codeChallenge = await oAuthClient.generateCodeVerifierAsync();
+  const authUrl = getAuthUrl(oAuthClient, codeChallenge);
+
+  googleAuthWindow.webContents.loadURL(authUrl);
+
+  googleAuthWindow.webContents.on(
+    "did-redirect-navigation",
+    async function (event, authUrl) {
+      const queryParams = new URL(authUrl).searchParams;
+      const code = queryParams.get("code");
+      if (code) {
+        await getToken(oAuthClient, codeChallenge, code)
+          .catch(e => {
+            console.log(e);
+          })
+          .then(() => {
+            googleAuthWindow.hide();
+            showMainWindow();
+            // TODO: store token in openChannel
+          });
+      }
+    }
+  );
+};
