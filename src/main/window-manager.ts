@@ -1,6 +1,5 @@
 import { BrowserView, BrowserWindow } from "electron";
-import { getToken, getAuthUrl, getOAuthClient } from "./googleAuth";
-import { initiateAppSwitch } from "./main";
+import { SIDECAR_URL, SIDECAR_WIDTH, SIDECAR_HEIGHT } from "./constants";
 import * as path from "path";
 
 const defaultWebPreferences = {
@@ -8,16 +7,13 @@ const defaultWebPreferences = {
   contextIsolation: true,
   sandbox: true
 };
-const SIDECAR_WIDTH = 360;
-const SIDECAR_HEIGHT = 800;
+
 const EXTENDED_WIDTH = 1200;
 
-export const SIDECAR_URL = "http://localhost:9000";
 const APP_URL = "http://localhost:3000";
 
 export default class WindowManager {
   private window: BrowserWindow | undefined;
-  private googleAuthWindow: BrowserWindow | undefined;
   private appView: BrowserView | undefined;
   private isAppViewOpened = false;
 
@@ -49,7 +45,12 @@ export default class WindowManager {
       }
     }
   }
-
+  hideMainWindow() {
+    this.window?.hide();
+  }
+  showMainWindow() {
+    this.window?.show();
+  }
   toggleAppView() {
     if (this.isAppViewOpened) {
       this.isAppViewOpened = false;
@@ -60,10 +61,6 @@ export default class WindowManager {
       this.window?.setBounds({ width: EXTENDED_WIDTH }, true);
       this.openBrowserView();
     }
-  }
-  switchMainView() {
-    this.window?.show();
-    this.googleAuthWindow?.hide();
   }
   sendMessageToApp(message: string) {
     this.appView?.webContents.send("main-event", message);
@@ -91,35 +88,4 @@ export default class WindowManager {
     // view.webContents.openDevTools({mode: 'undocked'});
     this.window?.center();
   }
-
-  createGoogleAuthWindow = async () => {
-    this.googleAuthWindow = new BrowserWindow({
-      width: SIDECAR_WIDTH,
-      height: SIDECAR_HEIGHT
-    });
-    this.window?.hide();
-    const oAuthClient = getOAuthClient();
-    const codeChallenge = await oAuthClient.generateCodeVerifierAsync();
-    const authUrl = getAuthUrl(oAuthClient, codeChallenge);
-
-    this.googleAuthWindow.webContents.loadURL(authUrl);
-
-    this.googleAuthWindow.webContents.on(
-      "did-redirect-navigation",
-      async function (event, authUrl) {
-        const queryParams = new URL(authUrl).searchParams;
-        const code = queryParams.get("code");
-        if (code) {
-          await getToken(oAuthClient, codeChallenge, code)
-            .catch(e => {
-              console.log(e);
-            })
-            .then(() => {
-              initiateAppSwitch();
-              // TODO: store token in openChannel
-            });
-        }
-      }
-    );
-  };
 }
