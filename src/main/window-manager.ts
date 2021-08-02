@@ -1,6 +1,5 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
-import { IpcMainEvent } from "electron/main";
 
 import { APP_URL, DEFAULT_WEB_PREFERENCES, SIDECAR_URL } from "./constants";
 import {
