@@ -17,6 +17,7 @@
   letter-spacing: 0.2px;
   .welcome-text {
     font-size: 18px;
+    line-height: 24px;
   }
   .login-button {
     &_google {
@@ -54,8 +55,21 @@
       display: flex;
       align-items: center;
       margin: 0px 14px;
+      .conditions-text {
+        text-align: left;
+        padding-left: 10px;
+      }
+      .documentation-link {
+        font-weight: 600;
+        font-size: 12px;
+        border: none;
+        background-color: transparent;
+        color: #ffffff;
+        text-decoration: underline;
+        padding-left: 0px;
+      }
       /* Customize the label (the container) */
-      .container {
+      .checkbox-label {
         display: block;
         position: relative;
         padding-left: 20px;
@@ -69,7 +83,7 @@
       }
 
       /* Hide the browser's default checkbox */
-      .container input {
+      .checkbox-label input {
         position: absolute;
         opacity: 0;
         cursor: pointer;
@@ -89,12 +103,12 @@
       }
 
       /* On mouse-over, add a grey background color */
-      .container:hover input ~ .checkmark {
+      .checkbox-label:hover input ~ .checkmark {
         background-color: #ccc;
       }
 
       /* When the checkbox is checked, add a blue background */
-      .container input:checked ~ .checkmark {
+      .checkbox-label input:checked ~ .checkmark {
         background: #092795;
       }
 
@@ -106,12 +120,12 @@
       }
 
       /* Show the checkmark when checked */
-      .container input:checked ~ .checkmark:after {
+      .checkbox-label input:checked ~ .checkmark:after {
         display: block;
       }
 
       /* Style the checkmark/indicator */
-      .container .checkmark:after {
+      .checkbox-label .checkmark:after {
         left: 4.5px;
         top: 1px;
         width: 4px;
@@ -122,20 +136,6 @@
         -webkit-transform: rotate(45deg);
         -ms-transform: rotate(45deg);
         transform: rotate(45deg);
-      }
-
-      .conditions-text {
-        text-align: left;
-        padding-left: 10px;
-      }
-      .documentation-link {
-        font-weight: 600;
-        font-size: 12px;
-        border: none;
-        background-color: transparent;
-        color: #ffffff;
-        text-decoration: underline;
-        padding-left: 0px;
       }
     }
   }

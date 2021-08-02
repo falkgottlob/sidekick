@@ -23,7 +23,7 @@ export const Login: React.FC = () => {
       />
       <form className="accept-commure-conditions">
         <div className="checkbox-container">
-          <label className="container">
+          <label className="checkbox-label">
             <input
               type="checkbox"
               onChange={() => {
