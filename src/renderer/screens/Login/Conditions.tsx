@@ -11,7 +11,7 @@ const openDocumentLink = (documentLink: string) => {
 export const Conditions: React.FC = () => {
   // TODO: ipcRenderer function to launch BrowserView with policy links
   return (
-    <>
+    <p className="conditions-text">
       To continue, click the box to agree to our
       <button
         className="documentation-link"
@@ -20,7 +20,7 @@ export const Conditions: React.FC = () => {
         }}
       >
         Terms and Conditions
-      </button>{" "}
+      </button>
       and{" "}
       <button
         className="documentation-link"
@@ -30,6 +30,6 @@ export const Conditions: React.FC = () => {
       >
         Privacy Policy
       </button>
-    </>
+    </p>
   );
 };

@@ -23,17 +23,16 @@ export const Login: React.FC = () => {
       />
       <form className="accept-commure-conditions">
         <div className="checkbox-container">
-          <label>
+          <label className="container">
             <input
-              className="checkbox"
               type="checkbox"
-              value="acceptConditions"
               onChange={() => {
                 setTermsAccepted(!areTermsAccepted);
               }}
             />
-            <Conditions />
+            <span className="checkmark"></span>
           </label>
+          <Conditions />
         </div>
       </form>
     </div>

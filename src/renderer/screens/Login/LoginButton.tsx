@@ -26,10 +26,8 @@ export const LoginButton: React.FC<LoginButtonProps> = ({
       onClick={startLogin}
       disabled={disabled}
     >
-      <div>
-        {icon}
-        {text}
-      </div>
+      <div className="button-icon">{icon}</div>
+      <div className="button-text">{text}</div>
     </button>
   );
 };
