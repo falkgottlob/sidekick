@@ -4,7 +4,7 @@
   display: flex;
   flex-direction: column;
   height: 360px;
-  font-family: sans-serif;
+  font-family: "Inter";
   margin-top: 55%;
   color: #ffffff;
   margin-left: 20px;
@@ -15,7 +15,7 @@
   }
   .login-button {
     &_google {
-      font-family: sans-serif;
+      font-family: "Inter";
       font-size: 12px;
       font-weight: 600;
       height: 40px;
@@ -46,7 +46,7 @@
       background-color: transparent;
       color: #ffffff;
       font-weight: 700;
-      font-family: sans-serif;
+      font-family: "Inter";
       font-size: 12px;
       text-decoration: underline;
     }
