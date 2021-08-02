@@ -31,14 +31,16 @@
       justify-content: center;
       align-items: center;
       background-color: #ffffff;
+      color: #2b2f40;
       font-weight: 600;
       font-size: 14px;
-
+      letter-spacing: 0.2px;
       .google-logo {
         padding-right: 10px;
       }
       &:disabled {
         background-color: #a3b6fa;
+        opacity: 65%;
       }
     }
   }
