@@ -8,8 +8,6 @@
   color: #ffffff;
   margin-left: 20px;
   margin-right: 20px;
-  background-color: #436af4;
-  font-family: "Inter";
   font-style: normal;
   font-size: 12px;
   font-weight: 600;
@@ -76,9 +74,6 @@
         margin-bottom: 36px;
         cursor: pointer;
         font-size: 22px;
-        -webkit-user-select: none;
-        -moz-user-select: none;
-        -ms-user-select: none;
         user-select: none;
       }
 
@@ -133,8 +128,6 @@
         border: solid white;
         border-width: 0 3px 3px 0;
         border-radius: 2.5px;
-        -webkit-transform: rotate(45deg);
-        -ms-transform: rotate(45deg);
         transform: rotate(45deg);
       }
     }
