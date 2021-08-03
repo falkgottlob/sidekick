@@ -1,6 +1,7 @@
 import { app, BrowserWindow, ipcMain, Notification } from "electron";
 import { sumArray } from "bluejay";
 import WindowManager from "./window-manager";
+import { registerTray } from "./tray";
 
 const windowManager = new WindowManager();
 
@@ -10,7 +11,10 @@ const createWindow = (): void => {
   windowManager.initializeWindow();
 };
 
-app.on("ready", createWindow);
+app.on("ready", () => {
+  createWindow();
+  registerTray();
+});
 
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
