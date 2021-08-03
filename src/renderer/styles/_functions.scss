@@ -1,0 +1,16 @@
+// Return the color value given the color and variant,
+// The $palette variable in this function comes from colors.scss
+// E.g. color(primary,100);
+@function color($color, $variant) {
+  @if map-has-key($palette, $color) {
+    $color: map-get($palette, $color);
+    @if map-has-key($color, $variant) {
+      $variant: map-get($color, $variant);
+      @return $variant;
+    }
+    @warn "Variant `#{$variant}` not found in color";
+    @return null;
+  }
+  @warn "Color `#{$color}` not found in palette";
+  @return null;
+}
