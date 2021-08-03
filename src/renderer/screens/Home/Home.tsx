@@ -12,10 +12,12 @@ const handleSendEvent = () => {
 
 export const Home: React.FC = () => {
   return (
-    <div className="app-wrapper">
-      <h1>SideKick App</h1>
-      <button onClick={handleToggleView}>Toggle view</button>
-      <button onClick={handleSendEvent}>Send message to Apps</button>
+    <div className="sidekick-body">
+      <div>
+        <h1>SideKick App</h1>
+        <button onClick={handleToggleView}>Toggle view</button>
+        <button onClick={handleSendEvent}>Send message to Apps</button>
+      </div>
     </div>
   );
 };

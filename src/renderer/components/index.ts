@@ -1,3 +1,2 @@
-import * as Icons from "./Icons";
-
-export { Icons };
+export * from "./Icons";
+export * from "./Titlebar";
