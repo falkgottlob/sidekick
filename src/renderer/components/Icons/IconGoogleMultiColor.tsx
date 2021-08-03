@@ -1,7 +1,7 @@
 import React from "react";
 import { SvgProps } from "@/renderer/types";
 
-const IconGoogleMultiColor: React.FC<SvgProps & { size?: number }> = ({
+export const IconGoogleMultiColor: React.FC<SvgProps & { size?: number }> = ({
   size = 30,
   className
 }) => {
@@ -41,5 +41,3 @@ const IconGoogleMultiColor: React.FC<SvgProps & { size?: number }> = ({
     </svg>
   );
 };
-
-export default IconGoogleMultiColor;

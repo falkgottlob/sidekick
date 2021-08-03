@@ -1,4 +1,5 @@
 import { Configuration } from "webpack";
+import CopyPlugin from "copy-webpack-plugin";
 import * as path from "path";
 
 const config: Configuration[] = [
@@ -30,6 +31,17 @@ const config: Configuration[] = [
         }
       ]
     },
+    plugins: [
+      new CopyPlugin({
+        patterns: [
+          {
+            from: "src/assets",
+            to: "assets"
+          }
+        ]
+        // Something's wrong with the Webpack types
+      }) as any
+    ],
     node: {
       __dirname: false,
       __filename: false

@@ -1,0 +1,15 @@
+import { Tray } from "electron";
+import * as path from "path";
+
+// We need to store tray in a scope that won't be dropped
+// This is related to garbage collection
+// See: https://www.electronjs.org/docs/faq#my-apps-tray-disappeared-after-a-few-minutes
+let tray: Tray;
+
+export const registerTray = () => {
+  tray ??= new Tray(path.resolve(__dirname, "assets/tray.png"));
+  tray.on("mouse-down", () => {
+    // TODO: Toggle collapse view when clicked
+    console.log("Tray pressed");
+  });
+};
