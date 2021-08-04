@@ -8,9 +8,9 @@
       $variant: map-get($color, $variant);
       @return change-color($variant, $alpha: $a);
     }
-    @warn "Variant `#{$variant}` not found in color";
+    @error "Variant `#{$variant}` not found in color";
     @return null;
   }
-  @warn "Color `#{$color}` not found in palette";
+  @error "Color `#{$color}` not found in palette";
   @return null;
 }
