@@ -43,11 +43,15 @@ export default class GoogleClientManager {
     const code = queryParams.get("code");
 
     if (code && this.OAuthClient && this.codeChallengeObject) {
-      const tokenObject = await this.OAuthClient.getToken({
-        code,
-        codeVerifier: this.codeChallengeObject.codeVerifier
-      }).catch(err => Promise.resolve(err));
-      this.OAuthClient.setCredentials(tokenObject.tokens);
+      try {
+        const tokenObject = await this.OAuthClient.getToken({
+          code,
+          codeVerifier: this.codeChallengeObject.codeVerifier
+        });
+        this.OAuthClient.setCredentials(tokenObject.tokens);
+      } catch (error) {
+        Promise.resolve(error);
+      }
       sendRouteToRedirect("/appView");
       removeSetBrowserView();
       try {
