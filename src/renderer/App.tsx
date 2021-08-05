@@ -1,27 +1,22 @@
 import React from "react";
+import { HashRouter, Route, Switch } from "react-router-dom";
+
 import { Titlebar } from "@/renderer/components";
+import { Home, Login } from "@/renderer/screens";
 
 import "./styles/all.scss";
 
-const handleToggleView = () => {
-  // @ts-ignore: Unreachable code error
-  window.electron?.toggleView();
-};
-
-const handleSendEvent = () => {
-  // @ts-ignore: Unreachable code error
-  window.electron?.sendEventToApps("Message from Sidecar");
-};
-
-export const App = () => {
+const App: React.FC = () => {
   return (
     <div className="sidekick-body">
       <Titlebar />
-      <div>
-        <h1>SideKick App</h1>
-        <button onClick={handleToggleView}>Toggle view</button>
-        <button onClick={handleSendEvent}>Send message to Apps</button>
-      </div>
+      <HashRouter>
+        <Switch>
+          <Route path="/appView" component={Home} />
+          <Route path="/" component={Login} />
+        </Switch>
+      </HashRouter>
     </div>
   );
 };
+export default App;

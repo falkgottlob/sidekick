@@ -75,7 +75,6 @@ export default class WindowManager {
   sendMessageToApp(message: string) {
     this.appView?.webContents.send("redirect-route", message);
   }
-
   private openBrowserView() {
     if (!this.appView) {
       this.appView = new BrowserView({
