@@ -26,7 +26,6 @@ export default class GoogleClientManager {
     }
     let authURL = null;
     if (this.OAuthClient && this.codeChallengeObject) {
-      console.log(this.codeChallengeObject);
       authURL = this.OAuthClient.generateAuthUrl({
         access_type: "offline",
         scope: ["email", "profile"],
@@ -38,32 +37,40 @@ export default class GoogleClientManager {
     return authURL;
   }
 
+  async fetchUserInfo() {
+    //NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
+    const url = GOOGLE_PEOPLE_API_URL;
+    let result = {};
+    if (this.OAuthClient) {
+      const result = await this.OAuthClient.request({ url });
+      console.log(result.data);
+    }
+    return result;
+  }
+
   async getTokens(authRedirectUri: string) {
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
 
     if (code && this.OAuthClient && this.codeChallengeObject) {
       try {
+        sendRouteToRedirect("/appView");
         const tokenObject = await this.OAuthClient.getToken({
           code,
           codeVerifier: this.codeChallengeObject.codeVerifier
         });
         this.OAuthClient.setCredentials(tokenObject.tokens);
+        console.info("Tokens acquired.");
       } catch (error) {
-        Promise.resolve(error);
+        console.log(error);
       }
-      sendRouteToRedirect("/appView");
       removeSetBrowserView();
       try {
-        //NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
-        const url = GOOGLE_PEOPLE_API_URL;
-        const res = await this.OAuthClient.request({ url });
-        console.log(res.data);
-        //TODO: store user's name and email along with tokens in OpenChannel
+        await this.fetchUserInfo();
       } catch (error) {
-        Promise.resolve(error);
+        console.log(error);
       }
-      console.info("Tokens acquired.");
+      //TODO: store user's name and email along with tokens in OpenChannel
     }
     return;
   }

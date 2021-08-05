@@ -58,7 +58,7 @@ export default class WindowManager {
     this.window?.setBrowserView(null);
   }
   sendRouteToRedirect(route: string) {
-    this.window?.webContents.send("main-event", route);
+    this.window?.webContents.send("redirect-route", route);
   }
 
   toggleAppView() {
@@ -73,7 +73,7 @@ export default class WindowManager {
     }
   }
   sendMessageToApp(message: string) {
-    this.appView?.webContents.send("main-event", message);
+    this.appView?.webContents.send("redirect-route", message);
   }
 
   private openBrowserView() {
@@ -101,19 +101,23 @@ export default class WindowManager {
           ...DEFAULT_WEB_PREFERENCES
         }
       });
-      const authUrl = await googleClientManager
-        ?.getAuthUrl()
-        .catch(err => Promise.resolve(err));
-      this.googleAuthWindow.webContents.loadURL(authUrl);
+      try {
+        const authUrl = await googleClientManager!.getAuthUrl();
+        authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
+      } catch (error) {
+        console.log(error);
+      }
       this.window?.setBrowserView(this.googleAuthWindow);
       this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
 
       this.googleAuthWindow.webContents.on(
         "did-redirect-navigation",
-        async function (event, authRedirectUri) {
-          await googleClientManager
-            ?.getTokens(authRedirectUri)
-            .catch(err => Promise.resolve(err));
+        async function (_, authRedirectUri) {
+          try {
+            await googleClientManager?.getTokens(authRedirectUri);
+          } catch (error) {
+            console.log(error);
+          }
         }
       );
     }
