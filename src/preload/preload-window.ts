@@ -6,7 +6,7 @@ function init(): void {
     pingMain: (appName: string, message: string) =>
       ipcRenderer.send("ping", appName, message),
     initiateGoogleAuth: () => ipcRenderer.send("openGoogleAuthWindow"),
-    recieveMessage: (channel: string, func: (args: unknown[]) => void) => {
+    recieveRoute: (channel: string, func: (args: unknown[]) => void) => {
       ipcRenderer.on(channel, (event, ...args) => func(args));
     },
     sendEventToApps: (message: string) =>
