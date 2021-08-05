@@ -3,7 +3,7 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
-import { SIDECAR_URL } from "./constants";
+import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "./constants";
 import { sendRouteToRedirect, removeSetBrowserView } from "./main";
 
 export default class GoogleClientManager {
@@ -26,6 +26,7 @@ export default class GoogleClientManager {
     }
     let authURL = null;
     if (this.OAuthClient && this.codeChallengeObject) {
+      console.log(this.codeChallengeObject);
       authURL = this.OAuthClient.generateAuthUrl({
         access_type: "offline",
         scope: ["email", "profile"],
@@ -41,13 +42,23 @@ export default class GoogleClientManager {
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
 
-    if (code && this.OAuthClient) {
-      sendRouteToRedirect("/appView");
-      const tokenObject = await this.OAuthClient.getToken(code).catch(err =>
-        Promise.resolve(err)
-      );
+    if (code && this.OAuthClient && this.codeChallengeObject) {
+      const tokenObject = await this.OAuthClient.getToken({
+        code,
+        codeVerifier: this.codeChallengeObject.codeVerifier
+      }).catch(err => Promise.resolve(err));
       this.OAuthClient.setCredentials(tokenObject.tokens);
+      sendRouteToRedirect("/appView");
       removeSetBrowserView();
+      try {
+        //NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
+        const url = GOOGLE_PEOPLE_API_URL;
+        const res = await this.OAuthClient.request({ url });
+        console.log(res.data);
+        //TODO: store user's name and email along with tokens in OpenChannel
+      } catch (error) {
+        Promise.resolve(error);
+      }
       console.info("Tokens acquired.");
     }
     return;
