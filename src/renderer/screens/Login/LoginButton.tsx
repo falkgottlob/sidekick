@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useHistory } from "react-router-dom";
 
 type LoginButtonProps = {
@@ -13,12 +13,22 @@ export const LoginButton: React.FC<LoginButtonProps> = ({
   loginCallback,
   text
 }) => {
+  const [newRoute, setNewRoute] = useState<string>();
   let history = useHistory();
+
+  useEffect(() => {
+    window.electron?.recieveMessage("main-event", (route: string) => {
+      console.log("Event from Main: ", route);
+      setNewRoute(route[0]);
+    });
+  });
+  useEffect(() => {
+    newRoute && history.replace(newRoute);
+  }, [newRoute]);
 
   const startLogin = () => {
     loginCallback();
-    //TODO: logic to handel login errors
-    history.replace("/appView");
+    //TODO: Handle login error
   };
   return (
     <button
