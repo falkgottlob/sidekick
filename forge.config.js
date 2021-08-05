@@ -46,7 +46,7 @@ function notarizeMaybe() {
     appBundleId: 'com.sidekick',
     appleId: process.env.APPLE_ID,
     appleIdPassword: process.env.APPLE_ID_PASSWORD,
-    ascProvider: 'GDXA6SNN9D',
+    ascProvider: 'TL6XWMMVRD',
   };
 }
 
