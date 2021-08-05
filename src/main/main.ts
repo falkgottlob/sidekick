@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Notification } from "electron";
+import { app, BrowserWindow, ipcMain, Notification, shell } from "electron";
 import dotenv from "dotenv";
 import { sumArray } from "bluejay";
 
@@ -41,6 +41,10 @@ ipcMain.on("toggle-view", () => windowManager?.toggleAppView());
 ipcMain.on("openGoogleAuthWindow", () => {
   windowManager?.createGoogleAuthView();
 });
+
+ipcMain.on("openDocument", (_, documentLink) =>
+  shell.openExternal(documentLink)
+);
 
 app.on("window-all-closed", function () {
   if (process.platform != "darwin") {
