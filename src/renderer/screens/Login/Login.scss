@@ -74,7 +74,6 @@
         font-size: 22px;
         user-select: none;
       }
-
       /* Hide the browser's default checkbox */
       .checkbox-label input {
         position: absolute;
@@ -83,7 +82,6 @@
         height: 0;
         width: 0;
       }
-
       /* Create a custom checkbox */
       .checkmark {
         position: absolute;
@@ -94,29 +92,24 @@
         border-radius: 4px;
         background: #ffffff;
       }
-
       /* On mouse-over, add a grey background color */
       .checkbox-label:hover input ~ .checkmark {
         background-color: #ccc;
       }
-
       /* When the checkbox is checked, add a blue background */
       .checkbox-label input:checked ~ .checkmark {
         background: #092795;
       }
-
       /* Create the checkmark/indicator (hidden when not checked) */
       .checkmark:after {
         content: "";
         position: absolute;
         display: none;
       }
-
       /* Show the checkmark when checked */
       .checkbox-label input:checked ~ .checkmark:after {
         display: block;
       }
-
       /* Style the checkmark/indicator */
       .checkbox-label .checkmark:after {
         left: 4.5px;

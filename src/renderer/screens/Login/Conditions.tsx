@@ -1,9 +1,6 @@
 import React from "react";
 
-const termsAndConditionsLink =
-  "https://developer.commure.com/docs/legal/terms-of-use/";
-const privacyPolicyLink =
-  "https://developer.commure.com/docs/legal/privacy-policy/";
+import { termsAndConditionsLink, privacyPolicyLink } from "@/renderer/static";
 
 const openDocumentLink = (documentLink: string) => {
   window.electron?.openDocumentLink(documentLink);

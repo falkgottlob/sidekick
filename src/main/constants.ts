@@ -1,5 +1,5 @@
 import { WebPreferences } from "electron";
-// Sidecar width/height in px
+// Sidecar main measurements
 export const SIDECAR_WIDTH = 360;
 export const TITLEBAR_HEIGHT = 48;
 

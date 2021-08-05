@@ -12,7 +12,7 @@ const handleSendEvent = () => {
 
 export const Home: React.FC = () => {
   return (
-    <div className="sidekick-body">
+    <div className="sidekick-home-screen">
       <div>
         <h1>SideKick App</h1>
         <button onClick={handleToggleView}>Toggle view</button>

@@ -45,7 +45,7 @@ export default class WindowManager {
       if (process.env.NODE_ENV === "development") {
         this.window.loadURL(SIDECAR_URL);
         // Show devtools for main window
-        this.window.webContents.openDevTools({ mode: "undocked" });
+        // this.window.webContents.openDevTools({ mode: "undocked" });
       } else {
         this.window.loadURL(
           `file://${path.join(__dirname, "../dist/index.html")}`
@@ -53,7 +53,7 @@ export default class WindowManager {
       }
     }
   }
-  //create BrowserView in window-manager to have access
+
   removeSetBrowserView() {
     this.window?.setBrowserView(null);
   }
@@ -73,7 +73,7 @@ export default class WindowManager {
     }
   }
   sendMessageToApp(message: string) {
-    this.appView?.webContents.send("redirect-route", message);
+    this.appView?.webContents.send("main-event", message);
   }
   private openBrowserView() {
     if (!this.appView) {
@@ -103,12 +103,11 @@ export default class WindowManager {
       try {
         const authUrl = await googleClientManager!.getAuthUrl();
         authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
+        this.window?.setBrowserView(this.googleAuthWindow);
+        this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
       } catch (error) {
         console.log(error);
       }
-      this.window?.setBrowserView(this.googleAuthWindow);
-      this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
-
       this.googleAuthWindow.webContents.on(
         "did-redirect-navigation",
         async function (_, authRedirectUri) {
