@@ -5,12 +5,15 @@ import { APP_URL, DEFAULT_WEB_PREFERENCES, SIDECAR_URL } from "./constants";
 import {
   getAppViewBounds,
   getSidecarBounds,
-  getSidecarExtendedBounds
+  getSidecarExtendedBounds,
+  getBrowserViewBounds
 } from "./helpers";
+import GoogleClientManager from "./googleAuth";
 
 export default class WindowManager {
   private window: BrowserWindow | undefined;
   private appView: BrowserView | undefined;
+  private googleAuthWindow: BrowserView | undefined;
   private isAppViewOpened = false;
   _screenSize: Size | undefined;
 
@@ -50,12 +53,14 @@ export default class WindowManager {
       }
     }
   }
-  hideMainWindow() {
-    this.window?.hide();
+  //create BrowserView in window-manager to have access
+  removeSetBrowserView() {
+    this.window?.setBrowserView(null);
   }
-  showMainWindow() {
-    this.window?.show();
+  sendRouteToRedirect(route: string) {
+    this.window?.webContents.send("main-event", route);
   }
+
   toggleAppView() {
     if (this.isAppViewOpened) {
       this.isAppViewOpened = false;
@@ -86,5 +91,31 @@ export default class WindowManager {
     this.appView.setBounds(getAppViewBounds(this.screenSize));
     // Show devtools for the enmbedded app process
     // view.webContents.openDevTools({mode: 'undocked'});
+  }
+
+  async createGoogleAuthView() {
+    const googleClientManager = new GoogleClientManager();
+    if (!this.googleAuthWindow) {
+      this.googleAuthWindow = new BrowserView({
+        webPreferences: {
+          ...DEFAULT_WEB_PREFERENCES
+        }
+      });
+      const authUrl = await googleClientManager
+        ?.getAuthUrl()
+        .catch(err => Promise.resolve(err));
+      this.googleAuthWindow.webContents.loadURL(authUrl);
+      this.window?.setBrowserView(this.googleAuthWindow);
+      this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
+
+      this.googleAuthWindow.webContents.on(
+        "did-redirect-navigation",
+        async function (event, authRedirectUri) {
+          await googleClientManager
+            ?.getTokens(authRedirectUri)
+            .catch(err => Promise.resolve(err));
+        }
+      );
+    }
   }
 }
