@@ -3,7 +3,6 @@ import dotenv from "dotenv";
 import { sumArray } from "bluejay";
 
 import WindowManager from "./window-manager";
-import { createGoogleAuthWindow } from "./googleAuth";
 import { registerTray } from "./tray";
 
 dotenv.config(); //Load environment variables at root
@@ -40,7 +39,7 @@ ipcMain.on("send-message", (_, message) =>
 ipcMain.on("toggle-view", () => windowManager?.toggleAppView());
 
 ipcMain.on("openGoogleAuthWindow", () => {
-  createGoogleAuthWindow();
+  windowManager?.createGoogleAuthView();
 });
 
 ipcMain.on("openDocument", (_, documentLink) =>
@@ -60,9 +59,9 @@ app.on("activate", () => {
   }
 });
 
-export const showMainWindow = () => {
-  windowManager?.showMainWindow();
+export const removeSetBrowserView = () => {
+  windowManager?.removeSetBrowserView();
 };
-export const hideMainWindow = () => {
-  windowManager?.hideMainWindow();
+export const sendRouteToRedirect = (route: string) => {
+  windowManager?.sendRouteToRedirect(route);
 };
