@@ -3,7 +3,7 @@ const config = {
     name: "Sidekick",
     darwinDarkModeSupport: "true",
     osxSign: {
-      identity: 'Developer ID Application: Juan Camilo Gonzalez Franco (GDXA6SNN9D)',
+      identity: 'Developer ID Application: Commure, Inc. (TL6XWMMVRD)',
       hardenedRuntime: true,
       entitlements: 'entitlements.plist',
       'entitlements-inherit': 'entitlements.plist',

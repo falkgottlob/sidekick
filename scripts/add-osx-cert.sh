@@ -15,6 +15,7 @@ security import $SIDEKICK_P12 -k $KEY_CHAIN -P $CERT_PWD -T /usr/bin/codesign
 
 security set-key-partition-list -S apple-tool:,apple: -s -k actions $KEY_CHAIN
 
+security find-identity -v -p codesigning
 #/usr/bin/codesign --force -s GDXA6SNN9D ./out/make/* -v
 
 rm -fr *.p12
