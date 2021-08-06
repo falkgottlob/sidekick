@@ -14,3 +14,15 @@
   @error "Color `#{$color}` not found in palette";
   @return null;
 }
+
+// Return flat map of given palette
+@function get_color_map($palette) {
+  $colors-map: ();
+  @each $color, $variant_map in $palette {
+    @each $variant, $value in $variant_map {
+      $partial-color-map: (#{$color}-#{$variant}: $value);
+      $colors-map: map-merge($colors-map, $partial-color-map);
+    }
+  }
+  @return $colors-map;
+}
