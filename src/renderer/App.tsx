@@ -13,7 +13,7 @@ const App: React.FC = () => {
         <Route component={Titlebar} />
         <Switch>
           <Route path="/appView" component={Home} />
-          <Route path="/settings" component={Settings} />
+          <Route path="/settings/:userInfo" component={Settings} />
           <Route path="/" component={Login} />
         </Switch>
       </HashRouter>
