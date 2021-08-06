@@ -21,7 +21,7 @@ const toggleWindowVisibility = () => {
 
 app.on("ready", () => {
   createWindow();
-  registerTray();
+  registerTray(toggleWindowVisibility);
 });
 
 app.on("window-all-closed", (event: Event) => {
