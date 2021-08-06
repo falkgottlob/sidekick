@@ -1,9 +1,15 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
 
-import { APP_URL, DEFAULT_WEB_PREFERENCES, SIDECAR_URL } from "./constants";
+import {
+  APP_URL,
+  DEFAULT_WEB_PREFERENCES,
+  SIDECAR_BACKGROUND_COLOR,
+  SIDECAR_URL
+} from "./constants";
 import {
   getAppViewBounds,
+  getClosedSidecarBounds,
   getSidecarBounds,
   getSidecarExtendedBounds,
   getBrowserViewBounds
@@ -15,6 +21,7 @@ export default class WindowManager {
   private appView: BrowserView | undefined;
   private googleAuthWindow: BrowserView | undefined;
   private isAppViewOpened = false;
+  private isWindowHidden = true;
   _screenSize: Size | undefined;
 
   constructor() {}
@@ -30,13 +37,19 @@ export default class WindowManager {
       this.window = undefined;
     }
     if (!this.window) {
+      const initialBounds =
+        process.platform === "darwin"
+          ? getClosedSidecarBounds(this.screenSize)
+          : getSidecarBounds(this.screenSize);
+
       this.window = new BrowserWindow({
-        ...getSidecarBounds(this.screenSize),
+        ...initialBounds,
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-window.js")),
           devTools: process.env.NODE_ENV !== "production"
         },
+        backgroundColor: SIDECAR_BACKGROUND_COLOR,
         alwaysOnTop: true,
         resizable: false,
         frame: false,
@@ -52,6 +65,19 @@ export default class WindowManager {
         );
       }
     }
+
+    // Enables smooth window expansion from the right of the screen on Mac
+    if (process.platform == "darwin") {
+      setTimeout(() => this.toggleWindowVisibility(), 0);
+    }
+  }
+
+  toggleWindowVisibility() {
+    if (process.platform === "darwin") {
+      this.toggleVisibilityOnMac();
+    } else {
+      this.toggleVisibilityOnWindows();
+    }
   }
 
   removeSetBrowserView() {
@@ -64,8 +90,8 @@ export default class WindowManager {
   toggleAppView() {
     if (this.isAppViewOpened) {
       this.isAppViewOpened = false;
-      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
       this.window?.setBrowserView(null);
+      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
     } else {
       this.isAppViewOpened = true;
       this.window?.setBounds(getSidecarExtendedBounds(this.screenSize), true);
@@ -75,6 +101,38 @@ export default class WindowManager {
   sendMessageToApp(message: string) {
     this.appView?.webContents.send("main-event", message);
   }
+
+  private toggleVisibilityOnMac() {
+    if (this.isWindowHidden) {
+      this.isWindowHidden = false;
+      this.window?.show();
+      this.window?.setResizable(true);
+      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
+    } else {
+      this.clearAppView();
+      this.isWindowHidden = true;
+      this.window?.setResizable(true);
+      this.window?.setBounds(getClosedSidecarBounds(this.screenSize), true);
+      setTimeout(() => {
+        this.window?.hide();
+      }, 100);
+    }
+  }
+
+  private toggleVisibilityOnWindows() {
+    if (!this.window?.isMinimized()) {
+      this.clearAppView();
+      this.window?.minimize();
+    } else {
+      this.window?.restore();
+    }
+  }
+
+  private clearAppView() {
+    this.isAppViewOpened = false;
+    this.window?.setBrowserView(null);
+  }
+
   private openBrowserView() {
     if (!this.appView) {
       this.appView = new BrowserView({

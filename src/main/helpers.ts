@@ -23,7 +23,7 @@ export function getAppViewBounds(screen: Size): Rectangle {
   return {
     width: screen.width - SIDECAR_WIDTH,
     height: screen.height,
-    x: SIDECAR_WIDTH,
+    x: 0,
     y: 0
   };
 }
@@ -34,5 +34,14 @@ export function getBrowserViewBounds(screen: Size): Rectangle {
     y: TITLEBAR_HEIGHT,
     width: SIDECAR_WIDTH,
     height: screen.height
+  };
+}
+
+export function getClosedSidecarBounds(screen: Size): Rectangle {
+  return {
+    x: screen.width - 1,
+    y: 0,
+    height: screen.height,
+    width: 1
   };
 }
