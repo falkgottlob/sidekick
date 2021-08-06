@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Notification } from "electron";
+import { app, ipcMain, Notification } from "electron";
 import { sumArray } from "bluejay";
 import WindowManager from "./window-manager";
 import { registerTray } from "./tray";
@@ -9,6 +9,10 @@ console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
 
 const createWindow = (): void => {
   windowManager.initializeWindow();
+};
+
+const toggleWindowVisibility = () => {
+  windowManager.toggleWindowVisibility();
 };
 
 app.on("ready", () => {
@@ -32,18 +36,12 @@ ipcMain.on("send-message", (_, message) =>
   windowManager?.sendMessageToApp(message)
 );
 
-ipcMain.on("toggle-view", () => windowManager?.toggleAppView());
+ipcMain.on("open-app-view", () => windowManager?.toggleAppView());
 
-app.on("window-all-closed", function () {
-  if (process.platform != "darwin") {
-    app.quit();
-  }
+ipcMain.on("toggle-view", toggleWindowVisibility);
+
+app.on("window-all-closed", (event: Event) => {
+  event.preventDefault();
 });
 
-app.on("activate", () => {
-  // On macOS it's common to re-create a window in the app when the
-  // dock icon is clicked and there are no other windows open.
-  if (BrowserWindow.getAllWindows().length === 0) {
-    createWindow();
-  }
-});
+app.on("activate", toggleWindowVisibility);
