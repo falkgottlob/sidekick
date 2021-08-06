@@ -47,14 +47,12 @@ jobs:
         with:
           node-version: 14
           cache: "yarn"
-      - name: dirs
-        run: ls -a
-      - name: add certs
+      - name: Add certs
         run: chmod +x scripts/add-osx-cert.sh && ./scripts/add-osx-cert.sh
         env:
           CERT_OSX: ${{ secrets.CERT_OSX}}
           CERT_PWD: ${{ secrets.CERT_PWD}}
-      - name: installed certs
+      - name: Installed certs
         run: security find-identity -v
       - name: Install dependencies
         run: yarn
@@ -63,6 +61,8 @@ jobs:
         env:
           APPLE_ID: ${{ secrets.APPLE_ID }}
           APPLE_ID_PASSWORD: ${{ secrets.APPLE_PWD }}
+      - name: Verify signed bundles
+        run: security find-identity -v -p codesigning
       - name: "Upload Artifact"
         uses: actions/upload-artifact@v2
         with:
