@@ -1,4 +1,3 @@
-import { Home } from "./Home/Home";
-import { Login } from "./Login/Login";
-
-export { Home, Login };
+export * from "./Home";
+export * from "./Login";
+export * from "./Settings";
