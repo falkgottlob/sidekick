@@ -10,12 +10,12 @@
     "format:check": "prettier --check \"src/**/*.{json,ts,tsx}\" && cd bluejay && cargo fmt -- --check",
     "lint": "eslint src --ext .ts,.js,.tsx,.jsx",
     "react:dev": "webpack serve --mode=development --config webpack.react.ts",
-    "scan": "electronegativity --electron-version 13.1.4 --input dist/",
-    "start": "concurrently --kill-others \"yarn react:dev\" \"yarn electron:dev\"",
-    "start:demo": "yarn start \"yarn demo-app:dev\"",
     "build": "concurrently \"yarn build:electron\" \"yarn build:react\"",
     "build:electron": "webpack --config webpack.electron.ts --mode=production",
     "build:react": "webpack --config webpack.react.ts --mode=production",
+    "scan": "electronegativity --electron-version 13.1.4 --input dist/",
+    "start": "concurrently --kill-others \"yarn react:dev\" \"yarn electron:dev\"",
+    "start:demo": "yarn start \"yarn demo-app:dev\"",
     "package": "yarn build && electron-forge package",
     "make": "yarn build && electron-forge make",
     "test": "concurrently \"yarn test:unit\"",
@@ -24,9 +24,15 @@
   "author": "Commure",
   "license": "UNLICENSED",
   "dependencies": {
+    "@types/react-router-dom": "^5.1.8",
+    "dotenv": "^10.0.0",
+    "google-auth-library": "^7.3.0",
+    "inter-ui": "^3.19.2",
+    "path-browserify": "^1.0.1",
     "inter-ui": "^3.19.3",
     "react": "^17.0.2",
-    "react-dom": "^17.0.2"
+    "react-dom": "^17.0.2",
+    "react-router-dom": "^5.2.0"
   },
   "devDependencies": {
     "@arkweid/lefthook": "^0.7.6",

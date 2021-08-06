@@ -1,5 +1,5 @@
 import { Size, Rectangle } from "electron";
-import { SIDECAR_WIDTH } from "./constants";
+import { SIDECAR_WIDTH, TITLEBAR_HEIGHT } from "./constants";
 
 export function getSidecarBounds(screen: Size): Rectangle {
   return {
@@ -25,6 +25,15 @@ export function getAppViewBounds(screen: Size): Rectangle {
     height: screen.height,
     x: 0,
     y: 0
+  };
+}
+
+export function getBrowserViewBounds(screen: Size): Rectangle {
+  return {
+    x: 0,
+    y: TITLEBAR_HEIGHT,
+    width: SIDECAR_WIDTH,
+    height: screen.height
   };
 }
 

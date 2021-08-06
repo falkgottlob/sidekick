@@ -11,12 +11,15 @@ import {
   getAppViewBounds,
   getClosedSidecarBounds,
   getSidecarBounds,
-  getSidecarExtendedBounds
+  getSidecarExtendedBounds,
+  getBrowserViewBounds
 } from "./helpers";
+import GoogleClientManager from "./googleAuth";
 
 export default class WindowManager {
   private window: BrowserWindow | undefined;
   private appView: BrowserView | undefined;
+  private googleAuthWindow: BrowserView | undefined;
   private isAppViewOpened = false;
   private isWindowHidden = true;
   _screenSize: Size | undefined;
@@ -77,6 +80,13 @@ export default class WindowManager {
     }
   }
 
+  removeSetBrowserView() {
+    this.window?.setBrowserView(null);
+  }
+  sendRouteToRedirect(route: string) {
+    this.window?.webContents.send("redirect-route", route);
+  }
+
   toggleAppView() {
     if (this.isAppViewOpened) {
       this.isAppViewOpened = false;
@@ -88,7 +98,6 @@ export default class WindowManager {
       this.openBrowserView();
     }
   }
-
   sendMessageToApp(message: string) {
     this.appView?.webContents.send("main-event", message);
   }
@@ -139,5 +148,34 @@ export default class WindowManager {
     this.appView.setBounds(getAppViewBounds(this.screenSize));
     // Show devtools for the enmbedded app process
     // view.webContents.openDevTools({mode: 'undocked'});
+  }
+
+  async createGoogleAuthView() {
+    const googleClientManager = new GoogleClientManager();
+    if (!this.googleAuthWindow) {
+      this.googleAuthWindow = new BrowserView({
+        webPreferences: {
+          ...DEFAULT_WEB_PREFERENCES
+        }
+      });
+      try {
+        const authUrl = await googleClientManager!.getAuthUrl();
+        authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
+        this.window?.setBrowserView(this.googleAuthWindow);
+        this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
+      } catch (error) {
+        console.log(error);
+      }
+      this.googleAuthWindow.webContents.on(
+        "did-redirect-navigation",
+        async function (_, authRedirectUri) {
+          try {
+            await googleClientManager?.getTokens(authRedirectUri);
+          } catch (error) {
+            console.log(error);
+          }
+        }
+      );
+    }
   }
 }

@@ -1,7 +1,11 @@
-import { app, ipcMain, Notification } from "electron";
+import { app, ipcMain, Notification, shell } from "electron";
+import dotenv from "dotenv";
 import { sumArray } from "bluejay";
+
 import WindowManager from "./window-manager";
 import { registerTray } from "./tray";
+
+dotenv.config(); //Load environment variables at root
 
 const windowManager = new WindowManager();
 
@@ -19,6 +23,12 @@ app.on("ready", () => {
   createWindow();
   registerTray();
 });
+
+app.on("window-all-closed", (event: Event) => {
+  event.preventDefault();
+});
+
+app.on("activate", toggleWindowVisibility);
 
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
@@ -38,10 +48,19 @@ ipcMain.on("send-message", (_, message) =>
 
 ipcMain.on("open-app-view", () => windowManager?.toggleAppView());
 
-ipcMain.on("toggle-view", toggleWindowVisibility);
-
-app.on("window-all-closed", (event: Event) => {
-  event.preventDefault();
+ipcMain.on("openGoogleAuthWindow", () => {
+  windowManager?.createGoogleAuthView();
 });
 
-app.on("activate", toggleWindowVisibility);
+ipcMain.on("openDocument", (_, documentLink) =>
+  shell.openExternal(documentLink)
+);
+
+ipcMain.on("toggle-view", toggleWindowVisibility);
+
+export const removeSetBrowserView = () => {
+  windowManager?.removeSetBrowserView();
+};
+export const sendRouteToRedirect = (route: string) => {
+  windowManager?.sendRouteToRedirect(route);
+};
