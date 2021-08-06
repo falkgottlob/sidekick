@@ -1,7 +1,12 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
 
-import { APP_URL, DEFAULT_WEB_PREFERENCES, SIDECAR_URL } from "./constants";
+import {
+  APP_URL,
+  DEFAULT_WEB_PREFERENCES,
+  SIDECAR_BACKGROUND_COLOR,
+  SIDECAR_URL
+} from "./constants";
 import {
   getAppViewBounds,
   getSidecarBounds,
@@ -12,6 +17,7 @@ export default class WindowManager {
   private window: BrowserWindow | undefined;
   private appView: BrowserView | undefined;
   private isAppViewOpened = false;
+  private isWindowHidden = false;
   _screenSize: Size | undefined;
 
   constructor() {}
@@ -34,6 +40,7 @@ export default class WindowManager {
           preload: path.resolve(path.join(__dirname, "preload-window.js")),
           devTools: process.env.NODE_ENV !== "production"
         },
+        backgroundColor: SIDECAR_BACKGROUND_COLOR,
         alwaysOnTop: true,
         resizable: false,
         frame: false,
@@ -51,11 +58,19 @@ export default class WindowManager {
     }
   }
 
+  toggleWindowVisibility() {
+    if (process.platform === "darwin") {
+      this.toggleVisibilityOnMac();
+    } else {
+      this.toggleVisibilityOnWindows();
+    }
+  }
+
   toggleAppView() {
     if (this.isAppViewOpened) {
       this.isAppViewOpened = false;
-      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
       this.window?.setBrowserView(null);
+      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
     } else {
       this.isAppViewOpened = true;
       this.window?.setBounds(getSidecarExtendedBounds(this.screenSize), true);
@@ -65,6 +80,31 @@ export default class WindowManager {
 
   sendMessageToApp(message: string) {
     this.appView?.webContents.send("main-event", message);
+  }
+
+  private toggleVisibilityOnMac() {
+    if (this.isWindowHidden) {
+      this.isWindowHidden = false;
+      this.window?.show();
+    } else {
+      this.clearAppView();
+      this.isWindowHidden = true;
+      this.window?.hide();
+    }
+  }
+
+  private toggleVisibilityOnWindows() {
+    if (!this.window?.isMinimized()) {
+      this.clearAppView();
+      this.window?.minimize();
+    } else {
+      this.window?.restore();
+    }
+  }
+
+  private clearAppView() {
+    this.isAppViewOpened = false;
+    this.window?.setBrowserView(null);
   }
 
   private openBrowserView() {

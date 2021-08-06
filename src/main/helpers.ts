@@ -23,7 +23,7 @@ export function getAppViewBounds(screen: Size): Rectangle {
   return {
     width: screen.width - SIDECAR_WIDTH,
     height: screen.height,
-    x: SIDECAR_WIDTH,
+    x: 0,
     y: 0
   };
 }

@@ -4,6 +4,7 @@ function init(): void {
     pingMain: (appName: string, message: string) =>
       ipcRenderer.send("ping", appName, message),
     toggleView: () => ipcRenderer.send("toggle-view"),
+    toggleAppView: () => ipcRenderer.send("open-app-view"),
     sendEventToApps: (message: string) =>
       ipcRenderer.send("send-message", message)
   });
