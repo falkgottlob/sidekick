@@ -26,7 +26,7 @@ $palette: (
   warning: (
     50: hsl(37, 89%, 96%)
   ),
-  neutrals: (
+  neutral: (
     "white": hsl(0, 0%, 100%),
     50: hsl(227, 20%, 96%),
     100: hsl(227, 20%, 91%),
@@ -36,6 +36,9 @@ $palette: (
     800: hsl(227, 20%, 21%)
   )
 );
+
+// Flat list of all color palette where each value is => [color]-[variant]: value; e.g primary-100: #ffffff
+$color-list: get-color-map($palette);
 
 $sidecarGradient: linear-gradient(
   173.17deg,
