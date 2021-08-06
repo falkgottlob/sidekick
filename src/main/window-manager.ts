@@ -1,17 +1,27 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
 
-import { APP_URL, DEFAULT_WEB_PREFERENCES, SIDECAR_URL } from "./constants";
+import {
+  APP_URL,
+  DEFAULT_WEB_PREFERENCES,
+  SIDECAR_BACKGROUND_COLOR,
+  SIDECAR_URL
+} from "./constants";
 import {
   getAppViewBounds,
+  getClosedSidecarBounds,
   getSidecarBounds,
-  getSidecarExtendedBounds
+  getSidecarExtendedBounds,
+  getBrowserViewBounds
 } from "./helpers";
+import GoogleClientManager from "./googleAuth";
 
 export default class WindowManager {
   private window: BrowserWindow | undefined;
   private appView: BrowserView | undefined;
+  private googleAuthWindow: BrowserView | undefined;
   private isAppViewOpened = false;
+  private isWindowHidden = true;
   _screenSize: Size | undefined;
 
   constructor() {}
@@ -27,13 +37,19 @@ export default class WindowManager {
       this.window = undefined;
     }
     if (!this.window) {
+      const initialBounds =
+        process.platform === "darwin"
+          ? getClosedSidecarBounds(this.screenSize)
+          : getSidecarBounds(this.screenSize);
+
       this.window = new BrowserWindow({
-        ...getSidecarBounds(this.screenSize),
+        ...initialBounds,
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-window.js")),
           devTools: process.env.NODE_ENV !== "production"
         },
+        backgroundColor: SIDECAR_BACKGROUND_COLOR,
         alwaysOnTop: true,
         resizable: false,
         frame: false,
@@ -49,22 +65,72 @@ export default class WindowManager {
         );
       }
     }
+
+    // Enables smooth window expansion from the right of the screen on Mac
+    if (process.platform == "darwin") {
+      setTimeout(() => this.toggleWindowVisibility(), 0);
+    }
+  }
+
+  toggleWindowVisibility() {
+    if (process.platform === "darwin") {
+      this.toggleVisibilityOnMac();
+    } else {
+      this.toggleVisibilityOnWindows();
+    }
+  }
+
+  removeSetBrowserView() {
+    this.window?.setBrowserView(null);
+  }
+  sendRouteToRedirect(route: string) {
+    this.window?.webContents.send("redirect-route", route);
   }
 
   toggleAppView() {
     if (this.isAppViewOpened) {
       this.isAppViewOpened = false;
-      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
       this.window?.setBrowserView(null);
+      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
     } else {
       this.isAppViewOpened = true;
       this.window?.setBounds(getSidecarExtendedBounds(this.screenSize), true);
       this.openBrowserView();
     }
   }
-
   sendMessageToApp(message: string) {
     this.appView?.webContents.send("main-event", message);
+  }
+
+  private toggleVisibilityOnMac() {
+    if (this.isWindowHidden) {
+      this.isWindowHidden = false;
+      this.window?.show();
+      this.window?.setResizable(true);
+      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
+    } else {
+      this.clearAppView();
+      this.isWindowHidden = true;
+      this.window?.setResizable(true);
+      this.window?.setBounds(getClosedSidecarBounds(this.screenSize), true);
+      setTimeout(() => {
+        this.window?.hide();
+      }, 100);
+    }
+  }
+
+  private toggleVisibilityOnWindows() {
+    if (!this.window?.isMinimized()) {
+      this.clearAppView();
+      this.window?.minimize();
+    } else {
+      this.window?.restore();
+    }
+  }
+
+  private clearAppView() {
+    this.isAppViewOpened = false;
+    this.window?.setBrowserView(null);
   }
 
   private openBrowserView() {
@@ -82,5 +148,34 @@ export default class WindowManager {
     this.appView.setBounds(getAppViewBounds(this.screenSize));
     // Show devtools for the enmbedded app process
     // view.webContents.openDevTools({mode: 'undocked'});
+  }
+
+  async createGoogleAuthView() {
+    const googleClientManager = new GoogleClientManager();
+    if (!this.googleAuthWindow) {
+      this.googleAuthWindow = new BrowserView({
+        webPreferences: {
+          ...DEFAULT_WEB_PREFERENCES
+        }
+      });
+      try {
+        const authUrl = await googleClientManager!.getAuthUrl();
+        authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
+        this.window?.setBrowserView(this.googleAuthWindow);
+        this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
+      } catch (error) {
+        console.log(error);
+      }
+      this.googleAuthWindow.webContents.on(
+        "did-redirect-navigation",
+        async function (_, authRedirectUri) {
+          try {
+            await googleClientManager?.getTokens(authRedirectUri);
+          } catch (error) {
+            console.log(error);
+          }
+        }
+      );
+    }
   }
 }

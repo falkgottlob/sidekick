@@ -1,3 +1,7 @@
 @import "./fonts";
-@import "../App.scss";
+@import "../app";
+//Screens
+@import "../screens/Login/Login";
+@import "../screens/Settings/Settings";
+//Components
 @import "../components/Titlebar/titlebar";

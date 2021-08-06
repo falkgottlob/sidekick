@@ -1,7 +1,11 @@
-import { app, BrowserWindow, ipcMain, Notification } from "electron";
+import { app, ipcMain, Notification, shell } from "electron";
+import dotenv from "dotenv";
 import { sumArray } from "bluejay";
+
 import WindowManager from "./window-manager";
 import { registerTray } from "./tray";
+
+dotenv.config(); //Load environment variables at root
 
 const windowManager = new WindowManager();
 
@@ -11,10 +15,20 @@ const createWindow = (): void => {
   windowManager.initializeWindow();
 };
 
+const toggleWindowVisibility = () => {
+  windowManager.toggleWindowVisibility();
+};
+
 app.on("ready", () => {
   createWindow();
-  registerTray();
+  registerTray(toggleWindowVisibility);
 });
+
+app.on("window-all-closed", (event: Event) => {
+  event.preventDefault();
+});
+
+app.on("activate", toggleWindowVisibility);
 
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
@@ -32,18 +46,21 @@ ipcMain.on("send-message", (_, message) =>
   windowManager?.sendMessageToApp(message)
 );
 
-ipcMain.on("toggle-view", () => windowManager?.toggleAppView());
+ipcMain.on("open-app-view", () => windowManager?.toggleAppView());
 
-app.on("window-all-closed", function () {
-  if (process.platform != "darwin") {
-    app.quit();
-  }
+ipcMain.on("openGoogleAuthWindow", () => {
+  windowManager?.createGoogleAuthView();
 });
 
-app.on("activate", () => {
-  // On macOS it's common to re-create a window in the app when the
-  // dock icon is clicked and there are no other windows open.
-  if (BrowserWindow.getAllWindows().length === 0) {
-    createWindow();
-  }
-});
+ipcMain.on("openDocument", (_, documentLink) =>
+  shell.openExternal(documentLink)
+);
+
+ipcMain.on("toggle-view", toggleWindowVisibility);
+
+export const removeSetBrowserView = () => {
+  windowManager?.removeSetBrowserView();
+};
+export const sendRouteToRedirect = (route: string) => {
+  windowManager?.sendRouteToRedirect(route);
+};
