@@ -9,6 +9,7 @@ import {
 } from "./constants";
 import {
   getAppViewBounds,
+  getClosedSidecarBounds,
   getSidecarBounds,
   getSidecarExtendedBounds
 } from "./helpers";
@@ -17,7 +18,7 @@ export default class WindowManager {
   private window: BrowserWindow | undefined;
   private appView: BrowserView | undefined;
   private isAppViewOpened = false;
-  private isWindowHidden = false;
+  private isWindowHidden = true;
   _screenSize: Size | undefined;
 
   constructor() {}
@@ -33,8 +34,13 @@ export default class WindowManager {
       this.window = undefined;
     }
     if (!this.window) {
+      const initialBounds =
+        process.platform === "darwin"
+          ? getClosedSidecarBounds(this.screenSize)
+          : getSidecarBounds(this.screenSize);
+
       this.window = new BrowserWindow({
-        ...getSidecarBounds(this.screenSize),
+        ...initialBounds,
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-window.js")),
@@ -55,6 +61,11 @@ export default class WindowManager {
           `file://${path.join(__dirname, "../dist/index.html")}`
         );
       }
+    }
+
+    // Enables smooth window expansion from the right of the screen on Mac
+    if (process.platform == "darwin") {
+      setTimeout(() => this.toggleWindowVisibility(), 0);
     }
   }
 
@@ -86,10 +97,16 @@ export default class WindowManager {
     if (this.isWindowHidden) {
       this.isWindowHidden = false;
       this.window?.show();
+      this.window?.setResizable(true);
+      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
     } else {
       this.clearAppView();
       this.isWindowHidden = true;
-      this.window?.hide();
+      this.window?.setResizable(true);
+      this.window?.setBounds(getClosedSidecarBounds(this.screenSize), true);
+      setTimeout(() => {
+        this.window?.hide();
+      }, 100);
     }
   }
 

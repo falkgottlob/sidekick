@@ -27,3 +27,12 @@ export function getAppViewBounds(screen: Size): Rectangle {
     y: 0
   };
 }
+
+export function getClosedSidecarBounds(screen: Size): Rectangle {
+  return {
+    x: screen.width - 1,
+    y: 0,
+    height: screen.height,
+    width: 1
+  };
+}
