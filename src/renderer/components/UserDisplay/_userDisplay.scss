@@ -1,0 +1,23 @@
+.user-display-container {
+  display: flex;
+  flex-direction: row;
+  margin: 13px;
+  font-size: 12px;
+  color: #ffffff;
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  .user-info {
+    padding-left: 10px;
+    padding-top: 2px;
+    .user-info {
+      &_name {
+        font-weight: 600;
+      }
+      &_email {
+        padding-top: 2px;
+      }
+    }
+  }
+}

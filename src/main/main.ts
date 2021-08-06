@@ -4,6 +4,7 @@ import { sumArray } from "bluejay";
 
 import WindowManager from "./window-manager";
 import { registerTray } from "./tray";
+import { DisplayUserInfo } from "@/renderer/types";
 
 dotenv.config(); //Load environment variables at root
 
@@ -63,4 +64,7 @@ export const removeSetBrowserView = () => {
 };
 export const sendRouteToRedirect = (route: string) => {
   windowManager?.sendRouteToRedirect(route);
+};
+export const sendUserInfo = (userInfo: DisplayUserInfo) => {
+  windowManager?.sendUserInfo(userInfo);
 };
