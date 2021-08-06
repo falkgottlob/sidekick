@@ -17,7 +17,7 @@ export const Titlebar: React.FC = () => {
     } else {
       history.push("/settings");
     }
-  }
+  };
 
   return (
     <div className={BASE_CLASS}>

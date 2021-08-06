@@ -10,7 +10,7 @@ const App: React.FC = () => {
   return (
     <div className="sidekick-body">
       <HashRouter>
-        <Route component={Titlebar}/>
+        <Route component={Titlebar} />
         <Switch>
           <Route path="/appView" component={Home} />
           <Route path="/settings" component={Settings} />
