@@ -1,11 +1,7 @@
 import React from "react";
 import { IconProps } from "@uikit/types";
 
-const IconMessageBubble: React.FC<IconProps> = ({
-  baseClass,
-  size,
-  fill
-}): JSX.Element => {
+const IconMessageBubble: React.FC<IconProps> = ({ baseClass, size, fill }) => {
   const FILL_CLASS = `${baseClass}--stroke-${fill}`;
   return (
     <svg

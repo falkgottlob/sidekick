@@ -1,11 +1,7 @@
 import React from "react";
 import { IconProps } from "@uikit/types";
 
-const IconLogOut: React.FC<IconProps> = ({
-  baseClass,
-  size,
-  fill
-}): JSX.Element => {
+const IconLogOut: React.FC<IconProps> = ({ baseClass, size, fill }) => {
   const FILL_CLASS = `${baseClass}--fill-${fill}`;
   return (
     <svg

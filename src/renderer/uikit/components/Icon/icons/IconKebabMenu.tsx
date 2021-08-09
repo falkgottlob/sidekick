@@ -1,11 +1,7 @@
 import React from "react";
 import { IconProps } from "@uikit/types";
 
-const IconKebabMenu: React.FC<IconProps> = ({
-  baseClass,
-  size,
-  fill
-}): JSX.Element => {
+const IconKebabMenu: React.FC<IconProps> = ({ baseClass, size, fill }) => {
   const FILL_CLASS = `${baseClass}--fill-${fill}`;
   return (
     <svg

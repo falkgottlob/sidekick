@@ -1,11 +1,7 @@
 import React from "react";
 import { IconProps } from "@uikit/types";
 
-const IconChevronLeft: React.FC<IconProps> = ({
-  baseClass,
-  size,
-  fill
-}) => {
+const IconChevronLeft: React.FC<IconProps> = ({ baseClass, size, fill }) => {
   const FILL_CLASS = `${baseClass}--fill-${fill}`;
   return (
     <svg

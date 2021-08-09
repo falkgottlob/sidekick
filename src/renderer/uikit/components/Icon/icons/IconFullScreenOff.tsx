@@ -1,11 +1,7 @@
 import React from "react";
 import { IconProps } from "@uikit/types";
 
-const IconFullScreenOff: React.FC<IconProps> = ({
-  baseClass,
-  size,
-  fill
-}) => {
+const IconFullScreenOff: React.FC<IconProps> = ({ baseClass, size, fill }) => {
   const FILL_CLASS = `${baseClass}--fill-${fill}`;
   return (
     <svg
