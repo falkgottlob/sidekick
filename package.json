@@ -19,7 +19,8 @@
     "package": "yarn build && electron-forge package",
     "make": "yarn build && electron-forge make",
     "test": "concurrently \"yarn test:unit\"",
-    "test:unit": "jest src/**"
+    "test:unit": "jest src/**",
+    "test:unit:coverage": "jest --coverage src/**"
   },
   "author": "Commure",
   "license": "UNLICENSED",
