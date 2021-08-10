@@ -1,0 +1,10 @@
+@each $colorName, $color in $color-list {
+  .sk-uikit-icon {
+    &--fill-#{$colorName} {
+      fill: $color;
+    }
+    &--stroke-#{$colorName} {
+      stroke: $color;
+    }
+  }
+}

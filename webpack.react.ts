@@ -13,6 +13,7 @@ const config = {
   },
   resolve: {
     alias: {
+      ["@uikit"]: path.resolve(__dirname, "src/renderer/uikit"),
       ["@"]: path.resolve(__dirname, "src")
     },
     extensions: [".tsx", ".ts", ".js"],

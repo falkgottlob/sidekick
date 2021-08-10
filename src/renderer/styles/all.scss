@@ -1,7 +1,11 @@
 @import "./fonts";
+@import "./functions";
+@import "./mixins";
 @import "./variables";
 @import "./typography";
-@import "./functions";
+
+// Sidekick UIKit Styles
+@import "../uikit/styles";
 
 @import "../app";
 //Screens
