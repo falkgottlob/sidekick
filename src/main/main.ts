@@ -9,6 +9,7 @@ import { registerTray } from "./tray";
 import { DisplayUserInfo } from "@/renderer/types";
 
 dotenv.config(); //Load environment variables at root
+console.log(process.env);
 
 const windowManager = new WindowManager();
 
