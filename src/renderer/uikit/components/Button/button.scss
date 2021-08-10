@@ -1,0 +1,159 @@
+.sk-uikit-button {
+  $sizeMedium: 40px;
+  $sizeSmall: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: none;
+  border-radius: 4px;
+  padding: 11px 16px;
+
+  @extend %body-semibold-14-18;
+
+  // Small mixin to add color to the icon
+  @include svgPathColor(#{color(neutral, white)});
+
+  // Declaring self tag to access root class from child elements
+  $self: &;
+
+  &:hover {
+    cursor: pointer;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+
+  // Type modifiers
+  &--type-icon {
+    @include svgPathColor(#{color(neutral, 800)});
+    color: color(neutral, 800);
+    background-color: transparent;
+    border-radius: 50%;
+    padding: 0;
+    &:hover {
+      background-color: color(neutral, 50);
+    }
+    &:active {
+      background-color: color(neutral, 100);
+    }
+    &:disabled {
+      background-color: transparent;
+      @include svgPathColor(#{color(neutral, 100)});
+    }
+  }
+
+  &--type-icon#{$self}--theme-dark {
+    @include svgPathColor(#{color(neutral, white)});
+    color: color(neutral, white);
+    &:hover {
+      background-color: color(primary, 300);
+    }
+    &:active {
+      background-color: color(primary, 700, 0.3);
+    }
+    &:disabled {
+      background-color: transparent;
+      @include svgPathColor(#{color(neutral, 100)});
+    }
+  }
+
+  &--type-primary {
+    color: color(neutral, white);
+    background-color: color(primary, 400);
+
+    &:hover {
+      background-color: color(primary, 300);
+    }
+    &:active {
+      background-color: color(primary, 400);
+    }
+    &:disabled {
+      background-color: color(primary, 100);
+    }
+  }
+
+  &--type-primary#{$self}--theme-dark {
+    border: 1.5px solid color(neutral, white);
+    &:disabled {
+      @include svgPathColor(#{color(primary, 100)});
+      background-color: color(primary, 400);
+      border: 1.5px solid color(primary, 100);
+      color: color(primary, 100);
+    }
+  }
+
+  &--type-secondary {
+    @include svgPathColor(#{color(primary, 400)});
+    color: color(primary, 400);
+    background-color: color(neutral, white);
+    border: 1.5px solid #{color(primary, 400)};
+    &:hover {
+      @include svgPathColor(#{color(primary, 300)});
+      color: color(primary, 300);
+      border: 1.5px solid #{color(primary, 300)};
+    }
+    &:active {
+      @include svgPathColor(#{color(primary, 600)});
+      color: color(primary, 600);
+      border: 1.5px solid #{color(primary, 600)};
+    }
+    &:disabled {
+      @include svgPathColor(#{color(primary, 200)});
+      color: color(primary, 200);
+      border: 1.5px solid #{color(primary, 200)};
+    }
+  }
+
+  &--type-secondary#{$self}--theme-dark {
+    border: 1.5px solid color(neutral, white);
+    background-color: color(primary, 700, 0.3);
+    border: none;
+    color: color(neutral, white);
+    @include svgPathColor(#{color(neutral, white)});
+    &:hover {
+      background-color: color(primary, 300);
+    }
+    &:active {
+      background-color: color(primary, 700, 0.3);
+    }
+    &:disabled {
+      @include svgPathColor(#{color(primary, 200)});
+      background-color: color(primary, 700, 0.3);
+      color: color(primary, 200);
+    }
+  }
+
+  // Size modifiers
+  &--size-medium {
+    min-width: $sizeMedium;
+    height: $sizeMedium;
+    max-height: $sizeMedium;
+  }
+  &--size-small {
+    min-width: $sizeSmall;
+    height: $sizeSmall;
+    max-height: $sizeSmall;
+    padding: 11px 10px;
+  }
+
+  // Position modifiers
+  &--position-left {
+    flex-direction: row;
+    #{$self}__text {
+      margin-left: 5px;
+    }
+  }
+
+  &--position-right {
+    flex-direction: row-reverse;
+    #{$self}__text {
+      margin-right: 5px;
+    }
+  }
+
+  &--only-icon {
+    padding: 0;
+  }
+}
