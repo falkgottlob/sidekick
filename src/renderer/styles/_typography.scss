@@ -1,0 +1,41 @@
+// To use typography just extend the placeholder class
+// .awesomeclass {
+//   @extend %body-semibold-12-16;
+// }
+
+/* Body/Regular/12-16 */
+%body-regular-12-16 {
+  font-family: "Inter";
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+/* Body/Semibold/14-18 */
+%body-semibold-14-18 {
+  font-family: "Inter";
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+/* Body/SemiBold/12-16 */
+%body-semibold-12-16 {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+}
+
+//Title/H4(18-24);
+%title-h4-18-24 {
+  font-family: "Inter";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: 0.2px;
+}

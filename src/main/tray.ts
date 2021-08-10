@@ -6,10 +6,7 @@ import * as path from "path";
 // See: https://www.electronjs.org/docs/faq#my-apps-tray-disappeared-after-a-few-minutes
 let tray: Tray;
 
-export const registerTray = () => {
+export const registerTray = (onClick: () => void) => {
   tray ??= new Tray(path.resolve(__dirname, "assets/tray.png"));
-  tray.on("mouse-down", () => {
-    // TODO: Toggle collapse view when clicked
-    console.log("Tray pressed");
-  });
+  tray.on("click", onClick);
 };
