@@ -4,7 +4,8 @@ import { DisplayUserInfo, GooglePersonResponse } from "@/renderer/types";
 describe("extractUserInfo", () => {
   const formattedResult: DisplayUserInfo = {
     userName: "Bobick Diaz",
-    userEmail: "bobick@cutedogs.com"
+    userEmail: "bobick@cutedogs.com",
+    userId: "person/1232423234esomeid13423"
   };
   const googleResultData: GooglePersonResponse = {
     resourceName: "people/1092someString830847",
@@ -31,7 +32,8 @@ describe("extractUserInfo", () => {
   };
   const expectedUndefinedUser = {
     userName: "",
-    userEmail: ""
+    userEmail: "",
+    userId: ""
   };
   test("returns expected format given google response", () => {
     const result = extractUserInfo(googleResultData);
@@ -51,7 +53,8 @@ describe("extractUserInfo", () => {
     };
     const undefinedResult = {
       userEmail: undefined,
-      userName: "undefined undefined"
+      userName: "undefined undefined",
+      userId: undefined
     };
     const result = extractUserInfo(emptyArrarys);
     expect(result).toEqual(undefinedResult);

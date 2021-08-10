@@ -5,4 +5,5 @@ export type SvgProps = {
 export type DisplayUserInfo = {
   userName: string;
   userEmail: string;
+  userId: string;
 };
