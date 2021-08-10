@@ -86,7 +86,7 @@ export class GoogleClientManager {
     if (code && this.OAuthClient && this.codeChallengeObject) {
       this.csrfToken = await getOpenChannelCSRF();
       try {
-        sendRouteToRedirect("/appView");
+        sendRouteToRedirect("/app-view");
         const tokenObject = await this.OAuthClient.getToken({
           code,
           codeVerifier: this.codeChallengeObject.codeVerifier

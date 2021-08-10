@@ -1,4 +1,4 @@
-import { BrowserView, BrowserWindow, screen, Size } from "electron";
+import { BrowserView, BrowserWindow, Rectangle, screen, Size } from "electron";
 import * as path from "path";
 import Store from "electron-store";
 
@@ -158,12 +158,13 @@ export class WindowManager {
     this.window?.setBrowserView(null);
   }
 
-  private openBrowserView() {
+  private openBrowserView(boundaries?: Rectangle, enableDevtools = false) {
     if (!this.appView) {
       this.appView = new BrowserView({
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
-          preload: path.resolve(path.join(__dirname, "preload-view.js"))
+          preload: path.resolve(path.join(__dirname, "preload-view.js")),
+          devTools: enableDevtools
         }
       });
       this.appView.setAutoResize({ width: true, height: true });
