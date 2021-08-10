@@ -15,7 +15,7 @@ export interface ButtonProps
   icon?: IconName;
   buttonType?: ButtonType;
   size?: ButtonSize;
-  position?: ButtonIconPosition;
+  iconPosition?: ButtonIconPosition;
   theme?: ButtonTheme;
 }
 
@@ -26,7 +26,7 @@ const Button: React.FC<ButtonProps> = ({
   icon,
   buttonType = "primary",
   size = "medium",
-  position = "left",
+  iconPosition = "left",
   theme = "light",
   ...props
 }) => {
@@ -34,7 +34,7 @@ const Button: React.FC<ButtonProps> = ({
     BASE_CLASS,
     buttonType,
     size,
-    position,
+    iconPosition,
     text,
     theme
   );
