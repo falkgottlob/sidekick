@@ -1,0 +1,8 @@
+export type SvgProps = {
+  fill?: string;
+  className?: string;
+};
+export type DisplayUserInfo = {
+  userName: string;
+  userEmail: string;
+};
