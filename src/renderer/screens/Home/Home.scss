@@ -1,0 +1,27 @@
+.sidekick-home-screen {
+  padding: 16px;
+}
+.sidekick-home-title-section {
+  color: color(neutral, white);
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  @extend %title-h4-18-24;
+
+  button {
+    background: transparent;
+    color: color(neutral, white);
+    border: none;
+    cursor: pointer;
+  }
+}
+
+.sidekick-home-section-button {
+  height: 40px;
+  width: 328px;
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid color(neutral, white);
+  color: color(neutral, white);
+  cursor: pointer;
+}
