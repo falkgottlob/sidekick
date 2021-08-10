@@ -3,12 +3,14 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
+import fetch from "node-fetch";
 import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "./constants";
 import { sendRouteToRedirect, removeSetBrowserView } from "./main";
 
 export default class GoogleClientManager {
   private OAuthClient: OAuth2Client | undefined;
   private codeChallengeObject: CodeVerifierResults | undefined;
+  private accessToken: string | null | undefined;
 
   constructor() {}
 
@@ -48,7 +50,8 @@ export default class GoogleClientManager {
     return result;
   }
 
-  async getTokens(authRedirectUri: string) {
+  async getTokens(authRedirectUri: string, CSRFtoken: string | null) {
+    console.log("GoogleClientManager -> getTokens -> CSRFtoken", CSRFtoken);
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
 
@@ -60,7 +63,18 @@ export default class GoogleClientManager {
           codeVerifier: this.codeChallengeObject.codeVerifier
         });
         this.OAuthClient.setCredentials(tokenObject.tokens);
-        console.info("Tokens acquired.");
+        const idToken = tokenObject.tokens.id_token;
+        console.log("GoogleClientManager -> getTokens -> idToken", idToken);
+        const accessToken = tokenObject.tokens.access_token;
+        console.log(
+          "GoogleClientManager -> getTokens -> accessToken",
+          accessToken
+        );
+        // console.log("TOKENS", tokenObject);
+        if (idToken && accessToken && CSRFtoken) {
+          await this.authenticateOpenChannel(CSRFtoken, idToken, accessToken);
+          console.log("AFTER OPEN CHANNEL CALL");
+        }
       } catch (error) {
         console.log(error);
       }
@@ -73,5 +87,35 @@ export default class GoogleClientManager {
       //TODO: store user's name and email along with tokens in OpenChannel
     }
     return;
+  }
+
+  async authenticateOpenChannel(
+    CSRFtoken: string,
+    idToken: string,
+    accessToken: string
+  ) {
+    // const idToken = tokenInfo?.id_token
+    const body = {
+      idToken: idToken,
+      accessToken: accessToken
+    };
+    console.log("GoogleClientManager -> constructor -> body", body);
+
+    const response = await fetch(
+      "https://client-api.openchannel.io/auth/external/token",
+      {
+        method: "post",
+        body: JSON.stringify(body),
+        headers: {
+          Origin: "https://sam-test.local.commure.com",
+          "Content-Type": "application/json",
+          "X-CSRF-TOKEN": CSRFtoken
+        }
+      }
+    );
+    console.log(
+      "GoogleClientManager -> authenticateOpenChannel -> response",
+      response.body
+    );
   }
 }

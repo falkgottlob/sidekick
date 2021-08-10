@@ -1,5 +1,6 @@
 import { app, ipcMain, Notification, autoUpdater, shell } from "electron";
 import dotenv from "dotenv";
+import fetch from "node-fetch";
 import { sumArray } from "bluejay";
 
 import WindowManager from "./window-manager";
@@ -10,6 +11,7 @@ import { registerTray } from "./tray";
 dotenv.config(); //Load environment variables at root
 
 const windowManager = new WindowManager();
+let CSRFtoken: string | null = null;
 
 console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
 
@@ -38,6 +40,10 @@ app.on("window-all-closed", (event: Event) => {
 });
 
 app.on("activate", toggleWindowVisibility);
+
+// app.whenReady().then(async () => {
+
+// });
 
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)

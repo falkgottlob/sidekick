@@ -1,5 +1,6 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
+import fetch from "node-fetch";
 
 import {
   APP_URL,
@@ -151,6 +152,16 @@ export default class WindowManager {
   }
 
   async createGoogleAuthView() {
+    const response = await fetch(
+      "https://client-api.openchannel.io/auth/csrf",
+      {
+        method: "get",
+        headers: { Origin: "https://sam-test.local.commure.com" }
+      }
+    );
+    const CSRFtoken = await response.headers?.get("x-csrf-token");
+    console.log(CSRFtoken);
+
     const googleClientManager = new GoogleClientManager();
     if (!this.googleAuthWindow) {
       this.googleAuthWindow = new BrowserView({
@@ -170,7 +181,7 @@ export default class WindowManager {
         "did-redirect-navigation",
         async function (_, authRedirectUri) {
           try {
-            await googleClientManager?.getTokens(authRedirectUri);
+            await googleClientManager?.getTokens(authRedirectUri, CSRFtoken);
           } catch (error) {
             console.log(error);
           }
