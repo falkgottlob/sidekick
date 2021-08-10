@@ -14,7 +14,7 @@ import {
   getSidecarExtendedBounds,
   getBrowserViewBounds
 } from "./helpers";
-import GoogleClientManager from "./googleAuth";
+import GoogleClientManager from "./googleAuth/googleAuth";
 
 import { DisplayUserInfo } from "@/renderer/types";
 

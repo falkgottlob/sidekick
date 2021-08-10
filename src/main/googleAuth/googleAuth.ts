@@ -3,13 +3,13 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
-import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "./constants";
+import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "../constants";
 import {
   sendRouteToRedirect,
   removeSetBrowserView,
   sendUserInfo
-} from "./main";
-import { DisplayUserInfo, GooglePersonResponse } from "@/renderer/types";
+} from "../main";
+import { extractUserInfo } from "./authHelpers";
 
 export default class GoogleClientManager {
   private OAuthClient: OAuth2Client | undefined;
@@ -42,20 +42,6 @@ export default class GoogleClientManager {
     return authURL;
   }
 
-  private extractUserInfo(
-    personResponse: GooglePersonResponse
-  ): DisplayUserInfo {
-    let userInfo = {
-      userName: "",
-      userEmail: ""
-    };
-    if (personResponse) {
-      userInfo.userName = `${personResponse.names[0]?.givenName} ${personResponse.names[0]?.familyName}`;
-      userInfo.userEmail = personResponse.emailAddresses[0]?.value;
-    }
-    return userInfo;
-  }
-
   async fetchPersonData() {
     //NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
     const url = GOOGLE_PEOPLE_API_URL;
@@ -67,7 +53,7 @@ export default class GoogleClientManager {
         const result = await this.OAuthClient.request({ url });
         if (result?.data) {
           //@ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
-          sendUserInfo(this.extractUserInfo(result.data));
+          sendUserInfo(extractUserInfo(result.data));
           //TODO: place userInfo in OpenChannel & fetch userInfo from there for settings tab
         }
       }
