@@ -1,0 +1,65 @@
+import { Color } from "@uikit/types";
+
+export type IconName =
+  | "APPOINTMENT"
+  | "ARROW_DOWN"
+  | "ARROW_LEFT"
+  | "ARROW_RIGHT"
+  | "ARROW_UP"
+  | "BILLING"
+  | "CHECK"
+  | "CHEVRON_DOWN"
+  | "CHEVRON_LEFT"
+  | "CHEVRON_RIGHT"
+  | "CHEVRON_UP"
+  | "CLINICAL_DATA"
+  | "CLINICAL_LIST"
+  | "CLOSE"
+  | "CLOUD"
+  | "CLOUD_CROSSED"
+  | "COLLAPSE"
+  | "CONTAINERS"
+  | "DELETE"
+  | "DETAIL"
+  | "EDIT"
+  | "ELLIPSIS"
+  | "ERROR"
+  | "ERROR_POSITIVE"
+  | "EXPAND"
+  | "FILTER"
+  | "FISHBONE"
+  | "FLAG"
+  | "FULL_SCREEN_OFF"
+  | "FULL_SCREEN_ON"
+  | "GRAPH"
+  | "HIDE"
+  | "INCREASE"
+  | "INFO"
+  | "INLINE"
+  | "KEBAB_MENU"
+  | "LIST"
+  | "LOG_OUT"
+  | "MESSAGES"
+  | "MESSAGE_BUBBLE"
+  | "MINUS"
+  | "PATIENT"
+  | "PLUS"
+  | "PUSH"
+  | "REFRESH"
+  | "SEARCH"
+  | "SETTINGS"
+  | "SHOW"
+  | "SORT"
+  | "TABLE"
+  | "TASKS"
+  | "UPLOAD"
+  | "VERTICAL_TABLE"
+  | "WORKSPACE";
+
+export type IconDirection = "left" | "right";
+
+export interface IconProps {
+  baseClass?: string;
+  fill?: Color;
+  size?: number;
+}

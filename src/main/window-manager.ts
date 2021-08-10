@@ -15,7 +15,9 @@ import {
   getSidecarExtendedBounds,
   getBrowserViewBounds
 } from "./helpers";
-import GoogleClientManager from "./googleAuth";
+import GoogleClientManager from "./googleAuth/googleAuth";
+
+import { DisplayUserInfo } from "@/renderer/types";
 
 export default class WindowManager {
   private window: BrowserWindow | undefined;
@@ -59,7 +61,7 @@ export default class WindowManager {
       if (process.env.NODE_ENV === "development") {
         this.window.loadURL(SIDECAR_URL);
         // Show devtools for main window
-        // this.window.webContents.openDevTools({ mode: "undocked" });
+        this.window.webContents.openDevTools({ mode: "undocked" });
       } else {
         this.window.loadURL(
           `file://${path.join(__dirname, "../dist/index.html")}`
@@ -86,6 +88,10 @@ export default class WindowManager {
   }
   sendRouteToRedirect(route: string) {
     this.window?.webContents.send("redirect-route", route);
+  }
+
+  sendUserInfo(userInfo: DisplayUserInfo) {
+    this.window?.webContents.send("user-information", userInfo);
   }
 
   toggleAppView() {
@@ -182,6 +188,7 @@ export default class WindowManager {
         async function (_, authRedirectUri) {
           try {
             await googleClientManager?.getTokens(authRedirectUri, CSRFtoken);
+            await googleClientManager?.fetchPersonData();
           } catch (error) {
             console.log(error);
           }
