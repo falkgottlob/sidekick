@@ -56,7 +56,7 @@ export type IconName =
   | "VERTICAL_TABLE"
   | "WORKSPACE";
 
-export type IconDirection = "left" | "right";
+export type IconPosition = "left" | "right";
 
 export interface IconProps {
   baseClass?: string;

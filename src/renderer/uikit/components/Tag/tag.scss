@@ -1,0 +1,59 @@
+.sk-uikit-tag {
+  @extend %body-semibold-12-16;
+
+  background-color: color(neutral, 400);
+  border-radius: 16px;
+  color: color(neutral, white);
+  padding: 0 6px;
+  height: 20px;
+  max-height: 20px;
+  display: flex;
+  align-items: center;
+  width: min-content;
+
+  // Declaring self tag to access root class from child elements
+  $self: &;
+
+  // Create color and background tag classes
+  @each $colorName, $color in $color-list {
+    &--background-#{$colorName} {
+      background-color: $color;
+    }
+    &--color-#{$colorName} {
+      color: $color;
+    }
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+  }
+
+  &__text {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  // Position modifiers
+  &--position-left {
+    flex-direction: row;
+    #{$self}__icon {
+      margin-right: 5px;
+    }
+  }
+
+  &--position-right {
+    flex-direction: row-reverse;
+    #{$self}__icon {
+      margin-left: 5px;
+    }
+  }
+
+  &--only-icon {
+    padding: 0 4px;
+    #{$self}__icon {
+      margin: 0;
+    }
+  }
+}
