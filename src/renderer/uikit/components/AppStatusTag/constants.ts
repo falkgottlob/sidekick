@@ -1,5 +1,5 @@
-export const DRAFT_VALUE = "draft";
-export const PENDING_VALUE = "pending";
-export const APPROVED_VALUE = "approved";
-export const SUSPENDED_VALUE = "suspended";
-export const REJECTED_VALUE = "rejected";
+export const DRAFT_VALUE = "Draft";
+export const PENDING_VALUE = "Pending";
+export const APPROVED_VALUE = "Approved";
+export const SUSPENDED_VALUE = "Suspended";
+export const REJECTED_VALUE = "Rejected";

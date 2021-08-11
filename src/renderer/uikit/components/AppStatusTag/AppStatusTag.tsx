@@ -3,12 +3,14 @@ import { AppStatus } from "@uikit/types";
 import Tag from "../Tag/index";
 import getValueAndModifier from "./helpers";
 
-interface Props {
-  appStatus: AppStatus;
+interface AppStatusTagProps {
+  status: AppStatus;
 }
 
-const StatusTag: React.FC<Props> = ({ appStatus }): React.ReactElement => {
-  return <Tag {...getValueAndModifier(appStatus)} />;
+const AppStatusTag: React.FC<AppStatusTagProps> = ({
+  status
+}): React.ReactElement => {
+  return <Tag {...getValueAndModifier(status)} />;
 };
 
-export default StatusTag;
+export default AppStatusTag;
