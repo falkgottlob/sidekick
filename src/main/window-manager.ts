@@ -1,5 +1,6 @@
-import { BrowserView, BrowserWindow, Rectangle, screen, Size } from "electron";
+import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
+import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
 import {
   APP_URL,
@@ -21,6 +22,7 @@ import { DisplayUserInfo } from "@/renderer/types";
 export default class WindowManager {
   private window: BrowserWindow | undefined;
   private appView: BrowserView | undefined;
+  private devServer: ChildProcessWithoutNullStreams | undefined;
   private googleAuthWindow: BrowserView | undefined;
   private isAppViewOpened = false;
   private isWindowHidden = true;
@@ -108,6 +110,74 @@ export default class WindowManager {
     this.appView?.webContents.send("mainEvent", message);
   }
 
+  startLocalServer(command: string, args?: string[], options?: {}) {
+    this.devServer = spawn(command, args, options);
+    this.devServer.stdout.on("data", (data: string) => {
+      this.window?.webContents.send("dev-server-up", [data.toString()]);
+    });
+
+    this.devServer.on("error", (error: any) => {
+      this.window?.webContents.send("dev-server-up", [
+        undefined,
+        error.message
+      ]);
+    });
+    return this.devServer.pid;
+  }
+
+  killLocalServer() {
+    if (this.devServer) {
+      this.devServer.kill();
+      return true;
+    }
+    return false;
+  }
+
+  openBrowserView(
+    url = APP_URL,
+    boundaries = getAppViewBounds(this.screenSize),
+    enableDevtools = false
+  ) {
+    if (!this.appView) {
+      this.appView = new BrowserView({
+        webPreferences: {
+          ...DEFAULT_WEB_PREFERENCES,
+          preload: path.resolve(path.join(__dirname, "preload-view.js")),
+          devTools: enableDevtools
+        }
+      });
+      this.appView.setAutoResize({ width: true, height: true });
+      this.appView.webContents.loadURL(url);
+    }
+    this.window?.setBrowserView(this.appView);
+    this.appView.setBounds(boundaries);
+    // Show devtools for the enmbedded app process
+    // view.webContents.openDevTools({mode: 'undocked'});
+  }
+
+  openDevToolsAppView() {
+    if (this.devServer && this.appView) {
+      this.appView.webContents.openDevTools({ mode: "undocked" });
+      return true;
+    }
+    return false;
+  }
+
+  closeBrowserView() {
+    if (this.appView) {
+      this.window?.removeBrowserView(this.appView);
+      this.appView = undefined;
+    }
+  }
+
+  closeDevToolsAppView() {
+    if (this.devServer && this.appView) {
+      this.appView.webContents.closeDevTools();
+      return true;
+    }
+    return false;
+  }
+
   private toggleVisibilityOnMac() {
     if (this.isWindowHidden) {
       this.isWindowHidden = false;
@@ -137,24 +207,6 @@ export default class WindowManager {
   private clearAppView() {
     this.isAppViewOpened = false;
     this.window?.setBrowserView(null);
-  }
-
-  private openBrowserView(boundaries?: Rectangle, enableDevtools = false) {
-    if (!this.appView) {
-      this.appView = new BrowserView({
-        webPreferences: {
-          ...DEFAULT_WEB_PREFERENCES,
-          preload: path.resolve(path.join(__dirname, "preload-view.js")),
-          devTools: enableDevtools
-        }
-      });
-      this.appView.setAutoResize({ width: true, height: true });
-      this.appView.webContents.loadURL(APP_URL);
-    }
-    this.window?.setBrowserView(this.appView);
-    this.appView.setBounds(boundaries ?? getAppViewBounds(this.screenSize));
-    // Show devtools for the enmbedded app process
-    // view.webContents.openDevTools({mode: 'undocked'});
   }
 
   async createGoogleAuthView() {

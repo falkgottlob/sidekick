@@ -17,6 +17,7 @@ export type IconName =
   | "CLOSE"
   | "CLOUD"
   | "CLOUD_CROSSED"
+  | "CODE"
   | "COLLAPSE"
   | "CONTAINERS"
   | "DELETE"

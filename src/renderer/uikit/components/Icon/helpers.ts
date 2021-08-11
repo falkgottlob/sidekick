@@ -19,6 +19,7 @@ const availableIcons: { [key: string]: React.FC<IconProps> } = {
   CLOSE: Icons.IconClose,
   CLOUD: Icons.IconCloud,
   CLOUD_CROSSED: Icons.IconCloudCrossed,
+  CODE: Icons.IconCode,
   COLLAPSE: Icons.IconCollapse,
   CONTAINERS: Icons.IconContainers,
   DELETE: Icons.IconDelete,

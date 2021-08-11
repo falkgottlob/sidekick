@@ -6,6 +6,13 @@ const exposedMethods = {
     ipcRenderer.on(channel, (_, ...args) => func(args));
   },
 
+  ipcRendererInvoke: (channel: string, ...args: any[]) =>
+    ipcRenderer.invoke(channel, ...args),
+
+  receiveMessage: (channel: string, func: (args: unknown[]) => void) => {
+    ipcRenderer.on(channel, (event, ...args) => func(args));
+  },
+
   getPlatform: (): Promise<string> => {
     return ipcRenderer.invoke("getPlatform");
   },
@@ -38,6 +45,10 @@ const exposedMethods = {
 
   openAppStore: () => {
     ipcRenderer.send("openAppStore");
+  },
+
+  closeBrowserView: (browseViewId: string) => {
+    ipcRenderer.send("close-browser-view", browseViewId);
   }
 };
 
