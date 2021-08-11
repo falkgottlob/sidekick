@@ -1,0 +1,64 @@
+.app-menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 13px;
+  border: 1px solid #e9f0f5;
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+
+  &__icons {
+    display: flex;
+    align-items: center;
+  }
+
+  &__title {
+    font-family: Inter, arial, serif;
+    margin: 0;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    color: #000000;
+  }
+
+  &__subtitle {
+    font-family: Inter, arial, serif;
+    margin: 3px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    color: #3d464c;
+  }
+
+  &__tag {
+    display: inline;
+    padding: 2px 8px 2px 6px;
+    background: rgba(75, 75, 75, 0.1);
+    border-radius: 16px;
+    font-family: Inter, arial, serif;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+    color: #464646;
+  }
+
+  &__devtools-icon {
+    margin-right: 22px;
+  }
+
+  &__reload-icon {
+    margin-right: 19px;
+  }
+
+  &__close-icon {
+    margin: 0;
+  }
+}

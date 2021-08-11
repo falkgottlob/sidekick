@@ -8,6 +8,7 @@ import {
 } from "electron";
 import dotenv from "dotenv";
 import { sumArray } from "bluejay";
+import fs from "fs";
 
 import { WindowManager } from "./window-manager";
 import { SidekickApplicationUpdater } from "./autoupdate";
@@ -29,6 +30,14 @@ const createWindow = (): void => {
 
 const toggleWindowVisibility = () => {
   windowManager.toggleWindowVisibility();
+};
+
+const folderSelector = () => {
+  return dialog.showOpenDialog({
+    title: "Select the project's folder",
+    buttonLabel: "select folder",
+    properties: ["openDirectory"]
+  });
 };
 
 app.on("ready", () => {
@@ -100,6 +109,39 @@ ipcMain.on("uploadLocalApp", () => {
     })
     .catch(e => console.error(e));
 });
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+ipcMain.on("close-browser-view", (_, _browserViewId: string) => {
+  // use the _browserViewId once we support more views
+  windowManager?.closeBrowserView();
+});
+
+ipcMain.handle("folder-selector", () =>
+  folderSelector().then(paths => paths.filePaths)
+);
+
+ipcMain.handle("read-directory-contents", (event, path: string) =>
+  fs.readdirSync(path)
+);
+
+ipcMain.handle(
+  "start-local-server",
+  (event, command: string, args?: string[], options?: {}) =>
+    windowManager?.startLocalServer(command, args, options)
+);
+
+ipcMain.handle("open-browser-view", (event, url, options, enableDevtools) =>
+  windowManager?.openBrowserView(url, options, enableDevtools)
+);
+
+ipcMain.handle("open-dev-tools-dev-app", () =>
+  windowManager?.openDevToolsAppView()
+);
+
+ipcMain.handle("close-dev-tools-dev-app", () =>
+  windowManager?.closeDevToolsAppView()
+);
+
+ipcMain.handle("kill-dev-server", () => windowManager?.killLocalServer());
 
 ipcMain.on("openAppStore", () => {
   appStoreWindowManager.openWindow();

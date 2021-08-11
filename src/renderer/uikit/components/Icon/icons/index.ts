@@ -72,6 +72,7 @@ export {
   IconClose,
   IconCloud,
   IconCloudCrossed,
+  IconCode,
   IconCollapse,
   IconContainers,
   IconDelete,
