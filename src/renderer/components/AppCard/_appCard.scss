@@ -10,6 +10,7 @@
     &-image {
       border: none;
       border-radius: 8px;
+      max-width: 36px;
     }
 
     &--notify {
@@ -52,6 +53,7 @@
   &__action {
     display: flex;
     align-items: center;
+    position: relative;
 
     &-btn {
       border: none;
@@ -60,6 +62,32 @@
       padding: 0 5px;
       cursor: pointer;
       appearance: none;
+    }
+  }
+
+  &__menu {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    background: color(neutral, white);
+    border: 1px solid #E9F0F5;
+    box-sizing: border-box;
+    box-shadow: 0 4px 4px rgba(24, 86, 159, 0.05);
+    border-radius: 10px;
+    width: 200px;
+    position: absolute;
+    left: -174px;
+    top: 34px;
+
+    &-item {
+      padding: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+
+      &-text {
+        padding-left: 8px;
+      }
     }
   }
 

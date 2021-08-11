@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Icon, Tag } from "@uikit/components";
 import AppIcon from "./AppIcon";
 
@@ -17,6 +17,9 @@ type AppCardProps = {
   iconNotify?: boolean;
   version?: string;
   status?: AppCardStatus;
+  onInspect?: (appId: string) => void;
+  onRefresh?: (appId: string) => void;
+  onDelete?: (appId: string) => void;
 };
 
 const StatusTag: React.FC<{ status: AppCardStatus }> = ({ status }) => {
@@ -31,13 +34,37 @@ const StatusTag: React.FC<{ status: AppCardStatus }> = ({ status }) => {
 };
 
 export const AppCard: React.FC<AppCardProps> = ({
+  id,
   name,
   description,
   icon = "default",
   iconNotify,
   version,
-  status
+  status,
+  onInspect,
+  onRefresh,
+  onDelete
 }) => {
+  const [menuState, setMenuState] = useState(false);
+
+  const handleMenuState = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setMenuState(!menuState);
+  };
+  const handleInspect = (e: React.MouseEvent) => {
+    e.preventDefault();
+    onInspect?.(id);
+  };
+  const handleRefresh = (e: React.MouseEvent) => {
+    e.preventDefault();
+    onRefresh?.(id);
+  };
+  const handleDelete = (e: React.MouseEvent) => {
+    e.preventDefault();
+    onDelete?.(id);
+    setMenuState(!menuState);
+  };
+
   return (
     <div className="app-card">
       {icon && (
@@ -64,20 +91,39 @@ export const AppCard: React.FC<AppCardProps> = ({
           <div className="app-card__action">
             {status === "draft" ? (
               <>
-                <button className="app-card__action-btn">
+                <button
+                  className="app-card__action-btn"
+                  onClick={handleInspect}
+                >
                   <Icon icon="DEVTOOL" fill="neutral-800" />
                 </button>
-                <button className="app-card__action-btn">
+                <button
+                  className="app-card__action-btn"
+                  onClick={handleRefresh}
+                >
                   <Icon icon="REFRESH" fill="neutral-800" />
                 </button>
-                <button className="app-card__action-btn">
+                <button className="app-card__action-btn" onClick={handleDelete}>
                   <Icon icon="CLOSE" fill="neutral-800" />
                 </button>
               </>
             ) : (
-              <button className="app-card__action-btn">
-                <Icon icon="KEBAB_MENU" fill="neutral-800" />
-              </button>
+              <>
+                <button
+                  className="app-card__action-btn"
+                  onClick={handleMenuState}
+                >
+                  <Icon icon="KEBAB_MENU" fill="neutral-800" />
+                </button>
+                {menuState && (
+                  <ul className="app-card__menu">
+                    <li className="app-card__menu-item" onClick={handleDelete}>
+                      <Icon icon="ERROR" fill="neutral-800" />
+                      <span className="app-card__menu-item-text">Delete</span>
+                    </li>
+                  </ul>
+                )}
+              </>
             )}
           </div>
         </div>
