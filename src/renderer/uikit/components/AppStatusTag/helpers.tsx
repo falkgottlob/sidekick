@@ -1,31 +1,30 @@
 import { AppStatus } from "@uikit/types";
-import * as C from "./constants";
 import { TagProps } from "../Tag/Tag";
 
-export const getValueAndModifier = (status: AppStatus): TagProps => {
+const getAppStatusTagProps = (status: AppStatus): TagProps => {
   let AppStatusTagProps: { [status in AppStatus]: TagProps } = {
-    draft: {
-      text: C.DRAFT_VALUE,
+    [AppStatus.DRAFT]: {
+      text: AppStatus.DRAFT,
       backgroundColor: "neutral-50",
       textColor: "neutral-800"
     },
-    pending: {
-      text: C.PENDING_VALUE,
+    [AppStatus.PENDING]: {
+      text: AppStatus.PENDING,
       backgroundColor: "primary-50",
       textColor: "primary-500"
     },
-    approved: {
-      text: C.APPROVED_VALUE,
+    [AppStatus.APPROVED]: {
+      text: AppStatus.APPROVED,
       backgroundColor: "success-50",
       textColor: "success-800"
     },
-    suspended: {
-      text: C.SUSPENDED_VALUE,
+    [AppStatus.SUSPENDED]: {
+      text: AppStatus.SUSPENDED,
       backgroundColor: "warning-50",
       textColor: "neutral-800"
     },
-    rejected: {
-      text: C.REJECTED_VALUE,
+    [AppStatus.REJECTED]: {
+      text: AppStatus.REJECTED,
       backgroundColor: "alert-50",
       textColor: "alert-600"
     }
@@ -34,4 +33,4 @@ export const getValueAndModifier = (status: AppStatus): TagProps => {
   return AppStatusTagProps[status];
 };
 
-export default getValueAndModifier;
+export { getAppStatusTagProps };

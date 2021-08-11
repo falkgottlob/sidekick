@@ -6,10 +6,10 @@ This component is an instance of the `Tag` component and will define the status 
 
 ### Props
 
-`appStatus: AppStatus` -- either `draft`, `pending`, `approved`, `suspended` or `rejected`.
+`status: AppStatus` -- either `draft`, `pending`, `approved`, `suspended` or `rejected`.
 
 ### Example
 
 ```tsx
-<AppStatusTag appStatus="draft" />
+<AppStatusTag status="draft" />
 ```
