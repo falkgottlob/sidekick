@@ -101,7 +101,7 @@ export default class WindowManager {
     }
   }
   sendMessageToApp(message: string) {
-    this.appView?.webContents.send("main-event", message);
+    this.appView?.webContents.send("mainEvent", message);
   }
 
   private toggleVisibilityOnMac() {

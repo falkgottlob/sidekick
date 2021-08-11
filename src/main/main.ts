@@ -54,7 +54,7 @@ ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );
 
-ipcMain.on("show-notification", (_, appName, message) => {
+ipcMain.on("showNotification", (_, appName, message) => {
   const notification = {
     title: `${appName} Notification`,
     body: message
@@ -62,23 +62,23 @@ ipcMain.on("show-notification", (_, appName, message) => {
   new Notification(notification).show();
 });
 
-ipcMain.on("send-message", (_, message) =>
+ipcMain.on("sendEventToApps", (_, message) =>
   windowManager?.sendMessageToApp(message)
 );
 
-ipcMain.on("open-app-view", () => windowManager?.toggleAppView());
+ipcMain.on("toggleAppView", () => windowManager?.toggleAppView());
 
 ipcMain.on("openGoogleAuthWindow", () => {
   windowManager?.createGoogleAuthView();
 });
 
-ipcMain.on("openDocument", (_, documentLink) =>
+ipcMain.on("openDocumentLink", (_, documentLink) =>
   shell.openExternal(documentLink)
 );
 
-ipcMain.on("toggle-view", toggleWindowVisibility);
+ipcMain.on("toggleView", toggleWindowVisibility);
 
-ipcMain.on("upload-local-app", () => {
+ipcMain.on("uploadLocalApp", () => {
   dialog
     .showOpenDialog({
       title: "Open Dialogue",

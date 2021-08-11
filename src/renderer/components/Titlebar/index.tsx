@@ -8,7 +8,7 @@ export const Titlebar: React.FC = () => {
   const location = useLocation().pathname;
 
   const handleToggleView = () => {
-    window.electron?.toggleView();
+    window.electron.toggleView();
   };
 
   const handleSettingsToggle = () => {

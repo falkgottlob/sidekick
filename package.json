@@ -6,8 +6,8 @@
   "scripts": {
     "demo-app:dev": "cd demo-app && yarn start",
     "electron:dev": "nodemon",
-    "format": "prettier --write \"src/**/*.{json,ts,tsx}\" && cd bluejay && cargo fmt",
-    "format:check": "prettier --check \"src/**/*.{json,ts,tsx}\" && cd bluejay && cargo fmt -- --check",
+    "format": "prettier --write \"src/**/*.{json,ts,tsx,scss}\" && cd bluejay && cargo fmt",
+    "format:check": "prettier --check \"src/**/*.{json,ts,tsx,scss}\" && cd bluejay && cargo fmt -- --check",
     "lint": "eslint src --ext .ts,.js,.tsx,.jsx",
     "react:dev": "webpack serve --mode=development --config webpack.react.ts",
     "build": "concurrently \"yarn build:electron\" \"yarn build:react\"",
