@@ -16,8 +16,6 @@ import {
 } from "./helpers";
 import GoogleClientManager from "./googleAuth/googleAuth";
 
-import { DisplayUserInfo } from "@/renderer/types";
-
 export default class WindowManager {
   private window: BrowserWindow | undefined;
   private appView: BrowserView | undefined;
