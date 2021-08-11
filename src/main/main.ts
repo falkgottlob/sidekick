@@ -90,6 +90,7 @@ ipcMain.on("uploadLocalApp", () => {
       console.log("result: ", result);
     });
 });
+
 ipcMain.handle("getUserFromStore", async () => {
   const result = store.get("userInfo");
   return result;
