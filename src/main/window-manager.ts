@@ -169,6 +169,12 @@ export default class WindowManager {
         authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
         this.window?.setBrowserView(this.googleAuthWindow);
         this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
+        if (
+          !process.env.GOOGLE_CLIENT_ID ||
+          !process.env.GOOGLE_CLIENT_SECRET
+        ) {
+          throw new Error("Environment variables not set, see README");
+        }
       } catch (error) {
         console.log(error);
       }
