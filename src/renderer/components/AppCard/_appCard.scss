@@ -1,0 +1,79 @@
+.app-card {
+  display: flex;
+  background-color: color(neutral, white);
+  border-radius: 4px;
+  padding: 13px;
+
+  &__icon {
+    margin-right: 10px;
+
+    &-image {
+      border: none;
+      border-radius: 8px;
+    }
+
+    &--notify {
+      position: relative;
+
+      &::after {
+        content: "";
+        display: block;
+        border: 2px solid color(neutral, white);
+        background-color: color(alert, 500);
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        position: absolute;
+        top: -5px;
+        right: -5px;
+      }
+    }
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    &-main {
+      display: flex;
+    }
+
+    &-status {
+      display: flex;
+      margin-top: 15px;
+    }
+  }
+
+  &__info {
+    flex: 1;
+  }
+
+  &__action {
+    display: flex;
+    align-items: center;
+
+    &-btn {
+      border: none;
+      background: none;
+      margin: 0;
+      padding: 0 5px;
+      cursor: pointer;
+      appearance: none;
+    }
+  }
+
+  &__name {
+    @extend %body-semibold-12-16;
+    margin: 0 0 2px;
+  }
+
+  &__desc, &__version {
+    @extend %body-regular-12-16;
+    margin: 0;
+  }
+
+  &__version {
+    flex: 1;
+  }
+}

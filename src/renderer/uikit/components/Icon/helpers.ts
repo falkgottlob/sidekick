@@ -23,6 +23,7 @@ const availableIcons: { [key: string]: React.FC<IconProps> } = {
   CONTAINERS: Icons.IconContainers,
   DELETE: Icons.IconDelete,
   DETAIL: Icons.IconDetail,
+  DEVTOOL: Icons.IconDevTool,
   EDIT: Icons.IconEdit,
   ELLIPSIS: Icons.IconEllipsis,
   ERROR: Icons.IconError,

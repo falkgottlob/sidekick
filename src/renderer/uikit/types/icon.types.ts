@@ -21,6 +21,7 @@ export type IconName =
   | "CONTAINERS"
   | "DELETE"
   | "DETAIL"
+  | "DEVTOOL"
   | "EDIT"
   | "ELLIPSIS"
   | "ERROR"

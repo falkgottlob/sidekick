@@ -18,6 +18,7 @@ import IconCollapse from "./IconCollapse";
 import IconContainers from "./IconContainers";
 import IconDelete from "./IconDelete";
 import IconDetail from "./IconDetail";
+import IconDevTool from "./IconDevTool";
 import IconEdit from "./IconEdit";
 import IconEllipsis from "./IconEllipsis";
 import IconError from "./IconError";
@@ -74,6 +75,7 @@ export {
   IconContainers,
   IconDelete,
   IconDetail,
+  IconDevTool,
   IconEdit,
   IconEllipsis,
   IconError,
