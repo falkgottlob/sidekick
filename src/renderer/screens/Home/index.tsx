@@ -2,9 +2,9 @@ import React from "react";
 import { IconPlus } from "../../components/Icons";
 
 const handleSendEvent = () =>
-  window.electron!.sendEventToApps("Message from Sidecar");
-const handleToggleAppView = () => window.electron!.toggleAppView();
-const handleUploadLocalApp = () => window.electron!.uploadLocalApp();
+  window.electron.sendEventToApps("Message from Sidecar");
+const handleToggleAppView = () => window.electron.toggleAppView();
+const handleUploadLocalApp = () => window.electron.uploadLocalApp();
 
 export const Home: React.FC = () => {
   return (

@@ -10,7 +10,7 @@ export const Titlebar: React.FC = () => {
   const location = useLocation().pathname;
 
   useEffect(() => {
-    window.electron!.electronToReact(
+    window.electron.electronToReact(
       "user-information",
       (userInformation: DisplayUserInfo[]) => {
         userInformation.length && setUserInfo(userInformation[0]);
@@ -20,7 +20,7 @@ export const Titlebar: React.FC = () => {
   }, [userInfo]);
 
   const handleToggleView = () => {
-    window.electron?.toggleView();
+    window.electron.toggleView();
   };
 
   const handleSettingsToggle = () => {
