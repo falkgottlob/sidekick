@@ -1,4 +1,8 @@
 import * as path from "path";
+import webpack from "webpack";
+import dotenv from "dotenv";
+dotenv.config({ path: "./.env" });
+
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 const config = {
@@ -49,6 +53,9 @@ const config = {
     new HtmlWebpackPlugin({
       template: "./src/index.html",
       filename: "./index.html"
+    }),
+    new webpack.DefinePlugin({
+      "process.env": JSON.stringify(process.env)
     })
   ]
 };

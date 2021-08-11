@@ -1,6 +1,9 @@
-import { Configuration } from "webpack";
+import webpack, { Configuration } from "webpack";
 import CopyPlugin from "copy-webpack-plugin";
+import dotenv from "dotenv";
+
 import * as path from "path";
+dotenv.config({ path: "./.env" });
 
 const config: Configuration[] = [
   {
@@ -40,7 +43,10 @@ const config: Configuration[] = [
           }
         ]
         // Something's wrong with the Webpack types
-      }) as any
+      }) as any,
+      new webpack.DefinePlugin({
+        "process.env": JSON.stringify(process.env)
+      })
     ],
     node: {
       __dirname: false,
