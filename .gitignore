@@ -7,6 +7,9 @@ dist
 #Build folder
 out/
 
+# code coverage folder
+coverage/
+
 # Logs
 logs
 *.log

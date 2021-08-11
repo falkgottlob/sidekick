@@ -1,0 +1,47 @@
+// Palette contains a map of colors, each color is a map that contains the variants of the respective color
+// Figma: https://www.figma.com/file/yEGcXk7FM7foOCWtUAPo1u/UI-Kit?node-id=5685%3A279399
+$palette: (
+  primary: (
+    50: hsl(227, 89%, 96%),
+    100: hsl(227, 89%, 91%),
+    200: hsl(227, 89%, 81%),
+    300: hsl(227, 89%, 71%),
+    400: hsl(227, 89%, 61%),
+    500: hsl(227, 89%, 51%),
+    600: hsl(227, 89%, 41%),
+    700: hsl(227, 89%, 31%)
+  ),
+  alert: (
+    50: hsl(347, 79%, 96%),
+    400: hsl(347, 79%, 61%),
+    500: hsl(347, 79%, 51%),
+    600: hsl(347, 79%, 41%)
+  ),
+  success: (
+    50: hsl(157, 69%, 96%),
+    600: hsl(157, 69%, 41%),
+    700: hsl(157, 69%, 31%),
+    800: hsl(157, 69%, 21%)
+  ),
+  warning: (
+    50: hsl(37, 89%, 96%)
+  ),
+  neutral: (
+    white: hsl(0, 0%, 100%),
+    50: hsl(227, 20%, 96%),
+    100: hsl(227, 20%, 91%),
+    300: hsl(227, 20%, 71%),
+    400: hsl(227, 20%, 61%),
+    600: hsl(227, 20%, 41%),
+    800: hsl(227, 20%, 21%)
+  )
+);
+
+// Flat list of all color palette where each value is => [color]-[variant]: value; e.g primary-100: #ffffff
+$color-list: get-color-map($palette);
+
+$sidecarGradient: linear-gradient(
+  173.17deg,
+  rgba(67, 106, 244, 0.95) 0%,
+  rgba(55, 70, 203, 0.95) 100%
+);

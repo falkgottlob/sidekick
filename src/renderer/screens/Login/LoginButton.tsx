@@ -17,9 +17,8 @@ export const LoginButton: React.FC<LoginButtonProps> = ({
   let history = useHistory();
 
   useEffect(() => {
-    window.electron!.recieveRoute("redirect-route", (route: string) => {
-      console.log("Event from Main: ", route);
-      setNewRoute(route[0]);
+    window.electron!.electronToReact("redirect-route", (route: string[]) => {
+      route.length && setNewRoute(route[0]);
     });
   });
   useEffect(() => {

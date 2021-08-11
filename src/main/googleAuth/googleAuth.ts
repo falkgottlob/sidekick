@@ -3,8 +3,13 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
-import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "./constants";
-import { sendRouteToRedirect, removeSetBrowserView } from "./main";
+import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "../constants";
+import {
+  sendRouteToRedirect,
+  removeSetBrowserView,
+  sendUserInfo
+} from "../main";
+import { extractUserInfo } from "./authHelpers";
 
 export default class GoogleClientManager {
   private OAuthClient: OAuth2Client | undefined;
@@ -37,21 +42,29 @@ export default class GoogleClientManager {
     return authURL;
   }
 
-  async fetchUserInfo() {
+  async fetchPersonData() {
     //NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
     const url = GOOGLE_PEOPLE_API_URL;
-    let result = {};
-    if (this.OAuthClient) {
-      const result = await this.OAuthClient.request({ url });
-      console.log(result.data);
+    try {
+      if (
+        this.OAuthClient &&
+        Object.keys(this.OAuthClient.credentials).length !== 0
+      ) {
+        const result = await this.OAuthClient.request({ url });
+        if (result?.data) {
+          //@ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
+          sendUserInfo(extractUserInfo(result.data));
+          //TODO: place userInfo in OpenChannel & fetch userInfo from there for settings tab
+        }
+      }
+    } catch (error) {
+      console.log(error);
     }
-    return result;
   }
 
   async getTokens(authRedirectUri: string) {
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
-
     if (code && this.OAuthClient && this.codeChallengeObject) {
       try {
         sendRouteToRedirect("/appView");
@@ -60,18 +73,11 @@ export default class GoogleClientManager {
           codeVerifier: this.codeChallengeObject.codeVerifier
         });
         this.OAuthClient.setCredentials(tokenObject.tokens);
-        console.info("Tokens acquired.");
       } catch (error) {
         console.log(error);
       }
       removeSetBrowserView();
-      try {
-        await this.fetchUserInfo();
-      } catch (error) {
-        console.log(error);
-      }
-      //TODO: store user's name and email along with tokens in OpenChannel
+      //TODO: store tokens in OpenChannel
     }
-    return;
   }
 }

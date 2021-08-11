@@ -1,9 +1,19 @@
-import { app, ipcMain, Notification, shell } from "electron";
+import {
+  app,
+  ipcMain,
+  Notification,
+  autoUpdater,
+  shell,
+  dialog
+} from "electron";
 import dotenv from "dotenv";
 import { sumArray } from "bluejay";
 
 import WindowManager from "./window-manager";
+import { SidekickApplicationUpdater } from "./autoupdate";
+import { SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
+import { DisplayUserInfo } from "@/renderer/types";
 
 dotenv.config(); //Load environment variables at root
 
@@ -21,6 +31,13 @@ const toggleWindowVisibility = () => {
 
 app.on("ready", () => {
   createWindow();
+  // Wait until app is ready making sure constant in App has been updated
+  // And make sure it's not running in dev
+  // If you get a code sign error on startup then autoUpdater is running and it is highly
+  // advised that it does not run in development mode
+  if (app.isPackaged) {
+    new SidekickApplicationUpdater(SIDEKICK_UPDATE_URL, autoUpdater);
+  }
   registerTray(toggleWindowVisibility);
 });
 
@@ -58,9 +75,25 @@ ipcMain.on("openDocument", (_, documentLink) =>
 
 ipcMain.on("toggle-view", toggleWindowVisibility);
 
+ipcMain.on("upload-local-app", () => {
+  dialog
+    .showOpenDialog({
+      title: "Open Dialogue",
+      message: "First Dialog",
+      properties: ["openDirectory"]
+    })
+    .then(result => {
+      // TODO
+      console.log("result: ", result);
+    });
+});
+
 export const removeSetBrowserView = () => {
   windowManager?.removeSetBrowserView();
 };
 export const sendRouteToRedirect = (route: string) => {
   windowManager?.sendRouteToRedirect(route);
+};
+export const sendUserInfo = (userInfo: DisplayUserInfo) => {
+  windowManager?.sendUserInfo(userInfo);
 };

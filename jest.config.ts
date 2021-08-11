@@ -1,4 +1,19 @@
-module.exports = {
+import type { Config } from "@jest/types";
+
+// Sync object
+const config: Config.InitialOptions = {
+  verbose: true,
   preset: "ts-jest",
-  testEnvironment: "node"
+  coverageThreshold: {
+    global: {
+      lines: 50,
+      statements: 50,
+      functions: 50
+    }
+  },
+  testEnvironment: "jsdom",
+  moduleNameMapper: {
+    "^@uikit/(.*)": "<rootDir>/src/renderer/uikit/$1"
+  }
 };
+export default config;

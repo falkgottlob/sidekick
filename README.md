@@ -26,7 +26,7 @@ If you don't have nvm installed and you are running a MAC with Homebrew installe
 
 3. Install rust following the [onboarding documentation](https://onboarding.commure.com/setup/setup.html) section under **Rust**. Needed to install BlueJay.
 
-4. Install dependencies using yarn. 
+4. Install dependencies using yarn.
 
 ```sh
 yarn
@@ -36,7 +36,10 @@ If you do not have yarn you can install yarn by running `npm install yarn`
 
 If you run into issues check the [Troubleshooting Guide](#troubleshooting-guide) below
 
-5. Run with live reload server
+5. Load Google Auth client credentials.
+   Search for _Sidekick development env variables_ in 1Password. Copy the `client_id` and `client_secret` into your `.env` file.
+
+6. Run with live reload server
 
 ```sh
 yarn start
