@@ -1,4 +1,11 @@
-import { app, ipcMain, Notification, autoUpdater, shell } from "electron";
+import {
+  app,
+  ipcMain,
+  Notification,
+  autoUpdater,
+  shell,
+  dialog
+} from "electron";
 import dotenv from "dotenv";
 import { sumArray } from "bluejay";
 
@@ -67,6 +74,19 @@ ipcMain.on("openDocument", (_, documentLink) =>
 );
 
 ipcMain.on("toggle-view", toggleWindowVisibility);
+
+ipcMain.on("upload-local-app", () => {
+  dialog
+    .showOpenDialog({
+      title: "Open Dialogue",
+      message: "First Dialog",
+      properties: ["openDirectory"]
+    })
+    .then(result => {
+      // TODO
+      console.log("result: ", result);
+    });
+});
 
 export const removeSetBrowserView = () => {
   windowManager?.removeSetBrowserView();

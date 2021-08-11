@@ -12,7 +12,8 @@ function init(): void {
     sendEventToApps: (message: string) =>
       ipcRenderer.send("send-message", message),
     toggleAppView: () => ipcRenderer.send("open-app-view"),
-    toggleView: () => ipcRenderer.send("toggle-view")
+    toggleView: () => ipcRenderer.send("toggle-view"),
+    uploadLocalApp: () => ipcRenderer.send("upload-local-app")
   });
 }
 
