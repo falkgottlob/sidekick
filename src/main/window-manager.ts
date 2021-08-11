@@ -1,6 +1,5 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
-import fetch from "node-fetch";
 
 import {
   APP_URL,
@@ -16,6 +15,7 @@ import {
   getBrowserViewBounds
 } from "./helpers";
 import GoogleClientManager from "./googleAuth/googleAuth";
+import { getOpenChannelCSRF } from "./googleAuth/openChannelHelpers";
 
 import { DisplayUserInfo } from "@/renderer/types";
 
@@ -158,17 +158,9 @@ export default class WindowManager {
   }
 
   async createGoogleAuthView() {
-    const response = await fetch(
-      "https://client-api.openchannel.io/auth/csrf",
-      {
-        method: "get",
-        headers: { Origin: "https://sam-test.local.commure.com" }
-      }
-    );
-    const CSRFtoken = await response.headers?.get("x-csrf-token");
-    console.log(CSRFtoken);
-
     const googleClientManager = new GoogleClientManager();
+    const CSRFtoken = await getOpenChannelCSRF();
+    console.log("GoogleClientManager -> getTokens -> CSRFtoken", CSRFtoken);
     if (!this.googleAuthWindow) {
       this.googleAuthWindow = new BrowserView({
         webPreferences: {

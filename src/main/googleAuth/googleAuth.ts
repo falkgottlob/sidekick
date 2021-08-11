@@ -11,6 +11,11 @@ import {
   sendUserInfo
 } from "../main";
 import { extractUserInfo } from "./authHelpers";
+import {
+  authenticateOpenChannel,
+  getOpenChannelCSRF,
+  updateOpenChannelUser
+} from "./openChannelHelpers";
 import { DisplayUserInfo } from "@/renderer/types";
 
 export default class GoogleClientManager {
@@ -43,24 +48,7 @@ export default class GoogleClientManager {
     }
     return authURL;
   }
-  async updateOpenChannelUser(userInfo: DisplayUserInfo) {
-    const body = {
-      name: userInfo.userName,
-      email: userInfo.userEmail
-    };
-    try {
-      await fetch(`https://market.openchannel.io/v2/users/${userInfo.userId}`, {
-        method: "post",
-        body: JSON.stringify(body),
-        headers: {
-          Origin: "https://sam-test.local.commure.com",
-          "Content-Type": "application/json"
-        }
-      });
-    } catch (error) {
-      console.log(error);
-    }
-  }
+
   async fetchPersonData() {
     //NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
     const url = GOOGLE_PEOPLE_API_URL;
@@ -74,7 +62,7 @@ export default class GoogleClientManager {
           //@ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
           sendUserInfo(userInfo);
-          this.updateOpenChannelUser(userInfo);
+          updateOpenChannelUser(userInfo);
           //TODO: place userInfo in OpenChannel & fetch userInfo from there for settings tab
         }
       }
@@ -84,83 +72,30 @@ export default class GoogleClientManager {
   }
 
   async getTokens(authRedirectUri: string, CSRFtoken: string | null) {
-    console.log("GoogleClientManager -> getTokens -> CSRFtoken", CSRFtoken);
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
     if (code && this.OAuthClient && this.codeChallengeObject) {
       try {
         sendRouteToRedirect("/appView");
+
         const tokenObject = await this.OAuthClient.getToken({
           code,
           codeVerifier: this.codeChallengeObject.codeVerifier
         });
-        this.OAuthClient.setCredentials(tokenObject.tokens);
-        const idToken = tokenObject.tokens.id_token;
-        console.log(
-          "GoogleClientManager -> getTokens -> idToken",
-          tokenObject.tokens
+        const tokens = tokenObject.tokens;
+        this.OAuthClient.setCredentials(tokens);
+
+        await authenticateOpenChannel(
+          CSRFtoken,
+          tokens.id_token,
+          tokens.access_token,
+          tokens.refresh_token
         );
-        const accessToken = tokenObject.tokens.access_token;
-        console.log(
-          "GoogleClientManager -> getTokens -> accessToken",
-          accessToken
-        );
-        const refreshToken = tokenObject.tokens.refresh_token;
-        // console.log("TOKENS", tokenObject);
-        if (idToken && accessToken && refreshToken && CSRFtoken) {
-          await this.authenticateOpenChannel(
-            CSRFtoken,
-            idToken,
-            accessToken,
-            refreshToken
-          );
-          console.log("AFTER OPEN CHANNEL CALL");
-        }
       } catch (error) {
         console.log(error);
       }
       removeSetBrowserView();
       //TODO: store tokens in OpenChannel
     }
-  }
-
-  async authenticateOpenChannel(
-    CSRFtoken: string,
-    idToken: string,
-    accessToken: string,
-    refreshToken: string
-  ) {
-    const body = {
-      idToken: idToken,
-      accessToken: accessToken
-    };
-    const response = await fetch(
-      "https://client-api.openchannel.io/auth/external/token",
-      {
-        method: "post",
-        body: JSON.stringify(body),
-        headers: {
-          Origin: "https://sam-test.local.commure.com",
-          "Content-Type": "application/json",
-          "X-CSRF-TOKEN": CSRFtoken
-        }
-      }
-    );
-    //google auth automatically generates new access_tokens (unless we want to enable offline).
-    //But the refresh_token is only present on initial auth, so storing it in openChannel just in case
-    const refreshBody = {
-      refreshToken: refreshToken
-    };
-    const refreshStore = await fetch(
-      "https://client-api.openchannel.io/auth/refresh",
-      {
-        method: "post",
-        body: JSON.stringify(refreshBody),
-        headers: {
-          Origin: "https://sam-test.local.commure.com",
-          "Content-Type": "application/json"
-        }
-      }
-    );
   }
 }

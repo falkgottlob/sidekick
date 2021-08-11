@@ -11,7 +11,8 @@ export const extractUserInfo = (
   if (personResponse) {
     userInfo.userName = `${personResponse.names[0]?.givenName} ${personResponse.names[0]?.familyName}`;
     userInfo.userEmail = personResponse.emailAddresses[0]?.value;
-    userInfo.userId = personResponse.resourceName;
+    //NOTE: Google Person resource containse resourceName: people/{personId}
+    userInfo.userId = personResponse.resourceName.split("/")[1];
   }
   return userInfo;
 };
