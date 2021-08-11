@@ -40,6 +40,7 @@ import IconLogOut from "./IconLogOut";
 import IconMessageBubble from "./IconMessageBubble";
 import IconMessages from "./IconMessages";
 import IconMinus from "./IconMinus";
+import IconMinusCircle from "./IconMinusCircle";
 import IconPatient from "./IconPatient";
 import IconPlus from "./IconPlus";
 import IconPush from "./IconPush";
@@ -97,6 +98,7 @@ export {
   IconMessageBubble,
   IconMessages,
   IconMinus,
+  IconMinusCircle,
   IconPatient,
   IconPlus,
   IconPush,

@@ -45,6 +45,7 @@ const availableIcons: { [key: string]: React.FC<IconProps> } = {
   MESSAGES: Icons.IconMessages,
   MESSAGE_BUBBLE: Icons.IconMessageBubble,
   MINUS: Icons.IconMinus,
+  MINUS_CIRCLE: Icons.IconMinusCircle,
   PATIENT: Icons.IconPatient,
   PLUS: Icons.IconPlus,
   PUSH: Icons.IconPush,

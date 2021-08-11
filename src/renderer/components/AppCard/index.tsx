@@ -118,7 +118,7 @@ export const AppCard: React.FC<AppCardProps> = ({
                 {menuState && (
                   <ul className="app-card__menu">
                     <li className="app-card__menu-item" onClick={handleDelete}>
-                      <Icon icon="ERROR" fill="neutral-800" />
+                      <Icon icon="MINUS_CIRCLE" fill="neutral-800" />
                       <span className="app-card__menu-item-text">Delete</span>
                     </li>
                   </ul>

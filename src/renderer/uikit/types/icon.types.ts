@@ -43,6 +43,7 @@ export type IconName =
   | "MESSAGES"
   | "MESSAGE_BUBBLE"
   | "MINUS"
+  | "MINUS_CIRCLE"
   | "PATIENT"
   | "PLUS"
   | "PUSH"
