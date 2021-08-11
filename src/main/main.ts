@@ -50,6 +50,10 @@ app.on("window-all-closed", (event: Event) => {
 
 app.on("activate", toggleWindowVisibility);
 
+app.on("quit", () => {
+  store.clear();
+});
+
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );
@@ -92,8 +96,7 @@ ipcMain.on("uploadLocalApp", () => {
 });
 
 ipcMain.handle("getUserFromStore", async () => {
-  const result = store.get("userInfo");
-  return result;
+  return store.get("userInfo");
 });
 
 export const removeSetBrowserView = () => {
