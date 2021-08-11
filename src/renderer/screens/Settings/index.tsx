@@ -1,19 +1,30 @@
-import React from "react";
-import { useParams } from "react-router-dom";
+import React, { useEffect, useState } from "react";
 import { UserDisplay } from "@/renderer/components";
+import { DisplayUserInfo } from "@/renderer/types";
 
 const SETTINGS_TEXT = "Settings";
 
 export const Settings: React.FC = () => {
-  //@ts-ignore: Property 'userInfo' does not exist on type '{}'
-  const { userInfo } = useParams();
-  const formatParams = userInfo?.split("-");
+  const [userInfo, setUserInfo] = useState<DisplayUserInfo>();
+
+  useEffect(() => {
+    async function fetchCurrentUser() {
+      const result = await window.electron!.getUserInfo();
+      console.log("result", result);
+      setUserInfo(result);
+    }
+
+    fetchCurrentUser();
+  }, []);
 
   return (
     <div className="settings-wrapper">
       <h1>{SETTINGS_TEXT}</h1>
-      {formatParams.length && (
-        <UserDisplay userName={formatParams[0]} userEmail={formatParams[1]} />
+      {userInfo && (
+        <UserDisplay
+          userName={userInfo.userName}
+          userEmail={userInfo.userEmail}
+        />
       )}
     </div>
   );

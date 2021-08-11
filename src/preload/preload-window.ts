@@ -4,6 +4,10 @@ function init(): void {
     electronToReact: (channel: string, func: (args: unknown[]) => void) => {
       ipcRenderer.on(channel, (_, ...args) => func(args));
     },
+    getUserInfo: async () => {
+      const result = await ipcRenderer.invoke("getUserFromStore");
+      return result;
+    },
     initiateGoogleAuth: () => ipcRenderer.send("openGoogleAuthWindow"),
     openDocumentLink: (documentLink: string) =>
       ipcRenderer.send("openDocument", documentLink),

@@ -1,23 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useHistory, useLocation } from "react-router-dom";
 import { IconCollapse, IconCommure, IconSettings } from "../Icons";
-import { DisplayUserInfo } from "@/renderer/types";
 
 const BASE_CLASS = "sidekick-titlebar";
 export const Titlebar: React.FC = () => {
-  const [userInfo, setUserInfo] = useState<DisplayUserInfo | undefined>();
   const history = useHistory();
   const location = useLocation().pathname;
-
-  useEffect(() => {
-    window.electron!.electronToReact(
-      "user-information",
-      (userInformation: DisplayUserInfo[]) => {
-        userInformation.length && setUserInfo(userInformation[0]);
-      }
-    );
-    //TODO: We may want too fetch this from OpenChannel directly at this point. Once the app refreshes we no longer have the user name.
-  }, [userInfo]);
 
   const handleToggleView = () => {
     window.electron?.toggleView();
@@ -27,7 +15,7 @@ export const Titlebar: React.FC = () => {
     if (location.includes("/settings")) {
       history.goBack();
     } else {
-      history.push(`/settings/${userInfo?.userName}-${userInfo?.userEmail}`);
+      history.push(`/settings`);
     }
   };
 

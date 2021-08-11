@@ -7,6 +7,7 @@ import {
   dialog
 } from "electron";
 import dotenv from "dotenv";
+import Store from "electron-store";
 import { sumArray } from "bluejay";
 
 import WindowManager from "./window-manager";
@@ -14,6 +15,8 @@ import { SidekickApplicationUpdater } from "./autoupdate";
 import { SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
 import { DisplayUserInfo } from "@/renderer/types";
+
+const store = new Store();
 
 dotenv.config(); //Load environment variables at root
 
@@ -87,6 +90,10 @@ ipcMain.on("upload-local-app", () => {
       console.log("result: ", result);
     });
 });
+ipcMain.handle("getUserFromStore", async () => {
+  const result = store.get("userInfo");
+  return result;
+});
 
 export const removeSetBrowserView = () => {
   windowManager?.removeSetBrowserView();
@@ -94,6 +101,6 @@ export const removeSetBrowserView = () => {
 export const sendRouteToRedirect = (route: string) => {
   windowManager?.sendRouteToRedirect(route);
 };
-export const sendUserInfo = (userInfo: DisplayUserInfo) => {
-  windowManager?.sendUserInfo(userInfo);
+export const storeUserInfo = (userInfo: DisplayUserInfo) => {
+  store.set("userInfo", userInfo);
 };

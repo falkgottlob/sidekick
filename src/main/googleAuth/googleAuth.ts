@@ -7,7 +7,7 @@ import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "../constants";
 import {
   sendRouteToRedirect,
   removeSetBrowserView,
-  sendUserInfo
+  storeUserInfo
 } from "../main";
 import { extractUserInfo } from "./authHelpers";
 
@@ -53,7 +53,7 @@ export default class GoogleClientManager {
         const result = await this.OAuthClient.request({ url });
         if (result?.data) {
           //@ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
-          sendUserInfo(extractUserInfo(result.data));
+          storeUserInfo(extractUserInfo(result.data));
           //TODO: place userInfo in OpenChannel & fetch userInfo from there for settings tab
         }
       }

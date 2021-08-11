@@ -89,10 +89,6 @@ export default class WindowManager {
     this.window?.webContents.send("redirect-route", route);
   }
 
-  sendUserInfo(userInfo: DisplayUserInfo) {
-    this.window?.webContents.send("user-information", userInfo);
-  }
-
   toggleAppView() {
     if (this.isAppViewOpened) {
       this.isAppViewOpened = false;
