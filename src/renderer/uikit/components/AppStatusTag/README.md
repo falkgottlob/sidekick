@@ -6,10 +6,10 @@ This component is an instance of the `Tag` component and will define the status 
 
 ### Props
 
-`status: AppStatus` -- either `draft`, `pending`, `approved`, `suspended` or `rejected`.
+`status: AppStatus` -- Use enum to determine the status of the tag `AppStatus.DRAFT`, `AppStatus.PENDING`, `AppStatus.APPROVED`, `AppStatus.SUSPENDED`, `AppStatus.REJECTED`
 
 ### Example
 
 ```tsx
-<AppStatusTag status="draft" />
+<AppStatusTag status={AppStatus.SUSPENDED} />
 ```
