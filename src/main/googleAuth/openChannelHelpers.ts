@@ -29,6 +29,25 @@ export async function updateOpenChannelUser(userInfo: DisplayUserInfo) {
     console.log(error);
   }
 }
+async function storeRefreshToken(refreshToken: string) {
+  try {
+    const response = await fetch(
+      "https://client-api.openchannel.io/auth/refresh",
+      {
+        method: "post",
+        body: JSON.stringify({
+          refreshToken: refreshToken
+        }),
+        headers: {
+          Origin: openChannelSite,
+          "Content-Type": "application/json"
+        }
+      }
+    );
+  } catch (error) {
+    console.log(error);
+  }
+}
 
 export async function authenticateOpenChannel(
   CSRFtoken: string | null,
@@ -46,32 +65,23 @@ export async function authenticateOpenChannel(
     idToken: idToken,
     accessToken: accessToken
   };
-  const response = await fetch(
-    "https://client-api.openchannel.io/auth/external/token",
-    {
-      method: "post",
-      body: JSON.stringify(body),
-      headers: {
-        Origin: openChannelSite,
-        "Content-Type": "application/json",
-        "X-CSRF-TOKEN": CSRFtoken
+  try {
+    const response = await fetch(
+      "https://client-api.openchannel.io/auth/external/token",
+      {
+        method: "post",
+        body: JSON.stringify(body),
+        headers: {
+          Origin: openChannelSite,
+          "Content-Type": "application/json",
+          "X-CSRF-TOKEN": CSRFtoken
+        }
       }
-    }
-  );
-  //google auth automatically generates new access_tokens (unless we want to enable offline).
-  //But the refresh_token is only present on initial auth, so storing it in openChannel just in case
-  const refreshBody = {
-    refreshToken: refreshToken
-  };
-  const refreshStore = await fetch(
-    "https://client-api.openchannel.io/auth/refresh",
-    {
-      method: "post",
-      body: JSON.stringify(refreshBody),
-      headers: {
-        Origin: openChannelSite,
-        "Content-Type": "application/json"
-      }
-    }
-  );
+    );
+    //google auth automatically generates new access_tokens (unless we want to enable offline).
+    //But the refresh_token is only present on initial auth, so storing it in openChannel just in case
+    await storeRefreshToken(refreshToken);
+  } catch (error) {
+    console.log(error);
+  }
 }
