@@ -154,15 +154,17 @@ export class WindowManager {
 
   openBrowserView(
     url = APP_URL,
-    boundaries = getAppViewBounds(this.screenSize),
-    enableDevtools = false
+    { enableDevTools, boundaries } = {
+      boundaries: getAppViewBounds(this.screenSize),
+      enableDevTools: false
+    }
   ) {
     if (!this.appView) {
       this.appView = new BrowserView({
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-view.js")),
-          devTools: enableDevtools
+          devTools: enableDevTools
         }
       });
       this.appView.setAutoResize({ width: true, height: true });

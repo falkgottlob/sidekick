@@ -10,7 +10,7 @@ interface Props {
   hideRuntimeActions: boolean;
 }
 
-const AppDeveloperMenu: React.FC<Props> = ({
+export const AppDeveloperMenu: React.FC<Props> = ({
   onClose,
   onReload,
   onOpenDevTools,
@@ -50,5 +50,3 @@ const AppDeveloperMenu: React.FC<Props> = ({
     </div>
   );
 };
-
-export default AppDeveloperMenu;
