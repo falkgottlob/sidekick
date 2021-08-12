@@ -70,7 +70,7 @@
     padding: 0;
     list-style-type: none;
     background: color(neutral, white);
-    border: 1px solid #E9F0F5;
+    border: 1px solid #e9f0f5;
     box-sizing: border-box;
     box-shadow: 0 4px 4px rgba(24, 86, 159, 0.05);
     border-radius: 10px;
@@ -96,7 +96,8 @@
     margin: 0 0 2px;
   }
 
-  &__desc, &__version {
+  &__desc,
+  &__version {
     @extend %body-regular-12-16;
     margin: 0;
   }
