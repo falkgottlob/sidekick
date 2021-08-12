@@ -10,6 +10,7 @@ import {
   storeUserInfo
 } from "../main";
 import { extractUserInfo } from "./authHelpers";
+import { GooglePersonResponse } from "@/renderer/types";
 
 export default class GoogleClientManager {
   private OAuthClient: OAuth2Client | undefined;
@@ -50,9 +51,10 @@ export default class GoogleClientManager {
         this.OAuthClient &&
         Object.keys(this.OAuthClient.credentials).length !== 0
       ) {
-        const result = await this.OAuthClient.request({ url });
+        const result = await this.OAuthClient.request<GooglePersonResponse>({
+          url
+        });
         if (result?.data) {
-          //@ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
           storeUserInfo(extractUserInfo(result.data));
           //TODO: place userInfo in OpenChannel & fetch userInfo from there for settings tab
         }
