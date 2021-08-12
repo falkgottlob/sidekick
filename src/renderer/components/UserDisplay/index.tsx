@@ -1,21 +1,20 @@
 import React from "react";
 import { IconAvatar } from "@/renderer/components";
+import { useStoredUser } from "@/renderer/screens";
 
-type UserDisplayProps = {
-  userEmail: string;
-  userName: string;
-};
-export const UserDisplay: React.FC<UserDisplayProps> = ({
-  userName,
-  userEmail
-}) => {
+export const UserDisplay: React.FC = () => {
+  const userInfo = useStoredUser();
   return (
     <div className="user-display-container">
-      <IconAvatar className="user-avatar" />
-      <div className="user-info">
-        <div className="user-info_name">{userName}</div>
-        <div className="user-info_email">{userEmail}</div>
-      </div>
+      {userInfo && (
+        <>
+          <IconAvatar className="user-avatar" />
+          <div className="user-info">
+            <div className="user-info_name">{userInfo.userName}</div>
+            <div className="user-info_email">{userInfo.userEmail}</div>
+          </div>
+        </>
+      )}
     </div>
   );
 };
