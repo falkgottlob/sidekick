@@ -7,15 +7,17 @@ import {
   ButtonType
 } from "./button.types";
 
-import { IconDirection, IconName, IconProps } from "./icon.types";
+import { IconPosition, IconName, IconProps } from "./icon.types";
+import { AppStatus } from "./app-status.types";
 
 export {
+  AppStatus,
   ButtonIconPosition,
   ButtonSize,
   ButtonTheme,
   ButtonType,
   Color,
-  IconDirection,
+  IconPosition,
   IconName,
   IconProps
 };

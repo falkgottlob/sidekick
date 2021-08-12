@@ -1,5 +1,5 @@
 type Neutrals =
-  | "white"
+  | "neutral-white"
   | "neutral-50"
   | "neutral-100"
   | "neutral-300"
