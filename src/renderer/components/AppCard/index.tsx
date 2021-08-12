@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Icon, Tag } from "@uikit/components";
+import { Button, Icon, Tag } from "@uikit/components";
 import { IconApp } from "@/renderer/components";
 
 type AppCardStatus =
@@ -91,30 +91,25 @@ export const AppCard: React.FC<AppCardProps> = ({
           <div className="app-card__action">
             {status === "draft" ? (
               <>
-                <button
-                  className="app-card__action-btn"
+                <Button
+                  icon="DEVTOOL"
+                  buttonType="icon"
                   onClick={handleInspect}
-                >
-                  <Icon icon="DEVTOOL" fill="neutral-800" />
-                </button>
-                <button
-                  className="app-card__action-btn"
+                />
+                <Button
+                  icon="REFRESH"
+                  buttonType="icon"
                   onClick={handleRefresh}
-                >
-                  <Icon icon="REFRESH" fill="neutral-800" />
-                </button>
-                <button className="app-card__action-btn" onClick={handleDelete}>
-                  <Icon icon="CLOSE" fill="neutral-800" />
-                </button>
+                />
+                <Button icon="CLOSE" buttonType="icon" onClick={handleDelete} />
               </>
             ) : (
               <>
-                <button
-                  className="app-card__action-btn"
+                <Button
+                  icon="KEBAB_MENU"
+                  buttonType="icon"
                   onClick={handleMenuState}
-                >
-                  <Icon icon="KEBAB_MENU" fill="neutral-800" />
-                </button>
+                />
                 {menuState && (
                   <ul className="app-card__menu">
                     <li className="app-card__menu-item" onClick={handleDelete}>
