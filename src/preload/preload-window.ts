@@ -5,6 +5,10 @@ const exposedMethods = {
     ipcRenderer.on(channel, (_, ...args) => func(args));
   },
 
+  getPlatform: (): Promise<string> => {
+    return ipcRenderer.invoke("getPlatform");
+  },
+
   openGoogleAuthWindow: () => {
     ipcRenderer.send("openGoogleAuthWindow");
   },

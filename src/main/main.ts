@@ -47,6 +47,8 @@ app.on("window-all-closed", (event: Event) => {
 
 app.on("activate", toggleWindowVisibility);
 
+ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
+
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );
