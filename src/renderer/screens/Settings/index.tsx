@@ -9,8 +9,7 @@ export const Settings: React.FC = () => {
 
   useEffect(() => {
     async function fetchCurrentUser() {
-      const result = await window.electron!.getUserInfo();
-      setUserInfo(result);
+      setUserInfo(await window.electron!.getUserInfo());
     }
 
     fetchCurrentUser();

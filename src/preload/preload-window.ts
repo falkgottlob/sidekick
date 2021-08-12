@@ -6,8 +6,7 @@ const exposedMethods = {
   },
 
   getUserInfo: async () => {
-    const result = await ipcRenderer.invoke("getUserFromStore");
-    return result;
+    return await ipcRenderer.invoke("getUserFromStore");
   },
 
   openGoogleAuthWindow: () => {
