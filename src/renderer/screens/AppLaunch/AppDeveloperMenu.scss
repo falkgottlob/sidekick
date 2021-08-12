@@ -1,14 +1,24 @@
-.app-menu {
+.app-developer-menu {
   position: fixed;
   top: 0;
   right: 0;
   left: 0;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: white;
-  padding: 13px;
-  border: 1px solid #e9f0f5;
+  flex-direction: column;
+  background: color(neutral, white);
+  padding: 13px 13px 16px 13px;
+  border-bottom: 2px solid color(primary, 50);
+
+  &__body,
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__body {
+    margin-top: 17px;
+  }
 
   &__info {
     display: flex;
@@ -22,32 +32,29 @@
   }
 
   &__title {
-    font-family: Inter, arial, serif;
+    @extend %body-semibold-12-16;
     margin: 0;
-    font-weight: 600;
-    font-size: 12px;
-    letter-spacing: 0.2px;
-    color: #000000;
+    color: color(neutral, 800);
   }
 
-  &__subtitle {
-    font-family: Inter, arial, serif;
+  &__subtitle,
+  &__version {
+    @extend %body-regular-12-16;
     margin: 3px 0 0;
-    font-size: 12px;
-    letter-spacing: 0.2px;
-    color: #3d464c;
+    color: color(neutral, 600);
+  }
+
+  &__version {
+    color: color(neutral, 800);
   }
 
   &__tag {
+    @extend %body-semibold-12-16;
     display: inline;
     padding: 2px 8px 2px 6px;
-    background: rgba(75, 75, 75, 0.1);
+    background: color(neutral, 50);
     border-radius: 16px;
-    font-family: Inter, arial, serif;
-    font-weight: bold;
-    font-size: 12px;
-    letter-spacing: 0.2px;
-    color: #464646;
+    color: color(neutral, 800);
   }
 
   &__devtools-icon {

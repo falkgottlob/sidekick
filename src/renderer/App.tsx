@@ -2,8 +2,7 @@ import React from "react";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
 
 import { Titlebar } from "@/renderer/components";
-import { Home, Login, Settings } from "@/renderer/screens";
-import AppLaunch from "@/renderer/screens/AppLaunch/AppLaunch";
+import { Home, Login, Settings, AppLaunch } from "@/renderer/screens";
 
 import "./styles/all.scss";
 
