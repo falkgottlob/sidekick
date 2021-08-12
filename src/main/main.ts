@@ -108,8 +108,8 @@ ipcMain.handle(
     windowManager?.startLocalServer(command, args, options)
 );
 
-ipcMain.handle("open-browser-view", (event, url, options, enableDevtools) =>
-  windowManager?.openBrowserView(url, options, enableDevtools)
+ipcMain.handle("open-browser-view", (event, url, options) =>
+  windowManager?.openBrowserView(url, options)
 );
 
 ipcMain.handle("open-dev-tools-dev-app", () =>

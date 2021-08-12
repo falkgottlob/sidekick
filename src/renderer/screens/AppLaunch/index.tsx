@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useHistory, useLocation } from "react-router-dom";
-import AppDeveloperMenu from "@/renderer/screens/AppLaunch/AppDeveloperMenu";
 import { ansiCodesRegex } from "@/renderer/static";
+import { AppDeveloperMenu } from "@/renderer/components/AppDeveloperMenu";
+import { AppDeveloperBody } from "@/renderer/components/AppDeveloperBody";
 import {
   ERROR_FOLDER,
   INSTALL_DEPS_ERROR,
@@ -58,12 +59,14 @@ export const AppLaunch: React.FC = () => {
         "open-browser-view",
         `http://localhost:${port}`,
         {
-          x: 0,
-          y: 100,
-          width: window.outerWidth,
-          height: window.innerHeight - 100
-        },
-        true
+          boundaries: {
+            x: 16,
+            y: 150,
+            width: window.outerWidth - 32,
+            height: window.innerHeight - 168
+          },
+          enableDevTools: true
+        }
       )
     );
   };
@@ -130,7 +133,7 @@ export const AppLaunch: React.FC = () => {
         onOpenDevTools={handleOpenDevTools}
         hideRuntimeActions={loading === undefined || loading || !!message}
       />
-      {loading && <p>running server...</p>}
+      <AppDeveloperBody message="running server..." />
     </>
   );
 };
