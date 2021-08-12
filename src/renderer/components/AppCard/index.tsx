@@ -1,13 +1,7 @@
 import React, { useState } from "react";
-import { Button, Icon, Tag } from "@uikit/components";
+import { AppStatusTag, Button, Icon } from "@uikit/components";
+import { AppStatus } from "@uikit/types";
 import { IconApp } from "@/renderer/components";
-
-type AppCardStatus =
-  | "pending"
-  | "approved"
-  | "rejected"
-  | "suspended"
-  | "draft";
 
 type AppCardProps = {
   id: string;
@@ -16,21 +10,10 @@ type AppCardProps = {
   icon?: string;
   iconNotify?: boolean;
   version?: string;
-  status?: AppCardStatus;
+  status?: AppStatus;
   onInspect?: (appId: string) => void;
   onRefresh?: (appId: string) => void;
   onDelete?: (appId: string) => void;
-};
-
-const StatusTag: React.FC<{ status: AppCardStatus }> = ({ status }) => {
-  const tags = {
-    pending: <Tag variant="primary" value="Pending" />,
-    approved: <Tag variant="success" value="Approved" />,
-    rejected: <Tag variant="danger" value="Rejected" />,
-    suspended: <Tag variant="warning" value="Suspended" />,
-    draft: <Tag variant="secondary" value="Draft" />
-  };
-  return tags[status];
 };
 
 export const AppCard: React.FC<AppCardProps> = ({
@@ -89,7 +72,7 @@ export const AppCard: React.FC<AppCardProps> = ({
             <p className="app-card__desc">{description}</p>
           </div>
           <div className="app-card__action">
-            {status === "draft" ? (
+            {status === AppStatus.DRAFT ? (
               <>
                 <Button
                   icon="DEVTOOL"
@@ -126,7 +109,7 @@ export const AppCard: React.FC<AppCardProps> = ({
         {(version || status) && (
           <div className="app-card__content-status">
             {version && <p className="app-card__version">Version {version}</p>}
-            {status && <StatusTag status={status} />}
+            {status && <AppStatusTag status={status} />}
           </div>
         )}
       </div>
