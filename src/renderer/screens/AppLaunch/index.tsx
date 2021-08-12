@@ -1,20 +1,22 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useHistory, useLocation } from "react-router-dom";
 import AppDeveloperMenu from "@/renderer/screens/AppLaunch/AppDeveloperMenu";
+import { ansiCodesRegex } from "@/renderer/static";
+import {
+  ERROR_FOLDER,
+  INSTALL_DEPS_ERROR,
+  LOCAL_HOST_PORT_REGEX,
+  PORT_ERROR,
+  PROJECT_ERROR
+} from "@/renderer/screens/AppLaunch/constants";
 
-const ERROR_FOLDER = "Please select a valid folder";
-const PROJECT_ERROR = "Please select a valid project";
-const INSTALL_DEPS_ERROR =
-  "Please install the project dependencies using 'yarn install'";
-
-const AppLaunch: React.FC = () => {
+export const AppLaunch: React.FC = () => {
   const {
     state: { paths }
   } = useLocation<{ paths: string[] }>();
   const history = useHistory();
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean | undefined>(undefined);
   const [serverPID, setServerPID] = useState<string | undefined>();
   const isServerUp = useRef<boolean>(false);
 
@@ -30,14 +32,15 @@ const AppLaunch: React.FC = () => {
   useEffect(() => {
     window.electron?.receiveMessage(
       "dev-server-up",
-      (data: [string[], string]) => {
-        const [[log]] = data;
+      ([[log]]: [string[], string]) => {
         setLoading(!isServerUp.current);
         if (log) {
           console.log(log);
           if (!isServerUp.current && log.includes("localhost")) {
+            const strippedAnsi = log.replace(ansiCodesRegex, "");
+            const [portFound] = LOCAL_HOST_PORT_REGEX.exec(strippedAnsi) ?? [];
             isServerUp.current = true;
-            loadServedPage();
+            loadServedPage(portFound);
             setLoading(!isServerUp.current);
           }
         }
@@ -45,16 +48,20 @@ const AppLaunch: React.FC = () => {
     );
   }, []);
 
-  const loadServedPage = () => {
+  const loadServedPage = (port: string) => {
+    if (!port) {
+      setMessage(PORT_ERROR);
+      return;
+    }
     setServerPID(
       window.electron?.ipcRendererInvoke(
         "open-browser-view",
-        "http://localhost:3000",
+        `http://localhost:${port}`,
         {
           x: 0,
-          y: 59,
+          y: 100,
           width: window.outerWidth,
-          height: window.innerHeight - 59
+          height: window.innerHeight - 100
         },
         true
       )
@@ -117,17 +124,13 @@ const AppLaunch: React.FC = () => {
 
   return (
     <>
-      {loading ? (
-        <p>running server...</p>
-      ) : (
-        <AppDeveloperMenu
-          onClose={handleClose}
-          onReload={handleReload}
-          onOpenDevTools={handleOpenDevTools}
-        />
-      )}
+      <AppDeveloperMenu
+        onClose={handleClose}
+        onReload={handleReload}
+        onOpenDevTools={handleOpenDevTools}
+        hideRuntimeActions={loading === undefined || loading || !!message}
+      />
+      {loading && <p>running server...</p>}
     </>
   );
 };
-
-export default AppLaunch;
