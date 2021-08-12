@@ -1,7 +1,7 @@
 import React from "react";
 import { SvgProps } from "@/renderer/types";
 
-const AppIcon: React.FC<SvgProps> = ({ className }) => {
+export const IconApp: React.FC<SvgProps> = ({ className }) => {
   return (
     <svg
       width="36"
@@ -28,5 +28,3 @@ const AppIcon: React.FC<SvgProps> = ({ className }) => {
     </svg>
   );
 };
-
-export default AppIcon;

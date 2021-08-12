@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Icon, Tag } from "@uikit/components";
-import AppIcon from "./AppIcon";
+import { IconApp } from "@/renderer/components";
 
 type AppCardStatus =
   | "pending"
@@ -72,7 +72,7 @@ export const AppCard: React.FC<AppCardProps> = ({
           className={`app-card__icon ${iconNotify && "app-card__icon--notify"}`}
         >
           {icon === "default" ? (
-            <AppIcon className="app-card__icon-image" />
+            <IconApp className="app-card__icon-image" />
           ) : (
             <img
               className="app-card__icon-image"
