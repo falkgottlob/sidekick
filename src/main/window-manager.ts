@@ -58,13 +58,13 @@ export default class WindowManager {
         roundedCorners: false
       });
       if (process.env.NODE_ENV === "development") {
-        this.window.loadURL(SIDECAR_URL);
+        this.window.loadURL(SIDECAR_URL).catch(e => console.error(e));
         // Show devtools for main window
         // this.window.webContents.openDevTools({ mode: "undocked" });
       } else {
-        this.window.loadURL(
-          `file://${path.join(__dirname, "../dist/index.html")}`
-        );
+        this.window
+          .loadURL(`file://${path.join(__dirname, "../dist/index.html")}`)
+          .catch(e => console.error(e));
       }
     }
 
@@ -148,7 +148,7 @@ export default class WindowManager {
         }
       });
       this.appView.setAutoResize({ width: true, height: true });
-      this.appView.webContents.loadURL(APP_URL);
+      this.appView.webContents.loadURL(APP_URL).catch(e => console.error(e));
     }
     this.window?.setBrowserView(this.appView);
     this.appView.setBounds(getAppViewBounds(this.screenSize));

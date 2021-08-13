@@ -89,7 +89,8 @@ ipcMain.on("uploadLocalApp", () => {
     .then(result => {
       // TODO
       console.log("result: ", result);
-    });
+    })
+    .catch(e => console.error(e));
 });
 
 ipcMain.on("openAppStore", () => {
