@@ -1,5 +1,6 @@
 type GoogleNames = {
-  metadata: [Record<string, unknown>];
+  // eslint-disable-next-line @typescript-eslint/ban-types
+  metadata: [Object];
   displayName: string;
   familyName: string;
   givenName: string;
@@ -7,7 +8,8 @@ type GoogleNames = {
   unstructuredName: string;
 };
 type GoogleEmails = {
-  metadata: [Record<string, unknown>];
+  // eslint-disable-next-line @typescript-eslint/ban-types
+  metadata: [Object];
   value: string;
 };
 export type GooglePersonResponse = {
