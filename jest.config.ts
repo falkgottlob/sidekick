@@ -14,6 +14,7 @@ const config: Config.InitialOptions = {
   testEnvironment: "jsdom",
   moduleNameMapper: {
     "^@uikit/(.*)": "<rootDir>/src/renderer/uikit/$1"
-  }
+  },
+  setupFilesAfterEnv: ["./jest.setup.ts"]
 };
 export default config;
