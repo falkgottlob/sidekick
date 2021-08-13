@@ -74,12 +74,10 @@ export async function updateOpenChannelUser(
     throw new Error("Trying to update user without a CSRFtoken object");
   }
   const body = JSON.stringify({
+    name: userInfo.userName,
+    email: userInfo.userEmail,
     customData: {
-      name: userInfo.userName,
-      email: userInfo.userEmail,
-      customData: {
-        googleUserId: userInfo.googleUserId
-      }
+      googleUserId: userInfo.googleUserId
     }
   });
   try {
@@ -89,7 +87,7 @@ export async function updateOpenChannelUser(
       headers: {
         Origin: openChannelSite,
         "Content-Type": "application/json",
-        "X-CSRF-TOKEN": CSRFtoken.token, //TODO: use electron-store to get current token
+        "X-CSRF-TOKEN": CSRFtoken.token,
         Authorization: `Bearer ${openChannelAccessToken}`,
         Cookie: CSRFtoken.cookie
       }
@@ -114,21 +112,19 @@ export async function authenticateOpenChannel(
     idToken: idToken,
     accessToken: accessToken
   });
-  if (CSRFtoken.token && CSRFtoken.cookie) {
-    try {
-      const response = await fetch(externalAuthEndpoint, {
-        method: "POST",
-        body,
-        headers: {
-          Origin: openChannelSite,
-          "Content-Type": "application/json",
-          "X-CSRF-TOKEN": CSRFtoken.token
-        }
-      });
-      const responseData = await response.json();
-      return responseData.accessToken;
-    } catch (error) {
-      console.log(error);
-    }
+  try {
+    const response = await fetch(externalAuthEndpoint, {
+      method: "POST",
+      body,
+      headers: {
+        Origin: openChannelSite,
+        "Content-Type": "application/json",
+        "X-CSRF-TOKEN": CSRFtoken.token
+      }
+    });
+    const responseData = await response.json();
+    return responseData.accessToken;
+  } catch (error) {
+    console.log(error);
   }
 }

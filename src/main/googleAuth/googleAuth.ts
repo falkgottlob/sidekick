@@ -21,8 +21,6 @@ import { DisplayUserInfo, OpenChannelCSRFItems } from "@/renderer/types";
 export default class GoogleClientManager {
   private OAuthClient: OAuth2Client | undefined;
   private codeChallengeObject: CodeVerifierResults | undefined;
-  private idToken: string | null | undefined;
-  private accessToken: string | null | undefined;
   private openChannelAccessToken: string | null | undefined;
   private csrfToken: OpenChannelCSRFItems | undefined;
 
@@ -93,12 +91,10 @@ export default class GoogleClientManager {
         });
         const tokens = tokenObject.tokens;
         this.OAuthClient.setCredentials(tokens);
-        this.accessToken = tokens.access_token;
-        this.idToken = tokens.id_token;
         this.openChannelAccessToken = await authenticateOpenChannel(
           this.csrfToken,
-          this.idToken,
-          this.accessToken
+          tokens.id_token,
+          tokens.access_token
         );
       } catch (error) {
         console.log(error);
