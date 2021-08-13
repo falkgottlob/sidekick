@@ -69,7 +69,7 @@ export default class WindowManager {
     }
 
     // Enables smooth window expansion from the right of the screen on Mac
-    if (process.platform == "darwin") {
+    if (process.platform === "darwin") {
       setTimeout(() => this.toggleWindowVisibility(), 0);
     }
   }
