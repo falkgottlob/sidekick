@@ -18,7 +18,7 @@ export const AppLaunch: React.FC = () => {
     state: { paths }
   } = useLocation<{ paths: string[] }>();
   const history = useHistory();
-  const [message, setMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState<boolean | undefined>(undefined);
   const [serverPID, setServerPID] = useState<string | undefined>();
   const [appInfo, setAppInfo] = useState<AppInfo | undefined>();
@@ -31,9 +31,6 @@ export const AppLaunch: React.FC = () => {
 
   useEffect(() => {
     onFolderSelected(paths);
-  }, []);
-
-  useEffect(() => {
     window.electron?.receiveMessage(
       "dev-server-up",
       ([[log]]: [string[], string]) => {
@@ -52,9 +49,14 @@ export const AppLaunch: React.FC = () => {
     );
   }, []);
 
+  const addError = (error: string) => {
+    setErrorMessage(error);
+    setLoading(false);
+  };
+
   const loadServedPage = (port: string) => {
     if (!port) {
-      setMessage(PORT_ERROR);
+      addError(PORT_ERROR);
       return;
     }
     setServerPID(
@@ -75,7 +77,8 @@ export const AppLaunch: React.FC = () => {
   };
 
   const validateProject = (files: string[]) => {
-    return files.includes("package.json") && files.includes("vite.config.ts");
+    const mandatoryFiles = ["package.json", "vite.config.ts", "sidekick.json"];
+    return mandatoryFiles.every(file => files.includes(file));
   };
 
   const validateDependenciesInstalled = (files: string[]) => {
@@ -96,48 +99,55 @@ export const AppLaunch: React.FC = () => {
     const folderBirthtime = [new Date(folderInfo.birthtime)].map(date =>
       new Intl.DateTimeFormat("en-US").format(date)
     );
-    const file = await window.electron?.ipcRendererInvoke(
-      "read-file",
-      path,
-      "sidekick.json"
-    );
     try {
+      const file = await window.electron?.ipcRendererInvoke(
+        "read-file",
+        path,
+        "sidekick.json"
+      );
       setAppInfo({ ...JSON.parse(file), createdOn: folderBirthtime });
     } catch (e) {
-      setMessage(SIDEKICK_FILE_PARSE_ERROR);
+      addError(SIDEKICK_FILE_PARSE_ERROR);
+      return false;
     }
+    return true;
   };
 
   const onFolderSelected = async (paths: string[]) => {
     const [path] = paths;
-    if (path) {
-      const folderContents = await window.electron?.ipcRendererInvoke(
-        "read-directory-contents",
-        path
-      );
-      if (validateProject(folderContents)) {
-        if (validateDependenciesInstalled(folderContents)) {
-          readSidekickInfo(path);
-          startServer(path);
-        } else {
-          setMessage(INSTALL_DEPS_ERROR);
-        }
-      } else {
-        setMessage(PROJECT_ERROR);
-      }
-    } else {
-      setMessage(ERROR_FOLDER);
+    if (!path) {
+      addError(ERROR_FOLDER);
+      return;
     }
+    const folderContents = await window.electron?.ipcRendererInvoke(
+      "read-directory-contents",
+      path
+    );
+
+    if (!validateProject(folderContents)) {
+      addError(PROJECT_ERROR);
+      return;
+    }
+
+    if (!validateDependenciesInstalled(folderContents)) {
+      addError(INSTALL_DEPS_ERROR);
+      return;
+    }
+    if (!readSidekickInfo(path)) return;
+    startServer(path);
   };
 
   const handleClose = () => {
-    if (!serverPID) return;
-    window.electron?.ipcRendererInvoke("close-dev-tools-dev-app");
-    window.electron?.closeBrowserView("developer-view");
-    if (window.electron?.ipcRendererInvoke("kill-dev-server")) {
-      isServerUp.current = false;
-      history.push("/app-view");
+    if (serverPID) {
+      window.electron?.ipcRendererInvoke("close-dev-tools-dev-app");
+      window.electron?.closeBrowserView("developer-view");
+      if (window.electron?.ipcRendererInvoke("kill-dev-server")) {
+        isServerUp.current = false;
+        history.push("/app-view");
+        return;
+      }
     }
+    history.push("/app-view");
   };
 
   const handleOpenDevTools = () => {
@@ -156,10 +166,10 @@ export const AppLaunch: React.FC = () => {
         onClose={handleClose}
         onReload={handleReload}
         onOpenDevTools={handleOpenDevTools}
-        hideRuntimeActions={loading === undefined || loading || !!message}
+        hideRuntimeActions={loading === undefined || loading || !!errorMessage}
       />
       <AppDeveloperBody
-        message="running server..."
+        errorMessage={errorMessage}
         isLoading={loading === undefined || loading}
       />
     </>
