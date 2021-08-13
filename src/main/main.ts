@@ -6,6 +6,8 @@ import {
   shell,
   dialog
 } from "electron";
+import fs from "fs";
+import path from "path";
 import dotenv from "dotenv";
 import { sumArray } from "bluejay";
 import fs from "fs";
@@ -100,6 +102,20 @@ ipcMain.handle("folder-selector", () =>
 
 ipcMain.handle("read-directory-contents", (event, path: string) =>
   fs.readdirSync(path)
+);
+
+ipcMain.handle("read-directory-stat", (event, path: string) =>
+  fs.statSync(path)
+);
+
+ipcMain.handle(
+  "read-file",
+  (
+    event,
+    filePath = __dirname,
+    fileName: string,
+    options = { encoding: "utf-8" }
+  ) => fs.readFileSync(path.resolve(filePath, fileName), options)
 );
 
 ipcMain.handle(

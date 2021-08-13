@@ -3,12 +3,14 @@ import { useHistory, useLocation } from "react-router-dom";
 import { ansiCodesRegex } from "@/renderer/static";
 import { AppDeveloperMenu } from "@/renderer/components/AppDeveloperMenu";
 import { AppDeveloperBody } from "@/renderer/components/AppDeveloperBody";
+import { AppInfo } from "@/renderer/types";
 import {
   ERROR_FOLDER,
   INSTALL_DEPS_ERROR,
   LOCAL_HOST_PORT_REGEX,
   PORT_ERROR,
-  PROJECT_ERROR
+  PROJECT_ERROR,
+  SIDEKICK_FILE_PARSE_ERROR
 } from "@/renderer/screens/AppLaunch/constants";
 
 export const AppLaunch: React.FC = () => {
@@ -19,6 +21,7 @@ export const AppLaunch: React.FC = () => {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState<boolean | undefined>(undefined);
   const [serverPID, setServerPID] = useState<string | undefined>();
+  const [appInfo, setAppInfo] = useState<AppInfo | undefined>();
   const isServerUp = useRef<boolean>(false);
 
   if (!paths || (Array.isArray(paths) && !paths.length)) {
@@ -85,6 +88,26 @@ export const AppLaunch: React.FC = () => {
     });
   };
 
+  const readSidekickInfo = async (path: string) => {
+    const folderInfo = await window.electron?.ipcRendererInvoke(
+      "read-directory-stat",
+      path
+    );
+    const folderBirthtime = [new Date(folderInfo.birthtime)].map(date =>
+      new Intl.DateTimeFormat("en-US").format(date)
+    );
+    const file = await window.electron?.ipcRendererInvoke(
+      "read-file",
+      path,
+      "sidekick.json"
+    );
+    try {
+      setAppInfo({ ...JSON.parse(file), createdOn: folderBirthtime });
+    } catch (e) {
+      setMessage(SIDEKICK_FILE_PARSE_ERROR);
+    }
+  };
+
   const onFolderSelected = async (paths: string[]) => {
     const [path] = paths;
     if (path) {
@@ -94,6 +117,7 @@ export const AppLaunch: React.FC = () => {
       );
       if (validateProject(folderContents)) {
         if (validateDependenciesInstalled(folderContents)) {
+          readSidekickInfo(path);
           startServer(path);
         } else {
           setMessage(INSTALL_DEPS_ERROR);
@@ -128,6 +152,7 @@ export const AppLaunch: React.FC = () => {
   return (
     <>
       <AppDeveloperMenu
+        headerInfo={appInfo}
         onClose={handleClose}
         onReload={handleReload}
         onOpenDevTools={handleOpenDevTools}
