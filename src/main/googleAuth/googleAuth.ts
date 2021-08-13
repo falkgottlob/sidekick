@@ -18,10 +18,10 @@ import {
 import { DisplayUserInfo, OpenChannelCSRFItems } from "@/renderer/types";
 
 export default class GoogleClientManager {
-  private OAuthClient: OAuth2Client | undefined;
-  private codeChallengeObject: CodeVerifierResults | undefined;
-  private openChannelAccessToken: string | null | undefined;
-  private csrfToken: OpenChannelCSRFItems | undefined;
+  private OAuthClient?: OAuth2Client;
+  private codeChallengeObject?: CodeVerifierResults;
+  private openChannelAccessToken?: string;
+  private csrfToken?: OpenChannelCSRFItems;
 
   constructor() {}
 
@@ -63,13 +63,13 @@ export default class GoogleClientManager {
           //@ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
           sendUserInfo(userInfo);
-          this.csrfToken &&
-            this.openChannelAccessToken &&
+          if (this.csrfToken && this.openChannelAccessToken) {
             updateOpenChannelUser(
               userInfo,
               this.openChannelAccessToken,
               this.csrfToken
             );
+          }
         }
       }
     } catch (error) {

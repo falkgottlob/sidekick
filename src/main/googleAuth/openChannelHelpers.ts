@@ -1,12 +1,12 @@
 import fetch from "node-fetch";
 import { DisplayUserInfo, OpenChannelCSRFItems } from "@/renderer/types";
 
-const openChannelSite = "https://dev.local.commure.com";
-const externalAuthEndpoint =
+const OPENCHANNEL_SITE = "https://dev.local.commure.com";
+const EXTERNAL_AUTH_ENDPOINT =
   "https://client-api.openchannel.io/auth/external/token";
-const userAccountEndpoint =
+const USER_ACCOUNT_ENDPOINT =
   "https://client-api.openchannel.io/v2/userAccounts/this";
-const csrfTokenEndpoint = "https://client-api.openchannel.io/auth/csrf";
+const CSRF_TOKEN_ENDPOINT = "https://client-api.openchannel.io/auth/csrf";
 
 // TODO: correspond with OpenChannel to avoid needing this function
 /**
@@ -14,42 +14,32 @@ const csrfTokenEndpoint = "https://client-api.openchannel.io/auth/csrf";
  * In order to get a successful user update we need to submit the values for:
  * AWSALB, AWSALBCORS, CSRF-TOKEN-dev.local.commure.com
  * */
-const parseSetCookieArray = (setCookie: string[] | undefined): string => {
-  const cookieItems: string[] = [];
-  setCookie?.forEach(item => {
-    const splitByComma = item.split(",");
-    if (splitByComma.length > 1) {
-      splitByComma.forEach(innerItem => {
-        if (
-          innerItem.includes("CSRF-TOKEN-dev.local.commure") ||
-          innerItem.includes("AWSALBCORS")
-        ) {
-          cookieItems.push(innerItem);
-        }
-      });
-    } else {
-      if (item.startsWith("AWSALB")) {
-        cookieItems.push(item);
-      }
-    }
-  });
-
-  return cookieItems.join(";");
+const parseSetCookieArray = (setCookie: string | null): string | undefined => {
+  return setCookie
+    ?.split(/;|,/)
+    ?.filter(
+      str =>
+        str.startsWith("AWSALB") ||
+        str.includes("AWSALBCORS") ||
+        str.includes("CSRF-TOKEN-dev.local.commure")
+    )
+    .join(";");
 };
 
 export const getOpenChannelCSRF = async () => {
-  const response = await fetch(csrfTokenEndpoint, {
+  const response = await fetch(CSRF_TOKEN_ENDPOINT, {
     method: "GET",
-    headers: { Origin: openChannelSite }
+    headers: { Origin: OPENCHANNEL_SITE }
   });
   if (response.status !== 200) {
     throw new Error("An error occured fetching openChannel CSRF tokens");
   }
   if (typeof response.headers === "object") {
-    const cookiesToParse = response.headers.get("set-cookie");
-    const cookiesToStore = parseSetCookieArray(cookiesToParse?.split(";"));
+    const cookiesToStore = parseSetCookieArray(
+      response.headers.get("set-cookie")
+    );
     const token = response.headers.get("x-csrf-token");
-    if (token === null) {
+    if (token === null || cookiesToStore === undefined) {
       throw new Error(
         "OpenChannelCSRF fetch did not return the expected token"
       );
@@ -81,11 +71,11 @@ export async function updateOpenChannelUser(
     }
   });
   try {
-    await fetch(userAccountEndpoint, {
+    await fetch(USER_ACCOUNT_ENDPOINT, {
       method: "PATCH",
       body,
       headers: {
-        Origin: openChannelSite,
+        Origin: OPENCHANNEL_SITE,
         "Content-Type": "application/json",
         "X-CSRF-TOKEN": csrfToken.token,
         Authorization: `Bearer ${openChannelAccessToken}`,
@@ -113,11 +103,11 @@ export async function authenticateOpenChannel(
     accessToken: accessToken
   });
   try {
-    const response = await fetch(externalAuthEndpoint, {
+    const response = await fetch(EXTERNAL_AUTH_ENDPOINT, {
       method: "POST",
       body,
       headers: {
-        Origin: openChannelSite,
+        Origin: OPENCHANNEL_SITE,
         "Content-Type": "application/json",
         "X-CSRF-TOKEN": csrfToken.token
       }
