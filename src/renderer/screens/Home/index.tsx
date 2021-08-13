@@ -12,6 +12,7 @@ export const Home: React.FC = () => {
 
   const handleUploadLocalApp = async () => {
     const paths = await window.electron?.ipcRendererInvoke("folder-selector");
+    if (paths && !paths.length) return;
     history.push({ pathname: "app-launch", state: { paths } });
   };
 
