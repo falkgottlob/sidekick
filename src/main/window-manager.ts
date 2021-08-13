@@ -62,7 +62,7 @@ export default class WindowManager {
       this.window.once("ready-to-show", () => {
         const updateStore = (value: any) =>
           this.window?.webContents.send("updateStore", value);
-        this.store?.onDidAnyChange(function (newValue, oldValue) {
+        this.store?.onDidAnyChange(function (newValue) {
           updateStore(newValue);
         });
       });
