@@ -68,10 +68,10 @@ export const getOpenChannelCSRF = async () => {
 export async function updateOpenChannelUser(
   userInfo: DisplayUserInfo,
   openChannelAccessToken: string,
-  CSRFtoken: OpenChannelCSRFItems
+  csrfToken: OpenChannelCSRFItems
 ) {
-  if (!CSRFtoken.token || !CSRFtoken.cookie) {
-    throw new Error("Trying to update user without a CSRFtoken object");
+  if (!csrfToken.token || !csrfToken.cookie) {
+    throw new Error("Trying to update user without a csrfToken object");
   }
   const body = JSON.stringify({
     name: userInfo.userName,
@@ -87,9 +87,9 @@ export async function updateOpenChannelUser(
       headers: {
         Origin: openChannelSite,
         "Content-Type": "application/json",
-        "X-CSRF-TOKEN": CSRFtoken.token,
+        "X-CSRF-TOKEN": csrfToken.token,
         Authorization: `Bearer ${openChannelAccessToken}`,
-        Cookie: CSRFtoken.cookie
+        Cookie: csrfToken.cookie
       }
     });
   } catch (error) {
@@ -98,11 +98,11 @@ export async function updateOpenChannelUser(
 }
 
 export async function authenticateOpenChannel(
-  CSRFtoken: OpenChannelCSRFItems | undefined,
+  csrfToken: OpenChannelCSRFItems | undefined,
   idToken: string | null | undefined,
   accessToken: string | null | undefined
 ) {
-  if (!CSRFtoken) {
+  if (!csrfToken) {
     throw new Error("Missing CSRF token from OpenChannel");
   }
   if (!idToken || !accessToken) {
@@ -119,7 +119,7 @@ export async function authenticateOpenChannel(
       headers: {
         Origin: openChannelSite,
         "Content-Type": "application/json",
-        "X-CSRF-TOKEN": CSRFtoken.token
+        "X-CSRF-TOKEN": csrfToken.token
       }
     });
     const responseData = await response.json();
