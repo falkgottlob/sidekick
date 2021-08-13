@@ -40,7 +40,7 @@ const config: Configuration[] = [
           }
         ]
         // Something's wrong with the Webpack types
-        // eslint-disable-next-line  @typescript-eslint/no-explicit-any
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
       }) as any
     ],
     node: {
