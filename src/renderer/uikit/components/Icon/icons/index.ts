@@ -18,6 +18,7 @@ import IconCollapse from "./IconCollapse";
 import IconContainers from "./IconContainers";
 import IconDelete from "./IconDelete";
 import IconDetail from "./IconDetail";
+import IconDevTool from "./IconDevTool";
 import IconEdit from "./IconEdit";
 import IconEllipsis from "./IconEllipsis";
 import IconError from "./IconError";
@@ -39,6 +40,7 @@ import IconLogOut from "./IconLogOut";
 import IconMessageBubble from "./IconMessageBubble";
 import IconMessages from "./IconMessages";
 import IconMinus from "./IconMinus";
+import IconMinusCircle from "./IconMinusCircle";
 import IconPatient from "./IconPatient";
 import IconPlus from "./IconPlus";
 import IconPush from "./IconPush";
@@ -74,6 +76,7 @@ export {
   IconContainers,
   IconDelete,
   IconDetail,
+  IconDevTool,
   IconEdit,
   IconEllipsis,
   IconError,
@@ -95,6 +98,7 @@ export {
   IconMessageBubble,
   IconMessages,
   IconMinus,
+  IconMinusCircle,
   IconPatient,
   IconPlus,
   IconPush,

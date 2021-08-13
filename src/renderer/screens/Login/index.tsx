@@ -17,7 +17,7 @@ export const Login: React.FC = () => {
         disabled={!areTermsAccepted}
         icon={<IconGoogleMultiColor className="google-logo" size={16} />}
         loginCallback={() => {
-          window.electron!.initiateGoogleAuth();
+          window.electron.openGoogleAuthWindow();
         }}
         text="Sign in with Google"
       />

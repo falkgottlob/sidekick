@@ -5,7 +5,7 @@ import { UserDisplay } from "@/renderer/components";
 const SETTINGS_TEXT = "Settings";
 
 export const Settings: React.FC = () => {
-  //@ts-ignore: Property 'userInfo' does not exist on type '{}'
+  // @ts-ignore: Property 'userInfo' does not exist on type '{}'
   const { userInfo } = useParams();
   const formatParams = userInfo?.split("-");
 

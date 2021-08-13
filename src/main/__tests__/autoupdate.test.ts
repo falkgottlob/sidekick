@@ -1,14 +1,17 @@
 import { autoUpdater, dialog, MessageBoxReturnValue } from "electron";
 import { SidekickApplicationUpdater } from "../autoupdate";
 
-let events: Record<string, (...args: any[]) => void> = {};
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const events: Record<string, (...args: any[]) => void> = {};
 
 jest.mock("electron", () => ({
   autoUpdater: {
     on: jest.fn(
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
       (event: string, handler: (...args: any[]) => void) =>
         (events[event] = handler)
     ),
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     emit: jest.fn((event: string, paramter: any) => {
       events[event](paramter);
     }),
@@ -25,7 +28,7 @@ jest.mock("electron", () => ({
 }));
 
 describe("SidekickApplicationUpdater", () => {
-  let sideKickUpdater = new SidekickApplicationUpdater(
+  const sideKickUpdater = new SidekickApplicationUpdater(
     "http://test",
     autoUpdater
   );
@@ -37,12 +40,14 @@ describe("SidekickApplicationUpdater", () => {
     test("add onError as listener for errors event", () => {
       expect(autoUpdater.on).toBeCalledWith(
         "error",
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (sideKickUpdater as any).onError
       );
     });
     test("add onUpdateToBeDownloaded as listener for update-downloaded event", () => {
       expect(autoUpdater.on).toBeCalledWith(
         "update-downloaded",
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (sideKickUpdater as any).onUpdateDownloaded
       );
     });

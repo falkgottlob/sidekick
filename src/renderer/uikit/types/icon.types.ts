@@ -21,6 +21,7 @@ export type IconName =
   | "CONTAINERS"
   | "DELETE"
   | "DETAIL"
+  | "DEVTOOL"
   | "EDIT"
   | "ELLIPSIS"
   | "ERROR"
@@ -42,6 +43,7 @@ export type IconName =
   | "MESSAGES"
   | "MESSAGE_BUBBLE"
   | "MINUS"
+  | "MINUS_CIRCLE"
   | "PATIENT"
   | "PLUS"
   | "PUSH"
@@ -56,7 +58,7 @@ export type IconName =
   | "VERTICAL_TABLE"
   | "WORKSPACE";
 
-export type IconDirection = "left" | "right";
+export type IconPosition = "left" | "right";
 
 export interface IconProps {
   baseClass?: string;

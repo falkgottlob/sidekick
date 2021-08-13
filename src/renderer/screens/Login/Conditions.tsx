@@ -3,7 +3,7 @@ import React from "react";
 import { termsAndConditionsLink, privacyPolicyLink } from "@/renderer/static";
 
 const openDocumentLink = (documentLink: string) => {
-  window.electron?.openDocumentLink(documentLink);
+  window.electron.openDocumentLink(documentLink);
 };
 export const Conditions: React.FC = () => {
   return (

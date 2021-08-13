@@ -60,7 +60,7 @@ export default class WindowManager {
       if (process.env.NODE_ENV === "development") {
         this.window.loadURL(SIDECAR_URL);
         // Show devtools for main window
-        this.window.webContents.openDevTools({ mode: "undocked" });
+        // this.window.webContents.openDevTools({ mode: "undocked" });
       } else {
         this.window.loadURL(
           `file://${path.join(__dirname, "../dist/index.html")}`
@@ -105,7 +105,7 @@ export default class WindowManager {
     }
   }
   sendMessageToApp(message: string) {
-    this.appView?.webContents.send("main-event", message);
+    this.appView?.webContents.send("mainEvent", message);
   }
 
   private toggleVisibilityOnMac() {
@@ -169,6 +169,12 @@ export default class WindowManager {
         authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
         this.window?.setBrowserView(this.googleAuthWindow);
         this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
+        if (
+          !process.env.GOOGLE_CLIENT_ID ||
+          !process.env.GOOGLE_CLIENT_SECRET
+        ) {
+          throw new Error("Environment variables not set, see README");
+        }
       } catch (error) {
         console.log(error);
       }
