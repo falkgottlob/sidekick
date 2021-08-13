@@ -14,3 +14,13 @@ export type ElectronStore = {
 };
 
 export type ElectronStoreValue = Record<string, unknown> | boolean | string;
+export interface SidekickJSONFile {
+  name: string;
+  author: string;
+  version: string;
+  icon?: string;
+}
+
+export interface AppInfo extends SidekickJSONFile {
+  createdOn?: string;
+}
