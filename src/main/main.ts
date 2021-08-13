@@ -15,12 +15,14 @@ import { SidekickApplicationUpdater } from "./autoupdate";
 import { SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
 import { DisplayUserInfo } from "@/renderer/types";
+import AppStoreWindowManager from "./app-store-window-manager";
 
 const store = new Store();
 
 dotenv.config(); //Load environment variables at root
 
 const windowManager = new WindowManager();
+const appStoreWindowManager = new AppStoreWindowManager();
 
 console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
 
@@ -52,6 +54,12 @@ app.on("activate", toggleWindowVisibility);
 
 app.on("quit", () => {
   store.clear();
+});
+
+ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
+
+ipcMain.handle("getUserFromStore", async () => {
+  return store.get("userInfo");
 });
 
 ipcMain.on("ping", (_, appName, message) =>
@@ -95,8 +103,8 @@ ipcMain.on("uploadLocalApp", () => {
     });
 });
 
-ipcMain.handle("getUserFromStore", async () => {
-  return store.get("userInfo");
+ipcMain.on("openAppStore", () => {
+  appStoreWindowManager.openWindow();
 });
 
 export const removeSetBrowserView = () => {

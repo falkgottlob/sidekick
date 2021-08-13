@@ -35,7 +35,7 @@ export default class GoogleClientManager {
       authURL = this.OAuthClient.generateAuthUrl({
         access_type: "offline",
         scope: ["email", "profile"],
-        //@ts-ignore: Property 'codeChallenge' does not exist on type 'CodeChallengeMethod'.
+        // @ts-ignore: Property 'codeChallenge' does not exist on type 'CodeChallengeMethod'.
         code_challenge: this.codeChallengeObject.codeChallenge,
         code_challenge_method: CodeChallengeMethod.S256
       });
@@ -44,7 +44,7 @@ export default class GoogleClientManager {
   }
 
   async fetchPersonData() {
-    //NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
+    // NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
     const url = GOOGLE_PEOPLE_API_URL;
     try {
       if (
@@ -79,7 +79,7 @@ export default class GoogleClientManager {
         console.log(error);
       }
       removeSetBrowserView();
-      //TODO: store tokens in OpenChannel
+      // TODO: store tokens in OpenChannel
     }
   }
 }

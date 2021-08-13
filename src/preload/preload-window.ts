@@ -1,12 +1,17 @@
 import { contextBridge, ipcRenderer } from "electron";
 
 const exposedMethods = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   electronToReact: (channel: string, func: (args: any[]) => void) => {
     ipcRenderer.on(channel, (_, ...args) => func(args));
   },
 
   getUserInfo: async () => {
     return await ipcRenderer.invoke("getUserFromStore");
+  },
+
+  getPlatform: (): Promise<string> => {
+    return ipcRenderer.invoke("getPlatform");
   },
 
   openGoogleAuthWindow: () => {
@@ -33,6 +38,10 @@ const exposedMethods = {
 
   uploadLocalApp: () => {
     ipcRenderer.send("uploadLocalApp");
+  },
+
+  openAppStore: () => {
+    ipcRenderer.send("openAppStore");
   }
 };
 

@@ -1,11 +1,19 @@
 import React from "react";
 import { useHistory, useLocation } from "react-router-dom";
-import { IconCollapse, IconCommure, IconSettings } from "../Icons";
+import { IconCollapse, IconCommure, IconSettings } from "@/renderer/components";
+import { Icon } from "@uikit/components";
 
 const BASE_CLASS = "sidekick-titlebar";
 export const Titlebar: React.FC = () => {
+  const [platform, setPlatform] = useState<string | undefined>();
   const history = useHistory();
   const location = useLocation().pathname;
+
+  useEffect(() => {
+    window.electron.getPlatform().then(response => {
+      setPlatform(response);
+    });
+  }, []);
 
   const handleToggleView = () => {
     window.electron.toggleView();
@@ -19,13 +27,16 @@ export const Titlebar: React.FC = () => {
     }
   };
 
+  const isMacOS = platform === "darwin";
+
   return (
     <div className={BASE_CLASS}>
       <button
         onClick={handleToggleView}
         className={`${BASE_CLASS}_collapse-button`}
       >
-        <IconCollapse className={`${BASE_CLASS}_collapse-icon`} />
+        {isMacOS && <IconCollapse className={`${BASE_CLASS}_collapse-icon`} />}
+        {!isMacOS && <Icon icon="CLOSE" fill="neutral-white" />}
       </button>
       <IconCommure className={`${BASE_CLASS}_commure-logo`} />
       <button

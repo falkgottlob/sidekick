@@ -3,7 +3,7 @@ import { DisplayUserInfo, GooglePersonResponse } from "@/renderer/types";
 export const extractUserInfo = (
   personResponse: GooglePersonResponse
 ): DisplayUserInfo => {
-  let userInfo = {
+  const userInfo = {
     userName: "",
     userEmail: ""
   };
