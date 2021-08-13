@@ -1,4 +1,7 @@
 .app-developer-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   background: color(neutral, white);
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;

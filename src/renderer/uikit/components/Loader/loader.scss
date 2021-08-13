@@ -1,0 +1,30 @@
+.uikit-loader {
+  border: 1px solid rgba($color: color(primary, 400), $alpha: 0.2);
+  border-top: 1px solid color(primary, 400);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+
+  $ratio: (
+    "tiny": 1,
+    "small": 2,
+    "medium": 4,
+    "large": 5
+  );
+
+  @each $name, $size in $ratio {
+    &--#{$name} {
+      height: calc(16px * #{$size});
+      width: calc(16px * #{$size});
+      border-width: #{$size}px;
+    }
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+}

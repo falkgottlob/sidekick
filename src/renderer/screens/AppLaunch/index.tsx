@@ -158,7 +158,10 @@ export const AppLaunch: React.FC = () => {
         onOpenDevTools={handleOpenDevTools}
         hideRuntimeActions={loading === undefined || loading || !!message}
       />
-      <AppDeveloperBody message="running server..." />
+      <AppDeveloperBody
+        message="running server..."
+        isLoading={loading === undefined || loading}
+      />
     </>
   );
 };
