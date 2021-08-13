@@ -165,7 +165,7 @@ export default class WindowManager {
         }
       });
       try {
-        const authUrl = await googleClientManager!.getAuthUrl();
+        const authUrl = await googleClientManager.getAuthUrl();
         authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
         this.window?.setBrowserView(this.googleAuthWindow);
         this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
