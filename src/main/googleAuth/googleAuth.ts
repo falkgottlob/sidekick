@@ -16,11 +16,15 @@ import {
   getOpenChannelCSRF,
   updateOpenChannelUser
 } from "./openChannelHelpers";
-import { DisplayUserInfo } from "@/renderer/types";
+import { DisplayUserInfo, OpenChannelCSRFItems } from "@/renderer/types";
 
 export default class GoogleClientManager {
   private OAuthClient: OAuth2Client | undefined;
   private codeChallengeObject: CodeVerifierResults | undefined;
+  private idToken: string | null | undefined;
+  private accessToken: string | null | undefined;
+  private openChannelAccessToken: string | null | undefined;
+  private csrfToken: OpenChannelCSRFItems | undefined;
 
   constructor() {}
 
@@ -62,8 +66,13 @@ export default class GoogleClientManager {
           //@ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
           sendUserInfo(userInfo);
-          updateOpenChannelUser(userInfo);
-          //TODO: place userInfo in OpenChannel & fetch userInfo from there for settings tab
+          this.csrfToken &&
+            this.openChannelAccessToken &&
+            updateOpenChannelUser(
+              userInfo,
+              this.openChannelAccessToken,
+              this.csrfToken
+            );
         }
       }
     } catch (error) {
@@ -71,31 +80,30 @@ export default class GoogleClientManager {
     }
   }
 
-  async getTokens(authRedirectUri: string, CSRFtoken: string | null) {
+  async getTokens(authRedirectUri: string) {
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
     if (code && this.OAuthClient && this.codeChallengeObject) {
+      this.csrfToken = await getOpenChannelCSRF();
       try {
         sendRouteToRedirect("/appView");
-
         const tokenObject = await this.OAuthClient.getToken({
           code,
           codeVerifier: this.codeChallengeObject.codeVerifier
         });
         const tokens = tokenObject.tokens;
         this.OAuthClient.setCredentials(tokens);
-
-        await authenticateOpenChannel(
-          CSRFtoken,
-          tokens.id_token,
-          tokens.access_token,
-          tokens.refresh_token
+        this.accessToken = tokens.access_token;
+        this.idToken = tokens.id_token;
+        this.openChannelAccessToken = await authenticateOpenChannel(
+          this.csrfToken,
+          this.idToken,
+          this.accessToken
         );
       } catch (error) {
         console.log(error);
       }
       removeSetBrowserView();
-      //TODO: store tokens in OpenChannel
     }
   }
 }

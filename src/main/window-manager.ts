@@ -15,7 +15,6 @@ import {
   getBrowserViewBounds
 } from "./helpers";
 import GoogleClientManager from "./googleAuth/googleAuth";
-import { getOpenChannelCSRF } from "./googleAuth/openChannelHelpers";
 
 import { DisplayUserInfo } from "@/renderer/types";
 
@@ -159,8 +158,6 @@ export default class WindowManager {
 
   async createGoogleAuthView() {
     const googleClientManager = new GoogleClientManager();
-    const CSRFtoken = await getOpenChannelCSRF();
-    console.log("GoogleClientManager -> getTokens -> CSRFtoken", CSRFtoken);
     if (!this.googleAuthWindow) {
       this.googleAuthWindow = new BrowserView({
         webPreferences: {
@@ -179,7 +176,7 @@ export default class WindowManager {
         "did-redirect-navigation",
         async function (_, authRedirectUri) {
           try {
-            await googleClientManager?.getTokens(authRedirectUri, CSRFtoken);
+            await googleClientManager?.getTokens(authRedirectUri);
             await googleClientManager?.fetchPersonData();
           } catch (error) {
             console.log(error);
