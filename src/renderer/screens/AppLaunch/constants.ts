@@ -7,3 +7,9 @@ export const PORT_ERROR =
 export const SIDEKICK_FILE_PARSE_ERROR =
   "Error reading sidekick.json, please fix the errors on this file";
 export const LOCAL_HOST_PORT_REGEX = /(?<=http:\/\/localhost:)(\d+)/;
+export const BROWSER_VIEW_DEV_BOUNDARIES = {
+  x: 16,
+  y: 150,
+  width: window.outerWidth - 32,
+  height: window.innerHeight - 168
+};
