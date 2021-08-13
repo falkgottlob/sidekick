@@ -7,7 +7,7 @@ import { Icon } from "@uikit/components";
 const BASE_CLASS = "sidekick-titlebar";
 export const Titlebar: React.FC = () => {
   const [userInfo, setUserInfo] = useState<DisplayUserInfo | undefined>();
-  const [platform, setPlatform] = useState<String | undefined>();
+  const [platform, setPlatform] = useState<string | undefined>();
   const history = useHistory();
   const location = useLocation().pathname;
 

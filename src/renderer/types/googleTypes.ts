@@ -1,5 +1,5 @@
 type GoogleNames = {
-  metadata: [Object];
+  metadata: [Record<string, unknown>];
   displayName: string;
   familyName: string;
   givenName: string;
@@ -7,7 +7,7 @@ type GoogleNames = {
   unstructuredName: string;
 };
 type GoogleEmails = {
-  metadata: [Object];
+  metadata: [Record<string, unknown>];
   value: string;
 };
 export type GooglePersonResponse = {
