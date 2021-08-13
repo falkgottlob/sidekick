@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useHistory, useLocation } from "react-router-dom";
 import { IconCollapse, IconCommure, IconSettings } from "@/renderer/components";
 import { Icon } from "@uikit/components";

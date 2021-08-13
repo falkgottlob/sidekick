@@ -6,8 +6,8 @@ const exposedMethods = {
     ipcRenderer.on(channel, (_, ...args) => func(args));
   },
 
-  getUserInfo: async () => {
-    return await ipcRenderer.invoke("getUserFromStore");
+  fetchStore: async () => {
+    return await ipcRenderer.invoke("getStore");
   },
 
   getPlatform: (): Promise<string> => {

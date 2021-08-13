@@ -1,5 +1,6 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
+import Store from "electron-store";
 
 import {
   APP_URL,
@@ -23,8 +24,11 @@ export default class WindowManager {
   private isAppViewOpened = false;
   private isWindowHidden = true;
   _screenSize: Size | undefined;
+  private store?: Store;
 
-  constructor() {}
+  constructor() {
+    this.store = new Store({ watch: true });
+  }
 
   get screenSize() {
     this._screenSize ??= screen.getPrimaryDisplay().workAreaSize;
@@ -55,10 +59,18 @@ export default class WindowManager {
         frame: false,
         roundedCorners: false
       });
+      this.window.once("ready-to-show", () => {
+        const updateStore = (value: any) =>
+          this.window?.webContents.send("updateStore", value);
+        this.store?.onDidAnyChange(function (newValue, oldValue) {
+          updateStore(newValue);
+        });
+      });
+
       if (process.env.NODE_ENV === "development") {
         this.window.loadURL(SIDECAR_URL);
         // Show devtools for main window
-        // this.window.webContents.openDevTools({ mode: "undocked" });
+        this.window.webContents.openDevTools({ mode: "undocked" });
       } else {
         this.window.loadURL(
           `file://${path.join(__dirname, "../dist/index.html")}`
@@ -85,6 +97,18 @@ export default class WindowManager {
   }
   sendRouteToRedirect(route: string) {
     this.window?.webContents.send("redirect-route", route);
+  }
+
+  sendUpdatedStore(key: string, value: any) {
+    this.store?.set(key, value);
+  }
+
+  getEntireStore() {
+    return this.store?.store;
+  }
+
+  clearStore() {
+    return this.store?.clear();
   }
 
   toggleAppView() {

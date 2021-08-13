@@ -7,7 +7,6 @@ import {
   dialog
 } from "electron";
 import dotenv from "dotenv";
-import Store from "electron-store";
 import { sumArray } from "bluejay";
 
 import WindowManager from "./window-manager";
@@ -16,8 +15,6 @@ import { SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
 import { DisplayUserInfo } from "@/renderer/types";
 import AppStoreWindowManager from "./app-store-window-manager";
-
-const store = new Store();
 
 dotenv.config(); //Load environment variables at root
 
@@ -53,13 +50,13 @@ app.on("window-all-closed", (event: Event) => {
 app.on("activate", toggleWindowVisibility);
 
 app.on("quit", () => {
-  store.clear();
+  windowManager?.clearStore();
 });
 
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
-ipcMain.handle("getUserFromStore", async () => {
-  return store.get("userInfo");
+ipcMain.handle("getStore", async () => {
+  return windowManager?.getEntireStore();
 });
 
 ipcMain.on("ping", (_, appName, message) =>
@@ -114,5 +111,5 @@ export const sendRouteToRedirect = (route: string) => {
   windowManager?.sendRouteToRedirect(route);
 };
 export const storeUserInfo = (userInfo: DisplayUserInfo) => {
-  store.set("userInfo", userInfo);
+  windowManager?.sendUpdatedStore("userInfo", userInfo);
 };

@@ -1,9 +1,10 @@
 import React from "react";
 import { IconAvatar } from "@/renderer/components";
-import { useStoredUser } from "@/renderer/screens";
+import { useStore } from "@/renderer/storeContext";
 
 export const UserDisplay: React.FC = () => {
-  const userInfo = useStoredUser();
+  const store = useStore();
+  const userInfo = store?.userInfo;
   return (
     <div className="user-display-container">
       {userInfo && (
