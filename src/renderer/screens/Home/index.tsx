@@ -3,7 +3,10 @@ import { IconPlus } from "../../components/Icons";
 import { useHistory } from "react-router-dom";
 
 const handleSendEvent = () =>
-  window.electron.sendEventToApps("Message from Sidecar");
+  window.electron.sendEventToApps({
+    type: "message",
+    payload: "Message from Sidecar"
+  });
 const handleToggleAppView = () => window.electron.toggleAppView();
 const handleOpenAppStore = () => window.electron.openAppStore();
 
