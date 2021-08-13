@@ -39,10 +39,6 @@ const exposedMethods = {
     ipcRenderer.send("toggleView");
   },
 
-  uploadLocalApp: () => {
-    ipcRenderer.send("uploadLocalApp");
-  },
-
   openAppStore: () => {
     ipcRenderer.send("openAppStore");
   },
