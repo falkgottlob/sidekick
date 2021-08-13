@@ -22,7 +22,7 @@ export const AppDeveloperMenu: React.FC<Props> = ({
   const { name, version, createdOn } = headerInfo ?? {};
 
   return (
-    <div className={`${BASE_CLASS}`}>
+    <div className={BASE_CLASS}>
       <div className={`${BASE_CLASS}__header`}>
         <div className={`${BASE_CLASS}__info`}>
           <p className={`${BASE_CLASS}__title`}>{name}</p>

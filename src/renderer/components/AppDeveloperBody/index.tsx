@@ -13,7 +13,7 @@ export const AppDeveloperBody: React.FC<Props> = ({
   isLoading
 }) => {
   return (
-    <div className={`${BASE_CLASS}`}>
+    <div className={BASE_CLASS}>
       {isLoading && <Loader />}
       {!isLoading && errorMessage && (
         <div className={`${BASE_CLASS}__card`}>
