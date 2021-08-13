@@ -21,19 +21,16 @@ export const AppLaunch: React.FC = () => {
   const history = useHistory();
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState<boolean | undefined>(undefined);
-  const [serverPID, setServerPID] = useState<string | undefined>();
   const [appInfo, setAppInfo] = useState<AppInfo | undefined>();
   const isServerUp = useRef<boolean>(false);
 
   useEffect(() => {
     onFolderSelected(paths);
-    window.electron?.receiveMessage(
-      "dev-server-up",
-      ([[log]]: [string[], string]) => {
-        setLoading(!isServerUp.current);
-        if (log) preloadPage(log);
-      }
-    );
+    window.electron?.receiveMessage("dev-server-up", log => {
+      const [[logMessage]] = log as [string[], string];
+      setLoading(!isServerUp.current);
+      if (logMessage) preloadPage(logMessage);
+    });
   }, []);
 
   const addError = (error: string) => {
@@ -57,15 +54,13 @@ export const AppLaunch: React.FC = () => {
       addError(PORT_ERROR);
       return;
     }
-    setServerPID(
-      window.electron?.ipcRendererInvoke(
-        "open-browser-view",
-        `http://localhost:${port}`,
-        {
-          boundaries: BROWSER_VIEW_DEV_BOUNDARIES,
-          enableDevTools: true
-        }
-      )
+    window.electron?.ipcRendererInvoke(
+      "open-browser-view",
+      `http://localhost:${port}`,
+      {
+        boundaries: BROWSER_VIEW_DEV_BOUNDARIES,
+        enableDevTools: true
+      }
     );
   };
 
@@ -131,7 +126,7 @@ export const AppLaunch: React.FC = () => {
   };
 
   const handleClose = () => {
-    if (serverPID) {
+    if (isServerUp.current) {
       window.electron?.ipcRendererInvoke("close-dev-tools-dev-app");
       window.electron?.closeBrowserView("developer-view");
       if (window.electron?.ipcRendererInvoke("kill-dev-server")) {
@@ -144,7 +139,7 @@ export const AppLaunch: React.FC = () => {
   };
 
   const handleOpenDevTools = () => {
-    if (!serverPID) return;
+    if (!isServerUp.current) return;
     window.electron?.ipcRendererInvoke("open-dev-tools-dev-app");
   };
 

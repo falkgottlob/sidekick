@@ -10,7 +10,6 @@ import fs from "fs";
 import path from "path";
 import dotenv from "dotenv";
 import { sumArray } from "bluejay";
-import fs from "fs";
 
 import { WindowManager } from "./window-manager";
 import { SidekickApplicationUpdater } from "./autoupdate";

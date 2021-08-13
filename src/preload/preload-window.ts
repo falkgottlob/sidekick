@@ -33,7 +33,7 @@ const exposedMethods = {
   ping: (appName: string, message: string) =>
     ipcRenderer.send("ping", appName, message),
 
-  sendEventToApps: (message: string) =>
+  sendEventToApps: (message: { type: string; payload?: unknown }) =>
     ipcRenderer.send("sendEventToApps", message),
 
   toggleAppView: () => {
