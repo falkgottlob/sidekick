@@ -51,7 +51,7 @@ export default class WindowManager {
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-window.js")),
-          devTools: true
+          devTools: process.env.NODE_ENV !== "production"
         },
         backgroundColor: SIDECAR_BACKGROUND_COLOR,
         alwaysOnTop: true,
