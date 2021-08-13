@@ -2,6 +2,7 @@ import React from "react";
 import { IconName, Color, IconPosition } from "../../types";
 import Icon from "../Icon";
 import { getClasses } from "./helpers";
+
 export interface TagProps {
   text: string;
   backgroundColor?: Color;
