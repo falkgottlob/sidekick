@@ -33,6 +33,10 @@ const exposedMethods = {
 
   uploadLocalApp: () => {
     ipcRenderer.send("uploadLocalApp");
+  },
+
+  openAppStore: () => {
+    ipcRenderer.send("openAppStore");
   }
 };
 

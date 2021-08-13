@@ -14,10 +14,12 @@ import { SidekickApplicationUpdater } from "./autoupdate";
 import { SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
 import { DisplayUserInfo } from "@/renderer/types";
+import AppStoreWindowManager from "./app-store-window-manager";
 
 dotenv.config(); //Load environment variables at root
 
 const windowManager = new WindowManager();
+const appStoreWindowManager = new AppStoreWindowManager();
 
 console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
 
@@ -88,6 +90,10 @@ ipcMain.on("uploadLocalApp", () => {
       // TODO
       console.log("result: ", result);
     });
+});
+
+ipcMain.on("openAppStore", () => {
+  appStoreWindowManager.openWindow();
 });
 
 export const removeSetBrowserView = () => {
