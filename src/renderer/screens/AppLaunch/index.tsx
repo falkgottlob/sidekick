@@ -5,6 +5,7 @@ import { AppDeveloperMenu } from "@/renderer/components/AppDeveloperMenu";
 import { AppDeveloperBody } from "@/renderer/components/AppDeveloperBody";
 import { AppInfo } from "@/renderer/types";
 import {
+  BROWSER_VIEW_DEV_BOUNDARIES,
   ERROR_FOLDER,
   INSTALL_DEPS_ERROR,
   LOCAL_HOST_PORT_REGEX,
@@ -24,27 +25,13 @@ export const AppLaunch: React.FC = () => {
   const [appInfo, setAppInfo] = useState<AppInfo | undefined>();
   const isServerUp = useRef<boolean>(false);
 
-  if (!paths || (Array.isArray(paths) && !paths.length)) {
-    // TODO: add error in case of folder not selected (local app)
-    return <></>;
-  }
-
   useEffect(() => {
     onFolderSelected(paths);
     window.electron?.receiveMessage(
       "dev-server-up",
       ([[log]]: [string[], string]) => {
         setLoading(!isServerUp.current);
-        if (log) {
-          console.log(log);
-          if (!isServerUp.current && log.includes("localhost")) {
-            const strippedAnsi = log.replace(ansiCodesRegex, "");
-            const [portFound] = LOCAL_HOST_PORT_REGEX.exec(strippedAnsi) ?? [];
-            isServerUp.current = true;
-            loadServedPage(portFound);
-            setLoading(!isServerUp.current);
-          }
-        }
+        if (log) preloadPage(log);
       }
     );
   }, []);
@@ -52,6 +39,17 @@ export const AppLaunch: React.FC = () => {
   const addError = (error: string) => {
     setErrorMessage(error);
     setLoading(false);
+  };
+
+  const preloadPage = (log: string) => {
+    console.log(`Sidekick log dev server info: ${log}`);
+    if (!isServerUp.current && log.includes("localhost")) {
+      const strippedAnsi = log.replace(ansiCodesRegex, "");
+      const [portFound] = LOCAL_HOST_PORT_REGEX.exec(strippedAnsi) ?? [];
+      isServerUp.current = true;
+      loadServedPage(portFound);
+      setLoading(!isServerUp.current);
+    }
   };
 
   const loadServedPage = (port: string) => {
@@ -64,12 +62,7 @@ export const AppLaunch: React.FC = () => {
         "open-browser-view",
         `http://localhost:${port}`,
         {
-          boundaries: {
-            x: 16,
-            y: 150,
-            width: window.outerWidth - 32,
-            height: window.innerHeight - 168
-          },
+          boundaries: BROWSER_VIEW_DEV_BOUNDARIES,
           enableDevTools: true
         }
       )
