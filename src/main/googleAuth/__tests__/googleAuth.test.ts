@@ -38,7 +38,7 @@ describe("extractUserInfo", () => {
     expect(result).toEqual(formattedResult);
   });
   test("does not error on undefined", () => {
-    //@ts-ignore: passing in undefined
+    // @ts-ignore: passing in undefined
     const result = extractUserInfo(undefined);
     expect(result).toEqual(expectedUndefinedUser);
   });

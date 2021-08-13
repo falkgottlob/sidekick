@@ -2,7 +2,7 @@ import { AppStatus } from "@uikit/types";
 import { TagProps } from "../Tag/Tag";
 
 const getAppStatusTagProps = (status: AppStatus): TagProps => {
-  let AppStatusTagProps: { [status in AppStatus]: TagProps } = {
+  const AppStatusTagProps: { [status in AppStatus]: TagProps } = {
     [AppStatus.DRAFT]: {
       text: AppStatus.DRAFT,
       backgroundColor: "neutral-50",

@@ -1,7 +1,7 @@
 import { autoUpdater, dialog, MessageBoxReturnValue } from "electron";
 import { SidekickApplicationUpdater } from "../autoupdate";
 
-let events: Record<string, (...args: any[]) => void> = {};
+const events: Record<string, (...args: any[]) => void> = {};
 
 jest.mock("electron", () => ({
   autoUpdater: {
@@ -25,7 +25,7 @@ jest.mock("electron", () => ({
 }));
 
 describe("SidekickApplicationUpdater", () => {
-  let sideKickUpdater = new SidekickApplicationUpdater(
+  const sideKickUpdater = new SidekickApplicationUpdater(
     "http://test",
     autoUpdater
   );

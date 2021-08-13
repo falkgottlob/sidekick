@@ -18,7 +18,7 @@ export const Titlebar: React.FC = () => {
         userInformation.length && setUserInfo(userInformation[0]);
       }
     );
-    //TODO: We may want too fetch this from OpenChannel directly at this point. Once the app refreshes we no longer have the user name.
+    // TODO: We may want too fetch this from OpenChannel directly at this point. Once the app refreshes we no longer have the user name.
   }, [userInfo]);
 
   useEffect(() => {
