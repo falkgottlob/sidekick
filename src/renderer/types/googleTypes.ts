@@ -1,4 +1,5 @@
 type GoogleNames = {
+  // eslint-disable-next-line @typescript-eslint/ban-types
   metadata: [Object];
   displayName: string;
   familyName: string;
@@ -7,6 +8,7 @@ type GoogleNames = {
   unstructuredName: string;
 };
 type GoogleEmails = {
+  // eslint-disable-next-line @typescript-eslint/ban-types
   metadata: [Object];
   value: string;
 };

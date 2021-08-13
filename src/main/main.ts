@@ -16,7 +16,7 @@ import { registerTray } from "./tray";
 import { DisplayUserInfo } from "@/renderer/types";
 import AppStoreWindowManager from "./app-store-window-manager";
 
-dotenv.config(); //Load environment variables at root
+dotenv.config(); // Load environment variables at root
 
 const windowManager = new WindowManager();
 const appStoreWindowManager = new AppStoreWindowManager();

@@ -11,6 +11,7 @@ describe("extractUserInfo", () => {
     eTag: "%EgcBAgksometagDhYZkZ5NENzcz0=",
     names: [
       {
+        // @ts-ignore Object constructor
         metadata: [Object],
         displayName: "Bobick Diaz",
         familyName: "Diaz",
@@ -19,6 +20,7 @@ describe("extractUserInfo", () => {
         unstructuredName: "Bobick Diaz"
       },
       {
+        // @ts-ignore Object constructor
         metadata: [Object],
         displayName: "Bobick Diaz",
         familyName: "Diaz",
@@ -27,6 +29,7 @@ describe("extractUserInfo", () => {
         unstructuredName: "Bobick Diaz"
       }
     ],
+    // @ts-ignore Object constructor
     emailAddresses: [{ metadata: [Object], value: "bobick@cutedogs.com" }]
   };
   const expectedUndefinedUser = {
@@ -38,7 +41,7 @@ describe("extractUserInfo", () => {
     expect(result).toEqual(formattedResult);
   });
   test("does not error on undefined", () => {
-    //@ts-ignore: passing in undefined
+    // @ts-ignore: passing in undefined
     const result = extractUserInfo(undefined);
     expect(result).toEqual(expectedUndefinedUser);
   });
