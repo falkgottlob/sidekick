@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useHistory, useLocation } from "react-router-dom";
-import { IconCollapse, IconCommure, IconSettings } from "../Icons";
+import { IconCollapse, IconCommure, IconSettings } from "@/renderer/components";
 import { DisplayUserInfo } from "@/renderer/types";
 import { Icon } from "@uikit/components";
 
