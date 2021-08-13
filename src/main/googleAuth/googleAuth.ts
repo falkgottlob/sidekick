@@ -3,7 +3,6 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
-import fetch from "node-fetch";
 import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "../constants";
 import {
   sendRouteToRedirect,
