@@ -76,7 +76,10 @@ export async function updateOpenChannelUser(
   const body = JSON.stringify({
     customData: {
       name: userInfo.userName,
-      email: userInfo.userEmail
+      email: userInfo.userEmail,
+      customData: {
+        googleUserId: userInfo.googleUserId
+      }
     }
   });
   try {
