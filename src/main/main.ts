@@ -116,17 +116,15 @@ ipcMain.on("close-browser-view", (_, _browserViewId: string) => {
   windowManager?.closeBrowserView();
 });
 
-ipcMain.handle("folder-selector", () =>
+ipcMain.handle("folderSelector", () =>
   folderSelector().then(paths => paths.filePaths)
 );
 
-ipcMain.handle("read-directory-contents", (event, path: string) =>
+ipcMain.handle("readDirectoryContents", (event, path: string) =>
   fs.readdirSync(path)
 );
 
-ipcMain.handle("read-directory-stat", (event, path: string) =>
-  fs.statSync(path)
-);
+ipcMain.handle("readDirectoryStat", (event, path: string) => fs.statSync(path));
 
 ipcMain.handle(
   "read-file",
@@ -139,24 +137,24 @@ ipcMain.handle(
 );
 
 ipcMain.handle(
-  "start-local-server",
+  "startLocalServer",
   (event, command: string, args?: string[], options?: {}) =>
     windowManager?.startLocalServer(command, args, options)
 );
 
-ipcMain.handle("open-browser-view", (event, url, options) =>
+ipcMain.handle("openBrowserView", (event, url, options) =>
   windowManager?.openBrowserView(url, options)
 );
 
-ipcMain.handle("open-dev-tools-dev-app", () =>
+ipcMain.handle("openDevToolsDevApp", () =>
   windowManager?.openDevToolsAppView()
 );
 
-ipcMain.handle("close-dev-tools-dev-app", () =>
+ipcMain.handle("closeDevToolsDevApp", () =>
   windowManager?.closeDevToolsAppView()
 );
 
-ipcMain.handle("kill-dev-server", () => windowManager?.killLocalServer());
+ipcMain.handle("killDevServer", () => windowManager?.killLocalServer());
 
 ipcMain.on("openAppStore", () => {
   appStoreWindowManager.openWindow();

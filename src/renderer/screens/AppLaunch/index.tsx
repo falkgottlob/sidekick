@@ -55,7 +55,7 @@ export const AppLaunch: React.FC = () => {
       return;
     }
     window.electron?.ipcRendererInvoke(
-      "open-browser-view",
+      "openBrowserView",
       `http://localhost:${port}`,
       {
         boundaries: BROWSER_VIEW_DEV_BOUNDARIES,
@@ -74,14 +74,14 @@ export const AppLaunch: React.FC = () => {
   };
 
   const startServer = (path: string) => {
-    window.electron?.ipcRendererInvoke("start-local-server", "yarn", ["dev"], {
+    window.electron?.ipcRendererInvoke("startLocalServer", "yarn", ["dev"], {
       cwd: path
     });
   };
 
   const readSidekickInfo = async (path: string) => {
     const folderInfo = await window.electron?.ipcRendererInvoke(
-      "read-directory-stat",
+      "readDirectoryStat",
       path
     );
     const folderBirthtime = [new Date(folderInfo.birthtime)].map(date =>
@@ -108,7 +108,7 @@ export const AppLaunch: React.FC = () => {
       return;
     }
     const folderContents = await window.electron?.ipcRendererInvoke(
-      "read-directory-contents",
+      "readDirectoryContents",
       path
     );
 
@@ -127,9 +127,9 @@ export const AppLaunch: React.FC = () => {
 
   const handleClose = () => {
     if (isServerUp.current) {
-      window.electron?.ipcRendererInvoke("close-dev-tools-dev-app");
+      window.electron?.ipcRendererInvoke("closeDevToolsDevApp");
       window.electron?.closeBrowserView("developer-view");
-      if (window.electron?.ipcRendererInvoke("kill-dev-server")) {
+      if (window.electron?.ipcRendererInvoke("killDevServer")) {
         isServerUp.current = false;
         history.push("/app-view");
         return;
@@ -140,7 +140,7 @@ export const AppLaunch: React.FC = () => {
 
   const handleOpenDevTools = () => {
     if (!isServerUp.current) return;
-    window.electron?.ipcRendererInvoke("open-dev-tools-dev-app");
+    window.electron?.ipcRendererInvoke("openDevToolsDevApp");
   };
 
   const handleReload = () => {
