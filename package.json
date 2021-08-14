@@ -83,5 +83,9 @@
   },
   "config": {
     "forge": "./forge.config.js"
+  },
+  "volta": {
+    "node": "14.17.1",
+    "yarn": "1.22.10"
   }
 }
