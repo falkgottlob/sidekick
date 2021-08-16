@@ -1,15 +1,25 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useHistory } from "react-router-dom";
 
 import { IconGoogleMultiColor } from "@/renderer/components";
 import { Conditions } from "./Conditions";
 import { LoginButton } from "./LoginButton";
+
+import { useStore } from "@/renderer/storeContext";
 
 const welcomeMessage =
   "Kickstart your clinical workflows with Commure Sidekick";
 
 export const Login: React.FC = () => {
   const [areTermsAccepted, setTermsAccepted] = useState(false);
+  const history = useHistory();
+  const store = useStore();
 
+  useEffect(() => {
+    if (store?.isAuthenticated) {
+      history.replace("/appView");
+    }
+  });
   return (
     <div className="login-wrapper">
       <p className="welcome-text">{welcomeMessage}</p>

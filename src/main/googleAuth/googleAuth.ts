@@ -4,11 +4,7 @@ import {
   CodeVerifierResults
 } from "google-auth-library";
 import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "../constants";
-import {
-  sendRouteToRedirect,
-  removeSetBrowserView,
-  storeUserInfo
-} from "../main";
+import { removeSetBrowserView, updateElectronStore } from "../main";
 import { extractUserInfo } from "./authHelpers";
 import {
   authenticateOpenChannel,
@@ -67,7 +63,7 @@ export default class GoogleClientManager {
         });
         if (result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
-          storeUserInfo(userInfo);
+          updateElectronStore("userinfo", userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
             updateOpenChannelUser(
               userInfo,
@@ -88,7 +84,6 @@ export default class GoogleClientManager {
     if (code && this.OAuthClient && this.codeChallengeObject) {
       this.csrfToken = await getOpenChannelCSRF();
       try {
-        sendRouteToRedirect("/appView");
         const tokenObject = await this.OAuthClient.getToken({
           code,
           codeVerifier: this.codeChallengeObject.codeVerifier
@@ -100,6 +95,7 @@ export default class GoogleClientManager {
           tokens.id_token,
           tokens.access_token
         );
+        updateElectronStore("isAuthenticated", true);
       } catch (error) {
         console.log(error);
       }

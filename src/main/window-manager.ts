@@ -6,7 +6,8 @@ import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
   SIDECAR_BACKGROUND_COLOR,
-  SIDECAR_URL
+  SIDECAR_URL,
+  SIDEKICK_DEV_USERINFO
 } from "./constants";
 import {
   getAppViewBounds,
@@ -29,6 +30,13 @@ export default class WindowManager {
 
   constructor() {
     this.store = new Store({ watch: true });
+    if (process.env.NODE_ENV === "development") {
+      this.store?.set("userInfo", SIDEKICK_DEV_USERINFO);
+      this.store?.set("isAuthenticated", true);
+      return;
+    } else {
+      this.store.set("isAuthenticated", false);
+    }
   }
 
   get screenSize() {
@@ -95,9 +103,6 @@ export default class WindowManager {
 
   removeSetBrowserView() {
     this.window?.setBrowserView(null);
-  }
-  sendRouteToRedirect(route: string) {
-    this.window?.webContents.send("redirect-route", route);
   }
 
   sendUpdatedStore(key: string, value: ElectronStoreValue) {

@@ -8,7 +8,6 @@ import { StoreProvider } from "./storeContext";
 import "./styles/all.scss";
 
 const App: React.FC = () => {
-  const landingPage = process.env.NODE_ENV === "development" ? Home : Login;
   return (
     <div className="sidekick-body">
       <StoreProvider>

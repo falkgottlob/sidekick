@@ -1,6 +1,4 @@
-import React, { useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
-
+import React from "react";
 type LoginButtonProps = {
   disabled: boolean;
   icon: React.ReactElement;
@@ -13,21 +11,8 @@ export const LoginButton: React.FC<LoginButtonProps> = ({
   loginCallback,
   text
 }) => {
-  const [newRoute, setNewRoute] = useState<string>();
-  const history = useHistory();
-
-  useEffect(() => {
-    window.electron.electronToReact("redirect-route", (route: string[]) => {
-      route.length && setNewRoute(route[0]);
-    });
-  });
-  useEffect(() => {
-    newRoute && history.replace(newRoute);
-  }, [newRoute]);
-
   const startLogin = () => {
     loginCallback();
-    // TODO: Handle login error
   };
   return (
     <button
