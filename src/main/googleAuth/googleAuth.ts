@@ -27,8 +27,6 @@ export default class GoogleClientManager {
   private openChannelAccessToken?: string;
   private csrfToken?: OpenChannelCSRFItems;
 
-  constructor() {}
-
   async getAuthUrl() {
     if (!this.OAuthClient) {
       this.OAuthClient = new OAuth2Client({

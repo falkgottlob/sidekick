@@ -88,7 +88,7 @@ module.exports = {
     "no-duplicate-imports": "error",
 
     // No empty constructors, or ones only containing super
-    // "no-useless-constructor": "error", // TO ENABLE
+    "no-useless-constructor": "error",
 
     // `obj.test` instead of `obj["test"]`
     "dot-notation": "error",
@@ -100,7 +100,6 @@ module.exports = {
     "import/newline-after-import": "error",
 
     // Need to enable
-    "no-useless-constructor": "off",
     "@typescript-eslint/no-misused-promises": "off"
   },
   overrides: [
