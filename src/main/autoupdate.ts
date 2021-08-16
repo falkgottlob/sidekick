@@ -46,8 +46,8 @@ export class SidekickApplicationUpdater {
     }
   };
 
-  protected onError(message: Error) {
+  protected onError = (message: Error) => {
     console.error("There was a problem updating the application");
     console.error(message);
-  }
+  };
 }
