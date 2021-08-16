@@ -129,7 +129,11 @@ export class WindowManager {
     this.appView?.webContents.send("mainEvent", message);
   }
 
-  startLocalServer(command: string, args?: string[], options?: {}) {
+  startLocalServer(
+    command: string,
+    args?: string[],
+    options?: Record<string, unknown>
+  ) {
     this.devServer = spawn(command, args, options);
     this.devServer.stdout.on("data", (data: string) => {
       this.window?.webContents.send("dev-server-up", [data.toString()]);
@@ -168,11 +172,11 @@ export class WindowManager {
         }
       });
       this.appView.setAutoResize({ width: true, height: true });
-      this.appView.webContents.loadURL(url);
+      this.appView.webContents.loadURL(url).catch(e => console.error(e));
     }
     this.window?.setBrowserView(this.appView);
     this.appView.setBounds(boundaries);
-    // Show devtools for the enmbedded app process
+    // Show devtools for the embedded app process
     // view.webContents.openDevTools({mode: 'undocked'});
   }
 

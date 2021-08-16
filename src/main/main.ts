@@ -138,8 +138,12 @@ ipcMain.handle(
 
 ipcMain.handle(
   "startLocalServer",
-  (event, command: string, args?: string[], options?: {}) =>
-    windowManager?.startLocalServer(command, args, options)
+  (
+    event,
+    command: string,
+    args?: string[],
+    options?: Record<string, unknown>
+  ) => windowManager?.startLocalServer(command, args, options)
 );
 
 ipcMain.handle("openBrowserView", (event, url, options) =>

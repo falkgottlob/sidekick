@@ -14,7 +14,7 @@ import { IconClinicalList } from "./IconClinicalList";
 import { IconClose } from "./IconClose";
 import { IconCloud } from "./IconCloud";
 import { IconCloudCrossed } from "./IconCloudCrossed";
-import IconCode from "./IconCode";
+import { IconCode } from "./IconCode";
 import { IconCollapse } from "./IconCollapse";
 import { IconContainers } from "./IconContainers";
 import { IconDelete } from "./IconDelete";
