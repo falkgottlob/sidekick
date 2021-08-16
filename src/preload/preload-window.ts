@@ -7,6 +7,11 @@ const exposedMethods = {
   },
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  fetchStore: (): Promise<any> => {
+    return ipcRenderer.invoke("getStore");
+  },
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   getPlatform: (): Promise<any> => {
     return ipcRenderer.invoke("getPlatform");
   },

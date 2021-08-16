@@ -49,7 +49,15 @@ app.on("window-all-closed", (event: Event) => {
 
 app.on("activate", toggleWindowVisibility);
 
+app.on("quit", () => {
+  windowManager?.clearStore();
+});
+
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
+
+ipcMain.handle("getStore", () => {
+  return windowManager?.getEntireStore();
+});
 
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
@@ -103,6 +111,6 @@ export const removeSetBrowserView = () => {
 export const sendRouteToRedirect = (route: string) => {
   windowManager?.sendRouteToRedirect(route);
 };
-export const sendUserInfo = (userInfo: DisplayUserInfo) => {
-  windowManager?.sendUserInfo(userInfo);
+export const storeUserInfo = (userInfo: DisplayUserInfo) => {
+  windowManager?.sendUpdatedStore("userInfo", userInfo);
 };
