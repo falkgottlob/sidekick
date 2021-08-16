@@ -7,3 +7,10 @@ export type DisplayUserInfo = {
   userEmail: string;
   googleUserId?: string;
 };
+
+export type ElectronStore = {
+  [key: string]: Record<string, unknown> | boolean | string;
+  userInfo: DisplayUserInfo;
+};
+
+export type ElectronStoreValue = Record<string, unknown> | boolean | string;

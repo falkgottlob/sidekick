@@ -7,7 +7,7 @@ import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "../constants";
 import {
   sendRouteToRedirect,
   removeSetBrowserView,
-  sendUserInfo
+  storeUserInfo
 } from "../main";
 import { extractUserInfo } from "./authHelpers";
 import {
@@ -15,7 +15,11 @@ import {
   getOpenChannelCSRF,
   updateOpenChannelUser
 } from "./openChannelHelpers";
-import { DisplayUserInfo, OpenChannelCSRFItems } from "@/renderer/types";
+import {
+  DisplayUserInfo,
+  OpenChannelCSRFItems,
+  GooglePersonResponse
+} from "@/renderer/types";
 
 export default class GoogleClientManager {
   private OAuthClient?: OAuth2Client;
@@ -58,11 +62,12 @@ export default class GoogleClientManager {
         this.OAuthClient &&
         Object.keys(this.OAuthClient.credentials).length !== 0
       ) {
-        const result = await this.OAuthClient.request({ url });
+        const result = await this.OAuthClient.request<GooglePersonResponse>({
+          url
+        });
         if (result?.data) {
-          // @ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
-          sendUserInfo(userInfo);
+          storeUserInfo(userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
             updateOpenChannelUser(
               userInfo,
