@@ -11,13 +11,19 @@ const StoreProvider: React.FC<{
 
   useEffect(() => {
     async function fetchInitialStoreValues() {
-      setStore(await window.electron!.fetchStore());
+      return await window.electron.fetchStore();
     }
-    fetchInitialStoreValues();
+    fetchInitialStoreValues()
+      .then(value => {
+        setStore(value);
+      })
+      .catch(error => {
+        console.log(error);
+      });
   }, []);
 
   useEffect(() => {
-    window.electron!.electronToReact("updateStore", ([newValue]) => {
+    window.electron.electronToReact("updateStore", ([newValue]) => {
       setStore(newValue);
     });
   });

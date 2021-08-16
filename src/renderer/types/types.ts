@@ -9,5 +9,5 @@ export type DisplayUserInfo = {
 };
 
 export type ElectronStore = {
-  [key: string]: any;
+  [key: string]: object | boolean | string;
 };
