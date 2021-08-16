@@ -10,9 +10,12 @@ export const Titlebar: React.FC = () => {
   const location = useLocation().pathname;
 
   useEffect(() => {
-    window.electron.getPlatform().then(response => {
-      setPlatform(response);
-    });
+    window.electron
+      .getPlatform()
+      .then(response => {
+        setPlatform(response);
+      })
+      .catch(e => console.error(e));
   }, []);
 
   const handleToggleView = () => {

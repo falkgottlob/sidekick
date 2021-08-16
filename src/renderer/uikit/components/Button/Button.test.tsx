@@ -6,7 +6,7 @@ describe("Button component instance", (): void => {
   const text = "Click Me!";
   const onClickFn = jest.fn();
 
-  test("SHOULD render component", async () => {
+  test("SHOULD render component", () => {
     render(<Button text={text} />);
     expect(screen.getByTestId("sk-uikit-button-text")).toHaveTextContent(text);
   });

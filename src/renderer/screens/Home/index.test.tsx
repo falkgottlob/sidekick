@@ -10,7 +10,7 @@ beforeAll(() => {
 });
 
 describe("Home", (): void => {
-  test("clicking Explore Sidekick Apps button opens app store", async () => {
+  test("clicking Explore Sidekick Apps button opens app store", () => {
     const { getByText } = render(<Home />);
     fireEvent.click(getByText("Explore Sidekick Apps"));
     expect(window.electron.openAppStore).toHaveBeenCalled();

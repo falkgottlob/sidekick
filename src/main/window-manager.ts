@@ -68,18 +68,18 @@ export default class WindowManager {
       });
 
       if (process.env.NODE_ENV === "development") {
-        this.window.loadURL(SIDECAR_URL);
+        this.window.loadURL(SIDECAR_URL).catch(e => console.error(e));
         // Show devtools for main window
         this.window.webContents.openDevTools({ mode: "undocked" });
       } else {
-        this.window.loadURL(
-          `file://${path.join(__dirname, "../dist/index.html")}`
-        );
+        this.window
+          .loadURL(`file://${path.join(__dirname, "../dist/index.html")}`)
+          .catch(e => console.error(e));
       }
     }
 
     // Enables smooth window expansion from the right of the screen on Mac
-    if (process.platform == "darwin") {
+    if (process.platform === "darwin") {
       setTimeout(() => this.toggleWindowVisibility(), 0);
     }
   }
@@ -166,7 +166,7 @@ export default class WindowManager {
         }
       });
       this.appView.setAutoResize({ width: true, height: true });
-      this.appView.webContents.loadURL(APP_URL);
+      this.appView.webContents.loadURL(APP_URL).catch(e => console.error(e));
     }
     this.window?.setBrowserView(this.appView);
     this.appView.setBounds(getAppViewBounds(this.screenSize));
@@ -183,7 +183,7 @@ export default class WindowManager {
         }
       });
       try {
-        const authUrl = await googleClientManager!.getAuthUrl();
+        const authUrl = await googleClientManager.getAuthUrl();
         authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
         this.window?.setBrowserView(this.googleAuthWindow);
         this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
