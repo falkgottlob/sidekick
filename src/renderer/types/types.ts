@@ -9,5 +9,7 @@ export type DisplayUserInfo = {
 };
 
 export type ElectronStore = {
-  [key: string]: object | boolean | string;
+  [key: string]: Record<string, unknown> | boolean | string;
 };
+
+export type ElectronStoreValue = Record<string, unknown> | boolean | string;

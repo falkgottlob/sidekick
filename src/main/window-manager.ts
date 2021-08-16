@@ -16,7 +16,7 @@ import {
   getBrowserViewBounds
 } from "./helpers";
 import GoogleClientManager from "./googleAuth/googleAuth";
-import { ElectronStore } from "@/renderer/types";
+import { ElectronStore, ElectronStoreValue } from "@/renderer/types";
 
 export default class WindowManager {
   private window?: BrowserWindow;
@@ -61,8 +61,7 @@ export default class WindowManager {
         roundedCorners: false
       });
       this.window.once("ready-to-show", () => {
-        // @ts-ignore:  @typescript-eslint/no-explicit-any store can contain any value
-        const updateStore = (value: any) =>
+        const updateStore = (value: ElectronStoreValue | undefined) =>
           this.window?.webContents.send("updateStore", value);
         this.store?.onDidAnyChange(function (newValue) {
           updateStore(newValue);
@@ -106,7 +105,7 @@ export default class WindowManager {
     this.store?.set(key, value);
   }
 
-  getEntireStore(): ElectronStore | undefined {
+  getEntireStore(): ElectronStore | unknown {
     return this.store?.store;
   }
 
