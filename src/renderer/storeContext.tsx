@@ -1,15 +1,13 @@
 import React, { createContext, useState, useEffect, useContext } from "react";
+import { ElectronStore } from "@/renderer/types";
 
-type Store = {
-  [key: string]: any;
-};
 // @ts-ignore: An argument for 'defaultValue' was not provided.
-const StoreContext = createContext<Store | undefined>();
+const StoreContext = createContext<ElectronStore | undefined>();
 
 const StoreProvider: React.FC<{
   children: React.ReactChild;
 }> = ({ children }) => {
-  const [store, setStore] = useState<Store>();
+  const [store, setStore] = useState<ElectronStore>();
 
   useEffect(() => {
     async function fetchInitialStoreValues() {
@@ -29,7 +27,7 @@ const StoreProvider: React.FC<{
   );
 };
 
-const useStore = (): Store | undefined => {
+const useStore = (): ElectronStore | undefined => {
   return useContext(StoreContext);
 };
 

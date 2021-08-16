@@ -7,3 +7,7 @@ export type DisplayUserInfo = {
   userEmail: string;
   googleUserId?: string;
 };
+
+export type ElectronStore = {
+  [key: string]: any;
+};

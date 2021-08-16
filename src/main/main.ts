@@ -55,7 +55,7 @@ app.on("quit", () => {
 
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
-ipcMain.handle("getStore", async () => {
+ipcMain.handle("getStore", () => {
   return windowManager?.getEntireStore();
 });
 
