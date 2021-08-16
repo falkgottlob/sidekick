@@ -95,7 +95,7 @@ export default class GoogleClientManager {
           tokens.id_token,
           tokens.access_token
         );
-        updateElectronStore("isAuthenticated", true);
+        updateElectronStore("isAuthenticated", true); // NOTE: only set isAuthenticated if tokens are aquired
       } catch (error) {
         console.log(error);
       }

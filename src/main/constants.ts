@@ -20,5 +20,5 @@ export const DEFAULT_WEB_PREFERENCES: WebPreferences = {
 
 export const SIDEKICK_DEV_USERINFO = {
   userName: "developer",
-  userEmail: "developer@sidekick.com"
+  userEmail: "sidekickTeamEmail"
 };

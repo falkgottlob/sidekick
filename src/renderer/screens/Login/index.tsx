@@ -2,10 +2,9 @@ import React, { useState, useEffect } from "react";
 import { useHistory } from "react-router-dom";
 
 import { IconGoogleMultiColor } from "@/renderer/components";
+import { useStore } from "@/renderer/storeContext";
 import { Conditions } from "./Conditions";
 import { LoginButton } from "./LoginButton";
-
-import { useStore } from "@/renderer/storeContext";
 
 const welcomeMessage =
   "Kickstart your clinical workflows with Commure Sidekick";
