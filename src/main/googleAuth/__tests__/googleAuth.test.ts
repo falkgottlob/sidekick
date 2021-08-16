@@ -48,7 +48,7 @@ describe("extractUserInfo", () => {
     expect(result).toEqual(expectedUndefinedUser);
   });
   test("handles empty name and email arrays", () => {
-    const emptyArrarys = {
+    const emptyArrays = {
       resourceName: "people/1092someString830847",
       eTag: "%EgcBAgksometagDhYZkZ5NENzcz0=",
       names: [],
@@ -59,7 +59,7 @@ describe("extractUserInfo", () => {
       userName: "undefined undefined",
       googleUserId: "1092someString830847"
     };
-    const result = extractUserInfo(emptyArrarys);
+    const result = extractUserInfo(emptyArrays);
     expect(result).toEqual(undefinedResult);
   });
 });

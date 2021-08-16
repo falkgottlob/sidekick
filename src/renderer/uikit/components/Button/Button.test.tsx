@@ -11,7 +11,7 @@ describe("Button component instance", (): void => {
     expect(screen.getByTestId("sk-uikit-button-text")).toHaveTextContent(text);
   });
 
-  test("SHOULD be disabled if attribute disabled is setted", () => {
+  test("SHOULD be disabled if attribute disabled is set", () => {
     render(<Button text={text} disabled />);
     expect(screen.getByRole("button")).toHaveAttribute("disabled");
   });

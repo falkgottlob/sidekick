@@ -32,7 +32,7 @@ export const getOpenChannelCSRF = async () => {
     headers: { Origin: OPENCHANNEL_SITE }
   });
   if (response.status !== 200) {
-    throw new Error("An error occured fetching openChannel CSRF tokens");
+    throw new Error("An error occurred fetching openChannel CSRF tokens");
   }
   if (typeof response.headers === "object") {
     const cookiesToStore = parseSetCookieArray(

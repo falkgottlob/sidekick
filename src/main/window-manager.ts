@@ -171,7 +171,7 @@ export default class WindowManager {
     }
     this.window?.setBrowserView(this.appView);
     this.appView.setBounds(getAppViewBounds(this.screenSize));
-    // Show devtools for the enmbedded app process
+    // Show devtools for the embedded app process
     // view.webContents.openDevTools({mode: 'undocked'});
   }
 

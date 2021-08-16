@@ -16,7 +16,7 @@ export class SidekickApplicationUpdater {
     autoUpdater.on("update-downloaded", this.onUpdateDownloaded);
     autoUpdater.on("error", this.onError);
     console.log(
-      "SidekickApplicationUpdater has been initialized and starting check for udpates"
+      "SidekickApplicationUpdater has been initialized and starting check for updates"
     );
     this.checkForUpdates();
   }
