@@ -45,7 +45,7 @@ export const getOpenChannelCSRF = async () => {
       );
     }
     return {
-      token: token,
+      token,
       cookie: cookiesToStore
     };
   } else {
@@ -99,8 +99,8 @@ export async function authenticateOpenChannel(
     throw new Error("Missing token information from Google");
   }
   const body = JSON.stringify({
-    idToken: idToken,
-    accessToken: accessToken
+    idToken,
+    accessToken
   });
   try {
     const response = await fetch(EXTERNAL_AUTH_ENDPOINT, {
@@ -113,6 +113,7 @@ export async function authenticateOpenChannel(
       }
     });
     const responseData = await response.json();
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return responseData.accessToken;
   } catch (error) {
     console.log(error);
