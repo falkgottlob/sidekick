@@ -1,7 +1,7 @@
 import React from "react";
-import { IconProps } from "@uikit/types";
+import { IconSVGProps } from "@uikit/types";
 
-const IconSettings: React.FC<IconProps> = ({ baseClass, size, fill }) => {
+const IconSettings: React.FC<IconSVGProps> = ({ baseClass, size, fill }) => {
   const STROKE_CLASS = `${baseClass}--stroke-${fill}`;
   return (
     <svg

@@ -1,7 +1,7 @@
 import React from "react";
-import { IconProps } from "@uikit/types";
+import { IconSVGProps } from "@uikit/types";
 
-const IconList: React.FC<IconProps> = ({ baseClass, size, fill }) => {
+const IconList: React.FC<IconSVGProps> = ({ baseClass, size, fill }) => {
   const FILL_CLASS = `${baseClass}--fill-${fill}`;
   return (
     <svg

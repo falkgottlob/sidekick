@@ -100,7 +100,6 @@ module.exports = {
     "import/newline-after-import": "error",
 
     // Need to enable
-    "@typescript-eslint/restrict-template-expressions": "off", // TODO,
     "@typescript-eslint/unbound-method": "off",
     "no-useless-constructor": "off",
     "@typescript-eslint/no-misused-promises": "off"

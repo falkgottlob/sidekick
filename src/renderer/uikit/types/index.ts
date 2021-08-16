@@ -7,7 +7,7 @@ import {
   ButtonType
 } from "./button.types";
 
-import { IconPosition, IconName, IconProps } from "./icon.types";
+import { IconPosition, IconName, IconProps, IconSVGProps } from "./icon.types";
 import { AppStatus } from "./app-status.types";
 
 export {
@@ -19,5 +19,6 @@ export {
   Color,
   IconPosition,
   IconName,
-  IconProps
+  IconProps,
+  IconSVGProps
 };
