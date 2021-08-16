@@ -1,7 +1,11 @@
 import React from "react";
 import { IconSVGProps } from "@uikit/types";
 
-const IconDelete: React.FC<IconSVGProps> = ({ baseClass, size, fill }) => {
+export const IconDelete: React.FC<IconSVGProps> = ({
+  baseClass,
+  size,
+  fill
+}) => {
   const FILL_CLASS = `${baseClass}--fill-${fill}`;
   return (
     <svg
@@ -20,5 +24,3 @@ const IconDelete: React.FC<IconSVGProps> = ({ baseClass, size, fill }) => {
     </svg>
   );
 };
-
-export default IconDelete;

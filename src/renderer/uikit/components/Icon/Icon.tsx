@@ -5,7 +5,7 @@ import { getIcon } from "./helpers";
 const BASE_CLASS = "sk-uikit-icon";
 const DEFAULT_COLOR: Color = "neutral-600";
 
-const Icon: React.FC<IconProps> = ({
+export const Icon: React.FC<IconProps> = ({
   icon,
   size = 16,
   fill = DEFAULT_COLOR
@@ -21,5 +21,3 @@ const Icon: React.FC<IconProps> = ({
     return <></>;
   }
 };
-
-export default Icon;

@@ -1,7 +1,11 @@
 import React from "react";
 import { IconSVGProps } from "@uikit/types";
 
-const IconIncrease: React.FC<IconSVGProps> = ({ baseClass, size, fill }) => {
+export const IconIncrease: React.FC<IconSVGProps> = ({
+  baseClass,
+  size,
+  fill
+}) => {
   const FILL_CLASS = `${baseClass}--fill-${fill}`;
   return (
     <svg width={size} height={size} viewBox="0 0 16 16">
@@ -12,5 +16,3 @@ const IconIncrease: React.FC<IconSVGProps> = ({ baseClass, size, fill }) => {
     </svg>
   );
 };
-
-export default IconIncrease;

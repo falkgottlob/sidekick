@@ -1,7 +1,7 @@
 import React from "react";
 import { IconSVGProps } from "@uikit/types";
 
-const IconVerticalTable: React.FC<IconSVGProps> = ({
+export const IconVerticalTable: React.FC<IconSVGProps> = ({
   baseClass,
   size,
   fill
@@ -25,5 +25,3 @@ const IconVerticalTable: React.FC<IconSVGProps> = ({
     </svg>
   );
 };
-
-export default IconVerticalTable;

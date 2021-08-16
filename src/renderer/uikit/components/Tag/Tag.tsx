@@ -1,6 +1,6 @@
 import React from "react";
 import { IconName, Color, IconPosition } from "../../types";
-import Icon from "../Icon";
+import { Icon } from "../Icon";
 import { getClasses } from "./helpers";
 
 export interface TagProps {
@@ -13,7 +13,7 @@ export interface TagProps {
 
 const BASE_CLASS = "sk-uikit-tag";
 
-const Tag: React.FC<TagProps> = ({
+export const Tag: React.FC<TagProps> = ({
   backgroundColor = "primary-400",
   icon,
   iconPosition = "left",
@@ -41,5 +41,3 @@ const Tag: React.FC<TagProps> = ({
     </div>
   );
 };
-
-export default Tag;

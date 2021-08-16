@@ -1,7 +1,7 @@
 import React from "react";
 import { IconSVGProps } from "@uikit/types";
 
-const IconMessageBubble: React.FC<IconSVGProps> = ({
+export const IconMessageBubble: React.FC<IconSVGProps> = ({
   baseClass,
   size,
   fill
@@ -26,5 +26,3 @@ const IconMessageBubble: React.FC<IconSVGProps> = ({
     </svg>
   );
 };
-
-export default IconMessageBubble;

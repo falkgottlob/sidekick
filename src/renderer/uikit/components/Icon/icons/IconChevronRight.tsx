@@ -1,7 +1,7 @@
 import React from "react";
 import { IconSVGProps } from "@uikit/types";
 
-const IconChevronRight: React.FC<IconSVGProps> = ({
+export const IconChevronRight: React.FC<IconSVGProps> = ({
   baseClass,
   size,
   fill
@@ -22,5 +22,3 @@ const IconChevronRight: React.FC<IconSVGProps> = ({
     </svg>
   );
 };
-
-export default IconChevronRight;

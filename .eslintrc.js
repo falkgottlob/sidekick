@@ -66,7 +66,7 @@ module.exports = {
     "prefer-const": "error",
 
     // Require named exports instead of default exports
-    // "import/no-default-export": "error", // TODO
+    "import/no-default-export": "error",
 
     // Require import syntax instead of require function
     "import/no-amd": "error",

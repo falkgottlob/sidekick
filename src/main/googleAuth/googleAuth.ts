@@ -21,7 +21,7 @@ import {
   GooglePersonResponse
 } from "@/renderer/types";
 
-export default class GoogleClientManager {
+export class GoogleClientManager {
   private OAuthClient?: OAuth2Client;
   private codeChallengeObject?: CodeVerifierResults;
   private openChannelAccessToken?: string;

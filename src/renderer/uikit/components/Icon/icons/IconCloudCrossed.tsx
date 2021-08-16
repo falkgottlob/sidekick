@@ -1,7 +1,7 @@
 import React from "react";
 import { IconSVGProps } from "@uikit/types";
 
-const IconCloudCrossed: React.FC<IconSVGProps> = ({
+export const IconCloudCrossed: React.FC<IconSVGProps> = ({
   baseClass,
   size,
   fill
@@ -30,5 +30,3 @@ const IconCloudCrossed: React.FC<IconSVGProps> = ({
     </svg>
   );
 };
-
-export default IconCloudCrossed;

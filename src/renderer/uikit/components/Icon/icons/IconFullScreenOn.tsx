@@ -1,7 +1,7 @@
 import React from "react";
 import { IconSVGProps } from "@uikit/types";
 
-const IconFullScreenOn: React.FC<IconSVGProps> = ({
+export const IconFullScreenOn: React.FC<IconSVGProps> = ({
   baseClass,
   size,
   fill
@@ -24,5 +24,3 @@ const IconFullScreenOn: React.FC<IconSVGProps> = ({
     </svg>
   );
 };
-
-export default IconFullScreenOn;
