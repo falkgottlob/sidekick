@@ -11,6 +11,7 @@ const exposedMethods = {
   },
 
   fetchStore: async (): Promise<ElectronStore | unknown> => {
+    // @ts-ignore: Unsafe return of an `any` typed value
     return await ipcRenderer.invoke("getStore");
   },
 
