@@ -15,10 +15,10 @@ import {
   getSidecarExtendedBounds,
   getBrowserViewBounds
 } from "./helpers";
-import GoogleClientManager from "./googleAuth/googleAuth";
+import { GoogleClientManager } from "./googleAuth/googleAuth";
 import { ElectronStore, ElectronStoreValue } from "@/renderer/types";
 
-export default class WindowManager {
+export class WindowManager {
   private window?: BrowserWindow;
   private appView?: BrowserView;
   private googleAuthWindow?: BrowserView;
