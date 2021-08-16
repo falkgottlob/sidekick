@@ -6,7 +6,8 @@ const exposedMethods = {
     ipcRenderer.on(channel, (_, ...args) => func(args));
   },
 
-  getPlatform: (): Promise<string> => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  getPlatform: (): Promise<any> => {
     return ipcRenderer.invoke("getPlatform");
   },
 

@@ -8,7 +8,7 @@ export class SidekickApplicationUpdater {
     this.url = url;
     this.autoUpdater = autoUpdater;
     this.autoUpdater.setFeedURL({
-      url: url,
+      url,
       headers: { "Content-Type": "application/json" },
       serverType: "json"
     });

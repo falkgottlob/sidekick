@@ -37,7 +37,7 @@ export default class AppStoreWindowManager {
 
       this.appStoreWindow.on("close", () => (this.appStoreWindow = undefined));
 
-      this.appStoreWindow.loadURL(APP_STORE_URL);
+      this.appStoreWindow.loadURL(APP_STORE_URL).catch(e => console.error(e));
     }
   }
 }

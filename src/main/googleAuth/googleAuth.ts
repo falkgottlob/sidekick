@@ -60,7 +60,7 @@ export default class GoogleClientManager {
       ) {
         const result = await this.OAuthClient.request({ url });
         if (result?.data) {
-          //@ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
+          // @ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
           sendUserInfo(userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
@@ -68,7 +68,7 @@ export default class GoogleClientManager {
               userInfo,
               this.openChannelAccessToken,
               this.csrfToken
-            );
+            ).catch(e => console.error(e));
           }
         }
       }
