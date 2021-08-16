@@ -14,10 +14,10 @@ export const LoginButton: React.FC<LoginButtonProps> = ({
   text
 }) => {
   const [newRoute, setNewRoute] = useState<string>();
-  let history = useHistory();
+  const history = useHistory();
 
   useEffect(() => {
-    window.electron!.electronToReact("redirect-route", (route: string[]) => {
+    window.electron.electronToReact("redirect-route", (route: string[]) => {
       route.length && setNewRoute(route[0]);
     });
   });
@@ -27,7 +27,7 @@ export const LoginButton: React.FC<LoginButtonProps> = ({
 
   const startLogin = () => {
     loginCallback();
-    //TODO: Handle login error
+    // TODO: Handle login error
   };
   return (
     <button

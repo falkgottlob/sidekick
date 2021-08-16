@@ -13,8 +13,10 @@ import { SidekickApplicationUpdater } from "./autoupdate";
 import { SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
 import { DisplayUserInfo } from "@/renderer/types";
+import AppStoreWindowManager from "./app-store-window-manager";
 
 const windowManager = new WindowManager();
+const appStoreWindowManager = new AppStoreWindowManager();
 
 console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
 
@@ -44,11 +46,13 @@ app.on("window-all-closed", (event: Event) => {
 
 app.on("activate", toggleWindowVisibility);
 
+ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
+
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );
 
-ipcMain.on("show-notification", (_, appName, message) => {
+ipcMain.on("showNotification", (_, appName, message) => {
   const notification = {
     title: `${appName} Notification`,
     body: message
@@ -56,23 +60,23 @@ ipcMain.on("show-notification", (_, appName, message) => {
   new Notification(notification).show();
 });
 
-ipcMain.on("send-message", (_, message) =>
+ipcMain.on("sendEventToApps", (_, message) =>
   windowManager?.sendMessageToApp(message)
 );
 
-ipcMain.on("open-app-view", () => windowManager?.toggleAppView());
+ipcMain.on("toggleAppView", () => windowManager?.toggleAppView());
 
 ipcMain.on("openGoogleAuthWindow", () => {
   windowManager?.createGoogleAuthView();
 });
 
-ipcMain.on("openDocument", (_, documentLink) =>
+ipcMain.on("openDocumentLink", (_, documentLink) =>
   shell.openExternal(documentLink)
 );
 
-ipcMain.on("toggle-view", toggleWindowVisibility);
+ipcMain.on("toggleView", toggleWindowVisibility);
 
-ipcMain.on("upload-local-app", () => {
+ipcMain.on("uploadLocalApp", () => {
   dialog
     .showOpenDialog({
       title: "Open Dialogue",
@@ -82,7 +86,12 @@ ipcMain.on("upload-local-app", () => {
     .then(result => {
       // TODO
       console.log("result: ", result);
-    });
+    })
+    .catch(e => console.error(e));
+});
+
+ipcMain.on("openAppStore", () => {
+  appStoreWindowManager.openWindow();
 });
 
 export const removeSetBrowserView = () => {
