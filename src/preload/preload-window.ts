@@ -1,9 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
 
-type ElectronStore = {
-  [key: string]: Record<string, unknown> | boolean | string;
-};
-
 const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   electronToReact: (channel: string, func: (args: any[]) => void) => {

@@ -1,5 +1,5 @@
 import React, { createContext, useState, useEffect, useContext } from "react";
-import { ElectronStore } from "@/renderer/types";
+import { ElectronStore, ElectronStoreValue } from "@/renderer/types";
 
 // @ts-ignore: An argument for 'defaultValue' was not provided.
 const StoreContext = createContext<ElectronStore | undefined>();
@@ -11,7 +11,9 @@ const StoreProvider: React.FC<{
 
   useEffect(() => {
     async function fetchInitialStoreValues(): Promise<ElectronStore | unknown> {
-      return await window.electron.fetchStore();
+      return (await window.electron.fetchStore()) as Promise<
+        ElectronStoreValue | unknown
+      >;
     }
     fetchInitialStoreValues()
       // @ts-ignore: unmatched type (value: unknown) => void | PromiseLike<void>'
