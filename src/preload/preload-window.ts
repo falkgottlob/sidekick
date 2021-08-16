@@ -10,9 +10,9 @@ const exposedMethods = {
     ipcRenderer.on(channel, (_, ...args) => func(args));
   },
 
-  fetchStore: async (): Promise<ElectronStore | unknown> => {
-    // @ts-ignore: Unsafe return of an `any` typed value
-    return await ipcRenderer.invoke("getStore");
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  fetchStore: (): Promise<any> => {
+    return ipcRenderer.invoke("getStore");
   },
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -14,10 +14,11 @@ const StoreProvider: React.FC<{
       return await window.electron.fetchStore();
     }
     fetchInitialStoreValues()
-      .then(value => {
-        setStore(value);
+      // @ts-ignore: unmatched type (value: unknown) => void | PromiseLike<void>'
+      .then((store: ElectronStore) => {
+        setStore(store);
       })
-      .catch(error => {
+      .catch((error: Error) => {
         console.log(error);
       });
   }, []);
