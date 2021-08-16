@@ -63,7 +63,7 @@ ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );
 
-ipcMain.on("showNotification", (_, appName, message) => {
+ipcMain.on("showNotification", (_, appName: string, message) => {
   const notification = {
     title: `${appName} Notification`,
     body: message
