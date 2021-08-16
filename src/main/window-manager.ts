@@ -18,12 +18,12 @@ import {
 import GoogleClientManager from "./googleAuth/googleAuth";
 
 export default class WindowManager {
-  private window: BrowserWindow | undefined;
-  private appView: BrowserView | undefined;
-  private googleAuthWindow: BrowserView | undefined;
+  private window?: BrowserWindow;
+  private appView?: BrowserView;
+  private googleAuthWindow?: BrowserView;
   private isAppViewOpened = false;
   private isWindowHidden = true;
-  _screenSize: Size | undefined;
+  _screenSize?: Size;
   private store?: Store;
 
   constructor() {
