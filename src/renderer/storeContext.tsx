@@ -10,7 +10,7 @@ const StoreProvider: React.FC<{
   const [store, setStore] = useState<ElectronStore>();
 
   useEffect(() => {
-    async function fetchInitialStoreValues() {
+    async function fetchInitialStoreValues(): Promise<ElectronStore | unknown> {
       return await window.electron.fetchStore();
     }
     fetchInitialStoreValues()

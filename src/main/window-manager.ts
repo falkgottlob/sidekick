@@ -100,8 +100,7 @@ export default class WindowManager {
     this.window?.webContents.send("redirect-route", route);
   }
 
-  // @ts-ignore:  @typescript-eslint/no-explicit-any store can contain any value
-  sendUpdatedStore(key: string, value: any) {
+  sendUpdatedStore(key: string, value: ElectronStoreValue) {
     this.store?.set(key, value);
   }
 
