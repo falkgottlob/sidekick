@@ -11,9 +11,8 @@ const exposedMethods = {
     return ipcRenderer.invoke("getStore");
   },
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  getPlatform: (): Promise<any> => {
-    return ipcRenderer.invoke("getPlatform");
+  getPlatform: (): Promise<string> => {
+    return ipcRenderer.invoke("getPlatform") as Promise<string>;
   },
 
   openGoogleAuthWindow: () => {
