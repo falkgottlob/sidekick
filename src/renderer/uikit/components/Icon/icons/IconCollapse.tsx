@@ -1,7 +1,11 @@
 import React from "react";
-import { IconProps } from "@uikit/types";
+import { IconSVGProps } from "@uikit/types";
 
-const IconCollapse: React.FC<IconProps> = ({ baseClass, size, fill }) => {
+export const IconCollapse: React.FC<IconSVGProps> = ({
+  baseClass,
+  size,
+  fill
+}) => {
   const FILL_CLASS = `${baseClass}--fill-${fill}`;
   return (
     <svg
@@ -26,5 +30,3 @@ const IconCollapse: React.FC<IconProps> = ({ baseClass, size, fill }) => {
     </svg>
   );
 };
-
-export default IconCollapse;

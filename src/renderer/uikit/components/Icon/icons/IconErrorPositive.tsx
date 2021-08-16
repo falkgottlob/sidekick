@@ -1,7 +1,7 @@
 import React from "react";
-import { IconProps } from "@uikit/types";
+import { IconSVGProps } from "@uikit/types";
 
-const IconErrorPositive: React.FC<IconProps> = ({
+export const IconErrorPositive: React.FC<IconSVGProps> = ({
   baseClass,
   size = 128,
   fill
@@ -24,5 +24,3 @@ const IconErrorPositive: React.FC<IconProps> = ({
     </svg>
   );
 };
-
-export default IconErrorPositive;

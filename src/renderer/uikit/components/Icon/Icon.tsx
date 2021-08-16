@@ -1,17 +1,17 @@
 import React from "react";
-import { Color, IconProps, IconName } from "@uikit/types";
+import { Color, IconProps, IconSVGProps } from "@uikit/types";
 import { getIcon } from "./helpers";
 
 const BASE_CLASS = "sk-uikit-icon";
 const DEFAULT_COLOR: Color = "neutral-600";
 
-const Icon: React.FC<IconProps & { icon: IconName }> = ({
+export const Icon: React.FC<IconProps> = ({
   icon,
   size = 16,
   fill = DEFAULT_COLOR
 }) => {
   try {
-    const IconComponent: React.FC<IconProps> = getIcon(icon);
+    const IconComponent: React.FC<IconSVGProps> = getIcon(icon);
     return <IconComponent baseClass={BASE_CLASS} size={size} fill={fill} />;
   } catch (e) {
     if (e instanceof Error) {
@@ -21,5 +21,3 @@ const Icon: React.FC<IconProps & { icon: IconName }> = ({
     return <></>;
   }
 };
-
-export default Icon;
