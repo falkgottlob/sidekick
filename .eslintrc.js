@@ -49,6 +49,14 @@ module.exports = {
     "@typescript-eslint/no-unsafe-assignment": "off",
     "@typescript-eslint/no-unsafe-call": "off",
 
+    // On by default, but allows allows functions to return promises where void return is expected
+    "@typescript-eslint/no-misused-promises": [
+      "error",
+      {
+        checksVoidReturn: false
+      }
+    ],
+
     // On by default, but allow empty constructors as to not conflict with no-useless-constructor role
     "@typescript-eslint/no-empty-function": [
       "error",
@@ -97,10 +105,7 @@ module.exports = {
     "import/first": "error",
 
     // Require a newline after imports
-    "import/newline-after-import": "error",
-
-    // Need to enable
-    "@typescript-eslint/no-misused-promises": "off"
+    "import/newline-after-import": "error"
   },
   overrides: [
     {
