@@ -89,7 +89,7 @@ export const AppLaunch: React.FC = () => {
     );
     try {
       const file = await window.electron?.ipcRendererInvoke(
-        "read-file",
+        "readFile",
         path,
         "sidekick.json"
       );

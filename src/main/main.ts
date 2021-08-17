@@ -111,7 +111,7 @@ ipcMain.on("uploadLocalApp", () => {
     .catch(e => console.error(e));
 });
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-ipcMain.on("close-browser-view", (_, _browserViewId: string) => {
+ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
   // use the _browserViewId once we support more views
   windowManager?.closeBrowserView();
 });
@@ -127,7 +127,7 @@ ipcMain.handle("readDirectoryContents", (event, path: string) =>
 ipcMain.handle("readDirectoryStat", (event, path: string) => fs.statSync(path));
 
 ipcMain.handle(
-  "read-file",
+  "readFile",
   (
     event,
     filePath = __dirname,
