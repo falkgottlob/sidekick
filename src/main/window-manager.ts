@@ -139,7 +139,7 @@ export class WindowManager {
       this.window?.webContents.send("dev-server-up", [data.toString()]);
     });
 
-    this.devServer.on("error", (error: any) => {
+    this.devServer.on("error", (error: Error) => {
       this.window?.webContents.send("dev-server-up", [
         undefined,
         error.message

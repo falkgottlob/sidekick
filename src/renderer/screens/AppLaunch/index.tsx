@@ -121,15 +121,15 @@ export const AppLaunch: React.FC = () => {
       addError(INSTALL_DEPS_ERROR);
       return;
     }
-    if (!readSidekickInfo(path)) return;
+    if (!await readSidekickInfo(path)) return;
     startServer(path);
   };
 
-  const handleClose = () => {
+  const handleClose = async () => {
     if (isServerUp.current) {
       window.electron?.ipcRendererInvoke("closeDevToolsDevApp");
       window.electron?.closeBrowserView("developer-view");
-      if (window.electron?.ipcRendererInvoke("killDevServer")) {
+      if (await window.electron?.ipcRendererInvoke("killDevServer")) {
         isServerUp.current = false;
         history.push("/app-view");
         return;

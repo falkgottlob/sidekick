@@ -97,19 +97,6 @@ ipcMain.on("openDocumentLink", (_, documentLink) =>
 
 ipcMain.on("toggleView", toggleWindowVisibility);
 
-ipcMain.on("uploadLocalApp", () => {
-  dialog
-    .showOpenDialog({
-      title: "Open Dialogue",
-      message: "First Dialog",
-      properties: ["openDirectory"]
-    })
-    .then(result => {
-      // TODO
-      console.log("result: ", result);
-    })
-    .catch(e => console.error(e));
-});
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
   // use the _browserViewId once we support more views

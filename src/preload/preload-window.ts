@@ -11,7 +11,7 @@ const exposedMethods = {
     return ipcRenderer.invoke("getStore");
   },
 
-  ipcRendererInvoke: (channel: string, ...args: any[]) =>
+  ipcRendererInvoke: (channel: string, ...args: unknown[]) =>
     ipcRenderer.invoke(channel, ...args),
 
   receiveMessage: (channel: string, func: (args: unknown[]) => void) => {
