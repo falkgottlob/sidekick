@@ -1,5 +1,5 @@
 import React from "react";
-import { IconPlus } from "../../components/Icons";
+import { Icon } from "@uikit/components/Icon";
 import { useHistory } from "react-router-dom";
 
 const handleSendEvent = () =>
@@ -30,7 +30,7 @@ export const Home: React.FC = () => {
         <div className="sidekick-home-title-section">
           <h4>Sidekick Apps</h4>
           <button onClick={handleOpenAppStore}>
-            <IconPlus />
+            <Icon icon="PLUS" fill="neutral-white" />
           </button>
         </div>
 
@@ -43,8 +43,8 @@ export const Home: React.FC = () => {
 
         <div className="sidekick-home-title-section">
           <h4>Local Apps</h4>
-          <button>
-            <IconPlus />
+          <button onClick={handleUploadLocalApp}>
+            <Icon icon="PLUS" fill="neutral-white" />
           </button>
         </div>
 
