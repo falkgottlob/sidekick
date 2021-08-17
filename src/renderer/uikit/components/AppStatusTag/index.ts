@@ -1,3 +1,3 @@
-import AppStatusTag from "./AppStatusTag";
+import { AppStatusTag } from "./AppStatusTag";
 
-export default AppStatusTag;
+export { AppStatusTag };

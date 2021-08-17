@@ -52,7 +52,9 @@ export const AppCard: React.FC<AppCardProps> = ({
     <div className="app-card">
       {icon && (
         <div
-          className={`app-card__icon ${iconNotify && "app-card__icon--notify"}`}
+          className={`app-card__icon ${
+            iconNotify ? "app-card__icon--notify" : ""
+          }`}
         >
           {icon === "default" ? (
             <IconApp className="app-card__icon-image" />

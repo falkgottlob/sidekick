@@ -3,21 +3,23 @@ import { HashRouter, Route, Switch } from "react-router-dom";
 
 import { Titlebar } from "@/renderer/components";
 import { Home, Login, Settings } from "@/renderer/screens";
+import { StoreProvider } from "./storeContext";
 
 import "./styles/all.scss";
 
-const App: React.FC = () => {
+export const App: React.FC = () => {
   return (
     <div className="sidekick-body">
-      <HashRouter>
-        <Route component={Titlebar} />
-        <Switch>
-          <Route path="/appView" component={Home} />
-          <Route path="/settings/:userInfo" component={Settings} />
-          <Route path="/" component={Login} />
-        </Switch>
-      </HashRouter>
+      <StoreProvider>
+        <HashRouter>
+          <Route component={Titlebar} />
+          <Switch>
+            <Route path="/appView" component={Home} />
+            <Route path="/settings" component={Settings} />
+            <Route path="/" component={Login} />
+          </Switch>
+        </HashRouter>
+      </StoreProvider>
     </div>
   );
 };
-export default App;

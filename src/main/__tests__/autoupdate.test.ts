@@ -12,8 +12,8 @@ jest.mock("electron", () => ({
         (events[event] = handler)
     ),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    emit: jest.fn((event: string, paramter: any) => {
-      events[event](paramter);
+    emit: jest.fn((event: string, parameter: any) => {
+      events[event](parameter);
     }),
     checkForUpdates: jest.fn(),
     quitAndInstall: jest.fn(),
@@ -61,7 +61,7 @@ describe("SidekickApplicationUpdater", () => {
         serverType: "json"
       });
     });
-    test("check for updates using the autoLoader intance calling checkForUpdates()", () => {
+    test("check for updates using the autoLoader instance calling checkForUpdates()", () => {
       expect(autoUpdater.checkForUpdates).toBeCalled();
     });
   });
