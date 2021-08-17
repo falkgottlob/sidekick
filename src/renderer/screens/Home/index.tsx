@@ -1,13 +1,24 @@
 import React from "react";
 import { IconPlus } from "../../components/Icons";
+import { useHistory } from "react-router-dom";
 
 const handleSendEvent = () =>
-  window.electron.sendEventToApps("Message from Sidecar");
+  window.electron.sendEventToApps({
+    type: "message",
+    payload: "Message from Sidecar"
+  });
 const handleToggleAppView = () => window.electron.toggleAppView();
-const handleUploadLocalApp = () => window.electron.uploadLocalApp();
 const handleOpenAppStore = () => window.electron.openAppStore();
 
 export const Home: React.FC = () => {
+  const history = useHistory();
+
+  const handleUploadLocalApp = async () => {
+    const paths = await window.electron?.ipcRendererInvoke("folderSelector");
+    if (paths && !paths.length) return;
+    history.push({ pathname: "app-launch", state: { paths } });
+  };
+
   return (
     <div className="sidekick-home-screen">
       <div>
