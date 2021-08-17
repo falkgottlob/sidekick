@@ -82,7 +82,7 @@ ipcMain.on("showNotification", (_, appName: string, message) => {
 });
 
 ipcMain.on("sendEventToApps", (_, message) =>
-  windowManager?.sendMessageToApp(message)
+  windowManager.sendMessageToApp(message)
 );
 
 ipcMain.on("toggleAppView", () => windowManager?.toggleAppView());
@@ -100,7 +100,7 @@ ipcMain.on("toggleView", toggleWindowVisibility);
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
   // use the _browserViewId once we support more views
-  windowManager?.closeBrowserView();
+  windowManager.closeBrowserView();
 });
 
 ipcMain.handle("folderSelector", () =>
@@ -117,8 +117,8 @@ ipcMain.handle(
   "readFile",
   (
     event,
-    filePath = __dirname,
     fileName: string,
+    filePath = __dirname,
     options = { encoding: "utf-8" }
   ) => fs.readFileSync(path.resolve(filePath, fileName), options)
 );
@@ -130,22 +130,20 @@ ipcMain.handle(
     command: string,
     args?: string[],
     options?: Record<string, unknown>
-  ) => windowManager?.startLocalServer(command, args, options)
+  ) => windowManager.startLocalServer(command, args, options)
 );
 
 ipcMain.handle("openBrowserView", (event, url, options) =>
-  windowManager?.openBrowserView(url, options)
+  windowManager.openBrowserView(url, options)
 );
 
-ipcMain.handle("openDevToolsDevApp", () =>
-  windowManager?.openDevToolsAppView()
-);
+ipcMain.handle("openDevToolsDevApp", () => windowManager.openDevToolsAppView());
 
 ipcMain.handle("closeDevToolsDevApp", () =>
-  windowManager?.closeDevToolsAppView()
+  windowManager.closeDevToolsAppView()
 );
 
-ipcMain.handle("killDevServer", () => windowManager?.killLocalServer());
+ipcMain.handle("killDevServer", () => windowManager.killLocalServer());
 
 ipcMain.on("openAppStore", () => {
   appStoreWindowManager.openWindow();

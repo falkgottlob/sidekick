@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
+import { EventToApp } from "@/renderer/types";
 
 const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -33,7 +34,7 @@ const exposedMethods = {
   ping: (appName: string, message: string) =>
     ipcRenderer.send("ping", appName, message),
 
-  sendEventToApps: (message: { type: string; payload?: unknown }) =>
+  sendEventToApps: (message: EventToApp) =>
     ipcRenderer.send("sendEventToApps", message),
 
   toggleAppView: () => {

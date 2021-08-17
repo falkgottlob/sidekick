@@ -26,7 +26,7 @@ export const AppLaunch: React.FC = () => {
 
   useEffect(() => {
     onFolderSelected(paths).catch(e => console.error(e));
-    window.electron?.receiveMessage("dev-server-up", log => {
+    window.electron?.receiveMessage("devServerUp", log => {
       const [[logMessage]] = log as [string[], string];
       setLoading(!isServerUp.current);
       if (logMessage) preloadPage(logMessage);
@@ -90,8 +90,8 @@ export const AppLaunch: React.FC = () => {
     try {
       const file = await window.electron?.ipcRendererInvoke(
         "readFile",
-        path,
-        "sidekick.json"
+        "sidekick.json",
+        path
       );
       setAppInfo({ ...JSON.parse(file), createdOn: folderBirthtime });
     } catch (e) {
@@ -121,14 +121,14 @@ export const AppLaunch: React.FC = () => {
       addError(INSTALL_DEPS_ERROR);
       return;
     }
-    if (!await readSidekickInfo(path)) return;
+    if (!(await readSidekickInfo(path))) return;
     startServer(path);
   };
 
   const handleClose = async () => {
     if (isServerUp.current) {
       window.electron?.ipcRendererInvoke("closeDevToolsDevApp");
-      window.electron?.closeBrowserView("developer-view");
+      window.electron?.closeBrowserView("developerView");
       if (await window.electron?.ipcRendererInvoke("killDevServer")) {
         isServerUp.current = false;
         history.push("/app-view");

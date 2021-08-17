@@ -17,7 +17,11 @@ import {
   getBrowserViewBounds
 } from "./helpers";
 import { GoogleClientManager } from "./googleAuth/googleAuth";
-import { ElectronStore, ElectronStoreValue } from "@/renderer/types";
+import {
+  ElectronStore,
+  ElectronStoreValue,
+  EventToApp
+} from "@/renderer/types";
 
 export class WindowManager {
   private window?: BrowserWindow;
@@ -125,7 +129,8 @@ export class WindowManager {
       this.openBrowserView();
     }
   }
-  sendMessageToApp(message: string) {
+  sendMessageToApp(message: EventToApp) {
+    // warning: third party apps depend on this event, modify carefully.
     this.appView?.webContents.send("mainEvent", message);
   }
 
@@ -136,14 +141,11 @@ export class WindowManager {
   ) {
     this.devServer = spawn(command, args, options);
     this.devServer.stdout.on("data", (data: string) => {
-      this.window?.webContents.send("dev-server-up", [data.toString()]);
+      this.window?.webContents.send("devServerUp", [data.toString()]);
     });
 
     this.devServer.on("error", (error: Error) => {
-      this.window?.webContents.send("dev-server-up", [
-        undefined,
-        error.message
-      ]);
+      this.window?.webContents.send("devServerUp", [undefined, error.message]);
     });
     return this.devServer.pid;
   }

@@ -31,21 +31,21 @@ export const AppDeveloperMenu: React.FC<Props> = ({
 
         <div className={`${BASE_CLASS}__icons`}>
           {!hideRuntimeActions && (
-            <div
+            <button
               className={`${BASE_CLASS}__devtools-icon`}
               onClick={onOpenDevTools}
             >
               <Icon icon="CODE" size={14} />
-            </div>
+            </button>
           )}
           {!hideRuntimeActions && (
-            <div className={`${BASE_CLASS}__reload-icon`} onClick={onReload}>
+            <button className={`${BASE_CLASS}__reload-icon`} onClick={onReload}>
               <Icon icon="REFRESH" size={14} />
-            </div>
+            </button>
           )}
-          <div className={`${BASE_CLASS}__close-icon`} onClick={onClose}>
+          <button className={`${BASE_CLASS}__close-icon`} onClick={onClose}>
             <Icon icon="CLOSE" size={14} />
-          </div>
+          </button>
         </div>
       </div>
       <div className={`${BASE_CLASS}__body`}>
