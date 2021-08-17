@@ -110,7 +110,7 @@ export default class GoogleClientManager {
       .catch(e => console.log(e));
   }
 
-  async clearUserCredentials() {
+  async clearAuthCredentials() {
     await this.OAuthClient?.revokeCredentials();
     this.OAuthClient = undefined;
     this.codeChallengeObject = undefined;

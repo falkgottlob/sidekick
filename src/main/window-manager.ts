@@ -71,7 +71,6 @@ export default class WindowManager {
         frame: false,
         roundedCorners: false
       });
-
       this.window.once("ready-to-show", () => {
         const updateStore = (value: ElectronStoreValue | undefined) =>
           this.window?.webContents.send("updateStore", value);
@@ -84,9 +83,7 @@ export default class WindowManager {
         const inactiveTime: string = this.store?.get("inactiveTime") as string;
         const tokenExpiry = this.store?.get("tokenExpiry") as string;
         if (shouldForceLogout(inactiveTime)) {
-          this.store?.set("isAuthenticated", false);
-          this.googleClientManager?.clearUserCredentials();
-          this.googleClientManager = undefined;
+          this.logout();
         }
         if (shouldRefreshTokens(tokenExpiry)) {
           this.googleClientManager?.refreshTokens();
@@ -112,6 +109,12 @@ export default class WindowManager {
     if (process.platform === "darwin") {
       setTimeout(() => this.toggleWindowVisibility(), 0);
     }
+  }
+
+  logout() {
+    this.store?.set("isAuthenticated", false);
+    this.googleClientManager?.clearAuthCredentials();
+    this.googleClientManager = undefined;
   }
 
   toggleWindowVisibility() {
@@ -231,13 +234,13 @@ export default class WindowManager {
       }
       const getTokens = (authRedirectUri: string) =>
         this.googleClientManager?.getTokens(authRedirectUri);
-      const getPerson = () => this.googleClientManager?.fetchPersonData();
+      const fetchPersonData = () => this.googleClientManager?.fetchPersonData();
       this.googleAuthWindow.webContents.on(
         "did-redirect-navigation",
         async function (_, authRedirectUri) {
           try {
             await getTokens(authRedirectUri);
-            await getPerson();
+            await fetchPersonData();
           } catch (error) {
             console.log(error);
           }

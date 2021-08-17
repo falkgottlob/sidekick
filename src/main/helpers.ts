@@ -1,14 +1,14 @@
 import { Size, Rectangle } from "electron";
 import {
+  DEFAULT_INACTIVE_LOGOUT_SECONDS,
   SIDECAR_WIDTH,
-  TITLEBAR_HEIGHT,
-  DEFAULT_INACTIVE_LOGOUT_SECONDS
+  TITLEBAR_HEIGHT
 } from "./constants";
 
 export function shouldForceLogout(inactiveTime: string): boolean {
   const inactiveDateTime = new Date(inactiveTime);
   const currentDateTime = new Date();
-  //@ts-ignore: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+  // @ts-ignore: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
   const timeElapsedSinceLastMovement = currentDateTime - inactiveDateTime;
   return timeElapsedSinceLastMovement >= 1000 * DEFAULT_INACTIVE_LOGOUT_SECONDS;
 }

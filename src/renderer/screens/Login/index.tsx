@@ -16,7 +16,7 @@ export const Login: React.FC = () => {
 
   useEffect(() => {
     if (store?.isAuthenticated) {
-      history.replace("/appView");
+      history?.replace("/appView");
     }
   });
   return (

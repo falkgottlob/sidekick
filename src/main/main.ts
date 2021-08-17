@@ -6,6 +6,7 @@ import {
   shell,
   dialog
 } from "electron";
+import dotenv from "dotenv";
 import { sumArray } from "bluejay";
 
 import WindowManager from "./window-manager";
@@ -14,6 +15,8 @@ import { SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
 import { ElectronStoreValue } from "@/renderer/types";
 import AppStoreWindowManager from "./app-store-window-manager";
+
+dotenv.config(); // Load environment variables at root
 
 const windowManager = new WindowManager();
 const appStoreWindowManager = new AppStoreWindowManager();
