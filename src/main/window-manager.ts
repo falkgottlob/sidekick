@@ -1,6 +1,7 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
 import Store from "electron-store";
+import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
 import {
   APP_URL,
@@ -18,14 +19,19 @@ import {
   shouldForceLogout,
   shouldRefreshTokens
 } from "./helpers";
-import GoogleClientManager from "./googleAuth/googleAuth";
-import { ElectronStore, ElectronStoreValue } from "@/renderer/types";
+import { GoogleClientManager } from "./googleAuth/googleAuth";
+import {
+  ElectronStore,
+  ElectronStoreValue,
+  EventToApp
+} from "@/renderer/types";
 
-export default class WindowManager {
+export class WindowManager {
   private window?: BrowserWindow;
   private appView?: BrowserView;
   private googleAuthWindow?: BrowserView;
   private googleClientManager?: GoogleClientManager;
+  private devServer: ChildProcessWithoutNullStreams | undefined;
   private isAppViewOpened = false;
   private isWindowHidden = true;
   _screenSize?: Size;
@@ -152,8 +158,80 @@ export default class WindowManager {
       this.openBrowserView();
     }
   }
-  sendMessageToApp(message: string) {
+  sendMessageToApp(message: EventToApp) {
+    // warning: third party apps depend on this event, modify carefully.
     this.appView?.webContents.send("mainEvent", message);
+  }
+
+  startLocalServer(
+    command: string,
+    args?: string[],
+    options?: Record<string, unknown>
+  ) {
+    this.devServer = spawn(command, args, options);
+    this.devServer.stdout.on("data", (data: string) => {
+      this.window?.webContents.send("devServerUp", [data.toString()]);
+    });
+
+    this.devServer.on("error", (error: Error) => {
+      this.window?.webContents.send("devServerUp", [undefined, error.message]);
+    });
+    return this.devServer.pid;
+  }
+
+  killLocalServer() {
+    if (this.devServer) {
+      this.devServer.kill();
+      return true;
+    }
+    return false;
+  }
+
+  openBrowserView(
+    url = APP_URL,
+    { enableDevTools, boundaries } = {
+      boundaries: getAppViewBounds(this.screenSize),
+      enableDevTools: false
+    }
+  ) {
+    if (!this.appView) {
+      this.appView = new BrowserView({
+        webPreferences: {
+          ...DEFAULT_WEB_PREFERENCES,
+          preload: path.resolve(path.join(__dirname, "preload-view.js")),
+          devTools: enableDevTools
+        }
+      });
+      this.appView.setAutoResize({ width: true, height: true });
+      this.appView.webContents.loadURL(url).catch(e => console.error(e));
+    }
+    this.window?.setBrowserView(this.appView);
+    this.appView.setBounds(boundaries);
+    // Show devtools for the embedded app process
+    // view.webContents.openDevTools({mode: 'undocked'});
+  }
+
+  openDevToolsAppView() {
+    if (this.devServer && this.appView) {
+      this.appView.webContents.openDevTools({ mode: "undocked" });
+      return true;
+    }
+    return false;
+  }
+
+  closeBrowserView() {
+    if (this.appView) {
+      this.window?.removeBrowserView(this.appView);
+      this.appView = undefined;
+    }
+  }
+
+  closeDevToolsAppView() {
+    if (this.devServer && this.appView) {
+      this.appView.webContents.closeDevTools();
+      return true;
+    }
+    return false;
   }
 
   private toggleVisibilityOnMac() {
@@ -186,26 +264,8 @@ export default class WindowManager {
     this.isAppViewOpened = false;
     this.window?.setBrowserView(null);
   }
-
   clearGoogleAuthWindow() {
     this.googleAuthWindow = undefined;
-  }
-
-  private openBrowserView() {
-    if (!this.appView) {
-      this.appView = new BrowserView({
-        webPreferences: {
-          ...DEFAULT_WEB_PREFERENCES,
-          preload: path.resolve(path.join(__dirname, "preload-view.js"))
-        }
-      });
-      this.appView.setAutoResize({ width: true, height: true });
-      this.appView.webContents.loadURL(APP_URL).catch(e => console.error(e));
-    }
-    this.window?.setBrowserView(this.appView);
-    this.appView.setBounds(getAppViewBounds(this.screenSize));
-    // Show devtools for the enmbedded app process
-    // view.webContents.openDevTools({mode: 'undocked'});
   }
 
   async createGoogleAuthView() {

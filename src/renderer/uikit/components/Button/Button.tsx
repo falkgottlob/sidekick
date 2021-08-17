@@ -21,7 +21,7 @@ export interface ButtonProps
 
 const BASE_CLASS = "sk-uikit-button";
 
-const Button: React.FC<ButtonProps> = ({
+export const Button: React.FC<ButtonProps> = ({
   text,
   icon,
   buttonType = "primary",
@@ -58,5 +58,3 @@ const Button: React.FC<ButtonProps> = ({
     </button>
   );
 };
-
-export default Button;

@@ -1,6 +1,6 @@
 import React from "react";
 import { render, fireEvent, screen } from "@testing-library/react";
-import Button from "./Button";
+import { Button } from "./Button";
 
 describe("Button component instance", (): void => {
   const text = "Click Me!";
@@ -11,7 +11,7 @@ describe("Button component instance", (): void => {
     expect(screen.getByTestId("sk-uikit-button-text")).toHaveTextContent(text);
   });
 
-  test("SHOULD be disabled if attribute disabled is setted", () => {
+  test("SHOULD be disabled if attribute disabled is set", () => {
     render(<Button text={text} disabled />);
     expect(screen.getByRole("button")).toHaveAttribute("disabled");
   });

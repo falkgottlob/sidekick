@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
+import { EventToApp } from "@/renderer/types";
 
 const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -11,9 +12,15 @@ const exposedMethods = {
     return ipcRenderer.invoke("getStore");
   },
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  getPlatform: (): Promise<any> => {
-    return ipcRenderer.invoke("getPlatform");
+  ipcRendererInvoke: (channel: string, ...args: unknown[]) =>
+    ipcRenderer.invoke(channel, ...args),
+
+  receiveMessage: (channel: string, func: (args: unknown[]) => void) => {
+    ipcRenderer.on(channel, (event, ...args) => func(args));
+  },
+
+  getPlatform: (): Promise<string> => {
+    return ipcRenderer.invoke("getPlatform") as Promise<string>;
   },
 
   openGoogleAuthWindow: () => {
@@ -27,7 +34,7 @@ const exposedMethods = {
   ping: (appName: string, message: string) =>
     ipcRenderer.send("ping", appName, message),
 
-  sendEventToApps: (message: string) =>
+  sendEventToApps: (message: EventToApp) =>
     ipcRenderer.send("sendEventToApps", message),
 
   toggleAppView: () => {
@@ -38,12 +45,12 @@ const exposedMethods = {
     ipcRenderer.send("toggleView");
   },
 
-  uploadLocalApp: () => {
-    ipcRenderer.send("uploadLocalApp");
-  },
-
   openAppStore: () => {
     ipcRenderer.send("openAppStore");
+  },
+
+  closeBrowserView: (browseViewId: string) => {
+    ipcRenderer.send("closeBrowserView", browseViewId);
   }
 };
 

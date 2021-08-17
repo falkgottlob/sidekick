@@ -49,6 +49,14 @@ module.exports = {
     "@typescript-eslint/no-unsafe-assignment": "off",
     "@typescript-eslint/no-unsafe-call": "off",
 
+    // On by default, but allows allows functions to return promises where void return is expected
+    "@typescript-eslint/no-misused-promises": [
+      "error",
+      {
+        checksVoidReturn: false
+      }
+    ],
+
     // On by default, but allow empty constructors as to not conflict with no-useless-constructor role
     "@typescript-eslint/no-empty-function": [
       "error",
@@ -66,7 +74,7 @@ module.exports = {
     "prefer-const": "error",
 
     // Require named exports instead of default exports
-    // "import/no-default-export": "error", // TODO
+    "import/no-default-export": "error",
 
     // Require import syntax instead of require function
     "import/no-amd": "error",
@@ -88,7 +96,7 @@ module.exports = {
     "no-duplicate-imports": "error",
 
     // No empty constructors, or ones only containing super
-    // "no-useless-constructor": "error", // TO ENABLE
+    "no-useless-constructor": "error",
 
     // `obj.test` instead of `obj["test"]`
     "dot-notation": "error",
@@ -97,14 +105,19 @@ module.exports = {
     "import/first": "error",
 
     // Require a newline after imports
-    "import/newline-after-import": "error",
-
-    // Need to enable
-    "@typescript-eslint/restrict-template-expressions": "off", // TODO,
-    "@typescript-eslint/unbound-method": "off",
-    "no-useless-constructor": "off",
-    "@typescript-eslint/no-misused-promises": "off"
+    "import/newline-after-import": "error"
   },
+  overrides: [
+    {
+      files: ["*.test.ts*"],
+      plugins: ["jest"],
+      rules: {
+        // you should turn the original rule off *only* for test files
+        "@typescript-eslint/unbound-method": "off",
+        "jest/unbound-method": "error"
+      }
+    }
+  ],
   settings: {
     react: {
       version: "detect"

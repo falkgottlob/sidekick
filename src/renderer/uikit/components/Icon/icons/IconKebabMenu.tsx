@@ -1,7 +1,11 @@
 import React from "react";
-import { IconProps } from "@uikit/types";
+import { IconSVGProps } from "@uikit/types";
 
-const IconKebabMenu: React.FC<IconProps> = ({ baseClass, size, fill }) => {
+export const IconKebabMenu: React.FC<IconSVGProps> = ({
+  baseClass,
+  size,
+  fill
+}) => {
   const FILL_CLASS = `${baseClass}--fill-${fill}`;
   return (
     <svg
@@ -27,5 +31,3 @@ const IconKebabMenu: React.FC<IconProps> = ({ baseClass, size, fill }) => {
     </svg>
   );
 };
-
-export default IconKebabMenu;

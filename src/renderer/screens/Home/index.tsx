@@ -1,12 +1,15 @@
 import React, { useEffect } from "react";
 import { useHistory } from "react-router-dom";
-import { IconPlus } from "../../components/Icons";
+
+import { Icon } from "@uikit/components/Icon";
 import { useStore } from "../../storeContext";
 
 const handleSendEvent = () =>
-  window.electron.sendEventToApps("Message from Sidecar");
+  window.electron.sendEventToApps({
+    type: "message",
+    payload: "Message from Sidecar"
+  });
 const handleToggleAppView = () => window.electron.toggleAppView();
-const handleUploadLocalApp = () => window.electron.uploadLocalApp();
 const handleOpenAppStore = () => window.electron.openAppStore();
 
 export const Home: React.FC = () => {
@@ -18,6 +21,13 @@ export const Home: React.FC = () => {
       history?.replace("/");
     }
   });
+
+  const handleUploadLocalApp = async () => {
+    const paths = await window.electron?.ipcRendererInvoke("folderSelector");
+    if (paths && !paths.length) return;
+    history.push({ pathname: "app-launch", state: { paths } });
+  };
+
   return (
     <div className="sidekick-home-screen">
       <div>
@@ -29,7 +39,7 @@ export const Home: React.FC = () => {
         <div className="sidekick-home-title-section">
           <h4>Sidekick Apps</h4>
           <button onClick={handleOpenAppStore}>
-            <IconPlus />
+            <Icon icon="PLUS" fill="neutral-white" />
           </button>
         </div>
 
@@ -42,8 +52,8 @@ export const Home: React.FC = () => {
 
         <div className="sidekick-home-title-section">
           <h4>Local Apps</h4>
-          <button>
-            <IconPlus />
+          <button onClick={handleUploadLocalApp}>
+            <Icon icon="PLUS" fill="neutral-white" />
           </button>
         </div>
 
