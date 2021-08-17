@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
-import { IconPlus } from "../../components/Icons";
-import { useStore } from "@/renderer/storeContext";
 import { useHistory } from "react-router-dom";
+import { IconPlus } from "../../components/Icons";
+import { useStore } from "../../storeContext";
 
 const handleSendEvent = () =>
   window.electron.sendEventToApps("Message from Sidecar");
@@ -15,7 +15,7 @@ export const Home: React.FC = () => {
 
   useEffect(() => {
     if (!store?.isAuthenticated) {
-      history.replace("/");
+      history?.replace("/");
     }
   });
   return (
