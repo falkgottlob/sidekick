@@ -40,4 +40,8 @@ export class AppStoreWindowManager {
       this.appStoreWindow.loadURL(APP_STORE_URL).catch(e => console.error(e));
     }
   }
+
+  focusWindow() {
+    this.appStoreWindow?.focus();
+  }
 }

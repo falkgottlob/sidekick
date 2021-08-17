@@ -24,7 +24,11 @@ export const Titlebar: React.FC = () => {
 
   const handleSettingsToggle = () => {
     if (location.includes("/settings")) {
-      history.goBack();
+      if (history.length > 1) {
+        history.goBack();
+      } else {
+        history.push(`/appView`);
+      }
     } else {
       history.push(`/settings`);
     }
