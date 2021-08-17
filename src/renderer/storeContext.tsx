@@ -29,7 +29,7 @@ const StoreProvider: React.FC<{
     window.electron.electronToReact("updateStore", ([newValue]) => {
       setStore(newValue);
     });
-  });
+  }, []);
 
   return (
     <StoreContext.Provider value={store}>{children}</StoreContext.Provider>

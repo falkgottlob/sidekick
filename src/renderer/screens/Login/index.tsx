@@ -16,9 +16,9 @@ export const Login: React.FC = () => {
 
   useEffect(() => {
     if (store?.isAuthenticated) {
-      history?.replace("/appView");
+      history?.replace("/app-view");
     }
-  });
+  }, [store]);
   return (
     <div className="login-wrapper">
       <p className="welcome-text">{welcomeMessage}</p>

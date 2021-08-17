@@ -121,6 +121,7 @@ export class WindowManager {
     this.store?.set("isAuthenticated", false);
     this.googleClientManager?.clearAuthCredentials();
     this.googleClientManager = undefined;
+    this.clearStore();
   }
 
   toggleWindowVisibility() {

@@ -20,7 +20,7 @@ export const Home: React.FC = () => {
     if (!store?.isAuthenticated) {
       history?.replace("/");
     }
-  });
+  }, [store]);
 
   const handleUploadLocalApp = async () => {
     const paths = await window.electron?.ipcRendererInvoke("folderSelector");

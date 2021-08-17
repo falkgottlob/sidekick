@@ -65,7 +65,7 @@ export class GoogleClientManager {
         });
         if (result?.status === 200 && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
-          updateElectronStore("userinfo", userInfo);
+          updateElectronStore("userInfo", userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
             updateOpenChannelUser(
               userInfo,
