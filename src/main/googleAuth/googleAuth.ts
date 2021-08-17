@@ -87,7 +87,7 @@ export class GoogleClientManager {
     }
   }
 
-  async refreshTokens() {
+  refreshTokens() {
     if (!this.OAuthClient) {
       throw new Error("Trying to refresh tokens, missing oAuthClient");
     }
