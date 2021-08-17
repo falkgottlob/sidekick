@@ -6,6 +6,8 @@ import {
   shell,
   dialog
 } from "electron";
+import fs from "fs";
+import path from "path";
 import dotenv from "dotenv";
 import { sumArray } from "bluejay";
 
@@ -29,6 +31,14 @@ const createWindow = (): void => {
 
 const toggleWindowVisibility = () => {
   windowManager.toggleWindowVisibility();
+};
+
+const folderSelector = () => {
+  return dialog.showOpenDialog({
+    title: "Select the project's folder",
+    buttonLabel: "select folder",
+    properties: ["openDirectory"]
+  });
 };
 
 app.on("ready", () => {
@@ -72,7 +82,7 @@ ipcMain.on("showNotification", (_, appName: string, message) => {
 });
 
 ipcMain.on("sendEventToApps", (_, message) =>
-  windowManager?.sendMessageToApp(message)
+  windowManager.sendMessageToApp(message)
 );
 
 ipcMain.on("toggleAppView", () => windowManager?.toggleAppView());
@@ -87,19 +97,53 @@ ipcMain.on("openDocumentLink", (_, documentLink) =>
 
 ipcMain.on("toggleView", toggleWindowVisibility);
 
-ipcMain.on("uploadLocalApp", () => {
-  dialog
-    .showOpenDialog({
-      title: "Open Dialogue",
-      message: "First Dialog",
-      properties: ["openDirectory"]
-    })
-    .then(result => {
-      // TODO
-      console.log("result: ", result);
-    })
-    .catch(e => console.error(e));
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
+  // use the _browserViewId once we support more views
+  windowManager.closeBrowserView();
 });
+
+ipcMain.handle("folderSelector", () =>
+  folderSelector().then(paths => paths.filePaths)
+);
+
+ipcMain.handle("readDirectoryContents", (event, path: string) =>
+  fs.readdirSync(path)
+);
+
+ipcMain.handle("readDirectoryStat", (event, path: string) => fs.statSync(path));
+
+ipcMain.handle(
+  "readFile",
+  (
+    event,
+    fileName: string,
+    filePath = __dirname,
+    options = { encoding: "utf-8" }
+  ) => fs.readFileSync(path.resolve(filePath, fileName), options)
+);
+
+ipcMain.handle(
+  "startLocalServer",
+  (
+    event,
+    command: string,
+    args?: string[],
+    options?: Record<string, unknown>
+  ) => windowManager.startLocalServer(command, args, options)
+);
+
+ipcMain.handle("openBrowserView", (event, url, options) =>
+  windowManager.openBrowserView(url, options)
+);
+
+ipcMain.handle("openDevToolsDevApp", () => windowManager.openDevToolsAppView());
+
+ipcMain.handle("closeDevToolsDevApp", () =>
+  windowManager.closeDevToolsAppView()
+);
+
+ipcMain.handle("killDevServer", () => windowManager.killLocalServer());
 
 ipcMain.on("openAppStore", () => {
   appStoreWindowManager.openWindow();

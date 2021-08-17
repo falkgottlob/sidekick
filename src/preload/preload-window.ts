@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
+import { EventToApp } from "@/renderer/types";
 
 const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -9,6 +10,13 @@ const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   fetchStore: (): Promise<any> => {
     return ipcRenderer.invoke("getStore");
+  },
+
+  ipcRendererInvoke: (channel: string, ...args: unknown[]) =>
+    ipcRenderer.invoke(channel, ...args),
+
+  receiveMessage: (channel: string, func: (args: unknown[]) => void) => {
+    ipcRenderer.on(channel, (event, ...args) => func(args));
   },
 
   getPlatform: (): Promise<string> => {
@@ -26,7 +34,7 @@ const exposedMethods = {
   ping: (appName: string, message: string) =>
     ipcRenderer.send("ping", appName, message),
 
-  sendEventToApps: (message: string) =>
+  sendEventToApps: (message: EventToApp) =>
     ipcRenderer.send("sendEventToApps", message),
 
   toggleAppView: () => {
@@ -37,12 +45,12 @@ const exposedMethods = {
     ipcRenderer.send("toggleView");
   },
 
-  uploadLocalApp: () => {
-    ipcRenderer.send("uploadLocalApp");
-  },
-
   openAppStore: () => {
     ipcRenderer.send("openAppStore");
+  },
+
+  closeBrowserView: (browseViewId: string) => {
+    ipcRenderer.send("closeBrowserView", browseViewId);
   }
 };
 
