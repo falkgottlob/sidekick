@@ -8,7 +8,7 @@ export class SidekickApplicationUpdater {
     this.url = url;
     this.autoUpdater = autoUpdater;
     this.autoUpdater.setFeedURL({
-      url: url,
+      url,
       headers: { "Content-Type": "application/json" },
       serverType: "json"
     });
@@ -16,7 +16,7 @@ export class SidekickApplicationUpdater {
     autoUpdater.on("update-downloaded", this.onUpdateDownloaded);
     autoUpdater.on("error", this.onError);
     console.log(
-      "SidekickApplicationUpdater has been initialized and starting check for udpates"
+      "SidekickApplicationUpdater has been initialized and starting check for updates"
     );
     this.checkForUpdates();
   }
@@ -46,8 +46,8 @@ export class SidekickApplicationUpdater {
     }
   };
 
-  protected onError(message: Error) {
+  protected onError = (message: Error) => {
     console.error("There was a problem updating the application");
     console.error(message);
-  }
+  };
 }

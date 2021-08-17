@@ -21,6 +21,7 @@ export type IconName =
   | "CONTAINERS"
   | "DELETE"
   | "DETAIL"
+  | "DEVTOOL"
   | "EDIT"
   | "ELLIPSIS"
   | "ERROR"
@@ -42,6 +43,7 @@ export type IconName =
   | "MESSAGES"
   | "MESSAGE_BUBBLE"
   | "MINUS"
+  | "MINUS_CIRCLE"
   | "PATIENT"
   | "PLUS"
   | "PUSH"
@@ -59,7 +61,13 @@ export type IconName =
 export type IconPosition = "left" | "right";
 
 export interface IconProps {
-  baseClass?: string;
+  icon: IconName;
   fill?: Color;
   size?: number;
+}
+
+export interface IconSVGProps {
+  baseClass: string;
+  size: number;
+  fill: Color;
 }

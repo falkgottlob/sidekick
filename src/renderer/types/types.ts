@@ -5,4 +5,12 @@ export type SvgProps = {
 export type DisplayUserInfo = {
   userName: string;
   userEmail: string;
+  googleUserId?: string;
 };
+
+export type ElectronStore = {
+  [key: string]: Record<string, unknown> | boolean | string;
+  userInfo: DisplayUserInfo;
+};
+
+export type ElectronStoreValue = Record<string, unknown> | boolean | string;

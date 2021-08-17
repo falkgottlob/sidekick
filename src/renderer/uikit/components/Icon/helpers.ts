@@ -1,8 +1,8 @@
 import React from "react";
-import { IconName, IconProps } from "@uikit/types";
+import { IconName, IconSVGProps } from "@uikit/types";
 import * as Icons from "./icons";
 
-const availableIcons: { [key: string]: React.FC<IconProps> } = {
+const availableIcons: { [key: string]: React.FC<IconSVGProps> } = {
   APPOINTMENT: Icons.IconAppointment,
   ARROW_DOWN: Icons.IconArrowDown,
   ARROW_LEFT: Icons.IconArrowLeft,
@@ -23,6 +23,7 @@ const availableIcons: { [key: string]: React.FC<IconProps> } = {
   CONTAINERS: Icons.IconContainers,
   DELETE: Icons.IconDelete,
   DETAIL: Icons.IconDetail,
+  DEVTOOL: Icons.IconDevTool,
   EDIT: Icons.IconEdit,
   ELLIPSIS: Icons.IconEllipsis,
   ERROR: Icons.IconError,
@@ -44,6 +45,7 @@ const availableIcons: { [key: string]: React.FC<IconProps> } = {
   MESSAGES: Icons.IconMessages,
   MESSAGE_BUBBLE: Icons.IconMessageBubble,
   MINUS: Icons.IconMinus,
+  MINUS_CIRCLE: Icons.IconMinusCircle,
   PATIENT: Icons.IconPatient,
   PLUS: Icons.IconPlus,
   PUSH: Icons.IconPush,
@@ -59,6 +61,6 @@ const availableIcons: { [key: string]: React.FC<IconProps> } = {
   WORKSPACE: Icons.IconWorkspace
 };
 
-export function getIcon(iconName: IconName): React.FC<IconProps> {
+export function getIcon(iconName: IconName): React.FC<IconSVGProps> {
   return availableIcons[iconName] || Icons.IconError;
 }

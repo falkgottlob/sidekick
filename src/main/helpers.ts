@@ -45,3 +45,12 @@ export function getClosedSidecarBounds(screen: Size): Rectangle {
     width: 1
   };
 }
+
+export function getAppStoreBounds(screen: Size): Rectangle {
+  return {
+    x: 0,
+    y: 0,
+    width: screen.width - SIDECAR_WIDTH,
+    height: screen.height
+  };
+}

@@ -13,7 +13,7 @@ const appName = "Demo App";
 function App() {
   const [messagesList, setMessagesList] = useState<Array<string>>([]);
   useEffect(() => {
-    window.electron.recieveMessage("mainEvent", (...args: Array<string>) => {
+    window.electron.receiveMessage("mainEvent", (...args: Array<string>) => {
       console.log("Event from Main: ", args);
       setMessagesList([...messagesList.slice(-2), args[0]]);
     });

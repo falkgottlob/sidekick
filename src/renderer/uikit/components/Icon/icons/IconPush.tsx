@@ -1,7 +1,7 @@
 import React from "react";
-import { IconProps } from "@uikit/types";
+import { IconSVGProps } from "@uikit/types";
 
-const IconPush: React.FC<IconProps> = ({ baseClass, size, fill }) => {
+export const IconPush: React.FC<IconSVGProps> = ({ baseClass, size, fill }) => {
   const FILL_CLASS = `${baseClass}--fill-${fill}`;
   return (
     <svg
@@ -20,5 +20,3 @@ const IconPush: React.FC<IconProps> = ({ baseClass, size, fill }) => {
     </svg>
   );
 };
-
-export default IconPush;

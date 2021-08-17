@@ -1,5 +1,6 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
+import Store from "electron-store";
 
 import {
   APP_URL,
@@ -14,19 +15,21 @@ import {
   getSidecarExtendedBounds,
   getBrowserViewBounds
 } from "./helpers";
-import GoogleClientManager from "./googleAuth/googleAuth";
+import { GoogleClientManager } from "./googleAuth/googleAuth";
+import { ElectronStore, ElectronStoreValue } from "@/renderer/types";
 
-import { DisplayUserInfo } from "@/renderer/types";
-
-export default class WindowManager {
-  private window: BrowserWindow | undefined;
-  private appView: BrowserView | undefined;
-  private googleAuthWindow: BrowserView | undefined;
+export class WindowManager {
+  private window?: BrowserWindow;
+  private appView?: BrowserView;
+  private googleAuthWindow?: BrowserView;
   private isAppViewOpened = false;
   private isWindowHidden = true;
-  _screenSize: Size | undefined;
+  _screenSize?: Size;
+  private store?: Store;
 
-  constructor() {}
+  constructor() {
+    this.store = new Store({ watch: true });
+  }
 
   get screenSize() {
     this._screenSize ??= screen.getPrimaryDisplay().workAreaSize;
@@ -57,19 +60,27 @@ export default class WindowManager {
         frame: false,
         roundedCorners: false
       });
+      this.window.once("ready-to-show", () => {
+        const updateStore = (value: ElectronStoreValue | undefined) =>
+          this.window?.webContents.send("updateStore", value);
+        this.store?.onDidAnyChange(function (newValue) {
+          updateStore(newValue);
+        });
+      });
+
       if (process.env.NODE_ENV === "development") {
-        this.window.loadURL(SIDECAR_URL);
+        this.window.loadURL(SIDECAR_URL).catch(e => console.error(e));
         // Show devtools for main window
-        // this.window.webContents.openDevTools({ mode: "undocked" });
+        this.window.webContents.openDevTools({ mode: "undocked" });
       } else {
-        this.window.loadURL(
-          `file://${path.join(__dirname, "../dist/index.html")}`
-        );
+        this.window
+          .loadURL(`file://${path.join(__dirname, "../dist/index.html")}`)
+          .catch(e => console.error(e));
       }
     }
 
     // Enables smooth window expansion from the right of the screen on Mac
-    if (process.platform == "darwin") {
+    if (process.platform === "darwin") {
       setTimeout(() => this.toggleWindowVisibility(), 0);
     }
   }
@@ -89,8 +100,16 @@ export default class WindowManager {
     this.window?.webContents.send("redirect-route", route);
   }
 
-  sendUserInfo(userInfo: DisplayUserInfo) {
-    this.window?.webContents.send("user-information", userInfo);
+  sendUpdatedStore(key: string, value: ElectronStoreValue) {
+    this.store?.set(key, value);
+  }
+
+  getEntireStore(): ElectronStore | unknown {
+    return this.store?.store;
+  }
+
+  clearStore() {
+    return this.store?.clear();
   }
 
   toggleAppView() {
@@ -148,11 +167,11 @@ export default class WindowManager {
         }
       });
       this.appView.setAutoResize({ width: true, height: true });
-      this.appView.webContents.loadURL(APP_URL);
+      this.appView.webContents.loadURL(APP_URL).catch(e => console.error(e));
     }
     this.window?.setBrowserView(this.appView);
     this.appView.setBounds(getAppViewBounds(this.screenSize));
-    // Show devtools for the enmbedded app process
+    // Show devtools for the embedded app process
     // view.webContents.openDevTools({mode: 'undocked'});
   }
 
@@ -165,7 +184,7 @@ export default class WindowManager {
         }
       });
       try {
-        const authUrl = await googleClientManager!.getAuthUrl();
+        const authUrl = await googleClientManager.getAuthUrl();
         authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
         this.window?.setBrowserView(this.googleAuthWindow);
         this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
