@@ -47,6 +47,15 @@ const exposedMethods = {
 
   closeBrowserView: (browseViewId: string) => {
     ipcRenderer.send("closeBrowserView", browseViewId);
+  },
+
+  sendLocalAppToStore: (localAppDetail: {
+    id: string;
+    name: string;
+    description: string;
+  }) => {
+    console.log("item sent to local app store");
+    ipcRenderer.send("sendLocalAppToStore", localAppDetail);
   }
 };
 
