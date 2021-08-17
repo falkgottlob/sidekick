@@ -7,15 +7,25 @@ import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "../constants";
 import {
   sendRouteToRedirect,
   removeSetBrowserView,
-  sendUserInfo
+  storeUserInfo
 } from "../main";
 import { extractUserInfo } from "./authHelpers";
+import {
+  authenticateOpenChannel,
+  getOpenChannelCSRF,
+  updateOpenChannelUser
+} from "./openChannelHelpers";
+import {
+  DisplayUserInfo,
+  OpenChannelCSRFItems,
+  GooglePersonResponse
+} from "@/renderer/types";
 
-export default class GoogleClientManager {
-  private OAuthClient: OAuth2Client | undefined;
-  private codeChallengeObject: CodeVerifierResults | undefined;
-
-  constructor() {}
+export class GoogleClientManager {
+  private OAuthClient?: OAuth2Client;
+  private codeChallengeObject?: CodeVerifierResults;
+  private openChannelAccessToken?: string;
+  private csrfToken?: OpenChannelCSRFItems;
 
   async getAuthUrl() {
     if (!this.OAuthClient) {
@@ -50,11 +60,19 @@ export default class GoogleClientManager {
         this.OAuthClient &&
         Object.keys(this.OAuthClient.credentials).length !== 0
       ) {
-        const result = await this.OAuthClient.request({ url });
+        const result = await this.OAuthClient.request<GooglePersonResponse>({
+          url
+        });
         if (result?.data) {
-          // @ts-ignore: GaxiosResponse<unknown>.data: unknown. Argument of type 'unknown' is not assignable to parameter of type 'GooglePersonResponse'.
-          sendUserInfo(extractUserInfo(result.data));
-          // TODO: place userInfo in OpenChannel & fetch userInfo from there for settings tab
+          const userInfo: DisplayUserInfo = extractUserInfo(result.data);
+          storeUserInfo(userInfo);
+          if (this.csrfToken && this.openChannelAccessToken) {
+            updateOpenChannelUser(
+              userInfo,
+              this.openChannelAccessToken,
+              this.csrfToken
+            ).catch(e => console.error(e));
+          }
         }
       }
     } catch (error) {
@@ -66,18 +84,24 @@ export default class GoogleClientManager {
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
     if (code && this.OAuthClient && this.codeChallengeObject) {
+      this.csrfToken = await getOpenChannelCSRF();
       try {
         sendRouteToRedirect("/app-view");
         const tokenObject = await this.OAuthClient.getToken({
           code,
           codeVerifier: this.codeChallengeObject.codeVerifier
         });
-        this.OAuthClient.setCredentials(tokenObject.tokens);
+        const tokens = tokenObject.tokens;
+        this.OAuthClient.setCredentials(tokens);
+        this.openChannelAccessToken = await authenticateOpenChannel(
+          this.csrfToken,
+          tokens.id_token,
+          tokens.access_token
+        );
       } catch (error) {
         console.log(error);
       }
       removeSetBrowserView();
-      // TODO: store tokens in OpenChannel
     }
   }
 }

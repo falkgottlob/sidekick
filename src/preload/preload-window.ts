@@ -6,6 +6,11 @@ const exposedMethods = {
     ipcRenderer.on(channel, (_, ...args) => func(args));
   },
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  fetchStore: (): Promise<any> => {
+    return ipcRenderer.invoke("getStore");
+  },
+
   ipcRendererInvoke: (channel: string, ...args: any[]) =>
     ipcRenderer.invoke(channel, ...args),
 
@@ -14,7 +19,7 @@ const exposedMethods = {
   },
 
   getPlatform: (): Promise<string> => {
-    return ipcRenderer.invoke("getPlatform");
+    return ipcRenderer.invoke("getPlatform") as Promise<string>;
   },
 
   openGoogleAuthWindow: () => {

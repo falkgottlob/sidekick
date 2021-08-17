@@ -6,7 +6,7 @@ describe("getClasses function", () => {
   const position: IconPosition = "left";
   const textColor: Color = "neutral-white";
   const backgroundColor: Color = "primary-400";
-  const tagText: string = "Tag";
+  const tagText = "Tag";
 
   describe("WHEN tag has text", () => {
     test("SHOULD return the right classes", () => {

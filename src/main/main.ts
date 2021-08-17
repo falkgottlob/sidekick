@@ -11,12 +11,12 @@ import path from "path";
 import dotenv from "dotenv";
 import { sumArray } from "bluejay";
 
-import WindowManager from "./window-manager";
+import { WindowManager } from "./window-manager";
 import { SidekickApplicationUpdater } from "./autoupdate";
 import { SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
 import { DisplayUserInfo } from "@/renderer/types";
-import AppStoreWindowManager from "./app-store-window-manager";
+import { AppStoreWindowManager } from "./app-store-window-manager";
 
 dotenv.config(); // Load environment variables at root
 
@@ -59,13 +59,21 @@ app.on("window-all-closed", (event: Event) => {
 
 app.on("activate", toggleWindowVisibility);
 
+app.on("quit", () => {
+  windowManager?.clearStore();
+});
+
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
+
+ipcMain.handle("getStore", () => {
+  return windowManager?.getEntireStore();
+});
 
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );
 
-ipcMain.on("showNotification", (_, appName, message) => {
+ipcMain.on("showNotification", (_, appName: string, message) => {
   const notification = {
     title: `${appName} Notification`,
     body: message
@@ -89,6 +97,19 @@ ipcMain.on("openDocumentLink", (_, documentLink) =>
 
 ipcMain.on("toggleView", toggleWindowVisibility);
 
+ipcMain.on("uploadLocalApp", () => {
+  dialog
+    .showOpenDialog({
+      title: "Open Dialogue",
+      message: "First Dialog",
+      properties: ["openDirectory"]
+    })
+    .then(result => {
+      // TODO
+      console.log("result: ", result);
+    })
+    .catch(e => console.error(e));
+});
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 ipcMain.on("close-browser-view", (_, _browserViewId: string) => {
   // use the _browserViewId once we support more views
@@ -117,8 +138,12 @@ ipcMain.handle(
 
 ipcMain.handle(
   "startLocalServer",
-  (event, command: string, args?: string[], options?: {}) =>
-    windowManager?.startLocalServer(command, args, options)
+  (
+    event,
+    command: string,
+    args?: string[],
+    options?: Record<string, unknown>
+  ) => windowManager?.startLocalServer(command, args, options)
 );
 
 ipcMain.handle("openBrowserView", (event, url, options) =>
@@ -145,6 +170,6 @@ export const removeSetBrowserView = () => {
 export const sendRouteToRedirect = (route: string) => {
   windowManager?.sendRouteToRedirect(route);
 };
-export const sendUserInfo = (userInfo: DisplayUserInfo) => {
-  windowManager?.sendUserInfo(userInfo);
+export const storeUserInfo = (userInfo: DisplayUserInfo) => {
+  windowManager?.sendUpdatedStore("userInfo", userInfo);
 };

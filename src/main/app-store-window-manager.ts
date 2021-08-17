@@ -4,7 +4,7 @@ import * as path from "path";
 import { APP_STORE_URL, DEFAULT_WEB_PREFERENCES } from "./constants";
 import { getAppStoreBounds } from "./helpers";
 
-export default class AppStoreWindowManager {
+export class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
   _screenSize: Size | undefined;
 
@@ -37,7 +37,7 @@ export default class AppStoreWindowManager {
 
       this.appStoreWindow.on("close", () => (this.appStoreWindow = undefined));
 
-      this.appStoreWindow.loadURL(APP_STORE_URL);
+      this.appStoreWindow.loadURL(APP_STORE_URL).catch(e => console.error(e));
     }
   }
 }

@@ -25,7 +25,7 @@ export const AppLaunch: React.FC = () => {
   const isServerUp = useRef<boolean>(false);
 
   useEffect(() => {
-    onFolderSelected(paths);
+    onFolderSelected(paths).catch(e => console.error(e));
     window.electron?.receiveMessage("dev-server-up", log => {
       const [[logMessage]] = log as [string[], string];
       setLoading(!isServerUp.current);

@@ -62,7 +62,13 @@ export type IconName =
 export type IconPosition = "left" | "right";
 
 export interface IconProps {
-  baseClass?: string;
+  icon: IconName;
   fill?: Color;
   size?: number;
+}
+
+export interface IconSVGProps {
+  baseClass: string;
+  size: number;
+  fill: Color;
 }
