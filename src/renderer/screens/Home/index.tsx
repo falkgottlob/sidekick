@@ -7,7 +7,6 @@ const handleSendEvent = () =>
     type: "message",
     payload: "Message from Sidecar"
   });
-const handleToggleAppView = () => window.electron.toggleAppView();
 const handleOpenAppStore = () => window.electron.openAppStore();
 
 export const Home: React.FC = () => {
@@ -23,7 +22,6 @@ export const Home: React.FC = () => {
     <div className="sidekick-home-screen">
       <div>
         <h1>SideKick App</h1>
-        <button onClick={handleToggleAppView}>Toggle view</button>
         <button onClick={handleSendEvent}>Send message to Apps</button>
       </div>
       <div>

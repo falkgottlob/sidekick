@@ -89,8 +89,6 @@ ipcMain.on("sendEventToApps", (_, message) =>
   windowManager.sendMessageToApp(message)
 );
 
-ipcMain.on("toggleAppView", () => windowManager?.toggleAppView());
-
 ipcMain.on("openGoogleAuthWindow", () => {
   windowManager?.createGoogleAuthView();
 });

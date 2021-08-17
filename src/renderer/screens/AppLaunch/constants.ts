@@ -13,3 +13,4 @@ export const BROWSER_VIEW_DEV_BOUNDARIES = {
   width: window.outerWidth - 32,
   height: window.innerHeight - 168
 };
+export const BROWSER_VIEW_AUTO_RESIZE = { width: false, height: true };
