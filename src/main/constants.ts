@@ -22,3 +22,4 @@ export const SIDEKICK_DEV_USERINFO = {
   userName: "developer",
   userEmail: "sidekickTeamEmail"
 };
+export const DEFAULT_INACTIVE_LOGOUT_SECONDS = 30 * 60;

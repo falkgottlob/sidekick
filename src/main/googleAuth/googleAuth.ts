@@ -4,7 +4,11 @@ import {
   CodeVerifierResults
 } from "google-auth-library";
 import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "../constants";
-import { removeSetBrowserView, updateElectronStore } from "../main";
+import {
+  clearAuthWindow,
+  removeSetBrowserView,
+  updateElectronStore
+} from "../main";
 import { extractUserInfo } from "./authHelpers";
 import {
   authenticateOpenChannel,
@@ -61,7 +65,7 @@ export default class GoogleClientManager {
         const result = await this.OAuthClient.request<GooglePersonResponse>({
           url
         });
-        if (result?.data) {
+        if (result?.status === 200 && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
           updateElectronStore("userinfo", userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
@@ -71,11 +75,47 @@ export default class GoogleClientManager {
               this.csrfToken
             ).catch(e => console.error(e));
           }
+          clearAuthWindow(); // NOTE: clear GoogleAuth window once person fetch is complete
         }
       }
     } catch (error) {
       console.log(error);
     }
+  }
+
+  private setTokenExpiry(expiry_date: number | null | undefined) {
+    if (expiry_date) {
+      updateElectronStore("tokenExpiry", new Date(expiry_date).toUTCString());
+    }
+  }
+
+  async refreshTokens() {
+    if (!this.OAuthClient) {
+      throw new Error("Trying to refresh tokens, missing oAuthClient");
+    }
+    this.OAuthClient.refreshAccessToken()
+      .then(async response => {
+        if (response.res?.status !== 200) {
+          throw new Error("error refreshing access tokens");
+        }
+        const tokens = response.res.data;
+        this.OAuthClient?.setCredentials(tokens);
+        this.setTokenExpiry(tokens.expiry_date);
+        this.openChannelAccessToken = await authenticateOpenChannel(
+          this.csrfToken,
+          tokens.id_token,
+          tokens.access_token
+        );
+      })
+      .catch(e => console.log(e));
+  }
+
+  async clearUserCredentials() {
+    await this.OAuthClient?.revokeCredentials();
+    this.OAuthClient = undefined;
+    this.codeChallengeObject = undefined;
+    this.openChannelAccessToken = undefined;
+    this.csrfToken = undefined;
   }
 
   async getTokens(authRedirectUri: string) {
@@ -89,13 +129,14 @@ export default class GoogleClientManager {
           codeVerifier: this.codeChallengeObject.codeVerifier
         });
         const tokens = tokenObject.tokens;
+        this.setTokenExpiry(tokens.expiry_date);
         this.OAuthClient.setCredentials(tokens);
+        updateElectronStore("isAuthenticated", true);
         this.openChannelAccessToken = await authenticateOpenChannel(
           this.csrfToken,
           tokens.id_token,
           tokens.access_token
         );
-        updateElectronStore("isAuthenticated", true); // NOTE: only set isAuthenticated if tokens are aquired
       } catch (error) {
         console.log(error);
       }

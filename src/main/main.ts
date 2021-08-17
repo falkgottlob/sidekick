@@ -105,7 +105,9 @@ ipcMain.on("openAppStore", () => {
 export const removeSetBrowserView = () => {
   windowManager?.removeSetBrowserView();
 };
-
+export const clearAuthWindow = () => {
+  windowManager?.clearGoogleAuthWindow();
+};
 export const updateElectronStore = (key: string, value: ElectronStoreValue) => {
   windowManager?.sendUpdatedStore(key, value);
 };

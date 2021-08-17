@@ -1,5 +1,7 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { IconPlus } from "../../components/Icons";
+import { useStore } from "@/renderer/storeContext";
+import { useHistory } from "react-router-dom";
 
 const handleSendEvent = () =>
   window.electron.sendEventToApps("Message from Sidecar");
@@ -8,6 +10,14 @@ const handleUploadLocalApp = () => window.electron.uploadLocalApp();
 const handleOpenAppStore = () => window.electron.openAppStore();
 
 export const Home: React.FC = () => {
+  const history = useHistory();
+  const store = useStore();
+
+  useEffect(() => {
+    if (!store?.isAuthenticated) {
+      history.replace("/");
+    }
+  });
   return (
     <div className="sidekick-home-screen">
       <div>

@@ -1,5 +1,23 @@
 import { Size, Rectangle } from "electron";
-import { SIDECAR_WIDTH, TITLEBAR_HEIGHT } from "./constants";
+import {
+  SIDECAR_WIDTH,
+  TITLEBAR_HEIGHT,
+  DEFAULT_INACTIVE_LOGOUT_SECONDS
+} from "./constants";
+
+export function shouldForceLogout(inactiveTime: string): boolean {
+  const inactiveDateTime = new Date(inactiveTime);
+  const currentDateTime = new Date();
+  //@ts-ignore: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+  const timeElapsedSinceLastMovement = currentDateTime - inactiveDateTime;
+  return timeElapsedSinceLastMovement >= 1000 * DEFAULT_INACTIVE_LOGOUT_SECONDS;
+}
+
+export function shouldRefreshTokens(tokenExpiry: string): boolean {
+  const currentDateMs = new Date().getTime();
+  const tokenExpiryMs = new Date(tokenExpiry).getTime();
+  return currentDateMs >= tokenExpiryMs;
+}
 
 export function getSidecarBounds(screen: Size): Rectangle {
   return {

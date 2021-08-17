@@ -14,7 +14,9 @@ import {
   getClosedSidecarBounds,
   getSidecarBounds,
   getSidecarExtendedBounds,
-  getBrowserViewBounds
+  getBrowserViewBounds,
+  shouldForceLogout,
+  shouldRefreshTokens
 } from "./helpers";
 import GoogleClientManager from "./googleAuth/googleAuth";
 import { ElectronStore, ElectronStoreValue } from "@/renderer/types";
@@ -23,6 +25,7 @@ export default class WindowManager {
   private window?: BrowserWindow;
   private appView?: BrowserView;
   private googleAuthWindow?: BrowserView;
+  private googleClientManager?: GoogleClientManager;
   private isAppViewOpened = false;
   private isWindowHidden = true;
   _screenSize?: Size;
@@ -68,12 +71,30 @@ export default class WindowManager {
         frame: false,
         roundedCorners: false
       });
+
       this.window.once("ready-to-show", () => {
         const updateStore = (value: ElectronStoreValue | undefined) =>
           this.window?.webContents.send("updateStore", value);
         this.store?.onDidAnyChange(function (newValue) {
           updateStore(newValue);
         });
+      });
+
+      this.window.on("focus", () => {
+        const inactiveTime: string = this.store?.get("inactiveTime") as string;
+        const tokenExpiry = this.store?.get("tokenExpiry") as string;
+        if (shouldForceLogout(inactiveTime)) {
+          this.store?.set("isAuthenticated", false);
+          this.googleClientManager?.clearUserCredentials();
+          this.googleClientManager = undefined;
+        }
+        if (shouldRefreshTokens(tokenExpiry)) {
+          this.googleClientManager?.refreshTokens();
+        }
+      });
+
+      this.window.on("blur", () => {
+        this.store?.set("inactiveTime", new Date());
       });
 
       if (process.env.NODE_ENV === "development") {
@@ -163,6 +184,10 @@ export default class WindowManager {
     this.window?.setBrowserView(null);
   }
 
+  clearGoogleAuthWindow() {
+    this.googleAuthWindow = undefined;
+  }
+
   private openBrowserView() {
     if (!this.appView) {
       this.appView = new BrowserView({
@@ -181,7 +206,9 @@ export default class WindowManager {
   }
 
   async createGoogleAuthView() {
-    const googleClientManager = new GoogleClientManager();
+    if (!this.googleClientManager) {
+      this.googleClientManager = new GoogleClientManager();
+    }
     if (!this.googleAuthWindow) {
       this.googleAuthWindow = new BrowserView({
         webPreferences: {
@@ -189,7 +216,7 @@ export default class WindowManager {
         }
       });
       try {
-        const authUrl = await googleClientManager.getAuthUrl();
+        const authUrl = await this.googleClientManager.getAuthUrl();
         authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
         this.window?.setBrowserView(this.googleAuthWindow);
         this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
@@ -202,12 +229,15 @@ export default class WindowManager {
       } catch (error) {
         console.log(error);
       }
+      const getTokens = (authRedirectUri: string) =>
+        this.googleClientManager?.getTokens(authRedirectUri);
+      const getPerson = () => this.googleClientManager?.fetchPersonData();
       this.googleAuthWindow.webContents.on(
         "did-redirect-navigation",
         async function (_, authRedirectUri) {
           try {
-            await googleClientManager?.getTokens(authRedirectUri);
-            await googleClientManager?.fetchPersonData();
+            await getTokens(authRedirectUri);
+            await getPerson();
           } catch (error) {
             console.log(error);
           }
