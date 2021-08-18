@@ -12,6 +12,10 @@ const exposedMethods = {
     return ipcRenderer.invoke("getStore");
   },
 
+  clearStore: () => {
+    return ipcRenderer.invoke("clearStore");
+  },
+
   ipcRendererInvoke: (channel: string, ...args: unknown[]) =>
     ipcRenderer.invoke(channel, ...args),
 
@@ -53,8 +57,8 @@ const exposedMethods = {
     id: string;
     name: string;
     description: string;
+    path: string[];
   }) => {
-    console.log("item sent to local app store");
     ipcRenderer.send("sendLocalAppToStore", localAppDetail);
   }
 };

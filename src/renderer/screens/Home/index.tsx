@@ -3,29 +3,56 @@ import { useStore } from "@/renderer/storeContext";
 import { Icon } from "@uikit/components/Icon";
 import { useHistory } from "react-router-dom";
 import { AppCard } from "@/renderer/components";
-
-interface SidekickLocalApp {
-  id: string;
-  name: string;
-  description: string;
-}
+import { SidekickLocalApp } from "../../types";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
+
+const handleClearStore = async () => {
+  await window.electron.clearStore().catch(e => console.error(e));
+};
 
 export const Home: React.FC = () => {
   const store = useStore();
   const history = useHistory();
   const [localApps, setLocalApps] = useState<SidekickLocalApp>();
 
+  const readSidekickInfo = async (path: string) => {
+    const folderInfo = await window.electron?.ipcRendererInvoke(
+      "readDirectoryStat",
+      path
+    );
+    const folderBirthtime = [new Date(folderInfo.birthtime)].map(date =>
+      new Intl.DateTimeFormat("en-US").format(date)
+    );
+    try {
+      const file = await window.electron?.ipcRendererInvoke(
+        "readFile",
+        "sidekick.json",
+        path
+      );
+      const details = { ...JSON.parse(file), createdOn: folderBirthtime };
+
+      const detailsToSend = {
+        id: details.version,
+        name: details.name,
+        description: details.createdOn[0],
+        path: [path]
+      };
+
+      window.electron.sendLocalAppToStore(detailsToSend);
+    } catch (e) {
+      return false;
+    }
+    return true;
+  };
+
   const handleUploadLocalApp = async () => {
     const paths = await window.electron?.ipcRendererInvoke("folderSelector");
     if (paths && !paths.length) return;
-    history.push({ pathname: "app-launch", state: { paths } });
-    window.electron.sendLocalAppToStore({
-      id: "1",
-      name: "glory",
-      description: "glory"
-    });
+
+    readSidekickInfo(paths[0])
+      .then(() => history.push({ pathname: "app-launch", state: { paths } }))
+      .catch(e => console.error(e));
   };
 
   useEffect(() => {
@@ -56,6 +83,7 @@ export const Home: React.FC = () => {
           Explore Sidekick Apps
         </button>
 
+        <button onClick={handleClearStore}>Clear Store</button>
         <div className="sidekick-home-title-section">
           <h4>Local Apps</h4>
           <button onClick={handleUploadLocalApp}>
@@ -69,6 +97,12 @@ export const Home: React.FC = () => {
               id={localApps.id}
               name={localApps.name}
               description={localApps.description}
+              onClick={() =>
+                history.push({
+                  pathname: "app-launch",
+                  state: { paths: localApps.path }
+                })
+              }
             />
           )}
         </div>

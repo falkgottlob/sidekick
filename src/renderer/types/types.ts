@@ -8,10 +8,11 @@ export type DisplayUserInfo = {
   googleUserId?: string;
 };
 
-interface SidekickLocalApp {
+export interface SidekickLocalApp {
   id: string;
   name: string;
   description: string;
+  path: string[];
 }
 
 export type ElectronStore = {
