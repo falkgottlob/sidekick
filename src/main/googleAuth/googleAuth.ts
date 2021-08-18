@@ -3,7 +3,7 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
-import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL } from "../constants";
+import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL, HTTP_OK } from "../constants";
 import {
   clearAuthWindow,
   removeSetBrowserView,
@@ -63,7 +63,7 @@ export class GoogleClientManager {
         const result = await this.OAuthClient.request<GooglePersonResponse>({
           url
         });
-        if (result?.status === 200 && result?.data) {
+        if (result?.status === HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
           updateElectronStore("userInfo", userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
@@ -93,7 +93,7 @@ export class GoogleClientManager {
     }
     this.OAuthClient.refreshAccessToken()
       .then(async response => {
-        if (response.res?.status !== 200) {
+        if (response.res?.status !== HTTP_OK) {
           throw new Error("error refreshing access tokens");
         }
         const tokens = response.res.data;

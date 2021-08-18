@@ -23,3 +23,6 @@ export const SIDEKICK_DEV_USERINFO = {
   userEmail: "sidekickTeamEmail"
 };
 export const DEFAULT_INACTIVE_LOGOUT_SECONDS = 30 * 60;
+
+// http request responses
+export const HTTP_OK = 200;
