@@ -91,6 +91,14 @@ export class WindowManager {
     }
   }
 
+  setOnWindowRestore = (onWindowRestore: () => void) => {
+    this.window?.on("restore", onWindowRestore);
+  };
+
+  setOnWindowShow = (onWindowShow: () => void) => {
+    this.window?.on("show", onWindowShow);
+  };
+
   toggleWindowVisibility() {
     if (process.platform === "darwin") {
       this.toggleVisibilityOnMac();
