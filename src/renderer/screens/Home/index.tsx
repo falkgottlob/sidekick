@@ -67,8 +67,9 @@ export const Home: React.FC = () => {
             <Icon icon="PLUS" fill="neutral-white" />
           </button>
         </div>
-        <div>
-          {localApps && (
+
+        {localApps && (
+          <div className="sidekick-home-local-apps-section">
             <AppCard
               key={localApps.id}
               id={localApps.id}
@@ -81,8 +82,9 @@ export const Home: React.FC = () => {
                 })
               }
             />
-          )}
-        </div>
+          </div>
+        )}
+
         <button
           className="sidekick-home-section-button"
           onClick={handleUploadLocalApp}
