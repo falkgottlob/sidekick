@@ -73,10 +73,6 @@ ipcMain.handle("getStore", () => {
   return windowManager?.getEntireStore();
 });
 
-ipcMain.handle("clearStore", () => {
-  return windowManager?.clearStore();
-});
-
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );

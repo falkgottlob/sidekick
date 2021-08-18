@@ -8,10 +8,6 @@ import { readSidekickInfo } from "../helpers";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
 
-const handleClearStore = async () => {
-  await window.electron.clearStore().catch(e => console.error(e));
-};
-
 export const Home: React.FC = () => {
   const store = useStore();
   const history = useHistory();
@@ -65,7 +61,6 @@ export const Home: React.FC = () => {
           Explore Sidekick Apps
         </button>
 
-        <button onClick={handleClearStore}>Clear Store</button>
         <div className="sidekick-home-title-section">
           <h4>Local Apps</h4>
           <button onClick={handleUploadLocalApp}>

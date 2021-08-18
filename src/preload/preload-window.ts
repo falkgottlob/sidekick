@@ -12,10 +12,6 @@ const exposedMethods = {
     return ipcRenderer.invoke("getStore");
   },
 
-  clearStore: () => {
-    return ipcRenderer.invoke("clearStore");
-  },
-
   ipcRendererInvoke: (channel: string, ...args: unknown[]) =>
     ipcRenderer.invoke(channel, ...args),
 
