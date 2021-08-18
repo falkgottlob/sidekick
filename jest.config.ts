@@ -13,7 +13,8 @@ const config: Config.InitialOptions = {
   },
   testEnvironment: "jsdom",
   moduleNameMapper: {
-    "^@uikit/(.*)": "<rootDir>/src/renderer/uikit/$1"
+    "^@uikit/(.*)": "<rootDir>/src/renderer/uikit/$1",
+    "@/(.*)": "<rootDir>/src/$1"
   },
   setupFilesAfterEnv: ["./jest.setup.ts"]
 };

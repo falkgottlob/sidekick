@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { useStore } from "@/renderer/storeContext";
-import { Icon } from "@uikit/components/Icon";
 import { useHistory } from "react-router-dom";
+import { Icon } from "@uikit/components/Icon";
 import { AppCard } from "@/renderer/components";
-import { SidekickLocalApp } from "../../types";
+import { SidekickLocalApp } from "@/renderer/types";
+import { useStore } from "@/renderer/storeContext";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
 
