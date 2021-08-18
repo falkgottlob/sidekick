@@ -77,7 +77,7 @@ export class GoogleClientManager {
         }
       }
     } catch (error) {
-      console.error;
+      console.error(error);
     }
   }
 
@@ -136,7 +136,7 @@ export class GoogleClientManager {
           tokens.access_token
         );
       } catch (error) {
-        console.error;
+        console.error(error);
       }
       removeSetBrowserView();
     }
