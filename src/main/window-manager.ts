@@ -13,7 +13,6 @@ import {
   getAppViewBounds,
   getClosedSidecarBounds,
   getSidecarBounds,
-  getSidecarExtendedBounds,
   getBrowserViewBounds
 } from "./helpers";
 import { GoogleClientManager } from "./googleAuth/googleAuth";
@@ -28,7 +27,6 @@ export class WindowManager {
   private appView?: BrowserView;
   private googleAuthWindow?: BrowserView;
   private devServer: ChildProcessWithoutNullStreams | undefined;
-  private isAppViewOpened = false;
   private isWindowHidden = true;
   _screenSize?: Size;
   private store?: Store;
@@ -126,17 +124,6 @@ export class WindowManager {
     return this.store?.clear();
   }
 
-  toggleAppView() {
-    if (this.isAppViewOpened) {
-      this.isAppViewOpened = false;
-      this.window?.setBrowserView(null);
-      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
-    } else {
-      this.isAppViewOpened = true;
-      this.window?.setBounds(getSidecarExtendedBounds(this.screenSize), true);
-      this.openBrowserView();
-    }
-  }
   sendMessageToApp(message: EventToApp) {
     // warning: third party apps depend on this event, modify carefully.
     this.appView?.webContents.send("mainEvent", message);
@@ -168,9 +155,10 @@ export class WindowManager {
 
   openBrowserView(
     url = APP_URL,
-    { enableDevTools, boundaries } = {
+    { enableDevTools, boundaries, autoResize } = {
       boundaries: getAppViewBounds(this.screenSize),
-      enableDevTools: false
+      enableDevTools: false,
+      autoResize: { width: true, height: true }
     }
   ) {
     if (!this.appView) {
@@ -181,7 +169,7 @@ export class WindowManager {
           devTools: enableDevTools
         }
       });
-      this.appView.setAutoResize({ width: true, height: true });
+      this.appView.setAutoResize(autoResize);
       this.appView.webContents.loadURL(url).catch(e => console.error(e));
     }
     this.window?.setBrowserView(this.appView);
@@ -220,7 +208,6 @@ export class WindowManager {
       this.window?.setResizable(true);
       this.window?.setBounds(getSidecarBounds(this.screenSize), true);
     } else {
-      this.clearAppView();
       this.isWindowHidden = true;
       this.window?.setResizable(true);
       this.window?.setBounds(getClosedSidecarBounds(this.screenSize), true);
@@ -232,16 +219,10 @@ export class WindowManager {
 
   private toggleVisibilityOnWindows() {
     if (!this.window?.isMinimized()) {
-      this.clearAppView();
       this.window?.minimize();
     } else {
       this.window?.restore();
     }
-  }
-
-  private clearAppView() {
-    this.isAppViewOpened = false;
-    this.window?.setBrowserView(null);
   }
 
   async createGoogleAuthView() {

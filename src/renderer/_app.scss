@@ -1,7 +1,12 @@
+#root {
+  width: 100%;
+}
+
 .sidekick-body {
   font-family: "Inter";
   height: 100vh;
-  width: 360px;
+  min-width: 360px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-content: flex-start;

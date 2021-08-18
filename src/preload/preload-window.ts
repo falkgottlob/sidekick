@@ -37,10 +37,6 @@ const exposedMethods = {
   sendEventToApps: (message: EventToApp) =>
     ipcRenderer.send("sendEventToApps", message),
 
-  toggleAppView: () => {
-    ipcRenderer.send("toggleAppView");
-  },
-
   toggleView: () => {
     ipcRenderer.send("toggleView");
   },

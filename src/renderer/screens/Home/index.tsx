@@ -2,12 +2,6 @@ import React from "react";
 import { Icon } from "@uikit/components/Icon";
 import { useHistory } from "react-router-dom";
 
-const handleSendEvent = () =>
-  window.electron.sendEventToApps({
-    type: "message",
-    payload: "Message from Sidecar"
-  });
-const handleToggleAppView = () => window.electron.toggleAppView();
 const handleOpenAppStore = () => window.electron.openAppStore();
 
 export const Home: React.FC = () => {
@@ -21,11 +15,6 @@ export const Home: React.FC = () => {
 
   return (
     <div className="sidekick-home-screen">
-      <div>
-        <h1>SideKick App</h1>
-        <button onClick={handleToggleAppView}>Toggle view</button>
-        <button onClick={handleSendEvent}>Send message to Apps</button>
-      </div>
       <div>
         <div className="sidekick-home-title-section">
           <h4>Sidekick Apps</h4>
