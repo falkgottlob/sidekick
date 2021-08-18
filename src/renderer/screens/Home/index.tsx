@@ -1,13 +1,7 @@
 import React from "react";
-import { IconPlus } from "../../components/Icons";
+import { Icon } from "@uikit/components/Icon";
 import { useHistory } from "react-router-dom";
 
-const handleSendEvent = () =>
-  window.electron.sendEventToApps({
-    type: "message",
-    payload: "Message from Sidecar"
-  });
-const handleToggleAppView = () => window.electron.toggleAppView();
 const handleOpenAppStore = () => window.electron.openAppStore();
 
 export const Home: React.FC = () => {
@@ -22,15 +16,10 @@ export const Home: React.FC = () => {
   return (
     <div className="sidekick-home-screen">
       <div>
-        <h1>SideKick App</h1>
-        <button onClick={handleToggleAppView}>Toggle view</button>
-        <button onClick={handleSendEvent}>Send message to Apps</button>
-      </div>
-      <div>
         <div className="sidekick-home-title-section">
           <h4>Sidekick Apps</h4>
           <button onClick={handleOpenAppStore}>
-            <IconPlus />
+            <Icon icon="PLUS" fill="neutral-white" />
           </button>
         </div>
 
@@ -43,8 +32,8 @@ export const Home: React.FC = () => {
 
         <div className="sidekick-home-title-section">
           <h4>Local Apps</h4>
-          <button>
-            <IconPlus />
+          <button onClick={handleUploadLocalApp}>
+            <Icon icon="PLUS" fill="neutral-white" />
           </button>
         </div>
 

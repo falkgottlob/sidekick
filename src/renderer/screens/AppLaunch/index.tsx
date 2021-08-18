@@ -5,6 +5,7 @@ import { AppDeveloperMenu } from "@/renderer/components/AppDeveloperMenu";
 import { AppDeveloperBody } from "@/renderer/components/AppDeveloperBody";
 import { AppInfo } from "@/renderer/types";
 import {
+  BROWSER_VIEW_AUTO_RESIZE,
   BROWSER_VIEW_DEV_BOUNDARIES,
   ERROR_FOLDER,
   INSTALL_DEPS_ERROR,
@@ -59,7 +60,8 @@ export const AppLaunch: React.FC = () => {
       `http://localhost:${port}`,
       {
         boundaries: BROWSER_VIEW_DEV_BOUNDARIES,
-        enableDevTools: true
+        enableDevTools: true,
+        autoResize: BROWSER_VIEW_AUTO_RESIZE
       }
     );
   };

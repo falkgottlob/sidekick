@@ -25,8 +25,12 @@ const appStoreWindowManager = new AppStoreWindowManager();
 
 console.log(`Native dependency demo: ${sumArray([1, 2, 3])}`);
 
+const handleWindowRestore = () => appStoreWindowManager.focusWindow();
+
 const createWindow = (): void => {
   windowManager.initializeWindow();
+  windowManager.setOnWindowRestore(handleWindowRestore);
+  windowManager.setOnWindowShow(handleWindowRestore);
 };
 
 const toggleWindowVisibility = () => {
@@ -84,8 +88,6 @@ ipcMain.on("showNotification", (_, appName: string, message) => {
 ipcMain.on("sendEventToApps", (_, message) =>
   windowManager.sendMessageToApp(message)
 );
-
-ipcMain.on("toggleAppView", () => windowManager?.toggleAppView());
 
 ipcMain.on("openGoogleAuthWindow", () => {
   windowManager?.createGoogleAuthView();
