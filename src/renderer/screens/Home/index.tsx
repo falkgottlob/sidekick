@@ -4,6 +4,7 @@ import { Icon } from "@uikit/components/Icon";
 import { AppCard } from "@/renderer/components";
 import { SidekickLocalApp } from "@/renderer/types";
 import { useStore } from "@/renderer/storeContext";
+import { readSidekickInfo } from "../helpers";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
 
@@ -16,41 +17,22 @@ export const Home: React.FC = () => {
   const history = useHistory();
   const [localApps, setLocalApps] = useState<SidekickLocalApp>();
 
-  const readSidekickInfo = async (path: string) => {
-    const folderInfo = await window.electron?.ipcRendererInvoke(
-      "readDirectoryStat",
-      path
-    );
-    const folderBirthtime = [new Date(folderInfo.birthtime)].map(date =>
-      new Intl.DateTimeFormat("en-US").format(date)
-    );
-    try {
-      const file = await window.electron?.ipcRendererInvoke(
-        "readFile",
-        "sidekick.json",
-        path
-      );
-      const details = { ...JSON.parse(file), createdOn: folderBirthtime };
-
-      const detailsToSend = {
-        id: details.version,
-        name: details.name,
-        description: details.createdOn[0],
-        path: [path]
-      };
-
-      window.electron.sendLocalAppToStore(detailsToSend);
-    } catch (e) {
-      return false;
-    }
-    return true;
-  };
-
   const handleUploadLocalApp = async () => {
     const paths = await window.electron?.ipcRendererInvoke("folderSelector");
     if (paths && !paths.length) return;
 
     readSidekickInfo(paths[0])
+      .then(details => {
+        if (details) {
+          const detailsToSend = {
+            id: details.version,
+            name: details.name,
+            description: details.createdOn || details.name,
+            path: paths
+          };
+          window.electron.sendLocalAppToStore(detailsToSend);
+        }
+      })
       .then(() => history.push({ pathname: "app-launch", state: { paths } }))
       .catch(e => console.error(e));
   };

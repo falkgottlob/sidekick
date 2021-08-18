@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { EventToApp } from "@/renderer/types";
+import { EventToApp, SidekickLocalApp } from "@/renderer/types";
 
 const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -53,12 +53,7 @@ const exposedMethods = {
     ipcRenderer.send("closeBrowserView", browseViewId);
   },
 
-  sendLocalAppToStore: (localAppDetail: {
-    id: string;
-    name: string;
-    description: string;
-    path: string[];
-  }) => {
+  sendLocalAppToStore: (localAppDetail: SidekickLocalApp) => {
     ipcRenderer.send("sendLocalAppToStore", localAppDetail);
   }
 };
