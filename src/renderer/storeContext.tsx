@@ -21,7 +21,7 @@ const StoreProvider: React.FC<{
         setStore(store);
       })
       .catch((error: Error) => {
-        console.log(error);
+        console.error;
       });
   }, []);
 

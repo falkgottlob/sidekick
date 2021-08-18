@@ -83,7 +83,7 @@ export async function updateOpenChannelUser(
       }
     });
   } catch (error) {
-    console.log(error);
+    console.error;
   }
 }
 
@@ -116,6 +116,6 @@ export async function authenticateOpenChannel(
     // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return responseData.accessToken;
   } catch (error) {
-    console.log(error);
+    console.error;
   }
 }

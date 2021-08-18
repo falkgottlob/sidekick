@@ -40,7 +40,6 @@ export class WindowManager {
     if (process.env.NODE_ENV === "development") {
       this.store?.set("userInfo", SIDEKICK_DEV_USERINFO);
       this.store?.set("isAuthenticated", true);
-      return;
     } else {
       this.store.set("isAuthenticated", false);
     }
@@ -281,7 +280,7 @@ export class WindowManager {
           throw new Error("Environment variables not set, see README");
         }
       } catch (error) {
-        console.log(error);
+        console.error;
       }
       const getTokens = (authRedirectUri: string) =>
         this.googleClientManager?.getTokens(authRedirectUri);
@@ -293,7 +292,7 @@ export class WindowManager {
             await getTokens(authRedirectUri);
             await fetchPersonData();
           } catch (error) {
-            console.log(error);
+            console.error;
           }
         }
       );
