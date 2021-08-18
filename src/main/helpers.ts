@@ -6,9 +6,8 @@ import {
 } from "./constants";
 
 export function shouldForceLogout(inactiveTime: string): boolean {
-  const inactiveDateTime = new Date(inactiveTime);
-  const currentDateTime = new Date();
-  // @ts-ignore: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
+  const inactiveDateTime = new Date(inactiveTime).getTime();
+  const currentDateTime = new Date().getTime();
   const timeElapsedSinceLastMovement = currentDateTime - inactiveDateTime;
   return timeElapsedSinceLastMovement >= 1000 * DEFAULT_INACTIVE_LOGOUT_SECONDS;
 }

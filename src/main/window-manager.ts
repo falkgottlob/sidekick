@@ -84,7 +84,7 @@ export class WindowManager {
       });
 
       this.window.on("focus", () => {
-        const inactiveTime: string = this.store?.get("inactiveTime") as string;
+        const inactiveTime = this.store?.get("inactiveTime") as string;
         const tokenExpiry = this.store?.get("tokenExpiry") as string;
         if (shouldForceLogout(inactiveTime)) {
           this.logout();
