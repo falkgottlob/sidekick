@@ -3,20 +3,31 @@ const config = {
     name: "Sidekick",
     darwinDarkModeSupport: "true",
     osxSign: {
-      identity: 'Developer ID Application: Commure, Inc. (TL6XWMMVRD)',
+      identity: "Developer ID Application: Commure, Inc. (TL6XWMMVRD)",
       hardenedRuntime: true,
-      entitlements: 'entitlements.plist',
-      'entitlements-inherit': 'entitlements.plist',
-      'gatekeeper-assess': false,
+      entitlements: "entitlements.plist",
+      "entitlements-inherit": "entitlements.plist",
+      "gatekeeper-assess": false
     },
-    packageManager: 'yarn'
+    icon: "src/assets/installer-assets/commure-icon",
+    packageManager: "yarn"
   },
   makers: [
     {
       name: "@electron-forge/maker-dmg",
       config: {
+        background: "src/assets/installer-assets/installBackground.png",
         format: "ULFO",
-        platforms: ["darwin"]
+        icon: "src/assets/installer-assets/commure-icon.icns",
+        contents: [
+          {
+            x: 192,
+            y: 240,
+            type: "file",
+            path: `${process.cwd()}/out/Sidekick-darwin-x64/Sidekick.app`
+          },
+          { x: 466, y: 240, type: "link", path: "/Applications" }
+        ]
       }
     },
     {
@@ -31,22 +42,22 @@ const config = {
 };
 
 function notarizeMaybe() {
-  if (process.platform !== 'darwin') {
+  if (process.platform !== "darwin") {
     return;
   }
 
   if (!process.env.APPLE_ID || !process.env.APPLE_ID_PASSWORD) {
     console.warn(
-      'Should be notarizing, but environment variables APPLE_ID or APPLE_ID_PASSWORD are missing! check your secrets',
+      "Should be notarizing, but environment variables APPLE_ID or APPLE_ID_PASSWORD are missing! check your secrets"
     );
     return;
   }
 
   config.packagerConfig.osxNotarize = {
-    appBundleId: 'com.sidekick',
+    appBundleId: "com.sidekick",
     appleId: process.env.APPLE_ID,
     appleIdPassword: process.env.APPLE_ID_PASSWORD,
-    ascProvider: 'TL6XWMMVRD',
+    ascProvider: "TL6XWMMVRD"
   };
 }
 
