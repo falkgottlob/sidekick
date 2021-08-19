@@ -47,10 +47,6 @@ const exposedMethods = {
 
   closeBrowserView: (browseViewId: string) => {
     ipcRenderer.send("closeBrowserView", browseViewId);
-  },
-
-  sendLocalAppToStore: (localAppDetail: SidekickLocalApp) => {
-    ipcRenderer.send("sendLocalAppToStore", localAppDetail);
   }
 };
 

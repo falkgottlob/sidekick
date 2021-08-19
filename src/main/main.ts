@@ -106,7 +106,7 @@ ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
 });
 
 // sends app detail to the store
-ipcMain.on("sendLocalAppToStore", (_, localAppDetail) => {
+ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
   windowManager?.sendUpdatedStore("localApps", localAppDetail);
 });
 

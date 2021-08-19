@@ -26,7 +26,10 @@ export const Home: React.FC = () => {
             description: details.createdOn || details.name,
             path: paths
           };
-          window.electron.sendLocalAppToStore(detailsToSend);
+          window.electron?.ipcRendererInvoke(
+            "sendLocalAppToStore",
+            detailsToSend
+          );
         }
       })
       .then(() => history.push({ pathname: "app-launch", state: { paths } }))
