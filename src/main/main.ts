@@ -156,10 +156,6 @@ ipcMain.on("openAppStore", () => {
   appStoreWindowManager.openWindow();
 });
 
-ipcMain.handle("clearStore", () => {
-  return windowManager?.clearStore();
-});
-
 export const removeSetBrowserView = () => {
   windowManager?.removeSetBrowserView();
 };

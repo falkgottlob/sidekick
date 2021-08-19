@@ -1,7 +1,7 @@
 import { AppInfo } from "../types";
 
 export const readSidekickInfo = async (path: string) => {
-  const folderInfo = await window.electron?.ipcRendererInvoke(
+  const folderInfo = await window.electron.ipcRendererInvoke(
     "readDirectoryStat",
     path
   );
@@ -10,7 +10,7 @@ export const readSidekickInfo = async (path: string) => {
   );
 
   try {
-    const file = await window.electron?.ipcRendererInvoke(
+    const file = await window.electron.ipcRendererInvoke(
       "readFile",
       "sidekick.json",
       path
