@@ -1,0 +1,26 @@
+.sk-logout-card {
+  flex-direction: column;
+
+  &__separator {
+    border-bottom: 1px solid color(primary, 50);
+    margin: 15px 0;
+    width: 100%;
+  }
+
+  &__logout {
+    @extend %body-semibold-14-18;
+    align-items: center;
+    background-color: transparent;
+    border: none;
+    color: color(neutral, white);
+    display: flex;
+    padding: 0;
+    width: fit-content;
+    &-text {
+      margin-left: 5px;
+    }
+    &:hover {
+      cursor: pointer;
+    }
+  }
+}

@@ -161,6 +161,7 @@ ipcMain.on("logout", () => {
 });
 
 ipcMain.on("quitApp", () => {
+  windowManager.logout();
   // TODO: check if this can be done by using app.quit()
   app.exit();
 });
