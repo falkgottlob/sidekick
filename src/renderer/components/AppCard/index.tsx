@@ -33,7 +33,7 @@ export const AppCard: React.FC<AppCardProps> = ({
   const [menuState, setMenuState] = useState(false);
 
   const handleMenuState = (e: React.MouseEvent) => {
-    e.preventDefault();
+    e.stopPropagation();
     setMenuState(!menuState);
   };
   const handleInspect = (e: React.MouseEvent) => {
@@ -45,15 +45,14 @@ export const AppCard: React.FC<AppCardProps> = ({
     onRefresh?.(id);
   };
   const handleDelete = (e: React.MouseEvent) => {
-    e.preventDefault();
+    e.stopPropagation();
     onDelete?.(id);
     setMenuState(!menuState);
   };
 
-  const handleSelect = () => {
-    if (onSelect) {
-      onSelect();
-    }
+  const handleSelect = (e: React.MouseEvent) => {
+    e.preventDefault();
+    onSelect?.();
   };
 
   return (

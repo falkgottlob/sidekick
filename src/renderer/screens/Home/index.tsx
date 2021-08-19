@@ -13,27 +13,27 @@ export const Home: React.FC = () => {
   const history = useHistory();
   const [localApps, setLocalApps] = useState<SidekickLocalApp>();
 
+  const routeToLaunchApp = (paths: string[]) =>
+    history.push({ pathname: "app-launch", state: { paths } });
+
   const handleUploadLocalApp = async () => {
     const paths = await window.electron?.ipcRendererInvoke("folderSelector");
     if (paths && !paths.length) return;
 
-    readSidekickInfo(paths[0])
-      .then(details => {
-        if (details) {
-          const detailsToSend = {
-            id: details.version,
-            name: details.name,
-            description: details.createdOn || details.name,
-            path: paths
-          };
-          window.electron?.ipcRendererInvoke(
-            "sendLocalAppToStore",
-            detailsToSend
-          );
-        }
-      })
-      .then(() => history.push({ pathname: "app-launch", state: { paths } }))
-      .catch(e => console.error(e));
+    const sidekickDetails = await readSidekickInfo(paths[0]);
+
+    if (sidekickDetails === undefined) return;
+
+    const detailsToStore = {
+      id: sidekickDetails.version,
+      name: sidekickDetails.name,
+      description: sidekickDetails.createdOn || "",
+      path: paths
+    };
+
+    window.electron?.ipcRendererInvoke("sendLocalAppToStore", detailsToStore);
+
+    routeToLaunchApp(paths);
   };
 
   useEffect(() => {
@@ -78,12 +78,7 @@ export const Home: React.FC = () => {
               id={localApps.id}
               name={localApps.name}
               description={localApps.description}
-              onSelect={() =>
-                history.push({
-                  pathname: "app-launch",
-                  state: { paths: localApps.path }
-                })
-              }
+              onSelect={() => routeToLaunchApp(localApps.path)}
             />
           </div>
         )}
