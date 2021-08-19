@@ -83,12 +83,13 @@ export const AppLaunch: React.FC = () => {
   };
 
   const processSidekickInfo = async (path: string) => {
-    const sidekickInfo = await readSidekickInfo(path);
-
     try {
+      const sidekickInfo = await readSidekickInfo(path);
       setAppInfo(sidekickInfo);
     } catch (e) {
       addError(SIDEKICK_FILE_PARSE_ERROR);
+      // TODO get design feedback on what error should look like
+      console.error(e.errorMessage);
       return false;
     }
     return true;

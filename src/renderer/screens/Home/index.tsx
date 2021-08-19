@@ -20,20 +20,25 @@ export const Home: React.FC = () => {
     const paths = await window.electron?.ipcRendererInvoke("folderSelector");
     if (paths && !paths.length) return;
 
-    const sidekickDetails = await readSidekickInfo(paths[0]);
+    try {
+      const sidekickDetails = await readSidekickInfo(paths[0]);
 
-    if (sidekickDetails === undefined) return;
+      if (sidekickDetails === undefined) return;
 
-    const detailsToStore = {
-      id: sidekickDetails.version,
-      name: sidekickDetails.name,
-      description: sidekickDetails.createdOn || "",
-      path: paths
-    };
+      const detailsToStore = {
+        id: sidekickDetails.version,
+        name: sidekickDetails.name,
+        description: sidekickDetails.createdOn || "",
+        path: paths
+      };
 
-    window.electron?.ipcRendererInvoke("sendLocalAppToStore", detailsToStore);
+      window.electron?.ipcRendererInvoke("sendLocalAppToStore", detailsToStore);
 
-    routeToLaunchApp(paths);
+      routeToLaunchApp(paths);
+    } catch (e) {
+      // TODO get design feedback on what error should look like
+      console.error(e);
+    }
   };
 
   useEffect(() => {
