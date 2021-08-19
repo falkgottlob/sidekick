@@ -1,8 +1,7 @@
 .user-display-container {
+  @extend %body-regular-12-16;
   display: flex;
   flex-direction: row;
-  margin: 13px;
-  @extend %body-regular-12-16;
   color: color(neutral, white);
   .user-avatar {
     width: 36px;

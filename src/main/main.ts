@@ -156,6 +156,15 @@ ipcMain.on("openAppStore", () => {
   appStoreWindowManager.openWindow();
 });
 
+ipcMain.on("logout", () => {
+  windowManager.logout();
+});
+
+ipcMain.on("quitApp", () => {
+  // TODO: check if this can be done by using app.quit()
+  app.exit();
+});
+
 export const removeSetBrowserView = () => {
   windowManager?.removeSetBrowserView();
 };

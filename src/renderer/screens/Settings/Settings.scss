@@ -1,4 +1,4 @@
-.settings-wrapper {
+.sk-settings {
   display: flex;
   flex-direction: column;
   padding: 0 16px;
@@ -11,5 +11,35 @@
     font-weight: 600;
     line-height: 24px;
     letter-spacing: 0.2px;
+  }
+
+  &__user-card {
+    background-color: color(primary, 700, 0.3);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    padding: 13px;
+    margin-bottom: 16px;
+    &-separator {
+      border-bottom: 1px solid color(primary, 50);
+      margin: 15px 0;
+      width: 100%;
+    }
+    &-logout {
+      @extend %body-semibold-14-18;
+      align-items: center;
+      background-color: transparent;
+      border: none;
+      color: color(neutral, white);
+      display: flex;
+      padding: 0;
+      width: fit-content;
+      &-text {
+        margin-left: 5px;
+      }
+      &:hover {
+        cursor: pointer;
+      }
+    }
   }
 }
