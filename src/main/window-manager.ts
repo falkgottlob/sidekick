@@ -86,7 +86,7 @@ export class WindowManager {
         const inactiveTime = this.store?.get("inactiveTime") as string;
         const tokenExpiry = this.store?.get("tokenExpiry") as string;
         if (shouldForceLogout(inactiveTime)) {
-          this.logout();
+          this.logout().catch(e => console.error(e));
         }
         if (shouldRefreshTokens(tokenExpiry)) {
           this.googleClientManager?.refreshTokens();
