@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { EventToApp, SidekickLocalApp } from "@/renderer/types";
+import { EventToApp } from "@/renderer/types";
 
 const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
