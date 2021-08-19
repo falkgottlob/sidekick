@@ -1,6 +1,6 @@
 import { useStore } from "@/renderer/storeContext";
 import { Icon } from "@uikit/components";
-import React from "react";
+import React, { HtmlHTMLAttributes } from "react";
 import { useHistory } from "react-router-dom";
 import { UserDisplay } from "..";
 import { BlueCard } from "../BlueCard";
@@ -8,7 +8,10 @@ import { BlueCard } from "../BlueCard";
 const BASE_CLASS = "sk-logout-card";
 const LOG_OUT_TEXT = "Log Out";
 
-export const LogOutCard: React.FC = (): React.ReactElement => {
+export const LogOutCard: React.FC<HtmlHTMLAttributes<HTMLDivElement>> = ({
+  className,
+  ...props
+}): React.ReactElement => {
   const history = useHistory();
   const store = useStore();
   const userInfo = store?.userInfo;
@@ -16,7 +19,7 @@ export const LogOutCard: React.FC = (): React.ReactElement => {
   return (
     <>
       {userInfo && (
-        <BlueCard className={BASE_CLASS}>
+        <BlueCard {...props} className={`${BASE_CLASS} ${className ?? ""}`}>
           <UserDisplay />
           <hr className={`${BASE_CLASS}__separator`} />
           <button

@@ -11,7 +11,7 @@ export const Settings: React.FC = () => {
   return (
     <div className={BASE_CLASS}>
       <h1>{SETTINGS_TEXT}</h1>
-      <LogOutCard />
+      <LogOutCard className={`${BASE_CLASS}__logout-card`} />
       <HelpAndSupport />
       <Button
         theme="dark"
