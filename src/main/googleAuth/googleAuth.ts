@@ -108,7 +108,7 @@ export class GoogleClientManager {
       .catch(e => console.log(e));
   }
 
-  async clearAuthCredentials() {
+  async clearAuthCredentials(): Promise<boolean> {
     if (this.OAuthClient?.credentials.access_token) {
       try {
         await this.OAuthClient?.revokeCredentials();
