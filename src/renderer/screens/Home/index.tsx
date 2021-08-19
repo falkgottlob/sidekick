@@ -36,6 +36,11 @@ export const Home: React.FC = () => {
     routeToLaunchApp(paths);
   };
 
+  const handleClearStore = async () => {
+    await window.electron.ipcRendererInvoke("clearStore");
+    setLocalApps(undefined);
+  };
+
   useEffect(() => {
     if (!store?.isAuthenticated) {
       history?.replace("/");
@@ -63,6 +68,8 @@ export const Home: React.FC = () => {
         >
           Explore Sidekick Apps
         </button>
+
+        <button onClick={handleClearStore}>Clear Store</button>
 
         <div className="sidekick-home-title-section">
           <h4>Local Apps</h4>

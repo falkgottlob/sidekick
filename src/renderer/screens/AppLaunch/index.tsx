@@ -82,16 +82,16 @@ export const AppLaunch: React.FC = () => {
     });
   };
 
-  const processSidekickInfo = (path: string) => {
-    return readSidekickInfo(path)
-      .then(info => {
-        setAppInfo(info);
-        return true;
-      })
-      .catch(() => {
-        addError(SIDEKICK_FILE_PARSE_ERROR);
-        return false;
-      });
+  const processSidekickInfo = async (path: string) => {
+    const sidekickInfo = await readSidekickInfo(path);
+
+    try {
+      setAppInfo(sidekickInfo);
+    } catch (e) {
+      addError(SIDEKICK_FILE_PARSE_ERROR);
+      return false;
+    }
+    return true;
   };
 
   const onFolderSelected = async (paths: string[]) => {
