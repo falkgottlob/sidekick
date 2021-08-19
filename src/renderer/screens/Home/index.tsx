@@ -75,7 +75,7 @@ export const Home: React.FC = () => {
               id={localApps.id}
               name={localApps.name}
               description={localApps.description}
-              onClick={() =>
+              onSelect={() =>
                 history.push({
                   pathname: "app-launch",
                   state: { paths: localApps.path }

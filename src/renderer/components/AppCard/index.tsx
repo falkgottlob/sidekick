@@ -14,7 +14,7 @@ type AppCardProps = {
   onInspect?: (appId: string) => void;
   onRefresh?: (appId: string) => void;
   onDelete?: (appId: string) => void;
-  onClick?: () => void;
+  onSelect?: () => void;
 };
 
 export const AppCard: React.FC<AppCardProps> = ({
@@ -28,7 +28,7 @@ export const AppCard: React.FC<AppCardProps> = ({
   onInspect,
   onRefresh,
   onDelete,
-  onClick
+  onSelect
 }) => {
   const [menuState, setMenuState] = useState(false);
 
@@ -50,8 +50,14 @@ export const AppCard: React.FC<AppCardProps> = ({
     setMenuState(!menuState);
   };
 
+  const handleSelect = () => {
+    if (onSelect) {
+      onSelect();
+    }
+  };
+
   return (
-    <div className="app-card" onClick={onClick}>
+    <div className="app-card" onClick={handleSelect}>
       {icon && (
         <div
           className={`app-card__icon ${
