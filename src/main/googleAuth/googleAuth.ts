@@ -109,11 +109,19 @@ export class GoogleClientManager {
   }
 
   async clearAuthCredentials() {
-    await this.OAuthClient?.revokeCredentials();
-    this.OAuthClient = undefined;
-    this.codeChallengeObject = undefined;
-    this.openChannelAccessToken = undefined;
-    this.csrfToken = undefined;
+    if (this.OAuthClient?.credentials.access_token) {
+      try {
+        await this.OAuthClient?.revokeCredentials();
+        this.OAuthClient = undefined;
+        this.codeChallengeObject = undefined;
+        this.openChannelAccessToken = undefined;
+        this.csrfToken = undefined;
+        return true;
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    return false;
   }
 
   async getTokens(authRedirectUri: string) {
@@ -139,6 +147,11 @@ export class GoogleClientManager {
         console.error(error);
       }
       removeSetBrowserView();
+    } else {
+      if (authRedirectUri.includes("error=access_denied#")) {
+        removeSetBrowserView();
+        clearAuthWindow();
+      }
     }
   }
 }

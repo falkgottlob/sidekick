@@ -114,11 +114,12 @@ export class WindowManager {
     }
   }
 
-  logout() {
-    this.store?.set("isAuthenticated", false);
-    this.googleClientManager?.clearAuthCredentials();
-    this.googleClientManager = undefined;
-    this.clearStore();
+  async logout() {
+    if (await this.googleClientManager?.clearAuthCredentials()) {
+      this.store?.set("isAuthenticated", false);
+      this.googleClientManager = undefined;
+      this.clearStore();
+    }
   }
 
   setOnWindowRestore = (onWindowRestore: () => void) => {
