@@ -3,14 +3,12 @@ import { Icon } from "@uikit/components";
 import React, { HtmlHTMLAttributes } from "react";
 import { useHistory } from "react-router-dom";
 import { UserDisplay } from "..";
-import { BlueCard } from "../BlueCard";
 
 const BASE_CLASS = "sk-logout-card";
 const LOG_OUT_TEXT = "Log Out";
 
 export const LogOutCard: React.FC<HtmlHTMLAttributes<HTMLDivElement>> = ({
-  className,
-  ...props
+  className
 }): React.ReactElement => {
   const history = useHistory();
   const store = useStore();
@@ -19,7 +17,7 @@ export const LogOutCard: React.FC<HtmlHTMLAttributes<HTMLDivElement>> = ({
   return (
     <>
       {userInfo && (
-        <BlueCard {...props} className={`${BASE_CLASS} ${className ?? ""}`}>
+        <div className={`${BASE_CLASS} ${className ?? ""}`}>
           <UserDisplay />
           <hr className={`${BASE_CLASS}__separator`} />
           <button
@@ -32,7 +30,7 @@ export const LogOutCard: React.FC<HtmlHTMLAttributes<HTMLDivElement>> = ({
             <Icon icon="LOG_OUT" fill="neutral-white" />
             <span className={`${BASE_CLASS}__logout-text`}>{LOG_OUT_TEXT}</span>
           </button>
-        </BlueCard>
+        </div>
       )}
     </>
   );

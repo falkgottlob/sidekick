@@ -1,5 +1,7 @@
 .sk-logout-card {
+  display: flex;
   flex-direction: column;
+  @extend %sk-blue-card;
 
   &__separator {
     border-bottom: 1px solid color(primary, 50);
