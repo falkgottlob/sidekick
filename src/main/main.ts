@@ -67,10 +67,6 @@ app.on("quit", () => {
   windowManager?.clearStore();
 });
 
-ipcMain.handle("clearStore", () => {
-  return windowManager?.clearStore();
-});
-
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
 ipcMain.handle("getStore", () => {

@@ -13,11 +13,6 @@ export const Home: React.FC = () => {
   const history = useHistory();
   const [localApps, setLocalApps] = useState<SidekickLocalApp[]>();
 
-  const handleClearStore = async () => {
-    await window.electron.ipcRendererInvoke("clearStore");
-    setLocalApps(undefined);
-  };
-
   const routeToLaunchApp = (paths: string[]) =>
     history.push({ pathname: "app-launch", state: { paths } });
 
@@ -96,7 +91,6 @@ export const Home: React.FC = () => {
             <Icon icon="PLUS" fill="neutral-white" />
           </button>
         </div>
-        <button onClick={handleClearStore}>Clear Store</button>
 
         {localApps !== undefined && (
           <div className="sidekick-home-local-apps-section">
