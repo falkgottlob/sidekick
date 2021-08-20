@@ -86,7 +86,7 @@ export class WindowManager {
         const inactiveTime = this.store?.get("inactiveTime") as string;
         const tokenExpiry = this.store?.get("tokenExpiry") as string;
         if (shouldForceLogout(inactiveTime)) {
-          this.logout();
+          this.logout().catch(e => console.error(e));
         }
         if (shouldRefreshTokens(tokenExpiry)) {
           this.googleClientManager?.refreshTokens();
@@ -114,11 +114,12 @@ export class WindowManager {
     }
   }
 
-  logout() {
-    this.store?.set("isAuthenticated", false);
-    this.googleClientManager?.clearAuthCredentials();
-    this.googleClientManager = undefined;
-    this.clearStore();
+  async logout() {
+    if (await this.googleClientManager?.clearAuthCredentials()) {
+      this.store?.set("isAuthenticated", false);
+      this.googleClientManager = undefined;
+      this.clearStore();
+    }
   }
 
   setOnWindowRestore = (onWindowRestore: () => void) => {
