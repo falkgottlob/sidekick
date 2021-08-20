@@ -1,11 +1,20 @@
-import React from "react";
-import { Icon } from "@uikit/components/Icon";
+import React, { useEffect } from "react";
 import { useHistory } from "react-router-dom";
+
+import { Icon } from "@uikit/components/Icon";
+import { useStore } from "../../storeContext";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
 
 export const Home: React.FC = () => {
   const history = useHistory();
+  const store = useStore();
+
+  useEffect(() => {
+    if (!store?.isAuthenticated) {
+      history?.replace("/");
+    }
+  }, [store]);
 
   const handleUploadLocalApp = async () => {
     const paths = await window.electron?.ipcRendererInvoke("folderSelector");

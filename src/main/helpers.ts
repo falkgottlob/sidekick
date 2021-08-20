@@ -1,5 +1,22 @@
 import { Size, Rectangle } from "electron";
-import { SIDECAR_WIDTH, TITLEBAR_HEIGHT } from "./constants";
+import {
+  DEFAULT_INACTIVE_LOGOUT_SECONDS,
+  SIDECAR_WIDTH,
+  TITLEBAR_HEIGHT
+} from "./constants";
+
+export function shouldForceLogout(inactiveTime: string): boolean {
+  const inactiveDateTime = new Date(inactiveTime).getTime();
+  const currentDateTime = new Date().getTime();
+  const timeElapsedSinceLastMovement = currentDateTime - inactiveDateTime;
+  return timeElapsedSinceLastMovement >= 1000 * DEFAULT_INACTIVE_LOGOUT_SECONDS;
+}
+
+export function shouldRefreshTokens(tokenExpiry: string): boolean {
+  const currentDateMs = new Date().getTime();
+  const tokenExpiryMs = new Date(tokenExpiry).getTime();
+  return currentDateMs >= tokenExpiryMs;
+}
 
 export function getSidecarBounds(screen: Size): Rectangle {
   return {

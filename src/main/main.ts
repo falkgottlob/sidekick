@@ -15,7 +15,7 @@ import { WindowManager } from "./window-manager";
 import { SidekickApplicationUpdater } from "./autoupdate";
 import { SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
-import { DisplayUserInfo } from "@/renderer/types";
+import { ElectronStoreValue } from "@/renderer/types";
 import { AppStoreWindowManager } from "./app-store-window-manager";
 
 dotenv.config(); // Load environment variables at root
@@ -154,9 +154,9 @@ ipcMain.on("openAppStore", () => {
 export const removeSetBrowserView = () => {
   windowManager?.removeSetBrowserView();
 };
-export const sendRouteToRedirect = (route: string) => {
-  windowManager?.sendRouteToRedirect(route);
+export const clearAuthWindow = () => {
+  windowManager?.clearGoogleAuthWindow();
 };
-export const storeUserInfo = (userInfo: DisplayUserInfo) => {
-  windowManager?.sendUpdatedStore("userInfo", userInfo);
+export const updateElectronStore = (key: string, value: ElectronStoreValue) => {
+  windowManager?.sendUpdatedStore(key, value);
 };

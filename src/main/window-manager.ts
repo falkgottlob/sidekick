@@ -7,13 +7,16 @@ import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
   SIDECAR_BACKGROUND_COLOR,
-  SIDECAR_URL
+  SIDECAR_URL,
+  SIDEKICK_DEV_USERINFO
 } from "./constants";
 import {
   getAppViewBounds,
   getClosedSidecarBounds,
   getSidecarBounds,
-  getBrowserViewBounds
+  getBrowserViewBounds,
+  shouldForceLogout,
+  shouldRefreshTokens
 } from "./helpers";
 import { GoogleClientManager } from "./googleAuth/googleAuth";
 import {
@@ -26,6 +29,7 @@ export class WindowManager {
   private window?: BrowserWindow;
   private appView?: BrowserView;
   private googleAuthWindow?: BrowserView;
+  private googleClientManager?: GoogleClientManager;
   private devServer: ChildProcessWithoutNullStreams | undefined;
   private isWindowHidden = true;
   _screenSize?: Size;
@@ -33,6 +37,12 @@ export class WindowManager {
 
   constructor() {
     this.store = new Store({ watch: true });
+    if (process.env.NODE_ENV === "development") {
+      this.store?.set("userInfo", SIDEKICK_DEV_USERINFO);
+      this.store?.set("isAuthenticated", true);
+    } else {
+      this.store.set("isAuthenticated", false);
+    }
   }
 
   get screenSize() {
@@ -72,6 +82,21 @@ export class WindowManager {
         });
       });
 
+      this.window.on("focus", () => {
+        const inactiveTime = this.store?.get("inactiveTime") as string;
+        const tokenExpiry = this.store?.get("tokenExpiry") as string;
+        if (shouldForceLogout(inactiveTime)) {
+          this.logout().catch(e => console.error(e));
+        }
+        if (shouldRefreshTokens(tokenExpiry)) {
+          this.googleClientManager?.refreshTokens();
+        }
+      });
+
+      this.window.on("blur", () => {
+        this.store?.set("inactiveTime", new Date());
+      });
+
       if (process.env.NODE_ENV === "development") {
         this.window.loadURL(SIDECAR_URL).catch(e => console.error(e));
         // Show devtools for main window
@@ -86,6 +111,14 @@ export class WindowManager {
     // Enables smooth window expansion from the right of the screen on Mac
     if (process.platform === "darwin") {
       setTimeout(() => this.toggleWindowVisibility(), 0);
+    }
+  }
+
+  async logout() {
+    if (await this.googleClientManager?.clearAuthCredentials()) {
+      this.store?.set("isAuthenticated", false);
+      this.googleClientManager = undefined;
+      this.clearStore();
     }
   }
 
@@ -107,9 +140,6 @@ export class WindowManager {
 
   removeSetBrowserView() {
     this.window?.setBrowserView(null);
-  }
-  sendRouteToRedirect(route: string) {
-    this.window?.webContents.send("redirect-route", route);
   }
 
   sendUpdatedStore(key: string, value: ElectronStoreValue) {
@@ -225,8 +255,14 @@ export class WindowManager {
     }
   }
 
+  clearGoogleAuthWindow() {
+    this.googleAuthWindow = undefined;
+  }
+
   async createGoogleAuthView() {
-    const googleClientManager = new GoogleClientManager();
+    if (!this.googleClientManager) {
+      this.googleClientManager = new GoogleClientManager();
+    }
     if (!this.googleAuthWindow) {
       this.googleAuthWindow = new BrowserView({
         webPreferences: {
@@ -234,7 +270,7 @@ export class WindowManager {
         }
       });
       try {
-        const authUrl = await googleClientManager.getAuthUrl();
+        const authUrl = await this.googleClientManager.getAuthUrl();
         authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
         this.window?.setBrowserView(this.googleAuthWindow);
         this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
@@ -245,16 +281,19 @@ export class WindowManager {
           throw new Error("Environment variables not set, see README");
         }
       } catch (error) {
-        console.log(error);
+        console.error;
       }
+      const getTokens = (authRedirectUri: string) =>
+        this.googleClientManager?.getTokens(authRedirectUri);
+      const fetchPersonData = () => this.googleClientManager?.fetchPersonData();
       this.googleAuthWindow.webContents.on(
         "did-redirect-navigation",
         async function (_, authRedirectUri) {
           try {
-            await googleClientManager?.getTokens(authRedirectUri);
-            await googleClientManager?.fetchPersonData();
+            await getTokens(authRedirectUri);
+            await fetchPersonData();
           } catch (error) {
-            console.log(error);
+            console.error;
           }
         }
       );
