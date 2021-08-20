@@ -105,6 +105,11 @@ ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
   windowManager.closeBrowserView();
 });
 
+// sends app detail to the store
+ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
+  windowManager?.sendUpdatedStore("localApps", localAppDetail);
+});
+
 ipcMain.handle("folderSelector", () =>
   folderSelector().then(paths => paths.filePaths)
 );
