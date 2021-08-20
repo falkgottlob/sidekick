@@ -157,11 +157,11 @@ ipcMain.on("openAppStore", () => {
 });
 
 ipcMain.on("logout", () => {
-  windowManager.logout();
+  windowManager?.logout();
 });
 
 ipcMain.on("quitApp", () => {
-  windowManager.logout();
+  windowManager?.logout();
   // TODO: check if this can be done by using app.quit()
   app.exit();
 });

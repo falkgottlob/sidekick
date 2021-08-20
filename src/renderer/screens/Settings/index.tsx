@@ -1,6 +1,5 @@
 import React from "react";
-import { HelpAndSupport } from "@/renderer/components";
-import { LogOutCard } from "@/renderer/components";
+import { HelpAndSupport, LogOutCard } from "@/renderer/components";
 import { Button } from "@uikit/components";
 
 const SETTINGS_TEXT = "Settings";
