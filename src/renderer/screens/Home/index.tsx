@@ -61,9 +61,8 @@ export const Home: React.FC = () => {
       history?.replace("/");
     }
 
-    console.log("store: ", store);
     const storeLocalApp = store?.localApps;
-    if (storeLocalApp) {
+    if (storeLocalApp !== undefined) {
       setLocalApps(storeLocalApp);
     }
   }, [store]);
