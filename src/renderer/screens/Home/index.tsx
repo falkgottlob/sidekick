@@ -31,21 +31,34 @@ export const Home: React.FC = () => {
       if (sidekickDetails === undefined) return;
 
       const detailsToStore = {
-        id: sidekickDetails.version,
+        id: String(Math.random() * 100),
         name: sidekickDetails.name,
         description: sidekickDetails.createdOn || "",
         path: paths
       };
 
-      window.electron?.ipcRendererInvoke("sendLocalAppToStore", [
-        detailsToStore
-      ]);
+      const currentStore = localApps !== undefined ? localApps.slice() : [];
+
+      currentStore.push(detailsToStore);
+
+      window.electron?.ipcRendererInvoke("sendLocalAppToStore", currentStore);
 
       routeToLaunchApp(paths);
     } catch (e) {
       // TODO get design feedback on what error should look like
       console.error(e);
     }
+  };
+
+  const handleDeleteLocalApp = (id: string) => {
+    const localAppsFiltered = localApps?.filter(app => app.id !== id);
+
+    window.electron?.ipcRendererInvoke(
+      "sendLocalAppToStore",
+      localAppsFiltered
+    );
+
+    setLocalApps(localAppsFiltered);
   };
 
   useEffect(() => {
@@ -94,6 +107,7 @@ export const Home: React.FC = () => {
                 name={localApp.name}
                 description={localApp.description}
                 onSelect={() => routeToLaunchApp(localApp.path)}
+                onDelete={() => handleDeleteLocalApp(localApp.id)}
               />
             ))}
           </div>
