@@ -151,6 +151,7 @@ export class WindowManager {
   }
 
   clearStore() {
+    this.store?.delete("localApps");
     return this.store?.clear();
   }
 

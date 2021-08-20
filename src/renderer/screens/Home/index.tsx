@@ -11,7 +11,12 @@ const handleOpenAppStore = () => window.electron.openAppStore();
 export const Home: React.FC = () => {
   const store = useStore();
   const history = useHistory();
-  const [localApps, setLocalApps] = useState<SidekickLocalApp>();
+  const [localApps, setLocalApps] = useState<SidekickLocalApp[]>();
+
+  const handleClearStore = async () => {
+    await window.electron.ipcRendererInvoke("clearStore");
+    setLocalApps(undefined);
+  };
 
   const routeToLaunchApp = (paths: string[]) =>
     history.push({ pathname: "app-launch", state: { paths } });
@@ -32,7 +37,9 @@ export const Home: React.FC = () => {
         path: paths
       };
 
-      window.electron?.ipcRendererInvoke("sendLocalAppToStore", detailsToStore);
+      window.electron?.ipcRendererInvoke("sendLocalAppToStore", [
+        detailsToStore
+      ]);
 
       routeToLaunchApp(paths);
     } catch (e) {
@@ -46,6 +53,7 @@ export const Home: React.FC = () => {
       history?.replace("/");
     }
 
+    console.log("store: ", store);
     const storeLocalApp = store?.localApps;
     if (storeLocalApp) {
       setLocalApps(storeLocalApp);
@@ -75,16 +83,19 @@ export const Home: React.FC = () => {
             <Icon icon="PLUS" fill="neutral-white" />
           </button>
         </div>
+        <button onClick={handleClearStore}>Clear Store</button>
 
-        {localApps && (
+        {localApps !== undefined && (
           <div className="sidekick-home-local-apps-section">
-            <AppCard
-              key={localApps.id}
-              id={localApps.id}
-              name={localApps.name}
-              description={localApps.description}
-              onSelect={() => routeToLaunchApp(localApps.path)}
-            />
+            {localApps.map(localApp => (
+              <AppCard
+                key={localApp.id}
+                id={localApp.id}
+                name={localApp.name}
+                description={localApp.description}
+                onSelect={() => routeToLaunchApp(localApp.path)}
+              />
+            ))}
           </div>
         )}
 
