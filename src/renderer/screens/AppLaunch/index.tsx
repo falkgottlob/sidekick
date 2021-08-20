@@ -14,6 +14,7 @@ import {
   PROJECT_ERROR,
   SIDEKICK_FILE_PARSE_ERROR
 } from "@/renderer/screens/AppLaunch/constants";
+import { readSidekickInfo } from "../helpers";
 
 export const AppLaunch: React.FC = () => {
   const {
@@ -81,23 +82,14 @@ export const AppLaunch: React.FC = () => {
     });
   };
 
-  const readSidekickInfo = async (path: string) => {
-    const folderInfo = await window.electron?.ipcRendererInvoke(
-      "readDirectoryStat",
-      path
-    );
-    const folderBirthtime = [new Date(folderInfo.birthtime)].map(date =>
-      new Intl.DateTimeFormat("en-US").format(date)
-    );
+  const processSidekickInfo = async (path: string) => {
     try {
-      const file = await window.electron?.ipcRendererInvoke(
-        "readFile",
-        "sidekick.json",
-        path
-      );
-      setAppInfo({ ...JSON.parse(file), createdOn: folderBirthtime });
+      const sidekickInfo = await readSidekickInfo(path);
+      setAppInfo(sidekickInfo);
     } catch (e) {
       addError(SIDEKICK_FILE_PARSE_ERROR);
+      // TODO get design feedback on what error should look like
+      console.error(e.errorMessage);
       return false;
     }
     return true;
@@ -123,7 +115,7 @@ export const AppLaunch: React.FC = () => {
       addError(INSTALL_DEPS_ERROR);
       return;
     }
-    if (!(await readSidekickInfo(path))) return;
+    if (!(await processSidekickInfo(path))) return;
     startServer(path);
   };
 

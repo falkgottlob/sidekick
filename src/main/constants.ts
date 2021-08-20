@@ -17,3 +17,12 @@ export const DEFAULT_WEB_PREFERENCES: WebPreferences = {
   contextIsolation: true,
   sandbox: true
 };
+
+export const SIDEKICK_DEV_USERINFO = {
+  userName: "developer",
+  userEmail: "sidekickTeamEmail"
+};
+export const DEFAULT_INACTIVE_LOGOUT_SECONDS = 30 * 60;
+
+// http request responses
+export const HTTP_OK = 200;

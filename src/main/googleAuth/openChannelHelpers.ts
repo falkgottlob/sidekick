@@ -1,5 +1,6 @@
 import fetch from "node-fetch";
 import { DisplayUserInfo, OpenChannelCSRFItems } from "@/renderer/types";
+import { HTTP_OK } from "../constants";
 
 const OPENCHANNEL_SITE = "https://dev.local.commure.com";
 const EXTERNAL_AUTH_ENDPOINT =
@@ -31,7 +32,7 @@ export const getOpenChannelCSRF = async () => {
     method: "GET",
     headers: { Origin: OPENCHANNEL_SITE }
   });
-  if (response.status !== 200) {
+  if (response.status !== HTTP_OK) {
     throw new Error("An error occurred fetching openChannel CSRF tokens");
   }
   if (typeof response.headers === "object") {
@@ -83,7 +84,7 @@ export async function updateOpenChannelUser(
       }
     });
   } catch (error) {
-    console.log(error);
+    console.error(error);
   }
 }
 
@@ -116,6 +117,6 @@ export async function authenticateOpenChannel(
     // eslint-disable-next-line @typescript-eslint/no-unsafe-return
     return responseData.accessToken;
   } catch (error) {
-    console.log(error);
+    console.error(error);
   }
 }

@@ -8,9 +8,18 @@ export type DisplayUserInfo = {
   googleUserId?: string;
 };
 
+export interface SidekickLocalApp {
+  id: string;
+  name: string;
+  description: string;
+  path: string[];
+}
+
 export type ElectronStore = {
-  [key: string]: Record<string, unknown> | boolean | string;
+  [key: string]: Record<string, unknown> | boolean | string | SidekickLocalApp;
   userInfo: DisplayUserInfo;
+  isAuthenticated: boolean;
+  localApps: SidekickLocalApp;
 };
 
 export type ElectronStoreValue = Record<string, unknown> | boolean | string;
