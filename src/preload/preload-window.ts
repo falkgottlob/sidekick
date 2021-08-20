@@ -47,6 +47,14 @@ const exposedMethods = {
 
   closeBrowserView: (browseViewId: string) => {
     ipcRenderer.send("closeBrowserView", browseViewId);
+  },
+
+  logout() {
+    ipcRenderer.send("logout");
+  },
+
+  quitApp() {
+    ipcRenderer.send("quitApp");
   }
 };
 
