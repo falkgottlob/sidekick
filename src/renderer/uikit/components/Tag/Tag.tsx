@@ -1,15 +1,7 @@
 import React from "react";
-import { IconName, Color, IconPosition } from "../../types";
+import { TagProps } from "@uikit/types";
 import { Icon } from "../Icon";
 import { getClasses } from "./helpers";
-
-export interface TagProps {
-  text: string;
-  backgroundColor?: Color;
-  textColor?: Color;
-  icon?: IconName;
-  iconPosition?: IconPosition;
-}
 
 const BASE_CLASS = "sk-uikit-tag";
 
@@ -20,13 +12,13 @@ export const Tag: React.FC<TagProps> = ({
   text,
   textColor = "neutral-white"
 }): React.ReactElement => {
-  const classes = getClasses(
+  const classes = getClasses({
     backgroundColor,
-    BASE_CLASS,
+    baseClass: BASE_CLASS,
     iconPosition,
     text,
     textColor
-  );
+  });
 
   return (
     <div className={classes}>
