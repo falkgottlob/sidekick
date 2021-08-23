@@ -3,7 +3,7 @@ import { useHistory } from "react-router-dom";
 
 import { Icon } from "@uikit/components/Icon";
 import { AppCard } from "@/renderer/components";
-import { SidekickLocalApp } from "@/renderer/types";
+import { SidekickLocalApp, AppStatus } from "@/renderer/types";
 import { useStore } from "@/renderer/storeContext";
 import { readSidekickInfo } from "../../screens/helpers";
 
@@ -28,6 +28,7 @@ export const LocalApps: React.FC = () => {
         id: paths.join("-"),
         name: sidekickDetails.name,
         description: sidekickDetails.createdOn || "",
+        version: sidekickDetails.version,
         path: paths
       };
 
@@ -77,9 +78,11 @@ export const LocalApps: React.FC = () => {
             key={localApp.id}
             id={localApp.id}
             name={localApp.name}
-            description={localApp.description}
+            description={`Created on ${localApp.description}`}
             onSelect={() => routeToLaunchApp(localApp.path)}
             onDelete={() => handleDeleteLocalApp(localApp.id)}
+            status={AppStatus.DRAFT}
+            version={localApp.version}
           />
         ))}
       </div>
