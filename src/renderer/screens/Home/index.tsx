@@ -26,7 +26,7 @@ export const Home: React.FC = () => {
       if (sidekickDetails === undefined) return;
 
       const detailsToStore = {
-        id: String(Math.random() * 100),
+        id: paths.join("-"),
         name: sidekickDetails.name,
         description: sidekickDetails.createdOn || "",
         path: paths
