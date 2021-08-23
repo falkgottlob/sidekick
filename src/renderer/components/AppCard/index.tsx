@@ -1,7 +1,7 @@
 import React, { useState } from "react";
-import { AppStatusTag, Button, Icon } from "@uikit/components";
-import { AppStatus } from "@uikit/types";
-import { IconApp } from "@/renderer/components";
+import { Button, Icon } from "@uikit/components";
+import { IconApp, AppStatusTag } from "@/renderer/components";
+import { AppStatus } from "@/renderer/types";
 
 type AppCardProps = {
   id: string;

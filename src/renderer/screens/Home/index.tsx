@@ -11,7 +11,7 @@ const handleOpenAppStore = () => window.electron.openAppStore();
 export const Home: React.FC = () => {
   const store = useStore();
   const history = useHistory();
-  const [localApps, setLocalApps] = useState<SidekickLocalApp>();
+  const [localApps, setLocalApps] = useState<SidekickLocalApp[]>();
 
   const routeToLaunchApp = (paths: string[]) =>
     history.push({ pathname: "app-launch", state: { paths } });
@@ -26,13 +26,17 @@ export const Home: React.FC = () => {
       if (sidekickDetails === undefined) return;
 
       const detailsToStore = {
-        id: sidekickDetails.version,
+        id: paths.join("-"),
         name: sidekickDetails.name,
         description: sidekickDetails.createdOn || "",
         path: paths
       };
 
-      window.electron?.ipcRendererInvoke("sendLocalAppToStore", detailsToStore);
+      const currentStore = localApps !== undefined ? localApps.slice() : [];
+
+      currentStore.push(detailsToStore);
+
+      window.electron?.ipcRendererInvoke("sendLocalAppToStore", currentStore);
 
       routeToLaunchApp(paths);
     } catch (e) {
@@ -41,13 +45,24 @@ export const Home: React.FC = () => {
     }
   };
 
+  const handleDeleteLocalApp = (id: string) => {
+    const localAppsFiltered = localApps?.filter(app => app.id !== id);
+
+    window.electron?.ipcRendererInvoke(
+      "sendLocalAppToStore",
+      localAppsFiltered
+    );
+
+    setLocalApps(localAppsFiltered);
+  };
+
   useEffect(() => {
     if (!store?.isAuthenticated) {
       history?.replace("/");
     }
 
     const storeLocalApp = store?.localApps;
-    if (storeLocalApp) {
+    if (storeLocalApp !== undefined) {
       setLocalApps(storeLocalApp);
     }
   }, [store]);
@@ -76,15 +91,18 @@ export const Home: React.FC = () => {
           </button>
         </div>
 
-        {localApps && (
+        {localApps !== undefined && (
           <div className="sidekick-home-local-apps-section">
-            <AppCard
-              key={localApps.id}
-              id={localApps.id}
-              name={localApps.name}
-              description={localApps.description}
-              onSelect={() => routeToLaunchApp(localApps.path)}
-            />
+            {localApps.map(localApp => (
+              <AppCard
+                key={localApp.id}
+                id={localApp.id}
+                name={localApp.name}
+                description={localApp.description}
+                onSelect={() => routeToLaunchApp(localApp.path)}
+                onDelete={() => handleDeleteLocalApp(localApp.id)}
+              />
+            ))}
           </div>
         )}
 

@@ -1,5 +1,5 @@
-import { AppStatus } from "@uikit/types";
-import { TagProps } from "../Tag/Tag";
+import { AppStatus } from "@/renderer/types";
+import { TagProps } from "@uikit/types";
 
 const getAppStatusTagProps = (status: AppStatus): TagProps => {
   const AppStatusTagProps: { [status in AppStatus]: TagProps } = {
