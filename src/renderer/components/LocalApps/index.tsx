@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { useHistory } from "react-router-dom";
 
 import { Icon } from "@uikit/components/Icon";
-import { Button } from "@uikit/components/Button";
 import { AppCard } from "@/renderer/components";
 import { SidekickLocalApp } from "@/renderer/types";
 import { useStore } from "@/renderer/storeContext";
