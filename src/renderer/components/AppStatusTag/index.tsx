@@ -1,6 +1,6 @@
 import React from "react";
-import { AppStatus } from "@uikit/types";
-import { Tag } from "../Tag/index";
+import { AppStatus } from "@/renderer/types";
+import { Tag } from "@uikit/components";
 import { getAppStatusTagProps } from "./helpers";
 
 interface AppStatusTagProps {
