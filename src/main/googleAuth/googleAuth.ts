@@ -3,11 +3,12 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
-import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL, HTTP_OK } from "../constants";
+import * as C from "../constants";
 import {
   clearAuthWindow,
   removeSetBrowserView,
-  updateElectronStore
+  updateElectronStore,
+  updateReactStore
 } from "../main";
 import { extractUserInfo } from "./authHelpers";
 import {
@@ -32,7 +33,7 @@ export class GoogleClientManager {
       this.OAuthClient = new OAuth2Client({
         clientId: process.env.GOOGLE_CLIENT_ID!,
         clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-        redirectUri: SIDECAR_URL
+        redirectUri: C.SIDECAR_URL
       });
     }
     if (!this.codeChallengeObject && this.OAuthClient) {
@@ -54,7 +55,7 @@ export class GoogleClientManager {
 
   async fetchPersonData() {
     // NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
-    const url = GOOGLE_PEOPLE_API_URL;
+    const url = C.GOOGLE_PEOPLE_API_URL;
     try {
       if (
         this.OAuthClient &&
@@ -63,9 +64,9 @@ export class GoogleClientManager {
         const result = await this.OAuthClient.request<GooglePersonResponse>({
           url
         });
-        if (result?.status === HTTP_OK && result?.data) {
+        if (result?.status === C.HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
-          updateElectronStore("userInfo", userInfo);
+          updateReactStore(C.USER_INFO, userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
             updateOpenChannelUser(
               userInfo,
@@ -83,7 +84,7 @@ export class GoogleClientManager {
 
   private setTokenExpiry(expiry_date: number | null | undefined) {
     if (expiry_date) {
-      updateElectronStore("tokenExpiry", new Date(expiry_date).toUTCString());
+      updateElectronStore(C.TOKEN_EXPIRY, new Date(expiry_date).toUTCString());
     }
   }
 
@@ -93,7 +94,7 @@ export class GoogleClientManager {
     }
     this.OAuthClient.refreshAccessToken()
       .then(async response => {
-        if (response.res?.status !== HTTP_OK) {
+        if (response.res?.status !== C.HTTP_OK) {
           throw new Error("error refreshing access tokens");
         }
         const tokens = response.res.data;
@@ -137,12 +138,17 @@ export class GoogleClientManager {
         const tokens = tokenObject.tokens;
         this.setTokenExpiry(tokens.expiry_date);
         this.OAuthClient.setCredentials(tokens);
-        updateElectronStore("isAuthenticated", true);
+        updateReactStore(C.IS_AUTHENTICATED, true);
         this.openChannelAccessToken = await authenticateOpenChannel(
           this.csrfToken,
           tokens.id_token,
           tokens.access_token
         );
+        this.openChannelAccessToken &&
+          updateElectronStore(C.OPEN_CHANNEL_CREDENTIALS, {
+            accessToken: this.openChannelAccessToken,
+            csrfToken: this.csrfToken
+          });
       } catch (error) {
         console.error(error);
       }

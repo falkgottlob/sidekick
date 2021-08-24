@@ -3,13 +3,7 @@ import * as path from "path";
 import Store from "electron-store";
 import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
-import {
-  APP_URL,
-  DEFAULT_WEB_PREFERENCES,
-  SIDECAR_BACKGROUND_COLOR,
-  SIDECAR_URL,
-  SIDEKICK_DEV_USER_INFO
-} from "./constants";
+import * as C from "./constants";
 import {
   getAppViewBounds,
   getClosedSidecarBounds,
@@ -19,11 +13,7 @@ import {
   shouldRefreshTokens
 } from "./helpers";
 import { GoogleClientManager } from "./googleAuth/googleAuth";
-import {
-  ElectronStore,
-  ElectronStoreValue,
-  EventToApp
-} from "@/renderer/types";
+import { StoreValue, EventToApp, ReactStore } from "@/renderer/types";
 
 export class WindowManager {
   private window?: BrowserWindow;
@@ -38,10 +28,13 @@ export class WindowManager {
   constructor() {
     this.store = new Store({ watch: true });
     if (process.env.NODE_ENV === "development") {
-      this.store?.set("userInfo", SIDEKICK_DEV_USER_INFO);
-      this.store?.set("isAuthenticated", true);
+      this.store?.set(
+        `${C.REACT_STORE}.${C.USER_INFO}`,
+        C.SIDEKICK_DEV_USER_INFO
+      );
+      this.store?.set(`${C.REACT_STORE}.${C.IS_AUTHENTICATED}`, true);
     } else {
-      this.store.set("isAuthenticated", false);
+      this.store.set(`${C.REACT_STORE}.${C.IS_AUTHENTICATED}`, false);
     }
   }
 
@@ -64,27 +57,28 @@ export class WindowManager {
       this.window = new BrowserWindow({
         ...initialBounds,
         webPreferences: {
-          ...DEFAULT_WEB_PREFERENCES,
+          ...C.DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-window.js")),
           devTools: process.env.NODE_ENV !== "production"
         },
-        backgroundColor: SIDECAR_BACKGROUND_COLOR,
+        backgroundColor: C.SIDECAR_BACKGROUND_COLOR,
         alwaysOnTop: true,
         resizable: false,
         frame: false,
         roundedCorners: false
       });
       this.window.once("ready-to-show", () => {
-        const updateStore = (value: ElectronStoreValue | undefined) =>
-          this.window?.webContents.send("updateStore", value);
-        this.store?.onDidAnyChange(function (newValue) {
-          updateStore(newValue);
+        const notifyReact = (newValue: StoreValue) => {
+          this.window?.webContents.send("updateStore", newValue);
+        };
+        this.store?.onDidChange(C.REACT_STORE, newValue => {
+          notifyReact(newValue as StoreValue);
         });
       });
 
       this.window.on("focus", () => {
-        const inactiveTime = this.store?.get("inactiveTime") as string;
-        const tokenExpiry = this.store?.get("tokenExpiry") as string;
+        const inactiveTime = this.store?.get(C.INACTIVE_TIME) as string;
+        const tokenExpiry = this.store?.get(C.TOKEN_EXPIRY) as string;
         if (shouldForceLogout(inactiveTime)) {
           this.logout().catch(e => console.error(e));
         }
@@ -94,11 +88,11 @@ export class WindowManager {
       });
 
       this.window.on("blur", () => {
-        this.store?.set("inactiveTime", new Date());
+        this.store?.set(C.INACTIVE_TIME, new Date());
       });
 
       if (process.env.NODE_ENV === "development") {
-        this.window.loadURL(SIDECAR_URL).catch(e => console.error(e));
+        this.window.loadURL(C.SIDECAR_URL).catch(e => console.error(e));
         // Show devtools for main window
         this.window.webContents.openDevTools({ mode: "undocked" });
       } else {
@@ -116,7 +110,7 @@ export class WindowManager {
 
   async logout() {
     if (await this.googleClientManager?.clearAuthCredentials()) {
-      this.store?.set("isAuthenticated", false);
+      this.store?.set(`${C.REACT_STORE}.${C.IS_AUTHENTICATED}`, false);
       this.googleClientManager = undefined;
       this.clearStore();
     }
@@ -142,12 +136,17 @@ export class WindowManager {
     this.window?.setBrowserView(null);
   }
 
-  sendUpdatedStore(key: string, value: ElectronStoreValue) {
+  setStoreValue(key: string, value: StoreValue) {
     this.store?.set(key, value);
   }
 
-  getEntireStore(): ElectronStore | unknown {
-    return this.store?.store;
+  setReactStoreValue(key: string, value: StoreValue) {
+    const reactStoreKey = `${C.REACT_STORE}.${key}`;
+    this.store?.set(reactStoreKey, value);
+  }
+
+  getReactStore(): ReactStore {
+    return this.store?.get(C.REACT_STORE) as ReactStore;
   }
 
   clearStore() {
@@ -184,7 +183,7 @@ export class WindowManager {
   }
 
   openBrowserView(
-    url = APP_URL,
+    url = C.APP_URL,
     { enableDevTools, boundaries, autoResize } = {
       boundaries: getAppViewBounds(this.screenSize),
       enableDevTools: false,
@@ -194,7 +193,7 @@ export class WindowManager {
     if (!this.appView) {
       this.appView = new BrowserView({
         webPreferences: {
-          ...DEFAULT_WEB_PREFERENCES,
+          ...C.DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-view.js")),
           devTools: enableDevTools
         }
@@ -266,7 +265,7 @@ export class WindowManager {
     if (!this.googleAuthWindow) {
       this.googleAuthWindow = new BrowserView({
         webPreferences: {
-          ...DEFAULT_WEB_PREFERENCES
+          ...C.DEFAULT_WEB_PREFERENCES
         }
       });
       try {
