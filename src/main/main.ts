@@ -13,7 +13,7 @@ import { sumArray } from "bluejay";
 
 import { WindowManager } from "./window-manager";
 import { SidekickApplicationUpdater } from "./autoupdate";
-import { SIDEKICK_UPDATE_URL } from "./constants";
+import { LOCAL_APPS, SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
 import { ElectronStoreValue } from "@/renderer/types";
 import { AppStoreWindowManager } from "./app-store-window-manager";
@@ -69,8 +69,8 @@ app.on("quit", () => {
 
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
-ipcMain.handle("getStore", () => {
-  return windowManager?.getEntireStore();
+ipcMain.handle("getReactStoreValues", () => {
+  return windowManager?.getReactStore();
 });
 
 ipcMain.on("ping", (_, appName, message) =>
@@ -107,7 +107,7 @@ ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
 
 // sends app detail to the store
 ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
-  windowManager?.sendUpdatedStore("localApps", localAppDetail);
+  windowManager?.setReactStoreValue(LOCAL_APPS, localAppDetail);
 });
 
 ipcMain.handle("folderSelector", () =>
@@ -173,5 +173,8 @@ export const clearAuthWindow = () => {
   windowManager?.clearGoogleAuthWindow();
 };
 export const updateElectronStore = (key: string, value: ElectronStoreValue) => {
-  windowManager?.sendUpdatedStore(key, value);
+  windowManager?.setStoreValue(key, value);
+};
+export const updateReactStore = (key: string, value: ElectronStoreValue) => {
+  windowManager?.setReactStoreValue(key, value);
 };

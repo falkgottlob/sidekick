@@ -3,11 +3,20 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
-import { SIDECAR_URL, GOOGLE_PEOPLE_API_URL, HTTP_OK } from "../constants";
+import {
+  GOOGLE_PEOPLE_API_URL,
+  HTTP_OK,
+  IS_AUTHENTICATED,
+  OPEN_CHANNEL_CREDENTIALS,
+  SIDECAR_URL,
+  TOKEN_EXPIRY,
+  USER_INFO
+} from "../constants";
 import {
   clearAuthWindow,
   removeSetBrowserView,
-  updateElectronStore
+  updateElectronStore,
+  updateReactStore
 } from "../main";
 import { extractUserInfo } from "./authHelpers";
 import {
@@ -65,7 +74,7 @@ export class GoogleClientManager {
         });
         if (result?.status === HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
-          updateElectronStore("userInfo", userInfo);
+          updateReactStore(USER_INFO, userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
             updateOpenChannelUser(
               userInfo,
@@ -83,7 +92,7 @@ export class GoogleClientManager {
 
   private setTokenExpiry(expiry_date: number | null | undefined) {
     if (expiry_date) {
-      updateElectronStore("tokenExpiry", new Date(expiry_date).toUTCString());
+      updateElectronStore(TOKEN_EXPIRY, new Date(expiry_date).toUTCString());
     }
   }
 
@@ -137,12 +146,17 @@ export class GoogleClientManager {
         const tokens = tokenObject.tokens;
         this.setTokenExpiry(tokens.expiry_date);
         this.OAuthClient.setCredentials(tokens);
-        updateElectronStore("isAuthenticated", true);
+        updateReactStore(IS_AUTHENTICATED, true);
         this.openChannelAccessToken = await authenticateOpenChannel(
           this.csrfToken,
           tokens.id_token,
           tokens.access_token
         );
+        this.openChannelAccessToken &&
+          updateElectronStore(OPEN_CHANNEL_CREDENTIALS, {
+            accessToken: this.openChannelAccessToken,
+            csrfToken: this.csrfToken
+          });
       } catch (error) {
         console.error(error);
       }

@@ -15,7 +15,7 @@ export interface SidekickLocalApp {
   path: string[];
 }
 
-export type ElectronStore = {
+export type ReactStore = {
   [key: string]: Record<string, unknown> | boolean | string | SidekickLocalApp;
   userInfo: DisplayUserInfo;
   isAuthenticated: boolean;

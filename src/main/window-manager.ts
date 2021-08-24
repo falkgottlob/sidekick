@@ -6,9 +6,14 @@ import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
+  IS_AUTHENTICATED,
+  INACTIVE_TIME,
+  REACT_STORE,
   SIDECAR_BACKGROUND_COLOR,
+  SIDEKICK_DEV_USERINFO,
   SIDECAR_URL,
-  SIDEKICK_DEV_USERINFO
+  USER_INFO,
+  TOKEN_EXPIRY
 } from "./constants";
 import {
   getAppViewBounds,
@@ -19,11 +24,7 @@ import {
   shouldRefreshTokens
 } from "./helpers";
 import { GoogleClientManager } from "./googleAuth/googleAuth";
-import {
-  ElectronStore,
-  ElectronStoreValue,
-  EventToApp
-} from "@/renderer/types";
+import { ElectronStoreValue, EventToApp, ReactStore } from "@/renderer/types";
 
 export class WindowManager {
   private window?: BrowserWindow;
@@ -38,10 +39,10 @@ export class WindowManager {
   constructor() {
     this.store = new Store({ watch: true });
     if (process.env.NODE_ENV === "development") {
-      this.store?.set("userInfo", SIDEKICK_DEV_USERINFO);
-      this.store?.set("isAuthenticated", true);
+      this.store?.set(`${REACT_STORE}.${USER_INFO}`, SIDEKICK_DEV_USERINFO);
+      this.store?.set(`${REACT_STORE}.${IS_AUTHENTICATED}`, true);
     } else {
-      this.store.set("isAuthenticated", false);
+      this.store.set(`${REACT_STORE}.${IS_AUTHENTICATED}`, false);
     }
   }
 
@@ -75,16 +76,17 @@ export class WindowManager {
         roundedCorners: false
       });
       this.window.once("ready-to-show", () => {
-        const updateStore = (value: ElectronStoreValue | undefined) =>
-          this.window?.webContents.send("updateStore", value);
-        this.store?.onDidAnyChange(function (newValue) {
-          updateStore(newValue);
+        const notifyReact = () => {
+          this.window?.webContents.send("updateStore");
+        };
+        this.store?.onDidChange(REACT_STORE, () => {
+          notifyReact();
         });
       });
 
       this.window.on("focus", () => {
-        const inactiveTime = this.store?.get("inactiveTime") as string;
-        const tokenExpiry = this.store?.get("tokenExpiry") as string;
+        const inactiveTime = this.store?.get(INACTIVE_TIME) as string;
+        const tokenExpiry = this.store?.get(TOKEN_EXPIRY) as string;
         if (shouldForceLogout(inactiveTime)) {
           this.logout().catch(e => console.error(e));
         }
@@ -94,7 +96,7 @@ export class WindowManager {
       });
 
       this.window.on("blur", () => {
-        this.store?.set("inactiveTime", new Date());
+        this.store?.set(INACTIVE_TIME, new Date());
       });
 
       if (process.env.NODE_ENV === "development") {
@@ -116,7 +118,7 @@ export class WindowManager {
 
   async logout() {
     if (await this.googleClientManager?.clearAuthCredentials()) {
-      this.store?.set("isAuthenticated", false);
+      this.store?.set(`${REACT_STORE}.${IS_AUTHENTICATED}`, false);
       this.googleClientManager = undefined;
       this.clearStore();
     }
@@ -142,12 +144,17 @@ export class WindowManager {
     this.window?.setBrowserView(null);
   }
 
-  sendUpdatedStore(key: string, value: ElectronStoreValue) {
+  setStoreValue(key: string, value: ElectronStoreValue) {
     this.store?.set(key, value);
   }
 
-  getEntireStore(): ElectronStore | unknown {
-    return this.store?.store;
+  setReactStoreValue(key: string, value: ElectronStoreValue) {
+    const reactStoreKey = `${REACT_STORE}.${key}`;
+    this.store?.set(reactStoreKey, value);
+  }
+
+  getReactStore(): ReactStore {
+    return this.store?.get(REACT_STORE) as ReactStore;
   }
 
   clearStore() {
