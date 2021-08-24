@@ -1,31 +1,13 @@
-import React, {
-  createContext,
-  useEffect,
-  useContext,
-  useReducer,
-  Reducer
-} from "react";
+import React, { createContext, useEffect, useContext, useState } from "react";
 import { ReactStore } from "@/renderer/types";
 
 // @ts-ignore: An argument for 'defaultValue' was not provided.
 const StoreContext = createContext<ReactStore | undefined>();
 
-function reducer(
-  state: ReactStore | undefined,
-  action: ReactStore
-): ReactStore {
-  return {
-    ...state,
-    ...action
-  };
-}
-
 const StoreProvider: React.FC<{
   children: React.ReactChild;
 }> = ({ children }) => {
-  const [store, dispatch] = useReducer<
-    Reducer<ReactStore | undefined, ReactStore>
-  >(reducer, undefined);
+  const [store, setStore] = useState<ReactStore>();
 
   useEffect(() => {
     async function fetchInitialStoreValues(): Promise<ReactStore> {
@@ -33,7 +15,7 @@ const StoreProvider: React.FC<{
     }
     fetchInitialStoreValues()
       .then((store: ReactStore) => {
-        dispatch(store);
+        setStore(store);
       })
       .catch((error: Error) => {
         console.error(error);
@@ -42,7 +24,7 @@ const StoreProvider: React.FC<{
 
   useEffect(() => {
     window.electron.electronToReact("updateStore", ([newStoreValues]) => {
-      dispatch(newStoreValues);
+      setStore(newStoreValues);
     });
   }, []);
 
