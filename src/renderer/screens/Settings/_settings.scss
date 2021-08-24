@@ -1,0 +1,50 @@
+.sk-settings {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+
+  h1 {
+    color: white;
+    font-family: "Inter";
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.2px;
+  }
+
+  &__logout-card {
+    margin-bottom: 16px;
+  }
+
+  &__version-text {
+    @extend %body-regular-12-16;
+    text-align: center;
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 32px;
+    color: color(neutral, white);
+  }
+
+  &__external-link {
+    @extend %body-regular-12-16;
+    width: 328px;
+    height: 42px;
+    border-radius: 4px;
+    background: color(primary, 700, 0.3);
+    padding: 0;
+    border: none;
+    margin-top: 16px;
+    padding-left: 10px;
+    display: flex;
+    align-items: center;
+    color: color(neutral, white);
+    cursor: pointer;
+  }
+
+  &__bottom-placement {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+  }
+}

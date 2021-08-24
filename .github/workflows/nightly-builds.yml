@@ -30,6 +30,8 @@ jobs:
             ${{ runner.os }}-yarn-
       - name: Install dependencies
         run: yarn --froze-lockfile
+      - name: Update version 
+        run: yarn update:version
       - name: Build installer
         run: yarn make
       - name: "Upload Artifact"
@@ -56,6 +58,8 @@ jobs:
         run: security find-identity -v
       - name: Install dependencies
         run: yarn
+      - name: Update version
+        run: yarn update:version
       - name: Build installer
         run: yarn make
         env:
