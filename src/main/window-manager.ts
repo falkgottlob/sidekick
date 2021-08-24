@@ -10,7 +10,7 @@ import {
   INACTIVE_TIME,
   REACT_STORE,
   SIDECAR_BACKGROUND_COLOR,
-  SIDEKICK_DEV_USERINFO,
+  SIDEKICK_DEV_USER_INFO,
   SIDECAR_URL,
   USER_INFO,
   TOKEN_EXPIRY
@@ -39,7 +39,7 @@ export class WindowManager {
   constructor() {
     this.store = new Store({ watch: true });
     if (process.env.NODE_ENV === "development") {
-      this.store?.set(`${REACT_STORE}.${USER_INFO}`, SIDEKICK_DEV_USERINFO);
+      this.store?.set(`${REACT_STORE}.${USER_INFO}`, SIDEKICK_DEV_USER_INFO);
       this.store?.set(`${REACT_STORE}.${IS_AUTHENTICATED}`, true);
     } else {
       this.store.set(`${REACT_STORE}.${IS_AUTHENTICATED}`, false);

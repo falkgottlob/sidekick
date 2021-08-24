@@ -2,7 +2,7 @@ import { Size, Rectangle } from "electron";
 import {
   DEFAULT_INACTIVE_LOGOUT_SECONDS,
   SIDECAR_WIDTH,
-  TITLEBAR_HEIGHT
+  TITLE_BAR_HEIGHT
 } from "./constants";
 
 export function shouldForceLogout(inactiveTime: string): boolean {
@@ -48,7 +48,7 @@ export function getAppViewBounds(screen: Size): Rectangle {
 export function getBrowserViewBounds(screen: Size): Rectangle {
   return {
     x: 0,
-    y: TITLEBAR_HEIGHT,
+    y: TITLE_BAR_HEIGHT,
     width: SIDECAR_WIDTH,
     height: screen.height
   };

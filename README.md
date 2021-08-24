@@ -12,27 +12,19 @@ This project uses .nvmrc.
 - [Webpack 5](https://webpack.js.org/)
 - Typescript and Prettier are used to improve the developer experience
 
+## Pre requisites
+
+- Install Volta (`curl https://get.volta.sh | bash`)
+
 ## Getting Started
 
 1. Clone this repo
 
-2. Go to project root and run
+2. Install rust following the [onboarding documentation](https://onboarding.commure.com/setup/setup.html) section under **Rust**. Needed to install BlueJay.
 
-```sh
-nvm use
-```
+3. In Windows you might need to install phython as well.
 
-If you don't have nvm installed and you are running a MAC with Homebrew installed. Run this command to install nvm `brew install nvm`.
-
-3. Install rust following the [onboarding documentation](https://onboarding.commure.com/setup/setup.html) section under **Rust**. Needed to install BlueJay.
-
-4. Install dependencies using yarn.
-
-```sh
-yarn
-```
-
-If you do not have yarn you can install yarn by running `npm install yarn`
+4. Install dependencies by running `yarn`.
 
 If you run into issues check the [Troubleshooting Guide](#troubleshooting-guide) below
 
@@ -89,7 +81,32 @@ improve in the future.
 
 ## Packaging
 
-TBD
+[Electron-forge](https://www.electronforge.io) is our go tool for building packaging and distribution.
+
+## _Installers
+
+Running the installation maker job is easy, just run `yarn make` and it will magically do the job, wether you are on a mac or a windows device, forge will detect the platform and build for it.
+
+### _OS-X_
+
+The output package is a `dmg` file and it will be located inside the `/out` folder.
+
+The signature and notarization will fail, please ignore it, at the moment we are working on a better strategy so all devs and sign the packages.
+
+### _WINDOWS_
+
+Sidekick uses wix toolset for making its windows **wizard-like** installer.
+
+For windows making you must install the [WiX Toolset](https://wixtoolset.org). To add to the path, follow the instructions.
+
+1. create new System Variable and add the path
+
+> C:\Program Files (x86)\WiX Toolset v3.11\
+
+2. Add to path variable
+
+> %WIX%bin
+
 
 ## Folder structure
 
@@ -117,6 +134,14 @@ myapp/
 ## Contributing
 
 Pull requests are always welcome 😃.
+
+### - Recomendations
+Please add to your commits; 
+feat: your feature, 
+bug: your fix, 
+or chore: your chore work,
+
+if possible. Try to rebase multiple commits on final PR, or make use of `git commit --amend`
 
 ## License
 

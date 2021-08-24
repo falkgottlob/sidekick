@@ -3,8 +3,8 @@ import { useHistory, useLocation } from "react-router-dom";
 import { IconCollapse, IconCommure, IconSettings } from "@/renderer/components";
 import { Icon } from "@uikit/components";
 
-const BASE_CLASS = "sidekick-titlebar";
-export const Titlebar: React.FC = () => {
+const BASE_CLASS = "sidekick-title-bar";
+export const TitleBar: React.FC = () => {
   const [platform, setPlatform] = useState<string | undefined>();
   const history = useHistory();
   const location = useLocation().pathname;

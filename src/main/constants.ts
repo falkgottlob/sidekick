@@ -1,7 +1,7 @@
 import { WebPreferences } from "electron";
 // Sidecar main measurements
 export const SIDECAR_WIDTH = 360;
-export const TITLEBAR_HEIGHT = 48;
+export const TITLE_BAR_HEIGHT = 48;
 
 export const SIDECAR_URL = "http://localhost:9000";
 export const APP_URL = "http://localhost:3000";
@@ -12,13 +12,17 @@ export const GOOGLE_PEOPLE_API_URL =
 
 export const SIDECAR_BACKGROUND_COLOR = "#436AF4";
 
+export const TERMS_AND_CONDITIONS_URL = "https://www.google.com";
+export const PRIVACY_POLICY_URL = "https://www.google.com";
+export const SIDEKICK_VERSION = "DEV-VERSION"; // Sidekick version replace during build
+
 export const DEFAULT_WEB_PREFERENCES: WebPreferences = {
   nodeIntegration: false,
   contextIsolation: true,
   sandbox: true
 };
 
-export const SIDEKICK_DEV_USERINFO = {
+export const SIDEKICK_DEV_USER_INFO = {
   userName: "developer",
   userEmail: "sidekickTeamEmail"
 };

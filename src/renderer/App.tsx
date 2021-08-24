@@ -1,7 +1,7 @@
 import React from "react";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
 
-import { Titlebar } from "@/renderer/components";
+import { TitleBar } from "@/renderer/components";
 import { Home, Login, Settings, AppLaunch } from "@/renderer/screens";
 import { StoreProvider } from "./storeContext";
 
@@ -12,7 +12,7 @@ export const App: React.FC = () => {
     <div className="sidekick-body">
       <StoreProvider>
         <Router>
-          <Route component={Titlebar} />
+          <Route component={TitleBar} />
           <Switch>
             <Route path="/app-view" component={Home} />
             <Route path="/settings" component={Settings} />
