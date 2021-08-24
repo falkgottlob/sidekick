@@ -1,7 +1,7 @@
 import { WebPreferences } from "electron";
 // Sidecar main measurements
 export const SIDECAR_WIDTH = 360;
-export const TITLEBAR_HEIGHT = 48;
+export const TITLE_BAR_HEIGHT = 48;
 
 export const SIDECAR_URL = "http://localhost:9000";
 export const APP_URL = "http://localhost:3000";
