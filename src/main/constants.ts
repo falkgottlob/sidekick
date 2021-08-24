@@ -12,8 +12,10 @@ export const GOOGLE_PEOPLE_API_URL =
 
 export const SIDECAR_BACKGROUND_COLOR = "#436AF4";
 
-export const TERMS_AND_CONDITIONS_URL = "https://www.google.com";
-export const PRIVACY_POLICY_URL = "https://www.google.com";
+export const TERMS_AND_CONDITIONS_URL =
+  "https://developer.commure.com/docs/legal/terms-of-use/";
+export const PRIVACY_POLICY_URL =
+  "https://developer.commure.com/docs/legal/privacy-policy/";
 export const SIDEKICK_VERSION = "DEV-VERSION"; // Sidekick version replace during build
 
 export const DEFAULT_WEB_PREFERENCES: WebPreferences = {
