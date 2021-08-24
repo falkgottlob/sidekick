@@ -17,21 +17,17 @@ export interface SidekickLocalApp {
 }
 
 export type ReactStore = {
-  [key: string]:
-    | Record<string, unknown>
-    | boolean
-    | string
-    | SidekickLocalApp[];
+  [key: string]: StoreValue;
   userInfo: DisplayUserInfo;
   isAuthenticated: boolean;
   localApps: SidekickLocalApp[];
 };
-
-export type ElectronStoreValue =
+export type StoreValue =
   | Record<string, unknown>
   | boolean
   | string
   | SidekickLocalApp[];
+
 export interface SidekickJSONFile {
   name: string;
   author: string;

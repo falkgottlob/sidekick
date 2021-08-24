@@ -15,7 +15,7 @@ import { WindowManager } from "./window-manager";
 import { SidekickApplicationUpdater } from "./autoupdate";
 import { LOCAL_APPS, SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
-import { ElectronStoreValue } from "@/renderer/types";
+import { StoreValue } from "@/renderer/types";
 import { AppStoreWindowManager } from "./app-store-window-manager";
 
 dotenv.config(); // Load environment variables at root
@@ -172,9 +172,9 @@ export const removeSetBrowserView = () => {
 export const clearAuthWindow = () => {
   windowManager?.clearGoogleAuthWindow();
 };
-export const updateElectronStore = (key: string, value: ElectronStoreValue) => {
+export const updateElectronStore = (key: string, value: StoreValue) => {
   windowManager?.setStoreValue(key, value);
 };
-export const updateReactStore = (key: string, value: ElectronStoreValue) => {
+export const updateReactStore = (key: string, value: StoreValue) => {
   windowManager?.setReactStoreValue(key, value);
 };
