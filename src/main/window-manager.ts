@@ -8,7 +8,7 @@ import {
   DEFAULT_WEB_PREFERENCES,
   SIDECAR_BACKGROUND_COLOR,
   SIDECAR_URL,
-  SIDEKICK_DEV_USERINFO
+  SIDEKICK_DEV_USER_INFO
 } from "./constants";
 import {
   getAppViewBounds,
@@ -38,7 +38,7 @@ export class WindowManager {
   constructor() {
     this.store = new Store({ watch: true });
     if (process.env.NODE_ENV === "development") {
-      this.store?.set("userInfo", SIDEKICK_DEV_USERINFO);
+      this.store?.set("userInfo", SIDEKICK_DEV_USER_INFO);
       this.store?.set("isAuthenticated", true);
     } else {
       this.store.set("isAuthenticated", false);

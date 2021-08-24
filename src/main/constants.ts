@@ -18,7 +18,7 @@ export const DEFAULT_WEB_PREFERENCES: WebPreferences = {
   sandbox: true
 };
 
-export const SIDEKICK_DEV_USERINFO = {
+export const SIDEKICK_DEV_USER_INFO = {
   userName: "developer",
   userEmail: "sidekickTeamEmail"
 };
