@@ -76,11 +76,11 @@ export class WindowManager {
         roundedCorners: false
       });
       this.window.once("ready-to-show", () => {
-        const notifyReact = () => {
-          this.window?.webContents.send("updateStore");
+        const notifyReact = (newValue: ElectronStoreValue) => {
+          this.window?.webContents.send("updateStore", newValue);
         };
-        this.store?.onDidChange(REACT_STORE, () => {
-          notifyReact();
+        this.store?.onDidChange(REACT_STORE, newValue => {
+          notifyReact(newValue as ElectronStoreValue);
         });
       });
 
