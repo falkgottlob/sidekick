@@ -13,6 +13,7 @@ export interface SidekickLocalApp {
   name: string;
   description: string;
   path: string[];
+  version: string;
 }
 
 export type ElectronStore = {
