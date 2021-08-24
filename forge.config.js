@@ -34,7 +34,23 @@ const config = {
       name: "@electron-forge/maker-wix",
       config: {
         ui: {
-          template: `<UIRef Id="WixUI_Minimal" />`
+          template: `
+          <UI>
+              <UIRef Id="WixUI_Minimal" />
+              <Publish Dialog="ExitDialog"
+                  Control="Finish"
+                  Event="DoAction"
+                  Value="LaunchApplication">WIXUI_EXITDIALOGOPTIONALCHECKBOX = 1 and NOT Installed</Publish>
+          </UI>
+          <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOX" Value="1" />
+          <Property Id="WIXUI_EXITDIALOGOPTIONALCHECKBOXTEXT" Value="Launch Sidekick" />
+
+          <Property Id="WixShellExecTarget" Value="[APPLICATIONROOTDIRECTORY]{{ApplicationBinary}}.exe" />
+          <CustomAction Id="LaunchApplication"
+              BinaryKey="WixCA"
+              DllEntry="WixShellExec"
+              Impersonate="yes" />
+      `
         }
       }
     }
