@@ -2,9 +2,9 @@ import { autoUpdater, dialog, MessageBoxReturnValue } from "electron";
 import { SidekickApplicationUpdater } from "./autoupdate";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-// const events: Record<string, (...args: any[]) => void> = {};
+const events: Record<string, (...args: any[]) => void> = {};
 
-/*jest.mock("electron", () => ({
+jest.mock("electron", () => ({
   autoUpdater: {
     on: jest.fn(
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -25,9 +25,9 @@ import { SidekickApplicationUpdater } from "./autoupdate";
       checkboxChecked: false
     })
   }
-}));*/
+}));
 
-/*describe("SidekickApplicationUpdater", () => {
+describe("SidekickApplicationUpdater", () => {
   const sideKickUpdater = new SidekickApplicationUpdater(
     "http://test",
     autoUpdater
@@ -91,4 +91,4 @@ import { SidekickApplicationUpdater } from "./autoupdate";
       });
     });
   });
-});*/
+});
