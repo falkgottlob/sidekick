@@ -1,6 +1,5 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import * as path from "path";
-import Store from "electron-store";
 import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
 import * as C from "./constants";
@@ -13,7 +12,8 @@ import {
   shouldRefreshTokens
 } from "./helpers";
 import { GoogleClientManager } from "./googleAuth/googleAuth";
-import { StoreValue, EventToApp, ReactStore } from "@/renderer/types";
+import { StoreValue, EventToApp } from "@/renderer/types";
+import { StoreManager } from "./store-manager";
 
 export class WindowManager {
   private window?: BrowserWindow;
@@ -23,18 +23,13 @@ export class WindowManager {
   private devServer: ChildProcessWithoutNullStreams | undefined;
   private isWindowHidden = true;
   _screenSize?: Size;
-  private store?: Store;
 
   constructor() {
-    this.store = new Store({ watch: true });
     if (process.env.NODE_ENV === "development") {
-      this.store?.set(
-        `${C.REACT_STORE}.${C.USER_INFO}`,
-        C.SIDEKICK_DEV_USER_INFO
-      );
-      this.store?.set(`${C.REACT_STORE}.${C.IS_AUTHENTICATED}`, true);
+      StoreManager.setReactStoreValue(C.USER_INFO, C.SIDEKICK_DEV_USER_INFO);
+      StoreManager.setReactStoreValue(C.IS_AUTHENTICATED, true);
     } else {
-      this.store.set(`${C.REACT_STORE}.${C.IS_AUTHENTICATED}`, false);
+      StoreManager.setReactStoreValue(C.IS_AUTHENTICATED, false);
     }
   }
 
@@ -71,14 +66,18 @@ export class WindowManager {
         const notifyReact = (newValue: StoreValue) => {
           this.window?.webContents.send("updateStore", newValue);
         };
-        this.store?.onDidChange(C.REACT_STORE, newValue => {
+        StoreManager.getStoreObject().onDidChange(C.REACT_STORE, newValue => {
           notifyReact(newValue as StoreValue);
         });
       });
 
       this.window.on("focus", () => {
-        const inactiveTime = this.store?.get(C.INACTIVE_TIME) as string;
-        const tokenExpiry = this.store?.get(C.TOKEN_EXPIRY) as string;
+        const inactiveTime = StoreManager.getElectronStoreValue(
+          C.INACTIVE_TIME
+        ) as string;
+        const tokenExpiry = StoreManager.getElectronStoreValue(
+          C.TOKEN_EXPIRY
+        ) as string;
         if (shouldForceLogout(inactiveTime)) {
           this.logout().catch(e => console.error(e));
         }
@@ -88,7 +87,7 @@ export class WindowManager {
       });
 
       this.window.on("blur", () => {
-        this.store?.set(C.INACTIVE_TIME, new Date());
+        StoreManager.setElectronStoreValue(C.INACTIVE_TIME, new Date());
       });
 
       if (process.env.NODE_ENV === "development") {
@@ -110,9 +109,7 @@ export class WindowManager {
 
   async logout() {
     if (await this.googleClientManager?.clearAuthCredentials()) {
-      this.store?.set(`${C.REACT_STORE}.${C.IS_AUTHENTICATED}`, false);
       this.googleClientManager = undefined;
-      this.clearStore();
     }
   }
 
@@ -134,23 +131,6 @@ export class WindowManager {
 
   removeSetBrowserView() {
     this.window?.setBrowserView(null);
-  }
-
-  setStoreValue(key: string, value: StoreValue) {
-    this.store?.set(key, value);
-  }
-
-  setReactStoreValue(key: string, value: StoreValue) {
-    const reactStoreKey = `${C.REACT_STORE}.${key}`;
-    this.store?.set(reactStoreKey, value);
-  }
-
-  getReactStore(): ReactStore {
-    return this.store?.get(C.REACT_STORE) as ReactStore;
-  }
-
-  clearStore() {
-    return this.store?.clear();
   }
 
   sendMessageToApp(message: EventToApp) {

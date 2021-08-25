@@ -16,14 +16,21 @@ export interface SidekickLocalApp {
   version: string;
 }
 
+export type ElectronStore = {
+  [key: string]: StoreValue;
+  reactStore: ReactStore;
+};
+
 export type ReactStore = {
   [key: string]: StoreValue;
   userInfo: DisplayUserInfo;
   isAuthenticated: boolean;
   localApps: SidekickLocalApp[];
 };
+
 export type StoreValue =
   | Record<string, unknown>
+  | Date
   | boolean
   | string
   | SidekickLocalApp[];

@@ -4,12 +4,7 @@ import {
   CodeVerifierResults
 } from "google-auth-library";
 import * as C from "../constants";
-import {
-  clearAuthWindow,
-  removeSetBrowserView,
-  updateElectronStore,
-  updateReactStore
-} from "../main";
+import { clearAuthWindow, removeSetBrowserView } from "../main";
 import { extractUserInfo } from "./authHelpers";
 import {
   authenticateOpenChannel,
@@ -21,6 +16,7 @@ import {
   OpenChannelCSRFItems,
   GooglePersonResponse
 } from "@/renderer/types";
+import { StoreManager } from "../store-manager";
 
 export class GoogleClientManager {
   private OAuthClient?: OAuth2Client;
@@ -66,7 +62,7 @@ export class GoogleClientManager {
         });
         if (result?.status === C.HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
-          updateReactStore(C.USER_INFO, userInfo);
+          StoreManager.setReactStoreValue(C.USER_INFO, userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
             updateOpenChannelUser(
               userInfo,
@@ -84,7 +80,10 @@ export class GoogleClientManager {
 
   private setTokenExpiry(expiry_date: number | null | undefined) {
     if (expiry_date) {
-      updateElectronStore(C.TOKEN_EXPIRY, new Date(expiry_date).toUTCString());
+      StoreManager.setElectronStoreValue(
+        C.TOKEN_EXPIRY,
+        new Date(expiry_date).toUTCString()
+      );
     }
   }
 
@@ -117,12 +116,20 @@ export class GoogleClientManager {
         this.codeChallengeObject = undefined;
         this.openChannelAccessToken = undefined;
         this.csrfToken = undefined;
+        this.clearAuthStoreValues();
         return true;
       } catch (e) {
         console.error(e);
       }
     }
     return false;
+  }
+
+  clearAuthStoreValues() {
+    StoreManager.setReactStoreValue(C.IS_AUTHENTICATED, false);
+    StoreManager.deleteFromReactStore(C.USER_INFO);
+    StoreManager.deleteFromElectronStore(C.TOKEN_EXPIRY);
+    StoreManager.deleteFromElectronStore(C.INACTIVE_TIME);
   }
 
   async getTokens(authRedirectUri: string) {
@@ -138,14 +145,14 @@ export class GoogleClientManager {
         const tokens = tokenObject.tokens;
         this.setTokenExpiry(tokens.expiry_date);
         this.OAuthClient.setCredentials(tokens);
-        updateReactStore(C.IS_AUTHENTICATED, true);
+        StoreManager.setReactStoreValue(C.IS_AUTHENTICATED, true);
         this.openChannelAccessToken = await authenticateOpenChannel(
           this.csrfToken,
           tokens.id_token,
           tokens.access_token
         );
         this.openChannelAccessToken &&
-          updateElectronStore(C.OPEN_CHANNEL_CREDENTIALS, {
+          StoreManager.setElectronStoreValue(C.OPEN_CHANNEL_CREDENTIALS, {
             accessToken: this.openChannelAccessToken,
             csrfToken: this.csrfToken
           });

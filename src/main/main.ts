@@ -15,8 +15,8 @@ import { WindowManager } from "./window-manager";
 import { SidekickApplicationUpdater } from "./autoupdate";
 import { LOCAL_APPS, SIDEKICK_UPDATE_URL } from "./constants";
 import { registerTray } from "./tray";
-import { StoreValue } from "@/renderer/types";
 import { AppStoreWindowManager } from "./app-store-window-manager";
+import { StoreManager } from "./store-manager";
 
 dotenv.config(); // Load environment variables at root
 
@@ -63,15 +63,9 @@ app.on("window-all-closed", (event: Event) => {
 
 app.on("activate", toggleWindowVisibility);
 
-app.on("quit", () => {
-  windowManager?.clearStore();
-});
-
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
-ipcMain.handle("getReactStoreValues", () => {
-  return windowManager?.getReactStore();
-});
+ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
 
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
@@ -107,7 +101,7 @@ ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
 
 // sends app detail to the store
 ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
-  windowManager?.setReactStoreValue(LOCAL_APPS, localAppDetail);
+  StoreManager.setReactStoreValue(LOCAL_APPS, localAppDetail);
 });
 
 ipcMain.handle("folderSelector", () =>
@@ -171,10 +165,4 @@ export const removeSetBrowserView = () => {
 };
 export const clearAuthWindow = () => {
   windowManager?.clearGoogleAuthWindow();
-};
-export const updateElectronStore = (key: string, value: StoreValue) => {
-  windowManager?.setStoreValue(key, value);
-};
-export const updateReactStore = (key: string, value: StoreValue) => {
-  windowManager?.setReactStoreValue(key, value);
 };
