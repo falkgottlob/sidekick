@@ -83,6 +83,97 @@
         }
       }
     },
+    "sidekick-components": {
+      "root": "libs/sidekick-components",
+      "sourceRoot": "libs/sidekick-components/src",
+      "projectType": "library",
+      "generators": {
+        "@nxext/stencil:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "test": {
+          "executor": "@nxext/stencil:test",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "projectType": "library",
+            "tsConfig": "libs/sidekick-components/tsconfig.lib.json",
+            "configPath": "libs/sidekick-components/stencil.config.ts",
+            "outputPath": "dist/libs/sidekick-components"
+          }
+        },
+        "build": {
+          "executor": "@nxext/stencil:build",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "projectType": "library",
+            "tsConfig": "libs/sidekick-components/tsconfig.lib.json",
+            "configPath": "libs/sidekick-components/stencil.config.ts",
+            "outputPath": "dist/libs/sidekick-components"
+          },
+          "configurations": {
+            "production": {
+              "dev": false,
+              "prod": true
+            }
+          }
+        },
+        "serve": {
+          "executor": "@nxext/stencil:build",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "projectType": "library",
+            "tsConfig": "libs/sidekick-components/tsconfig.lib.json",
+            "configPath": "libs/sidekick-components/stencil.config.ts",
+            "outputPath": "dist/libs/sidekick-components",
+            "serve": true,
+            "watch": true
+          }
+        },
+        "e2e": {
+          "executor": "@nxext/stencil:e2e",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "projectType": "library",
+            "tsConfig": "libs/sidekick-components/tsconfig.lib.json",
+            "configPath": "libs/sidekick-components/stencil.config.ts",
+            "outputPath": "dist/libs/sidekick-components"
+          }
+        },
+        "storybook": {
+          "executor": "@nrwl/storybook:storybook",
+          "options": {
+            "uiFramework": "@storybook/html",
+            "port": 4400,
+            "config": {
+              "configFolder": "libs/sidekick-components/.storybook"
+            }
+          },
+          "configurations": {
+            "ci": {
+              "quiet": true
+            }
+          }
+        },
+        "build-storybook": {
+          "executor": "@nrwl/storybook:build",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "uiFramework": "@storybook/html",
+            "outputPath": "dist/storybook/sidekick-components",
+            "config": {
+              "configFolder": "libs/sidekick-components/.storybook"
+            }
+          },
+          "configurations": {
+            "ci": {
+              "quiet": true
+            }
+          }
+        }
+      }
+    },
     "sidekick-e2e": {
       "root": "apps/sidekick-e2e",
       "sourceRoot": "apps/sidekick-e2e/src",

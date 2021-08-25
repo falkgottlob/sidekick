@@ -17,6 +17,10 @@
     "baseUrl": ".",
     "paths": {
       "@app/*": ["apps/sidekick/src/*"],
+      "@sidekick/sidekick-components": ["dist/libs/sidekick-components"],
+      "@sidekick/sidekick-components/loader": [
+        "dist/libs/sidekick-components/loader"
+      ],
       "@sidekick/sidekick-utils": ["libs/sidekick-utils/src/index.ts"],
       "@uikit/*": ["apps/sidekick/src/uikit/*"]
     }
