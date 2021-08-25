@@ -1,0 +1,225 @@
+{
+  "version": 2,
+  "projects": {
+    "sidekick": {
+      "root": "apps/sidekick",
+      "sourceRoot": "apps/sidekick/src",
+      "projectType": "application",
+      "targets": {
+        "build": {
+          "executor": "@nrwl/web:build",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "outputPath": "dist/apps/sidekick",
+            "index": "apps/sidekick/src/index.html",
+            "main": "apps/sidekick/src/main.tsx",
+            "tsConfig": "apps/sidekick/tsconfig.app.json",
+            "assets": [
+              "apps/sidekick/src/favicon.ico",
+              "apps/sidekick/src/assets"
+            ],
+            "styles": ["apps/sidekick/src/styles/all.scss"],
+            "scripts": [],
+            "webpackConfig": "@nrwl/react/plugins/webpack"
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "apps/sidekick/src/environments/environment.ts",
+                  "with": "apps/sidekick/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "none",
+              "sourceMap": false,
+              "extractCss": true,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "baseHref": "./",
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "executor": "@nrwl/web:dev-server",
+          "options": {
+            "buildTarget": "sidekick:build",
+            "hmr": true
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "sidekick:build:production",
+              "hmr": false
+            }
+          }
+        },
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": ["apps/sidekick/**/*.{ts,tsx,js,jsx}"]
+          }
+        },
+        "test": {
+          "executor": "@nrwl/jest:jest",
+          "outputs": ["coverage/apps/sidekick"],
+          "options": {
+            "jestConfig": "apps/sidekick/jest.config.js",
+            "passWithNoTests": true
+          }
+        }
+      }
+    },
+    "sidekick-e2e": {
+      "root": "apps/sidekick-e2e",
+      "sourceRoot": "apps/sidekick-e2e/src",
+      "projectType": "application",
+      "targets": {
+        "e2e": {
+          "executor": "@nrwl/cypress:cypress",
+          "options": {
+            "cypressConfig": "apps/sidekick-e2e/cypress.json",
+            "tsConfig": "apps/sidekick-e2e/tsconfig.e2e.json",
+            "devServerTarget": "sidekick:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "sidekick:serve:production"
+            }
+          }
+        },
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": ["apps/sidekick-e2e/**/*.{js,ts}"]
+          }
+        }
+      }
+    },
+    "sidekick-electron": {
+      "root": "apps/sidekick-electron",
+      "sourceRoot": "apps/sidekick-electron/src",
+      "projectType": "application",
+      "prefix": "sidekick-electron",
+      "targets": {
+        "build-executor": {
+          "executor": "@nrwl/workspace:run-commands",
+          "options": {
+            "commands": [
+              "tsc -p tsconfig.exec.json"
+            ],
+            "cwd": "tools/executors/sidekick-electron",
+            "parallel": false
+          }
+        },
+        "build": {
+          "executor": "./tools/executors/sidekick-electron:build",
+          "options": {
+            "outputPath": "dist/apps/sidekick-electron",
+            "main": "apps/sidekick-electron/src/main.ts",
+            "tsConfig": "apps/sidekick-electron/tsconfig.app.json",
+            "assets": ["apps/sidekick-electron/src/assets"]
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "extractLicenses": true,
+              "inspect": false,
+              "fileReplacements": [
+                {
+                  "replace": "apps/sidekick-electron/src/environments/environment.ts",
+                  "with": "apps/sidekick-electron/src/environments/environment.prod.ts"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "executor": "./tools/executors/sidekick-electron:execute",
+          "options": {
+            "buildTarget": "sidekick-electron:build"
+          }
+        },
+        "package": {
+          "executor": "./tools/executors/sidekick-electron:package",
+          "options": {
+            "name": "sidekick-electron",
+            "frontendProject": "sidekick",
+            "outputPath": "dist/packages",
+            "prepackageOnly": true
+          }
+        },
+        "make": {
+          "executor": "./tools/executors/sidekick-electron:make",
+          "options": {
+            "name": "sidekick-electron",
+            "frontendProject": "sidekick",
+            "outputPath": "dist/executables"
+          }
+        },
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": ["apps/sidekick-electron/**/*.ts"]
+          }
+        },
+        "test": {
+          "executor": "@nrwl/jest:jest",
+          "outputs": ["coverage/apps/sidekick-electron"],
+          "options": {
+            "jestConfig": "apps/sidekick-electron/jest.config.js",
+            "passWithNoTests": true
+          }
+        }
+      }
+    },
+    "sidekick-utils": {
+      "root": "libs/sidekick-utils",
+      "sourceRoot": "libs/sidekick-utils/src",
+      "projectType": "library",
+      "targets": {
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": ["libs/sidekick-utils/**/*.ts"]
+          }
+        },
+        "test": {
+          "executor": "@nrwl/jest:jest",
+          "outputs": ["coverage/libs/sidekick-utils"],
+          "options": {
+            "jestConfig": "libs/sidekick-utils/jest.config.js",
+            "passWithNoTests": true
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "defaultCollection": "@nrwl/react"
+  },
+  "generators": {
+    "@nrwl/react": {
+      "application": {
+        "style": "scss",
+        "linter": "eslint",
+        "babel": true
+      },
+      "component": {
+        "style": "scss"
+      },
+      "library": {
+        "style": "scss",
+        "linter": "eslint"
+      }
+    }
+  },
+  "defaultProject": "sidekick"
+}

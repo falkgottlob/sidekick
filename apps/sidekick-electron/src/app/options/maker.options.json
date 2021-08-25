@@ -1,0 +1,28 @@
+{
+  "$schema": "./maker.schema.json",
+  "productName": "Sidekick",
+  "appId": "com.sidekick",
+  "copyright": "Copyright © 2021 Commure",
+  "mac": {
+    "target": "dmg",
+    "identity": "Commure, Inc. (TL6XWMMVRD)",
+    "entitlements": "entitlements.plist",
+    "entitlementsInherit": "entitlements.plist",
+    "icon": "dist/apps/sidekick-electron/assets/installer-assets/commure-icon",
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "darkModeSupport": true
+  },
+  "dmg": {
+    "background": "dist/apps/sidekick-electron/assets/installer-assets/installBackground.png",
+    "format": "ULFO",
+    "contents": [
+      {
+        "x": 192,
+        "y": 240,
+        "type": "file"
+    },
+      { "x": 466, "y": 240, "type": "link", "path": "/Applications" }
+    ]
+  }
+}

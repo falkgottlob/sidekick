@@ -1,0 +1,24 @@
+{
+  "builders": {
+    "build": {
+      "implementation": "./build/impl",
+      "schema": "./build/schema.json",
+      "description": "Build an Electron application"
+    },
+    "execute": {
+      "implementation": "./execute/impl",
+      "schema": "./execute/schema.json",
+      "description": "Execute an Electron application"
+    },
+    "package": {
+      "implementation": "./package/impl",
+      "schema": "./package/schema.json",
+      "description": "Package an Electron application"
+    },
+    "make": {
+      "implementation": "./package/impl",
+      "schema": "./package/schema.json",
+      "description": "Make an Electron application"
+    }
+  }
+}
