@@ -1,9 +1,9 @@
-import { Component, h, Prop } from '@stencil/core';
+import { Component, h, Prop } from "@stencil/core";
 
 @Component({
-  tag: 'sk-button',
-  styleUrl: 'sk-button.scss',
-  shadow: true,
+  tag: "sk-button",
+  styleUrl: "sk-button.scss",
+  shadow: true
 })
 export class SkButton {
   /**

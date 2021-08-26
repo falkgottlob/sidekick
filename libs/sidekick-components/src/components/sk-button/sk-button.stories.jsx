@@ -1,14 +1,14 @@
-import { h } from '@stencil/core';
+import { h } from "@stencil/core";
 
 export default {
-  title: 'SkButton',
+  title: "SkButton",
   args: {
-    first: 'John',
-    middle: 'S',
-    last: 'Doe',
-  },
+    first: "John",
+    middle: "S",
+    last: "Doe"
+  }
 };
 
-export const Primary = (args) => {
+export const Primary = args => {
   return <sk-button {...args}></sk-button>;
 };
