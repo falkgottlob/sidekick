@@ -1,13 +1,38 @@
 {
   "root": true,
   "ignorePatterns": ["**/*"],
-  "plugins": ["@nrwl/nx"],
+  "plugins": ["@nrwl/nx", "jest"],
   "overrides": [
     {
+      "extends": ["plugin:jest/recommended", "prettier"],
       "files": ["*.ts", "*.tsx", "*.js", "*.jsx"],
       "rules": {
+        // `===` instead of `==`
+        "eqeqeq": "error",
+        // Require const instead of let
+        "prefer-const": "error",
+        // Require named exports instead of default exports
+        "import/no-default-export": "error",
+        // Require import syntax instead of require function
+        "import/no-amd": "error",
+        // `// hello` instead of `//hello`
+        "spaced-comment": "error",
+        // `import { sameName }` instead of `import { sameName as sameName }`
+        "no-useless-rename": "error",
+        // `{ property }` instead of `{ property: property }`
+        "object-shorthand": "error",
+        // Require only one import statement for a module in a file
+        "no-duplicate-imports": "error",
+        // No empty constructors, or ones only containing super
+        "no-useless-constructor": "error",
+        // `obj.test` instead of `obj["test"]`
+        "dot-notation": "error",
+        // Require import statements to be at the beginning of the file
+        "import/first": "error",
+        // Require a newline after imports
+        "import/newline-after-import": "error",
         "@nrwl/nx/enforce-module-boundaries": [
-          "error",
+          "off",
           {
             "enforceBuildableLibDependency": true,
             "allow": [],
@@ -24,12 +49,53 @@
     {
       "files": ["*.ts", "*.tsx"],
       "extends": ["plugin:@nrwl/nx/typescript"],
-      "rules": {}
+      // We set parserOptions.project for the project to allow TypeScript to create the type-checker behind the scenes when we run linting
+      "parserOptions": {
+        "project": ["apps/**/tsconfig.*?.json", "libs/**/tsconfig.*?.json", "tools/**/tsconfig.*?.json"]
+      },
+      "rules": {
+        "@typescript-eslint/no-unused-vars": "error",
+        // Let us explicitly override using `@ts-ignore` when we need to
+        "@typescript-eslint/ban-ts-comment": "off",
+        // TS already requires us to type functions
+        "react/prop-types": "off",
+        // Don't require explicit return types
+        "@typescript-eslint/explicit-module-boundary-types": "off",
+        // Allow us to explicitly assert things as true
+        "@typescript-eslint/no-non-null-assertion": "off",
+        // Require us to explicitly override this rule in order to use `any`
+        "@typescript-eslint/no-explicit-any": "error",
+        // If we've explicitly set something as any, let us use it however we want
+        "@typescript-eslint/no-unsafe-member-access": "off",
+        "@typescript-eslint/no-unsafe-assignment": "off",
+        "@typescript-eslint/no-unsafe-call": "off",
+        // On by default, but allows functions to return promises where void return is expected
+        "@typescript-eslint/no-misused-promises": [
+          "error",
+          {
+            "checksVoidReturn": false
+          }
+        ],
+
+        // On by default, but allow empty constructors as to not conflict with no-useless-constructor role
+        "@typescript-eslint/no-empty-function": [
+          "error",
+          { "allow": ["constructors"] }
+        ]
+      }
     },
     {
       "files": ["*.js", "*.jsx"],
       "extends": ["plugin:@nrwl/nx/javascript"],
       "rules": {}
+    },
+    {
+      "files": ["*.test.ts*", "*.spec.ts*"],
+      "rules": {
+        // you should turn the original rule off *only* for test files
+        "@typescript-eslint/unbound-method": "off",
+        "jest/unbound-method": "error"
+      }
     }
   ]
 }

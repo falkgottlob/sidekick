@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import { useHistory, useLocation } from "react-router-dom";
 import { ansiCodesRegex } from "@app/static";
 import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
@@ -26,32 +26,7 @@ export const AppLaunch: React.FC = () => {
   const [appInfo, setAppInfo] = useState<AppInfo | undefined>();
   const isServerUp = useRef<boolean>(false);
 
-  useEffect(() => {
-    onFolderSelected(paths).catch(e => console.error(e));
-    window.electron?.receiveMessage("devServerUp", (log: unknown) => {
-      const [[logMessage]] = log as [string[], string];
-      setLoading(!isServerUp.current);
-      if (logMessage) preloadPage(logMessage);
-    });
-  }, []);
-
-  const addError = (error: string) => {
-    setErrorMessage(error);
-    setLoading(false);
-  };
-
-  const preloadPage = (log: string) => {
-    console.log(`Sidekick log dev server info: ${log}`);
-    if (!isServerUp.current && log.includes("localhost")) {
-      const strippedAnsi = log.replace(ansiCodesRegex, "");
-      const [portFound] = LOCAL_HOST_PORT_REGEX.exec(strippedAnsi) ?? [];
-      isServerUp.current = true;
-      loadServedPage(portFound);
-      setLoading(!isServerUp.current);
-    }
-  };
-
-  const loadServedPage = (port: string) => {
+  const loadServedPage = useCallback((port: string) => {
     if (!port) {
       addError(PORT_ERROR);
       return;
@@ -65,24 +40,20 @@ export const AppLaunch: React.FC = () => {
         autoResize: BROWSER_VIEW_AUTO_RESIZE
       }
     );
-  };
+  }, []);
 
-  const validateProject = (files: string[]) => {
-    const mandatoryFiles = ["package.json", "vite.config.ts", "sidekick.json"];
-    return mandatoryFiles.every(file => files.includes(file));
-  };
+  const preloadPage = useCallback((log: string) => {
+    console.log(`Sidekick log dev server info: ${log}`);
+    if (!isServerUp.current && log.includes("localhost")) {
+      const strippedAnsi = log.replace(ansiCodesRegex, "");
+      const [portFound] = LOCAL_HOST_PORT_REGEX.exec(strippedAnsi) ?? [];
+      isServerUp.current = true;
+      loadServedPage(portFound);
+      setLoading(!isServerUp.current);
+    }
+  }, [loadServedPage]);
 
-  const validateDependenciesInstalled = (files: string[]) => {
-    return files.includes("node_modules");
-  };
-
-  const startServer = (path: string) => {
-    window.electron?.ipcRendererInvoke("startLocalServer", "yarn", ["dev"], {
-      cwd: path
-    });
-  };
-
-  const processSidekickInfo = async (path: string) => {
+  const processSidekickInfo = useCallback(async (path: string) => {
     try {
       const sidekickInfo = await readSidekickInfo(path);
       setAppInfo(sidekickInfo);
@@ -93,9 +64,9 @@ export const AppLaunch: React.FC = () => {
       return false;
     }
     return true;
-  };
+  }, []);
 
-  const onFolderSelected = async (paths: string[]) => {
+  const onFolderSelected = useCallback(async (paths: string[]) => {
     const [path] = paths;
     if (!path) {
       addError(ERROR_FOLDER);
@@ -117,6 +88,35 @@ export const AppLaunch: React.FC = () => {
     }
     if (!(await processSidekickInfo(path))) return;
     startServer(path);
+  }, [processSidekickInfo]);
+
+  useEffect(() => {
+    onFolderSelected(paths).catch(e => console.error(e));
+    window.electron?.receiveMessage("devServerUp", (log: unknown) => {
+      const [[logMessage]] = log as [string[], string];
+      setLoading(!isServerUp.current);
+      if (logMessage) preloadPage(logMessage);
+    });
+  }, [onFolderSelected, paths, preloadPage]);
+
+  const addError = (error: string) => {
+    setErrorMessage(error);
+    setLoading(false);
+  };
+
+  const validateProject = (files: string[]) => {
+    const mandatoryFiles = ["package.json", "vite.config.ts", "sidekick.json"];
+    return mandatoryFiles.every(file => files.includes(file));
+  };
+
+  const validateDependenciesInstalled = (files: string[]) => {
+    return files.includes("node_modules");
+  };
+
+  const startServer = (path: string) => {
+    window.electron?.ipcRendererInvoke("startLocalServer", "yarn", ["dev"], {
+      cwd: path
+    });
   };
 
   const handleClose = async () => {

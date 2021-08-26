@@ -18,7 +18,7 @@ export const Login: React.FC = () => {
     if (store?.isAuthenticated) {
       history?.replace("/app-view");
     }
-  }, [store]);
+  }, [store, history]);
   return (
     <div className="login-wrapper">
       <p className="welcome-text">{welcomeMessage}</p>

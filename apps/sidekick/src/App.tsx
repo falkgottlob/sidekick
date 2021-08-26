@@ -7,7 +7,7 @@ import { StoreProvider } from "./storeContext";
 
 import "./styles/all.scss";
 
-const App: React.FC = () => {
+export const App: React.FC = () => {
   return (
     <div className="sidekick-body">
       <StoreProvider>
@@ -24,5 +24,3 @@ const App: React.FC = () => {
     </div>
   );
 };
-
-export default App;

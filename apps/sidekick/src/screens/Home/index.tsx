@@ -50,7 +50,7 @@ export const Home: React.FC = () => {
     if (storeLocalApp) {
       setLocalApps(storeLocalApp);
     }
-  }, [store]);
+  }, [store, history]);
 
   return (
     <div className="sidekick-home-screen">
