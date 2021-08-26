@@ -7,7 +7,6 @@ import path from "path";
 let tray: Tray;
 
 export const registerTray = (onClick: () => void) => {
-  console.log(__dirname);
   tray ??= new Tray(path.resolve(__dirname, "assets/tray.png"));
   tray.on("click", onClick);
 };

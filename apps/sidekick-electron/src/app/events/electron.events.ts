@@ -4,11 +4,11 @@
  */
 
 import { app, dialog, ipcMain, Notification, shell } from "electron";
-import { environment } from "../../environments/environment";
 import fs from "fs";
 import path from "path";
 import ManagersContainer from "../managers/managersContainer";
-import { ElectronStoreValue } from "@sidekick/sidekick-utils";
+import {StoreManager} from "../managers/store-manager";
+import {LOCAL_APPS} from "../utils/constants";
 
 const windowManager = ManagersContainer.getWindowManager();
 const appStoreWindowManager = ManagersContainer.getAppStoreWindowManager();
@@ -32,9 +32,6 @@ export default class ElectronEvents {
   static clearAuthWindow = () => {
     windowManager?.clearGoogleAuthWindow();
   };
-  static updateElectronStore = (key: string, value: ElectronStoreValue) => {
-    windowManager?.sendUpdatedStore(key, value);
-  };
 
   static handleWindowRestore = () => appStoreWindowManager.focusWindow();
 
@@ -50,24 +47,9 @@ export default class ElectronEvents {
   }
 }
 
-// Retrieve app version
-ipcMain.handle("get-app-version", event => {
-  console.log(`Fetching application version... [v${environment.version}]`);
-
-  return environment.version;
-});
-
-// Handle App termination
-ipcMain.on("quit", (event, code) => {
-  windowManager?.clearStore();
-  app.exit(code);
-});
-
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
-ipcMain.handle("getStore", () => {
-  return windowManager?.getEntireStore();
-});
+ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
 
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
@@ -103,7 +85,7 @@ ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
 
 // sends app detail to the store
 ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
-  windowManager?.sendUpdatedStore("localApps", localAppDetail);
+  StoreManager.setReactStoreValue(LOCAL_APPS, localAppDetail);
 });
 
 ipcMain.handle("folderSelector", () =>
@@ -150,4 +132,14 @@ ipcMain.handle("killDevServer", () => windowManager.killLocalServer());
 
 ipcMain.on("openAppStore", () => {
   appStoreWindowManager.openWindow();
+});
+
+ipcMain.on("logout", () => {
+  windowManager?.logout();
+});
+
+ipcMain.on("quitApp", () => {
+  windowManager?.logout();
+  // TODO: check if this can be done by using app.quit()
+  app.exit();
 });

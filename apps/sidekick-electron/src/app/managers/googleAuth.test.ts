@@ -15,7 +15,6 @@ describe("extractUserInfo", () => {
     eTag: "%EgcBAgksometagDhYZkZ5NENzcz0=",
     names: [
       {
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore Object constructor
         metadata: [Object],
         displayName: "Bobick Diaz",
@@ -25,7 +24,6 @@ describe("extractUserInfo", () => {
         unstructuredName: "Bobick Diaz"
       },
       {
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore Object constructor
         metadata: [Object],
         displayName: "Bobick Diaz",
@@ -35,7 +33,6 @@ describe("extractUserInfo", () => {
         unstructuredName: "Bobick Diaz"
       }
     ],
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore Object constructor
     emailAddresses: [{ metadata: [Object], value: "bobick@cutedogs.com" }]
   };

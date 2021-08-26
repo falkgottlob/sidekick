@@ -1,4 +1,4 @@
-.sidekick-titlebar {
+.sidekick-title-bar {
   height: 48px;
   background-color: inherit;
   display: flex;
@@ -11,7 +11,7 @@
   &_settings-button {
     background-color: transparent;
     border-color: transparent;
-    padding: 0px;
+    padding: 0;
   }
 
   &_collapse-icon,

@@ -22,9 +22,6 @@ export default class App {
 
   private static onWindowAllClosed(event: Event) {
     event.preventDefault();
-    /*if (process.platform !== 'darwin') {
-      App.application.quit();
-    }*/
   }
 
   private static onClose() {

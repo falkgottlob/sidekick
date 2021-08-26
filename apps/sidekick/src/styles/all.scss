@@ -3,6 +3,7 @@
 @import "./mixins";
 @import "./variables";
 @import "./typography";
+@import "./placeholders";
 
 // Sidekick UIKit Styles
 @import "../uikit/styles";
@@ -15,7 +16,9 @@
 // Components
 @import "../components/AppCard/appCard";
 @import "../components/HelpAndSupport/helpAndSupport";
-@import "../components/Titlebar/titlebar";
+@import "../components/TitleBar/titleBar";
 @import "../components/UserDisplay/userDisplay";
 @import "../components/AppDeveloperMenu/AppDeveloperMenu";
 @import "../components/AppDeveloperBody/AppDeveloperBody";
+@import "../components/LogOutCard/logOutCard";
+@import "../components/LocalApps/localApps";

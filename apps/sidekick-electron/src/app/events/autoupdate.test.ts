@@ -28,27 +28,27 @@ jest.mock("electron", () => ({
 }));
 
 describe("SidekickApplicationUpdater", () => {
-  const sideKickUpdater = new SidekickApplicationUpdater(
+  const sidekickUpdater = new SidekickApplicationUpdater(
     "http://test",
     autoUpdater
   );
 
   describe("constructor", () => {
     test('set the url property of SidekickApplicationUpdater with "http://test"', () => {
-      expect(sideKickUpdater.url).toBe("http://test");
+      expect(sidekickUpdater.url).toBe("http://test");
     });
     test("add onError as listener for errors event", () => {
       expect(autoUpdater.on).toBeCalledWith(
         "error",
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        (sideKickUpdater as any).onError
+        (sidekickUpdater as any).onError
       );
     });
     test("add onUpdateToBeDownloaded as listener for update-downloaded event", () => {
       expect(autoUpdater.on).toBeCalledWith(
         "update-downloaded",
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
-        (sideKickUpdater as any).onUpdateDownloaded
+        (sidekickUpdater as any).onUpdateDownloaded
       );
     });
     test("add 2 events to the event queue", () => {
@@ -79,7 +79,7 @@ describe("SidekickApplicationUpdater", () => {
   });
 
   describe("onUpdateDownloaded handler(listener)", () => {
-    sideKickUpdater.autoUpdater.emit("update-downloaded", null, "win32", "mac");
+    sidekickUpdater.autoUpdater.emit("update-downloaded", null, "win32", "mac");
     test("call showMessageBox with expected parameter", () => {
       expect(dialog.showMessageBox).toBeCalledWith({
         type: "info",

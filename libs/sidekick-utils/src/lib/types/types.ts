@@ -13,16 +13,28 @@ export interface SidekickLocalApp {
   name: string;
   description: string;
   path: string[];
+  version: string;
 }
 
 export type ElectronStore = {
-  [key: string]: Record<string, unknown> | boolean | string | SidekickLocalApp;
-  userInfo: DisplayUserInfo;
-  isAuthenticated: boolean;
-  localApps: SidekickLocalApp;
+  [key: string]: StoreValue;
+  reactStore: ReactStore;
 };
 
-export type ElectronStoreValue = Record<string, unknown> | boolean | string;
+export type ReactStore = {
+  [key: string]: StoreValue;
+  userInfo: DisplayUserInfo;
+  isAuthenticated: boolean;
+  localApps: SidekickLocalApp[];
+};
+
+export type StoreValue =
+  | Record<string, unknown>
+  | Date
+  | boolean
+  | string
+  | SidekickLocalApp[];
+
 export interface SidekickJSONFile {
   name: string;
   author: string;
@@ -37,4 +49,12 @@ export interface AppInfo extends SidekickJSONFile {
 export interface EventToApp {
   type: string;
   payload?: unknown;
+}
+
+export enum AppStatus {
+  DRAFT = "Draft",
+  PENDING = "Pending",
+  APPROVED = "Approved",
+  SUSPENDED = "Suspended",
+  REJECTED = "Rejected"
 }

@@ -1,28 +1,41 @@
-import { Color, IconPosition } from "../../types";
+import { Color, IconPosition } from "@uikit/types";
 import { getClasses } from "./helpers";
 
 describe("getClasses function", () => {
   const baseClass = "sk-uikit-tag";
-  const position: IconPosition = "left";
+  const iconPosition: IconPosition = "left";
   const textColor: Color = "neutral-white";
   const backgroundColor: Color = "primary-400";
-  const tagText = "Tag";
+  const text = "Tag";
 
   describe("WHEN tag has text", () => {
     test("SHOULD return the right classes", () => {
-      const expected = `${baseClass} ${baseClass}--color-${textColor} ${baseClass}--background-${backgroundColor} ${baseClass}--position-${position}`;
+      const classes = getClasses({
+        backgroundColor,
+        baseClass,
+        iconPosition,
+        text,
+        textColor
+      });
       expect(
-        getClasses(backgroundColor, baseClass, position, tagText, textColor)
-      ).toBe(expected);
+        classes.split(" ").includes(`${baseClass}--only-icon`)
+      ).toBeFalsy();
     });
   });
 
   describe("WHEN tag doesn't have any text", () => {
     test("SHOULD return the right classes", () => {
-      const expected = `${baseClass} ${baseClass}--color-${textColor} ${baseClass}--background-${backgroundColor} ${baseClass}--position-${position} ${baseClass}--only-icon`;
+      const text = "";
+      const classes = getClasses({
+        backgroundColor,
+        baseClass,
+        iconPosition,
+        text,
+        textColor
+      });
       expect(
-        getClasses(backgroundColor, baseClass, position, "", textColor)
-      ).toBe(expected);
+        classes.split(" ").includes(`${baseClass}--only-icon`)
+      ).toBeTruthy();
     });
   });
 });

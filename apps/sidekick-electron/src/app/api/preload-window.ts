@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { EventToApp } from "@sidekick/sidekick-utils";
+import { EventToApp, ReactStore } from "@sidekick/sidekick-utils";
 
 const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -7,9 +7,8 @@ const exposedMethods = {
     ipcRenderer.on(channel, (_, ...args) => func(args));
   },
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  fetchStore: (): Promise<any> => {
-    return ipcRenderer.invoke("getStore");
+  fetchReactStore: () => {
+    return ipcRenderer.invoke("getReactStoreValues") as Promise<ReactStore>;
   },
 
   ipcRendererInvoke: (channel: string, ...args: unknown[]) =>
@@ -47,6 +46,14 @@ const exposedMethods = {
 
   closeBrowserView: (browseViewId: string) => {
     ipcRenderer.send("closeBrowserView", browseViewId);
+  },
+
+  logout() {
+    ipcRenderer.send("logout");
+  },
+
+  quitApp() {
+    ipcRenderer.send("quitApp");
   }
 };
 

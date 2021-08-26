@@ -1,15 +1,14 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import { join, resolve } from "path";
-import Store from "electron-store";
 import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
 import {
   APP_URL,
-  DEFAULT_WEB_PREFERENCES,
+  DEFAULT_WEB_PREFERENCES, INACTIVE_TIME, IS_AUTHENTICATED, REACT_STORE,
   RENDERER_APP_NAME,
   SIDECAR_BACKGROUND_COLOR,
   SIDECAR_LOCAL_URL,
-  SIDEKICK_DEV_USERINFO
+  SIDEKICK_DEV_USER_INFO, TOKEN_EXPIRY, USER_INFO
 } from "../utils/constants";
 import {
   getAppViewBounds,
@@ -21,10 +20,10 @@ import {
 } from "../utils/helpers/helpers";
 import { GoogleClientManager } from "./googleClientManager";
 import {
-  ElectronStore,
-  ElectronStoreValue,
+  StoreValue,
   EventToApp
 } from "@sidekick/sidekick-utils";
+import { StoreManager } from "./store-manager";
 import { format } from "url";
 import ManagersContainer from "./managersContainer";
 import App from "../app";
@@ -37,15 +36,13 @@ export class WindowManager {
   private devServer: ChildProcessWithoutNullStreams | undefined;
   private isWindowHidden = true;
   _screenSize?: Size;
-  private store?: Store;
 
   constructor() {
-    this.store = new Store({ watch: true });
-    if (App.isDevelopmentMode()) {
-      this.store?.set("userInfo", SIDEKICK_DEV_USERINFO);
-      this.store?.set("isAuthenticated", true);
+    if (process.env.NODE_ENV === "development") {
+      StoreManager.setReactStoreValue(USER_INFO, SIDEKICK_DEV_USER_INFO);
+      StoreManager.setReactStoreValue(IS_AUTHENTICATED, true);
     } else {
-      this.store.set("isAuthenticated", false);
+      StoreManager.setReactStoreValue(IS_AUTHENTICATED, false);
     }
   }
 
@@ -79,16 +76,21 @@ export class WindowManager {
         roundedCorners: false
       });
       this.window.once("ready-to-show", () => {
-        const updateStore = (value: ElectronStoreValue | undefined) =>
-          this.window?.webContents.send("updateStore", value);
-        this.store?.onDidAnyChange(function (newValue) {
-          updateStore(newValue);
+        const notifyReact = (newValue: StoreValue) => {
+          this.window?.webContents.send("updateStore", newValue);
+        };
+        StoreManager.getStoreObject().onDidChange(REACT_STORE, newValue => {
+          notifyReact(newValue as StoreValue);
         });
       });
 
       this.window.on("focus", () => {
-        const inactiveTime = this.store?.get("inactiveTime") as string;
-        const tokenExpiry = this.store?.get("tokenExpiry") as string;
+        const inactiveTime = StoreManager.getElectronStoreValue(
+          INACTIVE_TIME
+        ) as string;
+        const tokenExpiry = StoreManager.getElectronStoreValue(
+          TOKEN_EXPIRY
+        ) as string;
         if (shouldForceLogout(inactiveTime)) {
           this.logout().catch(e => console.error(e));
         }
@@ -98,7 +100,7 @@ export class WindowManager {
       });
 
       this.window.on("blur", () => {
-        this.store?.set("inactiveTime", new Date());
+        StoreManager.setElectronStoreValue(INACTIVE_TIME, new Date());
       });
     }
 
@@ -129,9 +131,7 @@ export class WindowManager {
 
   async logout() {
     if (await this.googleClientManager?.clearAuthCredentials()) {
-      this.store?.set("isAuthenticated", false);
       this.googleClientManager = undefined;
-      this.clearStore();
     }
   }
 
@@ -153,18 +153,6 @@ export class WindowManager {
 
   removeSetBrowserView() {
     this.window?.setBrowserView(null);
-  }
-
-  sendUpdatedStore(key: string, value: ElectronStoreValue) {
-    this.store?.set(key, value);
-  }
-
-  getEntireStore(): ElectronStore | unknown {
-    return this.store?.store;
-  }
-
-  clearStore() {
-    return this.store?.clear();
   }
 
   sendMessageToApp(message: EventToApp) {

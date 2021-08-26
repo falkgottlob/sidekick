@@ -6,7 +6,12 @@ import {
 import {
   SIDECAR_LOCAL_URL,
   GOOGLE_PEOPLE_API_URL,
-  HTTP_OK
+  HTTP_OK,
+  USER_INFO,
+  TOKEN_EXPIRY,
+  IS_AUTHENTICATED,
+  INACTIVE_TIME,
+  OPEN_CHANNEL_CREDENTIALS
 } from "../utils/constants";
 import ElectronEvents from "../events/electron.events";
 import { extractUserInfo } from "../utils/helpers/authHelpers";
@@ -20,6 +25,7 @@ import {
   OpenChannelCSRFItems,
   GooglePersonResponse
 } from "@sidekick/sidekick-utils";
+import { StoreManager } from "../managers/store-manager";
 
 export class GoogleClientManager {
   private OAuthClient?: OAuth2Client;
@@ -44,7 +50,6 @@ export class GoogleClientManager {
       authURL = this.OAuthClient.generateAuthUrl({
         access_type: "offline",
         scope: ["email", "profile"],
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore: Property 'codeChallenge' does not exist on type 'CodeChallengeMethod'.
         code_challenge: this.codeChallengeObject.codeChallenge,
         code_challenge_method: CodeChallengeMethod.S256
@@ -66,7 +71,7 @@ export class GoogleClientManager {
         });
         if (result?.status === HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
-          ElectronEvents.updateElectronStore("userInfo", userInfo);
+          StoreManager.setReactStoreValue(USER_INFO, userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
             updateOpenChannelUser(
               userInfo,
@@ -84,8 +89,8 @@ export class GoogleClientManager {
 
   private setTokenExpiry(expiry_date: number | null | undefined) {
     if (expiry_date) {
-      ElectronEvents.updateElectronStore(
-        "tokenExpiry",
+      StoreManager.setElectronStoreValue(
+        TOKEN_EXPIRY,
         new Date(expiry_date).toUTCString()
       );
     }
@@ -120,12 +125,20 @@ export class GoogleClientManager {
         this.codeChallengeObject = undefined;
         this.openChannelAccessToken = undefined;
         this.csrfToken = undefined;
+        this.clearAuthStoreValues();
         return true;
       } catch (e) {
         console.error(e);
       }
     }
     return false;
+  }
+
+  clearAuthStoreValues() {
+    StoreManager.setReactStoreValue(IS_AUTHENTICATED, false);
+    StoreManager.deleteFromReactStore(USER_INFO);
+    StoreManager.deleteFromElectronStore(TOKEN_EXPIRY);
+    StoreManager.deleteFromElectronStore(INACTIVE_TIME);
   }
 
   async getTokens(authRedirectUri: string) {
@@ -141,12 +154,17 @@ export class GoogleClientManager {
         const tokens = tokenObject.tokens;
         this.setTokenExpiry(tokens.expiry_date);
         this.OAuthClient.setCredentials(tokens);
-        ElectronEvents.updateElectronStore("isAuthenticated", true);
+        StoreManager.setReactStoreValue(IS_AUTHENTICATED, true);
         this.openChannelAccessToken = await authenticateOpenChannel(
           this.csrfToken,
           tokens.id_token,
           tokens.access_token
         );
+        this.openChannelAccessToken &&
+          StoreManager.setElectronStoreValue(OPEN_CHANNEL_CREDENTIALS, {
+            accessToken: this.openChannelAccessToken,
+            csrfToken: this.csrfToken
+          });
       } catch (error) {
         console.error(error);
       }

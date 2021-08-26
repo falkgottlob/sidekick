@@ -6,7 +6,7 @@ export const UPDATE_SERVER_URL = "https://deployment-server-url.com"; // TODO: i
 import { WebPreferences } from "electron";
 // Sidecar main measurements
 export const SIDECAR_WIDTH = 360;
-export const TITLEBAR_HEIGHT = 48;
+export const TITLE_BAR_HEIGHT = 48;
 
 export const SIDECAR_LOCAL_URL = `http://localhost:${RENDERER_APP_PORT}`;
 export const APP_URL = "http://localhost:3000";
@@ -23,7 +23,7 @@ export const DEFAULT_WEB_PREFERENCES: WebPreferences = {
   sandbox: true
 };
 
-export const SIDEKICK_DEV_USERINFO = {
+export const SIDEKICK_DEV_USER_INFO = {
   userName: "developer",
   userEmail: "sidekickTeamEmail"
 };
@@ -31,3 +31,12 @@ export const DEFAULT_INACTIVE_LOGOUT_SECONDS = 30 * 60;
 
 // http request responses
 export const HTTP_OK = 200;
+
+// electron-store keys
+export const INACTIVE_TIME = "inactiveTime";
+export const IS_AUTHENTICATED = "isAuthenticated";
+export const LOCAL_APPS = "localApps";
+export const OPEN_CHANNEL_CREDENTIALS = "openChannelCredentials";
+export const REACT_STORE = "reactStore";
+export const TOKEN_EXPIRY = "tokenExpiry";
+export const USER_INFO = "userInfo";
