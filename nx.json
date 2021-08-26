@@ -39,6 +39,15 @@
     "sidekick-components": {
       "tags": []
     },
+    "sidekick-components-angular": {
+      "tags": []
+    },
+    "sidekick-components-react": {
+      "tags": []
+    },
+    "sidekick-components-vue": {
+      "tags": []
+    },
     "sidekick-e2e": {
       "tags": [],
       "implicitDependencies": ["sidekick"]
