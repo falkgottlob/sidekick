@@ -1,18 +1,18 @@
 module.exports = {
-  displayName: 'sidekick',
-  preset: '../../jest.preset.js',
+  displayName: "sidekick",
+  preset: "../../jest.preset.js",
   verbose: true,
   transform: {
-    '^(?!.*\\.(js|jsx|ts|tsx|css|json)$)': '@nrwl/react/plugins/jest',
-    '^.+\\.[tj]sx?$': 'babel-jest',
+    "^(?!.*\\.(js|jsx|ts|tsx|css|json)$)": "@nrwl/react/plugins/jest",
+    "^.+\\.[tj]sx?$": "babel-jest"
   },
   globals: {
-    'ts-jest': {
-      tsConfig: '<rootDir>/tsconfig.spec.json',
-    },
+    "ts-jest": {
+      tsConfig: "<rootDir>/tsconfig.spec.json"
+    }
   },
-  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx'],
-  coverageDirectory: '../../coverage/apps/sidekick',
+  moduleFileExtensions: ["ts", "tsx", "js", "jsx"],
+  coverageDirectory: "../../coverage/apps/sidekick",
   coverageThreshold: {
     global: {
       lines: 50,

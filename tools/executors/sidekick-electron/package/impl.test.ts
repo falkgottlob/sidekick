@@ -1,10 +1,10 @@
-import { JsonObject } from '@angular-devkit/core';
-jest.mock('tsconfig-paths-webpack-plugin');
-import { PackageElectronBuilderOptions } from './impl';
-import { Architect } from '@angular-devkit/architect';
-import { getTestArchitect } from '../utils/testing';
+import { JsonObject } from "@angular-devkit/core";
+jest.mock("tsconfig-paths-webpack-plugin");
+import { PackageElectronBuilderOptions } from "./impl";
+import { Architect } from "@angular-devkit/architect";
+import { getTestArchitect } from "../utils/testing";
 
-describe('MakeElectronBuilder', () => {
+describe("MakeElectronBuilder", () => {
   let testOptions: PackageElectronBuilderOptions & JsonObject;
   let architect: Architect;
 
@@ -12,20 +12,20 @@ describe('MakeElectronBuilder', () => {
     [architect] = await getTestArchitect();
 
     testOptions = {
-      root: '.',
-      platform: 'windows',
-      arch: 'x64',
+      root: ".",
+      platform: "windows",
+      arch: "x64",
       asar: true,
-      name: 'electronapp',
-      frontendProject: 'frontend',
+      name: "electronapp",
+      frontendProject: "frontend",
       prepackageOnly: false,
-      sourcePath: 'dist/apps',
-      outputPath: 'dist/packages',
+      sourcePath: "dist/apps",
+      outputPath: "dist/packages"
     };
   });
 
-  describe('run', () => {
-    it('should find a way to test application packaging', async () => {
+  describe("run", () => {
+    it("should find a way to test application packaging", async () => {
       expect(true).toEqual(true);
     });
 

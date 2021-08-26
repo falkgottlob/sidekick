@@ -1,35 +1,43 @@
-import { Configuration, ProgressPlugin, DefinePlugin, Stats, Plugin } from 'webpack';
+import {
+  Configuration,
+  ProgressPlugin,
+  DefinePlugin,
+  Stats,
+  Plugin
+} from "webpack";
 
-import * as ts from 'typescript';
-import { join } from 'path';
+import * as ts from "typescript";
+import { join } from "path";
 
-import CircularDependencyPlugin = require('circular-dependency-plugin');
+import CircularDependencyPlugin = require("circular-dependency-plugin");
 
-import { LicenseWebpackPlugin } from 'license-webpack-plugin';
-import TsConfigPathsPlugin from 'tsconfig-paths-webpack-plugin';
-import CopyWebpackPlugin from 'copy-webpack-plugin';
-import { readTsConfig } from '@nrwl/workspace';
-import { BuildBuilderOptions } from './types';
+import { LicenseWebpackPlugin } from "license-webpack-plugin";
+import TsConfigPathsPlugin from "tsconfig-paths-webpack-plugin";
+import CopyWebpackPlugin from "copy-webpack-plugin";
+import { readTsConfig } from "@nrwl/workspace";
+import { BuildBuilderOptions } from "./types";
 
-export const MAIN_OUTPUT_FILENAME = 'main.js';
+export const MAIN_OUTPUT_FILENAME = "main.js";
 
-export function getBaseWebpackPartial(options: BuildBuilderOptions): Configuration {
+export function getBaseWebpackPartial(
+  options: BuildBuilderOptions
+): Configuration {
   const { options: compilerOptions } = readTsConfig(options.tsConfig);
   const supportsEs2015 =
     compilerOptions.target !== ts.ScriptTarget.ES3 &&
     compilerOptions.target !== ts.ScriptTarget.ES5;
-  const mainFields = [...(supportsEs2015 ? ['es2015'] : []), 'module', 'main'];
-  const extensions = ['.ts', '.tsx', '.mjs', '.js', '.jsx'];
+  const mainFields = [...(supportsEs2015 ? ["es2015"] : []), "module", "main"];
+  const extensions = [".ts", ".tsx", ".mjs", ".js", ".jsx"];
   const webpackConfig: Configuration = {
     entry: {
       ...options.webpackEntries,
       main: options.main
     },
-    devtool: options.sourceMap ? 'source-map' : false,
-    mode: options.optimization ? 'production' : 'development',
+    devtool: options.sourceMap ? "source-map" : false,
+    mode: options.optimization ? "production" : "development",
     output: {
       path: options.outputPath,
-      filename: '[name].js'
+      filename: "[name].js"
     },
     module: {
       rules: [
@@ -63,7 +71,9 @@ export function getBaseWebpackPartial(options: BuildBuilderOptions): Configurati
     },
     plugins: [
       new DefinePlugin({
-        __BUILD_VERSION__: JSON.stringify(require(join(options.root, "package.json")).version),
+        __BUILD_VERSION__: JSON.stringify(
+          require(join(options.root, "package.json")).version
+        ),
         __BUILD_DATE__: Date.now()
       })
     ],
@@ -101,19 +111,21 @@ export function getBaseWebpackPartial(options: BuildBuilderOptions): Configurati
         // Now we remove starting slash to make Webpack place it from the output root.
         to: asset.output,
         globOptions: {
-          ignore: ['.gitkeep', '**/.DS_Store', '**/Thumbs.db'].concat(asset.ignore || []),
+          ignore: [".gitkeep", "**/.DS_Store", "**/Thumbs.db"].concat(
+            asset.ignore || []
+          ),
           dot: true
         },
-        from: asset.glob,
+        from: asset.glob
       };
     });
 
     const copyWebpackPluginOptions = {
-      ignore: ['.gitkeep', '**/.DS_Store', '**/Thumbs.db']
+      ignore: [".gitkeep", "**/.DS_Store", "**/Thumbs.db"]
     };
 
     const copyWebpackPluginInstance = new CopyWebpackPlugin({
-      patterns: copyWebpackPluginPatterns,
+      patterns: copyWebpackPluginPatterns
       // options: copyWebpackPluginOptions
     });
     extraPlugins.push(copyWebpackPluginInstance);

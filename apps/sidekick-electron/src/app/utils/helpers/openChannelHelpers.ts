@@ -1,5 +1,8 @@
 import fetch from "node-fetch";
-import { DisplayUserInfo, OpenChannelCSRFItems } from "@sidekick/sidekick-utils";
+import {
+  DisplayUserInfo,
+  OpenChannelCSRFItems
+} from "@sidekick/sidekick-utils";
 import { HTTP_OK } from "../constants";
 
 const OPENCHANNEL_SITE = "https://dev.local.commure.com";

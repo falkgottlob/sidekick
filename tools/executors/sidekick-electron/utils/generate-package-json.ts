@@ -1,8 +1,8 @@
-import { readJsonFile } from '@nrwl/workspace';
-import { ProjectGraph } from '@nrwl/devkit';
-import { BuildElectronBuilderOptions } from '../build/impl';
-import { writeJsonFile } from '@nrwl/workspace/src/utilities/fileutils';
-import { MAIN_OUTPUT_FILENAME } from './config';
+import { readJsonFile } from "@nrwl/workspace";
+import { ProjectGraph } from "@nrwl/devkit";
+import { BuildElectronBuilderOptions } from "../build/impl";
+import { writeJsonFile } from "@nrwl/workspace/src/utilities/fileutils";
+import { MAIN_OUTPUT_FILENAME } from "./config";
 
 /**
  * Creates a package.json in the output directory for support  to install dependencies within containers.
@@ -23,9 +23,9 @@ export function generatePackageJson(
   // default package.json if one does not exist
   let packageJson = {
     name: projectName,
-    version: '0.0.1',
+    version: "0.0.1",
     main: MAIN_OUTPUT_FILENAME,
-    dependencies: {},
+    dependencies: {}
   };
 
   try {
@@ -63,10 +63,10 @@ function findAllNpmDeps(
 
   const node = graph.nodes[projectName];
 
-  if (node.type === 'npm') {
+  if (node.type === "npm") {
     list[node.data.packageName] = node.data.version;
   }
-  graph.dependencies[projectName]?.forEach((dep) => {
+  graph.dependencies[projectName]?.forEach(dep => {
     findAllNpmDeps(dep.target, graph, list, seen);
   });
 

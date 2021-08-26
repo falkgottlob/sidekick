@@ -21,7 +21,7 @@
         "x": 192,
         "y": 240,
         "type": "file"
-    },
+      },
       { "x": 466, "y": 240, "type": "link", "path": "/Applications" }
     ]
   }

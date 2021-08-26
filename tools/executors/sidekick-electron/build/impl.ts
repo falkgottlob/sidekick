@@ -1,29 +1,33 @@
-import { join, resolve } from 'path';
-import { from, Observable } from 'rxjs';
-import { concatMap, map, tap } from 'rxjs/operators';
+import { join, resolve } from "path";
+import { from, Observable } from "rxjs";
+import { concatMap, map, tap } from "rxjs/operators";
 
-import { BuilderContext, createBuilder } from '@angular-devkit/architect';
-import { BuildResult, runWebpack } from '@angular-devkit/build-webpack';
-import { JsonObject } from '@angular-devkit/core';
+import { BuilderContext, createBuilder } from "@angular-devkit/architect";
+import { BuildResult, runWebpack } from "@angular-devkit/build-webpack";
+import { JsonObject } from "@angular-devkit/core";
 
-import { createProjectGraph } from '@nrwl/workspace/src/core/project-graph';
-import { calculateProjectDependencies, checkDependentProjectsHaveBeenBuilt, createTmpTsConfig } from '@nrwl/workspace/src/utils/buildable-libs-utils';
+import { createProjectGraph } from "@nrwl/workspace/src/core/project-graph";
+import {
+  calculateProjectDependencies,
+  checkDependentProjectsHaveBeenBuilt,
+  createTmpTsConfig
+} from "@nrwl/workspace/src/utils/buildable-libs-utils";
 
-import { getElectronWebpackConfig } from '../utils/electron.config';
-import { normalizeBuildOptions } from '../utils/normalize';
-import { BuildBuilderOptions } from '../utils/types';
-import { getSourceRoot } from '../utils/workspace';
-import { MAIN_OUTPUT_FILENAME } from '../utils/config';
-import { generatePackageJson } from '../utils/generate-package-json';
+import { getElectronWebpackConfig } from "../utils/electron.config";
+import { normalizeBuildOptions } from "../utils/normalize";
+import { BuildBuilderOptions } from "../utils/types";
+import { getSourceRoot } from "../utils/workspace";
+import { MAIN_OUTPUT_FILENAME } from "../utils/config";
+import { generatePackageJson } from "../utils/generate-package-json";
 
 try {
-  require('dotenv').config();
+  require("dotenv").config();
 } catch (e) {}
 
 export interface BuildElectronBuilderOptions extends BuildBuilderOptions {
   optimization?: boolean;
   sourceMap?: boolean;
-  externalDependencies: 'all' | 'none' | string[];
+  externalDependencies: "all" | "none" | string[];
 }
 
 export type ElectronBuildEvent = BuildResult & {
@@ -32,11 +36,17 @@ export type ElectronBuildEvent = BuildResult & {
 
 export default createBuilder<JsonObject & BuildElectronBuilderOptions>(run);
 
-function run( options: JsonObject & BuildElectronBuilderOptions, context: BuilderContext): Observable<ElectronBuildEvent> {
+function run(
+  options: JsonObject & BuildElectronBuilderOptions,
+  context: BuilderContext
+): Observable<ElectronBuildEvent> {
   const projGraph = createProjectGraph();
 
   if (!options.buildLibsFromSource) {
-    const { target, dependencies } = calculateProjectDependencies( projGraph, context);
+    const { target, dependencies } = calculateProjectDependencies(
+      projGraph,
+      context
+    );
 
     options.tsConfig = createTmpTsConfig(
       join(context.workspaceRoot, options.tsConfig),
@@ -52,9 +62,14 @@ function run( options: JsonObject & BuildElectronBuilderOptions, context: Builde
 
   return from(getSourceRoot(context)).pipe(
     map(({ sourceRoot, projectRoot }) =>
-      normalizeBuildOptions(options, context.workspaceRoot, sourceRoot, projectRoot)
+      normalizeBuildOptions(
+        options,
+        context.workspaceRoot,
+        sourceRoot,
+        projectRoot
+      )
     ),
-    tap((normalizedOptions) => {
+    tap(normalizedOptions => {
       if (normalizedOptions.generatePackageJson) {
         generatePackageJson(
           context.target.project,
@@ -71,8 +86,14 @@ function run( options: JsonObject & BuildElectronBuilderOptions, context: Builde
           configuration: context.target.configuration
         });
       }
-      config.entry['preload-window'] = join(options.sourceRoot, 'app/api/preload-window.ts');
-      config.entry['preload-view'] = join(options.sourceRoot, 'app/api/preload-view.ts');
+      config.entry["preload-window"] = join(
+        options.sourceRoot,
+        "app/api/preload-window.ts"
+      );
+      config.entry["preload-view"] = join(
+        options.sourceRoot,
+        "app/api/preload-view.ts"
+      );
       return config;
     }),
     concatMap(config =>

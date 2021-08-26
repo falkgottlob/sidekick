@@ -3,8 +3,12 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
-import { SIDECAR_LOCAL_URL, GOOGLE_PEOPLE_API_URL, HTTP_OK } from "../utils/constants";
-import ElectronEvents from '../events/electron.events'
+import {
+  SIDECAR_LOCAL_URL,
+  GOOGLE_PEOPLE_API_URL,
+  HTTP_OK
+} from "../utils/constants";
+import ElectronEvents from "../events/electron.events";
 import { extractUserInfo } from "../utils/helpers/authHelpers";
 import {
   authenticateOpenChannel,
@@ -80,7 +84,10 @@ export class GoogleClientManager {
 
   private setTokenExpiry(expiry_date: number | null | undefined) {
     if (expiry_date) {
-      ElectronEvents.updateElectronStore("tokenExpiry", new Date(expiry_date).toUTCString());
+      ElectronEvents.updateElectronStore(
+        "tokenExpiry",
+        new Date(expiry_date).toUTCString()
+      );
     }
   }
 

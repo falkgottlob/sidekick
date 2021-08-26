@@ -1,24 +1,26 @@
-import { getBaseWebpackPartial } from './config';
-import { normalize, getSystemPath } from '@angular-devkit/core';
+import { getBaseWebpackPartial } from "./config";
+import { normalize, getSystemPath } from "@angular-devkit/core";
 
-import * as ts from 'typescript';
-import { LicenseWebpackPlugin } from 'license-webpack-plugin';
-import CircularDependencyPlugin from 'circular-dependency-plugin';
-jest.mock('tsconfig-paths-webpack-plugin');
-import TsConfigPathsPlugin from 'tsconfig-paths-webpack-plugin';
-import { ProgressPlugin } from 'webpack';
-import { BuildBuilderOptions } from './types';
-import { resolve } from 'path';
+import * as ts from "typescript";
+import { LicenseWebpackPlugin } from "license-webpack-plugin";
+import CircularDependencyPlugin from "circular-dependency-plugin";
+jest.mock("tsconfig-paths-webpack-plugin");
+import TsConfigPathsPlugin from "tsconfig-paths-webpack-plugin";
+import { ProgressPlugin } from "webpack";
+import { BuildBuilderOptions } from "./types";
+import { resolve } from "path";
 
-describe('getBaseWebpackPartial', () => {
+describe("getBaseWebpackPartial", () => {
   let input: BuildBuilderOptions;
   beforeEach(() => {
     input = {
-      main: 'main.ts',
-      outputPath: 'dist',
-      tsConfig: 'tsconfig.json',
+      main: "main.ts",
+      outputPath: "dist",
+      tsConfig: "tsconfig.json",
       fileReplacements: [],
-      root: getSystemPath(normalize(resolve(__dirname).replace(/build.*$/, ''))),
+      root: getSystemPath(
+        normalize(resolve(__dirname).replace(/build.*$/, ""))
+      ),
       statsJson: false
     };
     (<any>TsConfigPathsPlugin).mockImplementation(
@@ -26,31 +28,31 @@ describe('getBaseWebpackPartial', () => {
     );
   });
 
-  describe('unconditional options', () => {
-    it('should have output filename', () => {
+  describe("unconditional options", () => {
+    it("should have output filename", () => {
       const result = getBaseWebpackPartial(input);
 
-      expect(result.output.filename).toEqual('main.js');
+      expect(result.output.filename).toEqual("main.js");
     });
 
-    it('should have output path', () => {
+    it("should have output path", () => {
       const result = getBaseWebpackPartial(input);
 
-      expect(result.output.path).toEqual('dist');
+      expect(result.output.path).toEqual("dist");
     });
 
-    it('should have a rule for typescript', () => {
+    it("should have a rule for typescript", () => {
       const result = getBaseWebpackPartial(input);
 
       const typescriptRule = result.module.rules.find(rule =>
-        (rule.test as RegExp).test('app/main.ts')
+        (rule.test as RegExp).test("app/main.ts")
       );
       expect(typescriptRule).toBeTruthy();
 
-      expect(typescriptRule.loader).toEqual('ts-loader');
+      expect(typescriptRule.loader).toEqual("ts-loader");
     });
 
-    it('should disable performance hints', () => {
+    it("should disable performance hints", () => {
       const result = getBaseWebpackPartial(input);
 
       expect(result.performance).toEqual({
@@ -58,31 +60,31 @@ describe('getBaseWebpackPartial', () => {
       });
     });
 
-    it('should resolve ts, tsx, mjs, js, and jsx', () => {
+    it("should resolve ts, tsx, mjs, js, and jsx", () => {
       const result = getBaseWebpackPartial(input);
 
       expect(result.resolve.extensions).toEqual([
-        '.ts',
-        '.tsx',
-        '.mjs',
-        '.js',
-        '.jsx'
+        ".ts",
+        ".tsx",
+        ".mjs",
+        ".js",
+        ".jsx"
       ]);
     });
 
-    it('should include module and main in mainFields', () => {
-      spyOn(ts, 'parseJsonConfigFileContent').and.returnValue({
+    it("should include module and main in mainFields", () => {
+      spyOn(ts, "parseJsonConfigFileContent").and.returnValue({
         options: {
-          target: 'es5'
+          target: "es5"
         }
       });
 
       const result = getBaseWebpackPartial(input);
-      expect(result.resolve.mainFields).toContain('module');
-      expect(result.resolve.mainFields).toContain('main');
+      expect(result.resolve.mainFields).toContain("module");
+      expect(result.resolve.mainFields).toContain("main");
     });
 
-    it('should configure stats', () => {
+    it("should configure stats", () => {
       const result = getBaseWebpackPartial(input);
 
       expect(result.stats).toEqual(
@@ -99,42 +101,42 @@ describe('getBaseWebpackPartial', () => {
     });
   });
 
-  describe('the main option', () => {
-    it('should set the correct entry options', () => {
+  describe("the main option", () => {
+    it("should set the correct entry options", () => {
       const result = getBaseWebpackPartial(input);
 
       expect(result.entry).toEqual({
-        main: ['main.ts']
+        main: ["main.ts"]
       });
     });
   });
 
-  describe('the output option', () => {
-    it('should set the correct output options', () => {
+  describe("the output option", () => {
+    it("should set the correct output options", () => {
       const result = getBaseWebpackPartial(input);
 
-      expect(result.output.path).toEqual('dist');
+      expect(result.output.path).toEqual("dist");
     });
   });
 
-  describe('the tsConfig option', () => {
-    it('should set the correct typescript rule', () => {
+  describe("the tsConfig option", () => {
+    it("should set the correct typescript rule", () => {
       const result = getBaseWebpackPartial(input);
 
       expect(
-        result.module.rules.find(rule => rule.loader === 'ts-loader').options
+        result.module.rules.find(rule => rule.loader === "ts-loader").options
       ).toEqual({
-        configFile: 'tsconfig.json',
+        configFile: "tsconfig.json",
         transpileOnly: true,
         experimentalWatchApi: true
       });
     });
 
-    it('should add the TsConfigPathsPlugin for resolving', () => {
-      spyOn(ts, 'parseJsonConfigFileContent').and.returnValue({
+    it("should add the TsConfigPathsPlugin for resolving", () => {
+      spyOn(ts, "parseJsonConfigFileContent").and.returnValue({
         options: {
           paths: {
-            '@npmScope/libraryName': ['libs/libraryName/src/index.ts']
+            "@npmScope/libraryName": ["libs/libraryName/src/index.ts"]
           }
         }
       });
@@ -146,21 +148,21 @@ describe('getBaseWebpackPartial', () => {
       ).toEqual(true);
     });
 
-    it('should include es2015 in mainFields if typescript is set es2015', () => {
-      spyOn(ts, 'parseJsonConfigFileContent').and.returnValue({
+    it("should include es2015 in mainFields if typescript is set es2015", () => {
+      spyOn(ts, "parseJsonConfigFileContent").and.returnValue({
         options: {
-          target: 'es2015'
+          target: "es2015"
         }
       });
 
       const result = getBaseWebpackPartial(input);
-      expect(result.resolve.mainFields).toContain('es2015');
+      expect(result.resolve.mainFields).toContain("es2015");
     });
   });
 
-  describe('the file replacements option', () => {
-    it('should set aliases', () => {
-      spyOn(ts, 'parseJsonConfigFileContent').and.returnValue({
+  describe("the file replacements option", () => {
+    it("should set aliases", () => {
+      spyOn(ts, "parseJsonConfigFileContent").and.returnValue({
         options: {}
       });
 
@@ -168,20 +170,20 @@ describe('getBaseWebpackPartial', () => {
         ...input,
         fileReplacements: [
           {
-            replace: 'environments/environment.ts',
-            with: 'environments/environment.prod.ts'
+            replace: "environments/environment.ts",
+            with: "environments/environment.prod.ts"
           }
         ]
       });
 
       expect(result.resolve.alias).toEqual({
-        'environments/environment.ts': 'environments/environment.prod.ts'
+        "environments/environment.ts": "environments/environment.prod.ts"
       });
     });
   });
 
-  describe('the watch option', () => {
-    it('should enable file watching', () => {
+  describe("the watch option", () => {
+    it("should enable file watching", () => {
       const result = getBaseWebpackPartial({
         ...input,
         watch: true
@@ -191,8 +193,8 @@ describe('getBaseWebpackPartial', () => {
     });
   });
 
-  describe('the poll option', () => {
-    it('should determine the polling rate', () => {
+  describe("the poll option", () => {
+    it("should determine the polling rate", () => {
       const result = getBaseWebpackPartial({
         ...input,
         poll: 1000
@@ -202,17 +204,17 @@ describe('getBaseWebpackPartial', () => {
     });
   });
 
-  describe('the source map option', () => {
-    it('should enable source-map devtool', () => {
+  describe("the source map option", () => {
+    it("should enable source-map devtool", () => {
       const result = getBaseWebpackPartial({
         ...input,
         sourceMap: true
       });
 
-      expect(result.devtool).toEqual('source-map');
+      expect(result.devtool).toEqual("source-map");
     });
 
-    it('should disable source-map devtool', () => {
+    it("should disable source-map devtool", () => {
       const result = getBaseWebpackPartial({
         ...input,
         sourceMap: false
@@ -222,29 +224,29 @@ describe('getBaseWebpackPartial', () => {
     });
   });
 
-  describe('the optimization option', () => {
-    describe('by default', () => {
-      it('should set the mode to development', () => {
+  describe("the optimization option", () => {
+    describe("by default", () => {
+      it("should set the mode to development", () => {
         const result = getBaseWebpackPartial(input);
 
-        expect(result.mode).toEqual('development');
+        expect(result.mode).toEqual("development");
       });
     });
 
-    describe('when true', () => {
-      it('should set the mode to production', () => {
+    describe("when true", () => {
+      it("should set the mode to production", () => {
         const result = getBaseWebpackPartial({
           ...input,
           optimization: true
         });
 
-        expect(result.mode).toEqual('production');
+        expect(result.mode).toEqual("production");
       });
     });
   });
 
-  describe('the circular dependencies option', () => {
-    it('should show warnings for circular dependencies', () => {
+  describe("the circular dependencies option", () => {
+    it("should show warnings for circular dependencies", () => {
       const result = getBaseWebpackPartial({
         ...input,
         showCircularDependencies: true
@@ -272,8 +274,8 @@ describe('getBaseWebpackPartial', () => {
     // });
   });
 
-  describe('the extract licenses option', () => {
-    it('should extract licenses to a separate file', () => {
+  describe("the extract licenses option", () => {
+    it("should extract licenses to a separate file", () => {
       const result = getBaseWebpackPartial({
         ...input,
         extractLicenses: true
@@ -286,12 +288,12 @@ describe('getBaseWebpackPartial', () => {
 
       expect(licensePlugin).toBeTruthy();
       expect(options.perChunkOutput).toEqual(false);
-      expect(options.outputFilename).toEqual('3rdpartylicenses.txt');
+      expect(options.outputFilename).toEqual("3rdpartylicenses.txt");
     });
   });
 
-  describe('the progress option', () => {
-    it('should show build progress', () => {
+  describe("the progress option", () => {
+    it("should show build progress", () => {
       const result = getBaseWebpackPartial({
         ...input,
         progress: true
@@ -303,9 +305,9 @@ describe('getBaseWebpackPartial', () => {
     });
   });
 
-  describe('the verbose option', () => {
-    describe('when false', () => {
-      it('should configure stats to be not verbose', () => {
+  describe("the verbose option", () => {
+    describe("when false", () => {
+      it("should configure stats to be not verbose", () => {
         const result = getBaseWebpackPartial(input);
 
         expect(result.stats).toEqual(
@@ -326,8 +328,8 @@ describe('getBaseWebpackPartial', () => {
       });
     });
 
-    describe('when true', () => {
-      it('should configure stats to be verbose', () => {
+    describe("when true", () => {
+      it("should configure stats to be verbose", () => {
         input.verbose = true;
         const result = getBaseWebpackPartial(input);
 

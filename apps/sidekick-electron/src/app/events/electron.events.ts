@@ -3,12 +3,12 @@
  * between the frontend to the electron backend.
  */
 
-import { app, dialog, ipcMain, Notification, shell } from 'electron';
-import { environment } from '../../environments/environment';
-import fs from 'fs';
-import path from 'path';
-import ManagersContainer from '../managers/managersContainer';
-import { ElectronStoreValue } from '@sidekick/sidekick-utils';
+import { app, dialog, ipcMain, Notification, shell } from "electron";
+import { environment } from "../../environments/environment";
+import fs from "fs";
+import path from "path";
+import ManagersContainer from "../managers/managersContainer";
+import { ElectronStoreValue } from "@sidekick/sidekick-utils";
 
 const windowManager = ManagersContainer.getWindowManager();
 const appStoreWindowManager = ManagersContainer.getAppStoreWindowManager();
@@ -21,8 +21,8 @@ export default class ElectronEvents {
   static folderSelector = () => {
     return dialog.showOpenDialog({
       title: "Select the project's folder",
-      buttonLabel: 'select folder',
-      properties: ['openDirectory'],
+      buttonLabel: "select folder",
+      properties: ["openDirectory"]
     });
   };
 
@@ -51,83 +51,83 @@ export default class ElectronEvents {
 }
 
 // Retrieve app version
-ipcMain.handle('get-app-version', (event) => {
+ipcMain.handle("get-app-version", event => {
   console.log(`Fetching application version... [v${environment.version}]`);
 
   return environment.version;
 });
 
 // Handle App termination
-ipcMain.on('quit', (event, code) => {
+ipcMain.on("quit", (event, code) => {
   windowManager?.clearStore();
   app.exit(code);
 });
 
-ipcMain.handle('getPlatform', () => Promise.resolve(process.platform));
+ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
-ipcMain.handle('getStore', () => {
+ipcMain.handle("getStore", () => {
   return windowManager?.getEntireStore();
 });
 
-ipcMain.on('ping', (_, appName, message) =>
-  console.log('Ping From: ', appName, ' - ', message)
+ipcMain.on("ping", (_, appName, message) =>
+  console.log("Ping From: ", appName, " - ", message)
 );
 
-ipcMain.on('showNotification', (_, appName: string, message) => {
+ipcMain.on("showNotification", (_, appName: string, message) => {
   const notification = {
     title: `${appName} Notification`,
-    body: message,
+    body: message
   };
   new Notification(notification).show();
 });
 
-ipcMain.on('sendEventToApps', (_, message) =>
+ipcMain.on("sendEventToApps", (_, message) =>
   windowManager.sendMessageToApp(message)
 );
 
-ipcMain.on('openGoogleAuthWindow', () => {
+ipcMain.on("openGoogleAuthWindow", () => {
   windowManager?.createGoogleAuthView();
 });
 
-ipcMain.on('openDocumentLink', (_, documentLink) =>
+ipcMain.on("openDocumentLink", (_, documentLink) =>
   shell.openExternal(documentLink)
 );
 
-ipcMain.on('toggleView', ElectronEvents.toggleWindowVisibility);
+ipcMain.on("toggleView", ElectronEvents.toggleWindowVisibility);
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-ipcMain.on('closeBrowserView', (_, _browserViewId: string) => {
+ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
   // use the _browserViewId once we support more views
   windowManager.closeBrowserView();
 });
 
 // sends app detail to the store
-ipcMain.handle('sendLocalAppToStore', (_, localAppDetail) => {
-  windowManager?.sendUpdatedStore('localApps', localAppDetail);
+ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
+  windowManager?.sendUpdatedStore("localApps", localAppDetail);
 });
 
-ipcMain.handle('folderSelector', () =>
-  ElectronEvents.folderSelector().then((paths) => paths.filePaths)
+ipcMain.handle("folderSelector", () =>
+  ElectronEvents.folderSelector().then(paths => paths.filePaths)
 );
 
-ipcMain.handle('readDirectoryContents', (event, path: string) =>
+ipcMain.handle("readDirectoryContents", (event, path: string) =>
   fs.readdirSync(path)
 );
 
-ipcMain.handle('readDirectoryStat', (event, path: string) => fs.statSync(path));
+ipcMain.handle("readDirectoryStat", (event, path: string) => fs.statSync(path));
 
 ipcMain.handle(
-  'readFile',
+  "readFile",
   (
     event,
     fileName: string,
     filePath = __dirname,
-    options = { encoding: 'utf-8' }
+    options = { encoding: "utf-8" }
   ) => fs.readFileSync(path.resolve(filePath, fileName), options)
 );
 
 ipcMain.handle(
-  'startLocalServer',
+  "startLocalServer",
   (
     event,
     command: string,
@@ -136,18 +136,18 @@ ipcMain.handle(
   ) => windowManager.startLocalServer(command, args, options)
 );
 
-ipcMain.handle('openBrowserView', (event, url, options) =>
+ipcMain.handle("openBrowserView", (event, url, options) =>
   windowManager.openBrowserView(url, options)
 );
 
-ipcMain.handle('openDevToolsDevApp', () => windowManager.openDevToolsAppView());
+ipcMain.handle("openDevToolsDevApp", () => windowManager.openDevToolsAppView());
 
-ipcMain.handle('closeDevToolsDevApp', () =>
+ipcMain.handle("closeDevToolsDevApp", () =>
   windowManager.closeDevToolsAppView()
 );
 
-ipcMain.handle('killDevServer', () => windowManager.killLocalServer());
+ipcMain.handle("killDevServer", () => windowManager.killLocalServer());
 
-ipcMain.on('openAppStore', () => {
+ipcMain.on("openAppStore", () => {
   appStoreWindowManager.openWindow();
 });

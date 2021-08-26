@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useRef, useState} from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useHistory, useLocation } from "react-router-dom";
 import { ansiCodesRegex } from "@app/static";
 import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
@@ -42,16 +42,19 @@ export const AppLaunch: React.FC = () => {
     );
   }, []);
 
-  const preloadPage = useCallback((log: string) => {
-    console.log(`Sidekick log dev server info: ${log}`);
-    if (!isServerUp.current && log.includes("localhost")) {
-      const strippedAnsi = log.replace(ansiCodesRegex, "");
-      const [portFound] = LOCAL_HOST_PORT_REGEX.exec(strippedAnsi) ?? [];
-      isServerUp.current = true;
-      loadServedPage(portFound);
-      setLoading(!isServerUp.current);
-    }
-  }, [loadServedPage]);
+  const preloadPage = useCallback(
+    (log: string) => {
+      console.log(`Sidekick log dev server info: ${log}`);
+      if (!isServerUp.current && log.includes("localhost")) {
+        const strippedAnsi = log.replace(ansiCodesRegex, "");
+        const [portFound] = LOCAL_HOST_PORT_REGEX.exec(strippedAnsi) ?? [];
+        isServerUp.current = true;
+        loadServedPage(portFound);
+        setLoading(!isServerUp.current);
+      }
+    },
+    [loadServedPage]
+  );
 
   const processSidekickInfo = useCallback(async (path: string) => {
     try {
@@ -66,29 +69,32 @@ export const AppLaunch: React.FC = () => {
     return true;
   }, []);
 
-  const onFolderSelected = useCallback(async (paths: string[]) => {
-    const [path] = paths;
-    if (!path) {
-      addError(ERROR_FOLDER);
-      return;
-    }
-    const folderContents = await window.electron?.ipcRendererInvoke(
-      "readDirectoryContents",
-      path
-    );
+  const onFolderSelected = useCallback(
+    async (paths: string[]) => {
+      const [path] = paths;
+      if (!path) {
+        addError(ERROR_FOLDER);
+        return;
+      }
+      const folderContents = await window.electron?.ipcRendererInvoke(
+        "readDirectoryContents",
+        path
+      );
 
-    if (!validateProject(folderContents)) {
-      addError(PROJECT_ERROR);
-      return;
-    }
+      if (!validateProject(folderContents)) {
+        addError(PROJECT_ERROR);
+        return;
+      }
 
-    if (!validateDependenciesInstalled(folderContents)) {
-      addError(INSTALL_DEPS_ERROR);
-      return;
-    }
-    if (!(await processSidekickInfo(path))) return;
-    startServer(path);
-  }, [processSidekickInfo]);
+      if (!validateDependenciesInstalled(folderContents)) {
+        addError(INSTALL_DEPS_ERROR);
+        return;
+      }
+      if (!(await processSidekickInfo(path))) return;
+      startServer(path);
+    },
+    [processSidekickInfo]
+  );
 
   useEffect(() => {
     onFolderSelected(paths).catch(e => console.error(e));

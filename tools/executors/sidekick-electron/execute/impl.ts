@@ -3,27 +3,27 @@ import {
   createBuilder,
   BuilderOutput,
   targetFromTargetString,
-  scheduleTargetAndForget,
-} from '@angular-devkit/architect';
-import { ChildProcess, spawn } from 'child_process';
-import electron from 'electron';
-import treeKill from 'tree-kill';
+  scheduleTargetAndForget
+} from "@angular-devkit/architect";
+import { ChildProcess, spawn } from "child_process";
+import electron from "electron";
+import treeKill from "tree-kill";
 
-import { Observable, bindCallback, of, zip, from } from 'rxjs';
-import { concatMap, tap, mapTo, first, map, filter } from 'rxjs/operators';
+import { Observable, bindCallback, of, zip, from } from "rxjs";
+import { concatMap, tap, mapTo, first, map, filter } from "rxjs/operators";
 
-import { ElectronBuildEvent } from '../build/impl';
-import { stripIndents } from '@angular-devkit/core/src/utils/literals';
-import { JsonObject } from '@angular-devkit/core';
+import { ElectronBuildEvent } from "../build/impl";
+import { stripIndents } from "@angular-devkit/core/src/utils/literals";
+import { JsonObject } from "@angular-devkit/core";
 
 try {
-  require('dotenv').config();
+  require("dotenv").config();
 } catch (e) {}
 
 export const enum InspectType {
-  Inspect = 'inspect',
-  InspectBrk = 'inspect-brk',
-  InspectBrkNode = 'inspect-brk-node',
+  Inspect = "inspect",
+  InspectBrk = "inspect-brk",
+  InspectBrkNode = "inspect-brk-node"
   //InspectBrkElectron = 'inspect-brk-electron'
 }
 
@@ -46,7 +46,7 @@ export function electronExecuteBuilderHandler(
   context: BuilderContext
 ): Observable<BuilderOutput> {
   return runWaitUntilTargets(options, context).pipe(
-    concatMap((v) => {
+    concatMap(v => {
       if (!v.success) {
         context.logger.error(
           `One of the tasks specified in waitUntilTargets failed`
@@ -62,7 +62,7 @@ export function electronExecuteBuilderHandler(
             );
           } else {
             context.logger.error(
-              'There was an error with the build. See above.'
+              "There was an error with the build. See above."
             );
             context.logger.info(`${event.outfile} was not restarted.`);
             return of(event);
@@ -79,16 +79,16 @@ function runProcess(
   context: BuilderContext
 ) {
   if (subProcess) {
-    throw new Error('Already running');
+    throw new Error("Already running");
   }
 
   subProcess = spawn(String(electron), normalizeArgs(file, options));
 
-  subProcess.stdout.on('data', (data) => {
+  subProcess.stdout.on("data", data => {
     context.logger.info(data.toString());
   });
 
-  subProcess.stderr.on('data', (data) => {
+  subProcess.stderr.on("data", data => {
     context.logger.error(data.toString());
   });
 }
@@ -131,15 +131,15 @@ function killProcess(
 
   // @ts-ignore until we find the correct type
   const observableTreeKill = bindCallback<number, string, Error>(treeKill);
-  return observableTreeKill(subProcess.pid, 'SIGTERM').pipe(
-    tap((error) => {
+  return observableTreeKill(subProcess.pid, "SIGTERM").pipe(
+    tap(error => {
       subProcess = null;
 
       if (error) {
         if (Array.isArray(error) && error[0] && error[2]) {
           const errorMessage = error[2];
           context.logger.error(errorMessage.toString());
-        } else if ('message' in error && error.message) {
+        } else if ("message" in error && error.message) {
           context.logger.error(error.message);
         }
       }
@@ -156,12 +156,12 @@ function startBuild(
   return from(
     Promise.all([
       context.getTargetOptions(target),
-      context.getBuilderNameForTarget(target),
+      context.getBuilderNameForTarget(target)
     ]).then(([options, builderName]) =>
       context.validateOptions(options, builderName)
     )
   ).pipe(
-    tap((options) => {
+    tap(options => {
       if (options.optimization) {
         context.logger.warn(stripIndents`
             ************************************************
@@ -175,7 +175,7 @@ function startBuild(
     }),
     concatMap(() =>
       scheduleTargetAndForget(context, target, {
-        watch: true,
+        watch: true
       })
     )
   );
@@ -190,7 +190,7 @@ function runWaitUntilTargets(
   }
 
   return zip(
-    ...options.waitUntilTargets.map((b) => {
+    ...options.waitUntilTargets.map(b => {
       return scheduleTargetAndForget(context, targetFromTargetString(b))
         .pipe
         // filter(e => e.success !== undefined), // todo fix
@@ -198,8 +198,8 @@ function runWaitUntilTargets(
         ();
     })
   ).pipe(
-    map((results) => {
-      return { success: !results.some((r) => !r.success) };
+    map(results => {
+      return { success: !results.some(r => !r.success) };
     })
   );
 }

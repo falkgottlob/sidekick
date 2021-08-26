@@ -1,9 +1,8 @@
-import React from 'react';
-import { Icon } from '@uikit/components';
-import {AppInfo} from "@sidekick/sidekick-utils";
+import React from "react";
+import { Icon } from "@uikit/components";
+import { AppInfo } from "@sidekick/sidekick-utils";
 
-
-const BASE_CLASS = 'app-developer-menu';
+const BASE_CLASS = "app-developer-menu";
 
 interface Props {
   onClose: () => void;
@@ -18,7 +17,7 @@ export const AppDeveloperMenu: React.FC<Props> = ({
   onReload,
   onOpenDevTools,
   hideRuntimeActions,
-  headerInfo,
+  headerInfo
 }) => {
   const { name, version, createdOn } = headerInfo ?? {};
 

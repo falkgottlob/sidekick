@@ -16,9 +16,9 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
-      "@uikit/*": ["apps/sidekick/src/uikit/*"],
       "@app/*": ["apps/sidekick/src/*"],
-      "@sidekick/sidekick-utils": ["libs/sidekick-utils/src/index.ts"]
+      "@sidekick/sidekick-utils": ["libs/sidekick-utils/src/index.ts"],
+      "@uikit/*": ["apps/sidekick/src/uikit/*"]
     }
   },
   "exclude": ["node_modules", "tmp"]

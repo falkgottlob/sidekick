@@ -5,10 +5,5 @@
     "module": "commonjs",
     "types": ["jest", "node"]
   },
-  "include": [
-    "**/*.test.ts",
-    "**/*.test.js",
-    "**/*.spec.ts",
-    "**/*.d.ts"
-  ]
+  "include": ["**/*.test.ts", "**/*.test.js", "**/*.spec.ts", "**/*.d.ts"]
 }

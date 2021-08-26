@@ -1,8 +1,7 @@
 export const RENDERER_APP_PORT = 4200;
-export const RENDERER_APP_NAME = 'sidekick';
-export const ELECTRON_APP_NAME = 'sidekick-electron';
-export const UPDATE_SERVER_URL = 'https://deployment-server-url.com'; // TODO: insert your update server url here
-
+export const RENDERER_APP_NAME = "sidekick";
+export const ELECTRON_APP_NAME = "sidekick-electron";
+export const UPDATE_SERVER_URL = "https://deployment-server-url.com"; // TODO: insert your update server url here
 
 import { WebPreferences } from "electron";
 // Sidecar main measurements

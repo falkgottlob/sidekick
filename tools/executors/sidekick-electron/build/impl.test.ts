@@ -1,14 +1,14 @@
-import { normalize, JsonObject, workspaces } from '@angular-devkit/core';
-import { join, resolve } from 'path';
-jest.mock('tsconfig-paths-webpack-plugin');
-import TsConfigPathsPlugin from 'tsconfig-paths-webpack-plugin';
-import { BuildElectronBuilderOptions } from './impl';
-import { of } from 'rxjs';
-import * as buildWebpack from '@angular-devkit/build-webpack';
-import { Architect } from '@angular-devkit/architect';
-import { getTestArchitect } from '../utils/testing';
+import { normalize, JsonObject, workspaces } from "@angular-devkit/core";
+import { join, resolve } from "path";
+jest.mock("tsconfig-paths-webpack-plugin");
+import TsConfigPathsPlugin from "tsconfig-paths-webpack-plugin";
+import { BuildElectronBuilderOptions } from "./impl";
+import { of } from "rxjs";
+import * as buildWebpack from "@angular-devkit/build-webpack";
+import { Architect } from "@angular-devkit/architect";
+import { getTestArchitect } from "../utils/testing";
 
-describe('ElectronBuildBuilder', () => {
+describe("ElectronBuildBuilder", () => {
   let testOptions: BuildElectronBuilderOptions & JsonObject;
   let architect: Architect;
   let runWebpack: jest.Mock;
@@ -17,38 +17,48 @@ describe('ElectronBuildBuilder', () => {
     [architect] = await getTestArchitect();
 
     testOptions = {
-      main: 'apps/electron-app/src/main.ts',
-      tsConfig: 'apps/electron-app/tsconfig.app.json',
-      outputPath: 'dist/apps/electron-app',
-      externalDependencies: 'all',
+      main: "apps/electron-app/src/main.ts",
+      tsConfig: "apps/electron-app/tsconfig.app.json",
+      outputPath: "dist/apps/electron-app",
+      externalDependencies: "all",
       fileReplacements: [
         {
-          replace: 'apps/environment/environment.ts',
-          with: 'apps/environment/environment.prod.ts'
+          replace: "apps/environment/environment.ts",
+          with: "apps/environment/environment.prod.ts"
         },
         {
-          replace: 'module1.ts',
-          with: 'module2.ts'
+          replace: "module1.ts",
+          with: "module2.ts"
         }
       ],
       assets: [],
       statsJson: false,
-      root: join(normalize(resolve(__dirname).replace(/build.*$/, '')), 'apps', 'electron-app', 'src')
+      root: join(
+        normalize(resolve(__dirname).replace(/build.*$/, "")),
+        "apps",
+        "electron-app",
+        "src"
+      )
     };
     runWebpack = jest.fn().mockImplementation((config, context, options) => {
       options.logging({
         toJson: () => ({
-          stats: 'stats'
+          stats: "stats"
         })
       });
       return of({ success: true });
     });
     (buildWebpack as any).runWebpack = runWebpack;
-    spyOn(workspaces, 'readWorkspace').and.returnValue({
+    spyOn(workspaces, "readWorkspace").and.returnValue({
       workspace: {
         projects: {
           get: () => ({
-            sourceRoot: join(normalize(resolve(__dirname).replace(/build.*$/, '')), 'apps', 'electron-app', 'src')
+            sourceRoot: join(
+              normalize(resolve(__dirname).replace(/build.*$/, "")),
+              "apps",
+              "electron-app",
+              "src"
+            )
           })
         }
       }
@@ -58,10 +68,10 @@ describe('ElectronBuildBuilder', () => {
     );
   });
 
-  describe('run', () => {
-    it('should call runWebpack', async () => {
+  describe("run", () => {
+    it("should call runWebpack", async () => {
       const run = await architect.scheduleBuilder(
-        'nx-electron:build',
+        "nx-electron:build",
         testOptions
       );
       await run.output.toPromise();
@@ -71,9 +81,9 @@ describe('ElectronBuildBuilder', () => {
       expect(runWebpack).toHaveBeenCalled();
     });
 
-    it('should emit the outfile along with success', async () => {
+    it("should emit the outfile along with success", async () => {
       const run = await architect.scheduleBuilder(
-        'nx-electron:build',
+        "nx-electron:build",
         testOptions
       );
       const output = await run.output.toPromise();
@@ -81,24 +91,37 @@ describe('ElectronBuildBuilder', () => {
       await run.stop();
 
       expect(output.success).toEqual(true);
-      expect(output.outfile).toEqual(join(normalize(resolve(__dirname).replace(/build.*$/, '')), 'dist', 'apps', 'electron-app', 'main.js'));
+      expect(output.outfile).toEqual(
+        join(
+          normalize(resolve(__dirname).replace(/build.*$/, "")),
+          "dist",
+          "apps",
+          "electron-app",
+          "main.js"
+        )
+      );
     });
 
-    describe('webpackConfig option', () => {
-      it('should require the specified function and use the return value', async () => {
+    describe("webpackConfig option", () => {
+      it("should require the specified function and use the return value", async () => {
         const mockFunction = jest.fn(config => ({
-          config: 'config'
+          config: "config"
         }));
         jest.mock(
-          join(normalize(resolve(__dirname).replace(/build.*$/, '')), 'apps', 'electron-app', 'webpack.config.js'),
+          join(
+            normalize(resolve(__dirname).replace(/build.*$/, "")),
+            "apps",
+            "electron-app",
+            "webpack.config.js"
+          ),
           () => mockFunction,
           {
             virtual: true
           }
         );
-        testOptions.webpackConfig = 'apps/electron-app/webpack.config.js';
+        testOptions.webpackConfig = "apps/electron-app/webpack.config.js";
         const run = await architect.scheduleBuilder(
-          'nx-electron:build',
+          "nx-electron:build",
           testOptions
         );
         await run.output.toPromise();
@@ -108,7 +131,7 @@ describe('ElectronBuildBuilder', () => {
         expect(mockFunction).toHaveBeenCalled();
         expect(runWebpack).toHaveBeenCalledWith(
           {
-            config: 'config'
+            config: "config"
           },
           jasmine.anything(),
           jasmine.anything()

@@ -112,9 +112,7 @@
         "build-executor": {
           "executor": "@nrwl/workspace:run-commands",
           "options": {
-            "commands": [
-              "tsc -p tsconfig.exec.json"
-            ],
+            "commands": ["tsc -p tsconfig.exec.json"],
             "cwd": "tools/executors/sidekick-electron",
             "parallel": false
           }

@@ -1,5 +1,8 @@
 import { extractUserInfo } from "../utils/helpers/authHelpers";
-import { DisplayUserInfo, GooglePersonResponse } from "@sidekick/sidekick-utils";
+import {
+  DisplayUserInfo,
+  GooglePersonResponse
+} from "@sidekick/sidekick-utils";
 
 describe("extractUserInfo", () => {
   const formattedResult: DisplayUserInfo = {
