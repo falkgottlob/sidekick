@@ -6,56 +6,58 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
-    interface SkButton {
-        /**
-          * The first name
-         */
-        "first": string;
-        /**
-          * The last name
-         */
-        "last": string;
-        /**
-          * The middle name
-         */
-        "middle": string;
-    }
+  interface SkButton {
+    /**
+     * The first name
+     */
+    first: string;
+    /**
+     * The last name
+     */
+    last: string;
+    /**
+     * The middle name
+     */
+    middle: string;
+  }
 }
 declare global {
-    interface HTMLSkButtonElement extends Components.SkButton, HTMLStencilElement {
-    }
-    var HTMLSkButtonElement: {
-        prototype: HTMLSkButtonElement;
-        new (): HTMLSkButtonElement;
-    };
-    interface HTMLElementTagNameMap {
-        "sk-button": HTMLSkButtonElement;
-    }
+  interface HTMLSkButtonElement
+    extends Components.SkButton,
+      HTMLStencilElement {}
+  var HTMLSkButtonElement: {
+    prototype: HTMLSkButtonElement;
+    new (): HTMLSkButtonElement;
+  };
+  interface HTMLElementTagNameMap {
+    "sk-button": HTMLSkButtonElement;
+  }
 }
 declare namespace LocalJSX {
-    interface SkButton {
-        /**
-          * The first name
-         */
-        "first"?: string;
-        /**
-          * The last name
-         */
-        "last"?: string;
-        /**
-          * The middle name
-         */
-        "middle"?: string;
-    }
-    interface IntrinsicElements {
-        "sk-button": SkButton;
-    }
+  interface SkButton {
+    /**
+     * The first name
+     */
+    first?: string;
+    /**
+     * The last name
+     */
+    last?: string;
+    /**
+     * The middle name
+     */
+    middle?: string;
+  }
+  interface IntrinsicElements {
+    "sk-button": SkButton;
+  }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
-    export namespace JSX {
-        interface IntrinsicElements {
-            "sk-button": LocalJSX.SkButton & JSXBase.HTMLAttributes<HTMLSkButtonElement>;
-        }
+  export namespace JSX {
+    interface IntrinsicElements {
+      "sk-button": LocalJSX.SkButton &
+        JSXBase.HTMLAttributes<HTMLSkButtonElement>;
     }
+  }
 }
