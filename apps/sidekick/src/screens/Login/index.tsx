@@ -39,7 +39,7 @@ export const Login: React.FC = () => {
                 setTermsAccepted(!areTermsAccepted);
               }}
             />
-            <span className="checkmark"/>
+            <span className="checkmark" />
           </label>
           <Conditions />
         </div>

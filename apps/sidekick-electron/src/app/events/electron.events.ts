@@ -7,8 +7,8 @@ import { app, dialog, ipcMain, Notification, shell } from "electron";
 import fs from "fs";
 import path from "path";
 import ManagersContainer from "../managers/managersContainer";
-import {StoreManager} from "../managers/store-manager";
-import {LOCAL_APPS} from "../utils/constants";
+import { StoreManager } from "../managers/store-manager";
+import { LOCAL_APPS } from "../utils/constants";
 
 const windowManager = ManagersContainer.getWindowManager();
 const appStoreWindowManager = ManagersContainer.getAppStoreWindowManager();

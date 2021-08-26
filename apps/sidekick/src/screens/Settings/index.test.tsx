@@ -2,7 +2,7 @@ import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { Settings } from ".";
 import "@testing-library/jest-dom";
-import {PRIVACY_POLICY_URL, TERMS_AND_CONDITIONS_URL} from "@app/static";
+import { PRIVACY_POLICY_URL, TERMS_AND_CONDITIONS_URL } from "@app/static";
 
 describe("Setting page", () => {
   beforeEach(() => {

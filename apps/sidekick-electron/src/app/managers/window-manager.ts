@@ -4,11 +4,16 @@ import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
 import {
   APP_URL,
-  DEFAULT_WEB_PREFERENCES, INACTIVE_TIME, IS_AUTHENTICATED, REACT_STORE,
+  DEFAULT_WEB_PREFERENCES,
+  INACTIVE_TIME,
+  IS_AUTHENTICATED,
+  REACT_STORE,
   RENDERER_APP_NAME,
   SIDECAR_BACKGROUND_COLOR,
   SIDECAR_LOCAL_URL,
-  SIDEKICK_DEV_USER_INFO, TOKEN_EXPIRY, USER_INFO
+  SIDEKICK_DEV_USER_INFO,
+  TOKEN_EXPIRY,
+  USER_INFO
 } from "../utils/constants";
 import {
   getAppViewBounds,
@@ -19,10 +24,7 @@ import {
   shouldRefreshTokens
 } from "../utils/helpers/helpers";
 import { GoogleClientManager } from "./googleClientManager";
-import {
-  StoreValue,
-  EventToApp
-} from "@sidekick/sidekick-utils";
+import { StoreValue, EventToApp } from "@sidekick/sidekick-utils";
 import { StoreManager } from "./store-manager";
 import { format } from "url";
 import ManagersContainer from "./managersContainer";
