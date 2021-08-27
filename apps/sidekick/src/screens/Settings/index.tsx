@@ -6,6 +6,7 @@ import {
   SIDEKICK_VERSION,
   TERMS_AND_CONDITIONS_URL
 } from "@app/static";
+import { useStore } from "@app/storeContext";
 
 const SETTINGS_TEXT = "Settings";
 const QUIT_TEXT = "Quit Sidekick";
@@ -14,6 +15,8 @@ const TERMS_AND_CONDITION_TEXT = "Terms and Conditions";
 const PRIVACY_POLICY_TEXT = "Privacy Policy";
 
 export const Settings: React.FC = () => {
+  const store = useStore();
+
   const openWindow = (url: string) => {
     window.electron.openDocumentLink(url);
   };
@@ -21,7 +24,9 @@ export const Settings: React.FC = () => {
   return (
     <div className={BASE_CLASS}>
       <h1>{SETTINGS_TEXT}</h1>
-      <LogOutCard className={`${BASE_CLASS}__logout-card`} />
+      {store?.isAuthenticated && (
+        <LogOutCard className={`${BASE_CLASS}__logout-card`} />
+      )}
       <HelpAndSupport />
       <Button
         theme="dark"

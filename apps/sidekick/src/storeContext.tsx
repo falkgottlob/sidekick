@@ -1,8 +1,7 @@
 import React, { createContext, useState, useEffect, useContext } from "react";
 import { ReactStore } from "@sidekick/sidekick-utils";
 
-// @ts-ignore: An argument for 'defaultValue' was not provided.
-const StoreContext = createContext<ReactStore | undefined>();
+export const StoreContext = createContext<ReactStore | undefined>(undefined);
 
 const StoreProvider: React.FC<{
   children: React.ReactChild;

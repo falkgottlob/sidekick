@@ -23,10 +23,6 @@ export const DEFAULT_WEB_PREFERENCES: WebPreferences = {
   sandbox: true
 };
 
-export const SIDEKICK_DEV_USER_INFO = {
-  userName: "developer",
-  userEmail: "sidekickTeamEmail"
-};
 export const DEFAULT_INACTIVE_LOGOUT_SECONDS = 30 * 60;
 
 // http request responses
