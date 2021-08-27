@@ -1,11 +1,9 @@
-import { BrowserWindow, shell, screen, app, autoUpdater } from "electron";
+import { BrowserWindow, shell, app } from "electron";
 import { environment } from "../environments/environment";
-import ElectronEvents from "./events/electron.events";
+import { ElectronEvents } from "./events/electron.events";
 import { registerTray } from "./utils/tray";
-import { SIDEKICK_UPDATE_URL } from "./utils/constants";
-import { SidekickApplicationUpdater } from "./events/autoupdate";
 
-export default class App {
+export class App {
   // Keep a global reference of the window object, if you don't, the window will
   // be closed automatically when the JavaScript object is garbage collected.
   static mainWindow: Electron.BrowserWindow;

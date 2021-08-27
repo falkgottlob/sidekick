@@ -9,7 +9,7 @@ import {
   StoreKey
 } from "@sidekick/sidekick-utils";
 import { StoreManager } from "./store-manager";
-import App from "../app";
+import { App } from "../app";
 
 export class EventManager {
   static track(

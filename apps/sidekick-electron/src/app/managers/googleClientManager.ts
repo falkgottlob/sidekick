@@ -9,7 +9,7 @@ import {
   GOOGLE_PEOPLE_API_URL,
   HTTP_OK
 } from "../utils/constants";
-import ElectronEvents from "../events/electron.events";
+import { ElectronEvents } from "../events/electron.events";
 import { extractUserInfo } from "../utils/helpers/authHelpers";
 import {
   authenticateOpenChannel,
