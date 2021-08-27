@@ -1,5 +1,10 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { EventToApp, ReactStore } from "@sidekick/sidekick-utils";
+import {
+  EventMetadata,
+  EventToApp,
+  EventType,
+  ReactStore
+} from "@sidekick/sidekick-utils";
 
 const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -38,6 +43,14 @@ const exposedMethods = {
 
   toggleView: () => {
     ipcRenderer.send("toggleView");
+  },
+
+  trackEvent: (
+    eventName: EventType,
+    screenName: string,
+    metadata?: EventMetadata
+  ) => {
+    ipcRenderer.send("trackEvent", eventName, screenName, metadata);
   },
 
   openAppStore: () => {

@@ -1,11 +1,13 @@
 import { WindowManager } from "./window-manager";
 import { AppStoreWindowManager } from "./app-store-window-manager";
 import { GoogleClientManager } from "./googleClientManager";
+import { EventManager } from "./event-manager";
 
 export default class ManagersContainer {
   private static windowManager: WindowManager;
   private static appStoreWindowManager: AppStoreWindowManager;
   private static googleClientManager: GoogleClientManager;
+  private static eventManager: EventManager;
 
   // eslint-disable-next-line @typescript-eslint/no-empty-function
   private constructor() {}
@@ -29,5 +31,12 @@ export default class ManagersContainer {
       ManagersContainer.googleClientManager = new GoogleClientManager();
     }
     return ManagersContainer.googleClientManager;
+  }
+
+  public static getEventManager(): EventManager {
+    if (!ManagersContainer.eventManager) {
+      ManagersContainer.eventManager = new EventManager();
+    }
+    return ManagersContainer.eventManager;
   }
 }

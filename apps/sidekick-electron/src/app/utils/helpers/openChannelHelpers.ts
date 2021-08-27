@@ -123,3 +123,26 @@ export async function authenticateOpenChannel(
     console.error(error);
   }
 }
+
+export async function getOpenChannelUserID(
+  openChannelAccessToken: string | null | undefined
+) {
+  if (!openChannelAccessToken) {
+    throw new Error("Missing Access token from OpenChannel");
+  }
+  try {
+    const response = await fetch(USER_ACCOUNT_ENDPOINT, {
+      method: "GET",
+      headers: {
+        Origin: OPENCHANNEL_SITE,
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${openChannelAccessToken}`
+      }
+    });
+    const responseData = await response.json();
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+    return responseData.userId;
+  } catch (error) {
+    console.error(error);
+  }
+}

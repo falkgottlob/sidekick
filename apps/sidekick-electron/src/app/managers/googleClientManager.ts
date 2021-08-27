@@ -3,29 +3,27 @@ import {
   CodeChallengeMethod,
   CodeVerifierResults
 } from "google-auth-library";
+
 import {
   SIDECAR_LOCAL_URL,
   GOOGLE_PEOPLE_API_URL,
-  HTTP_OK,
-  USER_INFO,
-  TOKEN_EXPIRY,
-  IS_AUTHENTICATED,
-  INACTIVE_TIME,
-  OPEN_CHANNEL_CREDENTIALS
+  HTTP_OK
 } from "../utils/constants";
 import ElectronEvents from "../events/electron.events";
 import { extractUserInfo } from "../utils/helpers/authHelpers";
 import {
   authenticateOpenChannel,
   getOpenChannelCSRF,
+  getOpenChannelUserID,
   updateOpenChannelUser
 } from "../utils/helpers/openChannelHelpers";
 import {
   DisplayUserInfo,
   OpenChannelCSRFItems,
-  GooglePersonResponse
+  GooglePersonResponse,
+  StoreKey
 } from "@sidekick/sidekick-utils";
-import { StoreManager } from "../managers/store-manager";
+import { StoreManager } from "./store-manager";
 
 export class GoogleClientManager {
   private OAuthClient?: OAuth2Client;
@@ -71,7 +69,7 @@ export class GoogleClientManager {
         });
         if (result?.status === HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
-          StoreManager.setReactStoreValue(USER_INFO, userInfo);
+          StoreManager.setReactStoreValue(StoreKey.USER_INFO, userInfo);
           if (this.csrfToken && this.openChannelAccessToken) {
             updateOpenChannelUser(
               userInfo,
@@ -90,7 +88,7 @@ export class GoogleClientManager {
   private setTokenExpiry(expiry_date: number | null | undefined) {
     if (expiry_date) {
       StoreManager.setElectronStoreValue(
-        TOKEN_EXPIRY,
+        StoreKey.TOKEN_EXPIRY,
         new Date(expiry_date).toUTCString()
       );
     }
@@ -135,10 +133,11 @@ export class GoogleClientManager {
   }
 
   clearAuthStoreValues() {
-    StoreManager.setReactStoreValue(IS_AUTHENTICATED, false);
-    StoreManager.deleteFromReactStore(USER_INFO);
-    StoreManager.deleteFromElectronStore(TOKEN_EXPIRY);
-    StoreManager.deleteFromElectronStore(INACTIVE_TIME);
+    StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
+    StoreManager.deleteFromReactStore(StoreKey.USER_INFO);
+    StoreManager.deleteFromElectronStore(StoreKey.TOKEN_EXPIRY);
+    StoreManager.deleteFromElectronStore(StoreKey.INACTIVE_TIME);
+    StoreManager.deleteFromElectronStore(StoreKey.OPEN_CHANNEL_CREDENTIALS);
   }
 
   async getTokens(authRedirectUri: string) {
@@ -154,17 +153,25 @@ export class GoogleClientManager {
         const tokens = tokenObject.tokens;
         this.setTokenExpiry(tokens.expiry_date);
         this.OAuthClient.setCredentials(tokens);
-        StoreManager.setReactStoreValue(IS_AUTHENTICATED, true);
+        StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
         this.openChannelAccessToken = await authenticateOpenChannel(
           this.csrfToken,
           tokens.id_token,
           tokens.access_token
         );
-        this.openChannelAccessToken &&
-          StoreManager.setElectronStoreValue(OPEN_CHANNEL_CREDENTIALS, {
-            accessToken: this.openChannelAccessToken,
-            csrfToken: this.csrfToken
-          });
+        if (this.openChannelAccessToken) {
+          const openChannelUserID = await getOpenChannelUserID(
+            this.openChannelAccessToken
+          );
+          StoreManager.setElectronStoreValue(
+            StoreKey.OPEN_CHANNEL_CREDENTIALS,
+            {
+              userID: openChannelUserID,
+              accessToken: this.openChannelAccessToken,
+              csrfToken: this.csrfToken
+            }
+          );
+        }
       } catch (error) {
         console.error(error);
       }

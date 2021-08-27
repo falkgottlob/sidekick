@@ -6,9 +6,13 @@
 import { app, dialog, ipcMain, Notification, shell } from "electron";
 import fs from "fs";
 import path from "path";
+import { v4 as uuidv4 } from "uuid";
+
 import ManagersContainer from "../managers/managersContainer";
 import { StoreManager } from "../managers/store-manager";
-import { LOCAL_APPS } from "../utils/constants";
+
+import { EventMetadata, EventType, StoreKey } from "@sidekick/sidekick-utils";
+import { EventManager } from "../managers/event-manager";
 
 const windowManager = ManagersContainer.getWindowManager();
 const appStoreWindowManager = ManagersContainer.getAppStoreWindowManager();
@@ -42,7 +46,18 @@ export default class ElectronEvents {
     windowManager.setOnWindowShow(ElectronEvents.handleWindowRestore);
   };
 
+  private static initEventTrackingId() {
+    // If it's the first time opening the app, a new device id is assigned
+    // and the INSTALLATION event is triggered
+    if (!StoreManager.getElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID)) {
+      const uniqueID = `${uuidv4()}-${Date.now()}`;
+      StoreManager.setElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID, uniqueID);
+      EventManager.track(EventType.INSTALL_SIDEKICK);
+    }
+  }
+
   static bootstrapElectronEvents(): Electron.IpcMain {
+    this.initEventTrackingId();
     return ipcMain;
   }
 }
@@ -77,6 +92,12 @@ ipcMain.on("openDocumentLink", (_, documentLink) =>
 
 ipcMain.on("toggleView", ElectronEvents.toggleWindowVisibility);
 
+ipcMain.on(
+  "trackEvent",
+  (_, eventName: EventType, screenName: string, metadata?: EventMetadata) =>
+    EventManager.track(eventName, screenName, metadata)
+);
+
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
   // use the _browserViewId once we support more views
@@ -85,7 +106,7 @@ ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
 
 // sends app detail to the store
 ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
-  StoreManager.setReactStoreValue(LOCAL_APPS, localAppDetail);
+  StoreManager.setReactStoreValue(StoreKey.LOCAL_APPS, localAppDetail);
 });
 
 ipcMain.handle("folderSelector", () =>
@@ -138,8 +159,8 @@ ipcMain.on("logout", () => {
   windowManager?.logout();
 });
 
-ipcMain.on("quitApp", () => {
-  windowManager?.logout();
+ipcMain.on("quitApp", async () => {
+  await windowManager?.logout();
   // TODO: check if this can be done by using app.quit()
   app.exit();
 });

@@ -2,18 +2,13 @@ import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import { join, resolve } from "path";
 import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
+import { SIDEKICK_DEV_USER_INFO, StoreKey } from "@sidekick/sidekick-utils";
 import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
-  INACTIVE_TIME,
-  IS_AUTHENTICATED,
-  REACT_STORE,
   RENDERER_APP_NAME,
   SIDECAR_BACKGROUND_COLOR,
-  SIDECAR_LOCAL_URL,
-  SIDEKICK_DEV_USER_INFO,
-  TOKEN_EXPIRY,
-  USER_INFO
+  SIDECAR_LOCAL_URL
 } from "../utils/constants";
 import {
   getAppViewBounds,
@@ -41,10 +36,13 @@ export class WindowManager {
 
   constructor() {
     if (process.env.NODE_ENV === "development") {
-      StoreManager.setReactStoreValue(USER_INFO, SIDEKICK_DEV_USER_INFO);
-      StoreManager.setReactStoreValue(IS_AUTHENTICATED, true);
+      StoreManager.setReactStoreValue(
+        StoreKey.USER_INFO,
+        SIDEKICK_DEV_USER_INFO
+      );
+      StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
     } else {
-      StoreManager.setReactStoreValue(IS_AUTHENTICATED, false);
+      StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
     }
   }
 
@@ -81,17 +79,20 @@ export class WindowManager {
         const notifyReact = (newValue: StoreValue) => {
           this.window?.webContents.send("updateStore", newValue);
         };
-        StoreManager.getStoreObject().onDidChange(REACT_STORE, newValue => {
-          notifyReact(newValue as StoreValue);
-        });
+        StoreManager.getStoreObject().onDidChange(
+          StoreKey.REACT_STORE,
+          newValue => {
+            notifyReact(newValue as StoreValue);
+          }
+        );
       });
 
       this.window.on("focus", () => {
         const inactiveTime = StoreManager.getElectronStoreValue(
-          INACTIVE_TIME
+          StoreKey.INACTIVE_TIME
         ) as string;
         const tokenExpiry = StoreManager.getElectronStoreValue(
-          TOKEN_EXPIRY
+          StoreKey.TOKEN_EXPIRY
         ) as string;
         if (shouldForceLogout(inactiveTime)) {
           this.logout().catch(e => console.error(e));
@@ -102,7 +103,7 @@ export class WindowManager {
       });
 
       this.window.on("blur", () => {
-        StoreManager.setElectronStoreValue(INACTIVE_TIME, new Date());
+        StoreManager.setElectronStoreValue(StoreKey.INACTIVE_TIME, new Date());
       });
     }
 

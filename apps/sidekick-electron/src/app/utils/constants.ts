@@ -27,12 +27,3 @@ export const DEFAULT_INACTIVE_LOGOUT_SECONDS = 30 * 60;
 
 // http request responses
 export const HTTP_OK = 200;
-
-// electron-store keys
-export const INACTIVE_TIME = "inactiveTime";
-export const IS_AUTHENTICATED = "isAuthenticated";
-export const LOCAL_APPS = "localApps";
-export const OPEN_CHANNEL_CREDENTIALS = "openChannelCredentials";
-export const REACT_STORE = "reactStore";
-export const TOKEN_EXPIRY = "tokenExpiry";
-export const USER_INFO = "userInfo";
