@@ -74,6 +74,12 @@
             "jestConfig": "apps/sidekick/jest.config.js",
             "passWithNoTests": true
           }
+        },
+        "type-check": {
+          "builder": "@nrwl/workspace:run-commands",
+          "options": {
+            "command": "yarn tsc -b ./apps/sidekick/tsconfig.app.json --incremental"
+          }
         }
       }
     },
@@ -99,6 +105,12 @@
           "executor": "@nrwl/linter:eslint",
           "options": {
             "lintFilePatterns": ["apps/sidekick-e2e/**/*.{js,ts}"]
+          }
+        },
+        "type-check": {
+          "builder": "@nrwl/workspace:run-commands",
+          "options": {
+            "command": "yarn tsc -b ./apps/sidekick-e2e/tsconfig.e2e.json --incremental"
           }
         }
       }
@@ -175,6 +187,12 @@
             "jestConfig": "apps/sidekick-electron/jest.config.js",
             "passWithNoTests": true
           }
+        },
+        "type-check": {
+          "builder": "@nrwl/workspace:run-commands",
+          "options": {
+            "command": "yarn tsc -b ./apps/sidekick-electron/tsconfig.app.json --incremental"
+          }
         }
       }
     },
@@ -195,6 +213,12 @@
           "options": {
             "jestConfig": "libs/sidekick-utils/jest.config.js",
             "passWithNoTests": true
+          }
+        },
+        "type-check": {
+          "builder": "@nrwl/workspace:run-commands",
+          "options": {
+            "command": "yarn tsc -b ./libs/sidekick-utils/tsconfig.lib.json --incremental"
           }
         }
       }

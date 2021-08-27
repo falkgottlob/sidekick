@@ -24,6 +24,7 @@
     "format": "nx format:write",
     "format:write": "nx format:write",
     "format:check": "nx format:check",
+    "type-check": "nx run-many --target=type-check --all --parallel",
     "scan": "electronegativity --electron-version 13.1.4 --input dist/",
     "update": "nx migrate latest",
     "workspace-generator": "nx workspace-generator",

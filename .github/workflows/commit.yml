@@ -22,6 +22,8 @@ jobs:
         run: yarn affected:test --base=$BEFORE_SHA
       - name: Run Affected Lint
         run: yarn affected:lint --base=$BEFORE_SHA
+      - name: Type-checking
+        run: yarn type-check
       - name: Build electron backend
         run: yarn build:electron
       - name: Electonegativity
