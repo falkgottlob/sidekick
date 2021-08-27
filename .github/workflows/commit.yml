@@ -23,7 +23,7 @@ jobs:
       - name: Run Affected Lint
         run: yarn affected:lint --base=$BEFORE_SHA
       - name: Type-checking
-        run: yarn type-check --base=${{ github.ref }}
+        run: yarn type-check
       - name: Build electron backend
         run: yarn build:electron
       - name: Electonegativity
