@@ -1,0 +1,33 @@
+.error-boundary {
+  background-color: white;
+  height: 100%;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 54px;
+  left: 10px;
+  z-index: 1;
+  width: 334px;
+  height: 94%;
+
+  > .sk-uikit-button {
+    width: 300px;
+    margin: 5px;
+  }
+
+  svg {
+    margin-bottom: 30px;
+  }
+}
+
+.error-boundary--title {
+  @extend %title-h4-18-24;
+  margin-bottom: 10px;
+}
+
+.error-boundary--description {
+  margin: 10px;
+}
