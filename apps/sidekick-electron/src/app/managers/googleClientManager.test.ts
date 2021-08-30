@@ -37,8 +37,7 @@ describe("extractUserInfo", () => {
   };
   const expectedUndefinedUser = {
     userName: "",
-    userEmail: "",
-    googleUserId: ""
+    userEmail: ""
   };
   test("returns expected format given google response", () => {
     const result = extractUserInfo(googleResultData);
