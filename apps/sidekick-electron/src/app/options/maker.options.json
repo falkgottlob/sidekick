@@ -3,6 +3,7 @@
   "productName": "Sidekick",
   "appId": "com.sidekick",
   "copyright": "Copyright © 2021 Commure",
+  "afterSign": "apps/sidekick-electron/src/scripts/notarize.js",
   "mac": {
     "target": "dmg",
     "identity": "Commure, Inc. (TL6XWMMVRD)",
