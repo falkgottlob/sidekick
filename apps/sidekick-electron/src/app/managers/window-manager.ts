@@ -286,19 +286,19 @@ export class WindowManager {
           throw new Error("Environment variables not set, see README");
         }
       } catch (error) {
-        console.error;
+        console.error(error);
       }
       const getTokens = (authRedirectUri: string) =>
         this.googleClientManager?.getTokens(authRedirectUri);
       const fetchPersonData = () => this.googleClientManager?.fetchPersonData();
       this.googleAuthWindow.webContents.on(
         "did-redirect-navigation",
-        async function (_, authRedirectUri) {
+        async (_, authRedirectUri) => {
           try {
             await getTokens(authRedirectUri);
             await fetchPersonData();
           } catch (error) {
-            console.error;
+            console.error(error);
           }
         }
       );
