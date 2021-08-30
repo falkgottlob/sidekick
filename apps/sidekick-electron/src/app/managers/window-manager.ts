@@ -240,11 +240,9 @@ export class WindowManager {
     if (this.isWindowHidden) {
       this.isWindowHidden = false;
       this.window?.show();
-      this.window?.setResizable(true);
       this.window?.setBounds(getSidecarBounds(this.screenSize), true);
     } else {
       this.isWindowHidden = true;
-      this.window?.setResizable(true);
       this.window?.setBounds(getClosedSidecarBounds(this.screenSize), true);
       setTimeout(() => {
         this.window?.hide();
