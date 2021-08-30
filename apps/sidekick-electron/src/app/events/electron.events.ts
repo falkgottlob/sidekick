@@ -8,7 +8,7 @@ import fs from "fs";
 import path from "path";
 import { v4 as uuidv4 } from "uuid";
 
-import ManagersContainer from "../managers/managersContainer";
+import { ManagersContainer } from "../managers/managersContainer";
 import { StoreManager } from "../managers/store-manager";
 
 import { EventMetadata, EventType, StoreKey } from "@sidekick/sidekick-utils";
@@ -17,7 +17,7 @@ import { EventManager } from "../managers/event-manager";
 const windowManager = ManagersContainer.getWindowManager();
 const appStoreWindowManager = ManagersContainer.getAppStoreWindowManager();
 
-export default class ElectronEvents {
+export class ElectronEvents {
   static toggleWindowVisibility = () => {
     windowManager.toggleWindowVisibility();
   };

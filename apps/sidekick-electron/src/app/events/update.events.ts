@@ -1,9 +1,9 @@
 import { app, autoUpdater, dialog } from "electron";
 import { platform, arch } from "os";
 import { UPDATE_SERVER_URL } from "../utils/constants";
-import App from "../app";
+import { App } from "../app";
 
-export default class UpdateEvents {
+export class UpdateEvents {
   // initialize auto update service - most be invoked only in production
   static initAutoUpdateService() {
     const platform_arch =
@@ -31,6 +31,7 @@ export default class UpdateEvents {
 
 autoUpdater.on(
   "update-downloaded",
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   (event, releaseNotes, releaseName, releaseDate) => {
     const dialogOpts = {
       type: "info",

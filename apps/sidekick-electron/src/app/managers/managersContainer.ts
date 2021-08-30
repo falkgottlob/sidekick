@@ -3,13 +3,13 @@ import { AppStoreWindowManager } from "./app-store-window-manager";
 import { GoogleClientManager } from "./googleClientManager";
 import { EventManager } from "./event-manager";
 
-export default class ManagersContainer {
+export class ManagersContainer {
   private static windowManager: WindowManager;
   private static appStoreWindowManager: AppStoreWindowManager;
   private static googleClientManager: GoogleClientManager;
   private static eventManager: EventManager;
 
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
+  // eslint-disable-next-line @typescript-eslint/no-empty-function,no-useless-constructor
   private constructor() {}
 
   public static getWindowManager(): WindowManager {

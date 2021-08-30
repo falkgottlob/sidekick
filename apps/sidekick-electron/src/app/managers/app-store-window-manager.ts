@@ -3,7 +3,7 @@ import path from "path";
 
 import { APP_STORE_URL, DEFAULT_WEB_PREFERENCES } from "../utils/constants";
 import { getAppStoreBounds } from "../utils/helpers/helpers";
-import App from "../app";
+import { App } from "../app";
 
 export class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;

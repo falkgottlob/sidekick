@@ -2,7 +2,12 @@ import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import { join, resolve } from "path";
 import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
-import { SIDEKICK_DEV_USER_INFO, StoreKey } from "@sidekick/sidekick-utils";
+import {
+  SIDEKICK_DEV_USER_INFO,
+  StoreKey,
+  StoreValue,
+  EventToApp
+} from "@sidekick/sidekick-utils";
 import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
@@ -19,11 +24,10 @@ import {
   shouldRefreshTokens
 } from "../utils/helpers/helpers";
 import { GoogleClientManager } from "./googleClientManager";
-import { StoreValue, EventToApp } from "@sidekick/sidekick-utils";
 import { StoreManager } from "./store-manager";
 import { format } from "url";
-import ManagersContainer from "./managersContainer";
-import App from "../app";
+import { ManagersContainer } from "./managersContainer";
+import { App } from "../app";
 
 export class WindowManager {
   private window?: BrowserWindow;

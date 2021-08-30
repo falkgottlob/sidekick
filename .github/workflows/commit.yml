@@ -1,26 +1,34 @@
 name: Testing & Static Analysis
 on: [push]
 
+env:
+  BEFORE_SHA: ${{ github.event.before }}
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
-      - uses: actions/setup-node@master
+        with:
+          fetch-depth: 0
+      - name: Use Node.js 14.x
+        uses: actions/setup-node@master
         with:
           node-version: 14
           cache: "yarn"
+      - run: git fetch origin main
       - name: Install dependencies
         run: yarn
-      - name: Run test
-        run: yarn test
-      - name: Lint
-        run: yarn lint
+      - name: Run Affected tests
+        run: yarn affected:test --base=$BEFORE_SHA
+      - name: Run Affected Lint
+        run: yarn affected:lint --base=$BEFORE_SHA
       - name: Type-checking
-        run: yarn tsc
+        run: yarn type-check
+      - name: Build electron backend
+        run: yarn build:electron
       - name: Electonegativity
         run: yarn scan
       - name: Formatting
-        run: yarn format:check
+        run: yarn format:check --base=${{ github.ref }}
       - name: Audit
         run: npm_config_yes=true npx yarn-audit-fix
