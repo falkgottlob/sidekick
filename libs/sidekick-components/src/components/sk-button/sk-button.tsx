@@ -1,4 +1,5 @@
 import { Component, h, Prop } from "@stencil/core";
+import { format } from "../../utils/utils";
 
 @Component({
   tag: "sk-button",
@@ -22,7 +23,7 @@ export class SkButton {
   @Prop() last: string;
 
   private getText(): string {
-    return `${this.first} ${this.middle} ${this.last}`;
+    return format(this.first, this.middle, this.last);
   }
 
   render() {
