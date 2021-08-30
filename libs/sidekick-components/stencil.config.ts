@@ -21,17 +21,32 @@ import {
 export const config: Config = {
   namespace: "sidekick-components",
   taskQueue: "async",
-  plugins: [sass()],
+  plugins: [
+    sass({
+      injectGlobalPaths: [
+        // uncomment when this issue is resolved
+        // https://github.com/ionic-team/stencil-sass/issues/49
+        // "src/globals/_fonts.scss",
+        // "src/globals/_variables.scss",
+        // "src/globals/_functions.scss",
+        // "src/globals/_mixins.scss",
+        // "src/globals/_placeholders.scss",
+        // "src/globals/_typography.scss"
+      ]
+    })
+  ],
   outputTargets: [
     {
       type: "dist",
       esmLoaderPath: "../loader",
-      dir: "../../dist/libs/sidekick-components/dist"
+      dir: "../../dist/libs/sidekick-components/dist",
+      copy: [{ src: "globals/fonts", dest: "./fonts", warn: true }]
     },
     {
       type: "www",
       dir: "../../dist/libs/sidekick-components/www",
-      serviceWorker: null // disable service workers
+      serviceWorker: null, // disable service workers
+      copy: [{ src: "globals/fonts", dest: "build/fonts" }]
     },
     reactOutputTarget({
       componentCorePackage: "@sidekick/sidekick-components",
