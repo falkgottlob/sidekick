@@ -23,13 +23,24 @@ import {
   GooglePersonResponse,
   StoreKey
 } from "@sidekick/sidekick-utils";
-import { StoreManager } from "./store-manager";
+import { StoreManager } from "../managers/store-manager";
+import { environment } from "../../environments/environment";
 
 export class GoogleClientManager {
   private OAuthClient?: OAuth2Client;
   private codeChallengeObject?: CodeVerifierResults;
   private openChannelAccessToken?: string;
   private csrfToken?: OpenChannelCSRFItems;
+
+  constructor() {
+    if (
+      environment.googleClientId !== "" &&
+      environment.googleClientSecret !== ""
+    ) {
+      process.env.GOOGLE_CLIENT_ID = environment.googleClientId;
+      process.env.GOOGLE_CLIENT_SECRET = environment.googleClientSecret;
+    }
+  }
 
   async getAuthUrl() {
     if (!this.OAuthClient) {

@@ -24,5 +24,17 @@
       },
       { "x": 466, "y": 240, "type": "link", "path": "/Applications" }
     ]
+  },
+  "win": {
+    "target": "nsis",
+    "icon": "dist/apps/sidekick-electron/assets/installer-assets/commure-icon.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": true,
+    "installerIcon": "dist/apps/sidekick-electron/assets/installer-assets/icon.ico",
+    "installerSidebar": "dist/apps/sidekick-electron/assets/installer-assets/sidePanel.bmp",
+    "uninstallerSidebar": "dist/apps/sidekick-electron/assets/installer-assets/sidePanel.bmp",
+    "license": "dist/apps/sidekick-electron/assets/installer-assets/LICENSE.txt"
   }
 }

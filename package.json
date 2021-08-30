@@ -30,7 +30,8 @@
     "workspace-generator": "nx workspace-generator",
     "dep-graph": "nx dep-graph",
     "help": "nx help",
-    "postinstall": "exitzero electron-builder install-app-deps"
+    "postinstall": "exitzero electron-builder install-app-deps",
+    "update:envs": "nx workspace-generator updateGoogleCredentials && nx workspace-generator updateAppVersion"
   },
   "private": true,
   "dependencies": {
@@ -56,6 +57,7 @@
     "@doyensec/electronegativity": "^1.9.1",
     "@nrwl/cli": "12.7.2",
     "@nrwl/cypress": "12.7.2",
+    "@nrwl/devkit": "12.7.2",
     "@nrwl/eslint-plugin-nx": "12.7.2",
     "@nrwl/jest": "12.7.2",
     "@nrwl/linter": "12.7.2",

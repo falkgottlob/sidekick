@@ -15,9 +15,6 @@ jobs:
         with:
           node-version: 14
           cache: "yarn"
-      - name: Set path for candle and light
-        run: echo "C:\Program Files (x86)\WiX Toolset v3.11\bin" >> $GITHUB_PATH
-        shell: bash
       - name: Get yarn cache directory path
         id: yarn-cache-dir-path
         run: echo "::set-output name=dir::$(yarn cache dir)"
@@ -30,14 +27,19 @@ jobs:
             ${{ runner.os }}-yarn-
       - name: Install dependencies
         run: yarn --froze-lockfile
-      - name: Update version 
-        run: yarn update:version
+      - name: Update envs
+        run: yarn update:envs
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID}}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+      - name: Build app
+        run: yarn build
       - name: Build installer
         run: yarn make
       - name: "Upload Artifact"
         uses: actions/upload-artifact@v2
         with:
-          path: out/make/*
+          path: dist/executables/*.exe
           name: Windows Build
           retention-days: 2
 
@@ -58,8 +60,11 @@ jobs:
         run: security find-identity -v
       - name: Install dependencies
         run: yarn
-      - name: Update version
-        run: yarn update:version
+      - name: Update envs
+        run: yarn update:envs
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID}}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
       - name: Build installer
         run: yarn make
         env:
