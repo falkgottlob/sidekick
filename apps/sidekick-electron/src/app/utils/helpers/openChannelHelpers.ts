@@ -1,8 +1,5 @@
 import fetch from "node-fetch";
-import {
-  OpenChannelCSRFItems,
-  StoreKey
-} from "@sidekick/sidekick-utils";
+import { OpenChannelCSRFItems, StoreKey } from "@sidekick/sidekick-utils";
 import { HTTP_OK } from "../constants";
 import { StoreManager } from "../../managers/store-manager";
 

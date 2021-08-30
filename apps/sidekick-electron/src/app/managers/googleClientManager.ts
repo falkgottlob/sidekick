@@ -32,7 +32,6 @@ export class GoogleClientManager {
   private csrfToken?: OpenChannelCSRFItems;
 
   async getAuthUrl() {
-    console.log(process.env.GOOGLE_CLIENT_ID)
     if (!this.OAuthClient) {
       this.OAuthClient = new OAuth2Client({
         clientId: process.env.GOOGLE_CLIENT_ID!,

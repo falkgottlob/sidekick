@@ -2,11 +2,7 @@ import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import { join, resolve } from "path";
 import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
-import {
-  StoreKey,
-  StoreValue,
-  EventToApp
-} from "@sidekick/sidekick-utils";
+import { StoreKey, StoreValue, EventToApp } from "@sidekick/sidekick-utils";
 import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
@@ -20,7 +16,8 @@ import {
   getSidecarBounds,
   getBrowserViewBounds,
   shouldForceLogout,
-  shouldRefreshTokens, anAuthenticatedDeveloper
+  shouldRefreshTokens,
+  anAuthenticatedDeveloper
 } from "../utils/helpers/helpers";
 import { GoogleClientManager } from "./googleClientManager";
 import { StoreManager } from "./store-manager";
