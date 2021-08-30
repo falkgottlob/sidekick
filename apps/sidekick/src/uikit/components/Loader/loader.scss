@@ -1,6 +1,4 @@
 .uikit-loader {
-  border: 1px solid rgba($color: color(primary, 400), $alpha: 0.2);
-  border-top: 1px solid color(primary, 400);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 
@@ -11,11 +9,23 @@
     "large": 5
   );
 
+  $colors: (
+    "primary": color(primary, 400),
+    "white": color(neutral, white)
+  );
+
   @each $name, $size in $ratio {
     &--#{$name} {
       height: calc(16px * #{$size});
       width: calc(16px * #{$size});
       border-width: #{$size}px;
+    }
+  }
+
+  @each $name, $colorName in $colors {
+    &--#{$name} {
+      border: 3px solid rgba($color: $colorName, $alpha: 0.2);
+      border-top: 3px solid $colorName;
     }
   }
 

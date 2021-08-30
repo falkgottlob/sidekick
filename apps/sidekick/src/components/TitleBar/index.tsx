@@ -11,7 +11,7 @@ export const TitleBar: React.FC = () => {
 
   useEffect(() => {
     window.electron
-      .getPlatform()
+      ?.getPlatform()
       .then(response => {
         setPlatform(response);
       })

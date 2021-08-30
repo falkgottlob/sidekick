@@ -17,6 +17,14 @@
     font-size: 18px;
     line-height: 24px;
   }
+
+  &-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }
+
   .login-button {
     &_google {
       display: flex;
