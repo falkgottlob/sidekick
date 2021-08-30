@@ -7,8 +7,7 @@ import {
 describe("extractUserInfo", () => {
   const formattedResult: DisplayUserInfo = {
     userName: "Bobick Diaz",
-    userEmail: "bobick@cutedogs.com",
-    googleUserId: "1092someString830847"
+    userEmail: "bobick@cutedogs.com"
   };
   const googleResultData: GooglePersonResponse = {
     resourceName: "people/1092someString830847",
@@ -59,8 +58,7 @@ describe("extractUserInfo", () => {
     };
     const undefinedResult = {
       userEmail: undefined,
-      userName: "undefined undefined",
-      googleUserId: "1092someString830847"
+      userName: "undefined undefined"
     };
     const result = extractUserInfo(emptyArrays);
     expect(result).toEqual(undefinedResult);

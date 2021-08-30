@@ -13,6 +13,7 @@ import { StoreManager } from "../managers/store-manager";
 
 import { EventMetadata, EventType, StoreKey } from "@sidekick/sidekick-utils";
 import { EventManager } from "../managers/event-manager";
+import { anAuthenticatedDeveloper } from "../utils/helpers/helpers";
 
 const windowManager = ManagersContainer.getWindowManager();
 const appStoreWindowManager = ManagersContainer.getAppStoreWindowManager();
@@ -160,7 +161,10 @@ ipcMain.on("logout", () => {
 });
 
 ipcMain.on("quitApp", async () => {
-  await windowManager?.logout();
+  // authenticated developers can choose to persist current credentials on app quit by avoiding logout
+  if (!anAuthenticatedDeveloper()) {
+    windowManager?.logout();
+  }
   // TODO: check if this can be done by using app.quit()
   app.exit();
 });

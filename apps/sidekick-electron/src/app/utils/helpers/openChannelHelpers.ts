@@ -1,9 +1,10 @@
 import fetch from "node-fetch";
 import {
-  DisplayUserInfo,
-  OpenChannelCSRFItems
+  OpenChannelCSRFItems,
+  StoreKey
 } from "@sidekick/sidekick-utils";
 import { HTTP_OK } from "../constants";
+import { StoreManager } from "../../managers/store-manager";
 
 const OPENCHANNEL_SITE = "https://dev.local.commure.com";
 const EXTERNAL_AUTH_ENDPOINT =
@@ -15,7 +16,7 @@ const CSRF_TOKEN_ENDPOINT = "https://client-api.openchannel.io/auth/csrf";
 // TODO: correspond with OpenChannel to avoid needing this function
 /**
  * example: response.headers.get("set-cookie") === "AWSALB=uypXcrPFlwTedcwmqXZ4p2kbPFH22YPv5hDGSSFrIS5jzNncW27uv6yNB7NFWsJQ3l2ASlLOv08YstOT/cLkSC9VuWqNHfdoleCQNtmEoayWm7lDW4YLK5Lkzg+w; Expires=Fri, 20 Aug 2021 04:37:19 GMT; Path=/, AWSALBCORS=uypXcrPFlwTedcwmqXZ4p2kbPFH22YPv5hDGSSFrIS5jzNncW27uv6yNB7NFWsJQ3l2ASlLOv08YstOT/cLkSC9VuWqNHfdoleCQNtmEoayWm7lDW4YLK5Lkzg+w; Expires=Fri, 20 Aug 2021 04:37:19 GMT; Path=/; SameSite=None; Secure, CSRF-TOKEN-dev.local.commure.com=d877d195-2746-4efd-9a46-36cf3d05f683; Path=/; Secure; HttpOnly; SameSite=None"
- * In order to get a successful user update we need to submit the values for:
+ * In order to get a successful POST/PATCH/PUT request we need to submit a header named 'Cookie' with values for:
  * AWSALB, AWSALBCORS, CSRF-TOKEN-dev.local.commure.com
  * */
 const parseSetCookieArray = (setCookie: string | null): string | undefined => {
@@ -60,18 +61,18 @@ export const getOpenChannelCSRF = async () => {
 };
 
 export async function updateOpenChannelUser(
-  userInfo: DisplayUserInfo,
   openChannelAccessToken: string,
   csrfToken: OpenChannelCSRFItems
 ) {
   if (!csrfToken.token || !csrfToken.cookie) {
     throw new Error("Trying to update user without a csrfToken object");
   }
+  const uniqueDeviceId = StoreManager.getElectronStoreValue(
+    StoreKey.UNIQUE_DEVICE_ID
+  );
   const body = JSON.stringify({
-    name: userInfo.userName,
-    email: userInfo.userEmail,
     customData: {
-      googleUserId: userInfo.googleUserId
+      uniqueDeviceId
     }
   });
   try {

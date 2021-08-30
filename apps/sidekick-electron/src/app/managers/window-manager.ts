@@ -3,7 +3,6 @@ import { join, resolve } from "path";
 import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
 import {
-  SIDEKICK_DEV_USER_INFO,
   StoreKey,
   StoreValue,
   EventToApp
@@ -21,7 +20,7 @@ import {
   getSidecarBounds,
   getBrowserViewBounds,
   shouldForceLogout,
-  shouldRefreshTokens
+  shouldRefreshTokens, anAuthenticatedDeveloper
 } from "../utils/helpers/helpers";
 import { GoogleClientManager } from "./googleClientManager";
 import { StoreManager } from "./store-manager";
@@ -39,13 +38,8 @@ export class WindowManager {
   _screenSize?: Size;
 
   constructor() {
-    if (process.env.NODE_ENV === "development") {
-      StoreManager.setReactStoreValue(
-        StoreKey.USER_INFO,
-        SIDEKICK_DEV_USER_INFO
-      );
-      StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
-    } else {
+    // default to login screen if not an authenticated developer
+    if (!anAuthenticatedDeveloper()) {
       StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
     }
   }

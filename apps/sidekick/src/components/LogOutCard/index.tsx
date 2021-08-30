@@ -24,7 +24,7 @@ export const LogOutCard: React.FC<HtmlHTMLAttributes<HTMLDivElement>> = ({
             className={`${BASE_CLASS}__logout`}
             onClick={() => {
               window.electron.logout();
-              history.push("/");
+              history.replace("/");
             }}
           >
             <Icon icon="LOG_OUT" fill="neutral-white" />

@@ -1,9 +1,15 @@
 import { Size, Rectangle } from "electron";
 import {
+  isDevBypassLoginFeatureFlag,
+  StoreKey
+} from "@sidekick/sidekick-utils";
+import {
   DEFAULT_INACTIVE_LOGOUT_SECONDS,
   SIDECAR_WIDTH,
   TITLE_BAR_HEIGHT
 } from "../constants";
+import { StoreManager } from "../../managers/store-manager";
+import { App } from "../../app";
 
 export function shouldForceLogout(inactiveTime: string): boolean {
   const inactiveDateTime = new Date(inactiveTime).getTime();
@@ -71,3 +77,12 @@ export function getAppStoreBounds(screen: Size): Rectangle {
     height: screen.height
   };
 }
+
+export const anAuthenticatedDeveloper = () => {
+  // if token_expiry exist from previous authentication, return true if feature flag enabled and in development mode
+  if (StoreManager.getElectronStoreValue(StoreKey.TOKEN_EXPIRY)) {
+    return isDevBypassLoginFeatureFlag && App.isDevelopmentMode();
+  } else {
+    return false;
+  }
+};
