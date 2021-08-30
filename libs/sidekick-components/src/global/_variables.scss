@@ -1,5 +1,3 @@
-@use "functions";
-
 // Palette contains a map of colors, each color is a map that contains the variants of the respective color
 // Figma: https://www.figma.com/file/yEGcXk7FM7foOCWtUAPo1u/UI-Kit?node-id=5685%3A279399
 $palette: (
@@ -40,7 +38,7 @@ $palette: (
 );
 
 // Flat list of all color palette where each value is => [color]-[variant]: value; e.g primary-100: #ffffff
-$color-list: functions.get-color-map($palette);
+$color-list: get-color-map($palette);
 
 $sidecarGradient: linear-gradient(
   173.17deg,
