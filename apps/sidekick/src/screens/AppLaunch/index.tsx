@@ -144,7 +144,7 @@ export const AppLaunch: React.FC = () => {
   };
 
   const handleReload = () => {
-    window.electron?.sendEventToApps({ type: "reload" });
+    window.electron?.ipcRendererInvoke("reloadBrowserView");
   };
 
   return (

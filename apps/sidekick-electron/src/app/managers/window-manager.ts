@@ -215,6 +215,12 @@ export class WindowManager {
     return false;
   }
 
+  reloadBrowserView() {
+    if (this.appView) {
+      this.appView.webContents.reload();
+    }
+  }
+
   closeBrowserView() {
     if (this.appView) {
       this.window?.removeBrowserView(this.appView);

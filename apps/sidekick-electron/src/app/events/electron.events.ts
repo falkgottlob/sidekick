@@ -130,6 +130,8 @@ ipcMain.handle(
   ) => fs.readFileSync(path.resolve(filePath, fileName), options)
 );
 
+ipcMain.handle("reloadBrowserView", () => windowManager.reloadBrowserView());
+
 ipcMain.handle(
   "startLocalServer",
   (
