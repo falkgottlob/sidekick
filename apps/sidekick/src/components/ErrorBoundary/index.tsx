@@ -16,10 +16,7 @@ export const ErrorBoundary: React.FC<ErrorBoundaryProps> = ({
     <div className={BASE_CLASS}>
       <Icon icon="WARNING" size={100} fill="neutral-white" />
       <div className={`${BASE_CLASS}--title`}> Something went wrong</div>
-      <div className={`${BASE_CLASS}--description`}>
-        {errorMessage} <br />
-        Please try again.
-      </div>
+      <div className={`${BASE_CLASS}--description`}>{errorMessage}</div>
 
       <Button text="Try Again" onClick={handleCancel} />
     </div>
