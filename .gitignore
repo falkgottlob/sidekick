@@ -45,7 +45,7 @@ lerna-debug.log*
 Thumbs.db
 
 # bluejay output
-bluejay/target/*
+libs/bluejay/target/release/.fingerprint/*
 
 # electron executor js
 tools/executors/sidekick-electron/**/*.js
