@@ -2,7 +2,6 @@ name: Testing & Static Analysis
 on: [push]
 
 env:
-  BEFORE_SHA: ${{ github.event.before }}
   is_first_commit: ${{ github.event.before == 0 }}
 jobs:
   test:
@@ -24,13 +23,13 @@ jobs:
         run: yarn test
       - if: contains(env.is_first_commit, false)
         name: Run Affected tests
-        run: yarn affected:test --base=$BEFORE_SHA
+        run: yarn affected:test --base=${{ github.ref }}
       - if: contains(env.is_first_commit, true)
         name: Run Lint
         run: yarn lint
       - if: contains(env.is_first_commit, false)
         name: Run Affected Lint
-        run: yarn affected:lint --base=$BEFORE_SHA
+        run: yarn affected:lint --base=${{ github.ref }}
       - name: Type-checking
         run: yarn type-check
       - name: Build electron backend

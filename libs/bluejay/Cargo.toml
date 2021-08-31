@@ -1,0 +1,8 @@
+[package]
+name = "bluejay"
+version = "1.0.0"
+license = "UNLICENSED"
+edition = "2018"
+
+[lib]
+crate-type = ["dylib"]
