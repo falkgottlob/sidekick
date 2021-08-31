@@ -68,7 +68,7 @@ export class WindowManager {
         alwaysOnTop: true,
         resizable: false,
         frame: false,
-        roundedCorners: false
+        closable: false
       });
       this.window.once("ready-to-show", () => {
         const notifyReact = (newValue: StoreValue) => {
@@ -301,5 +301,9 @@ export class WindowManager {
         }
       );
     }
+  }
+
+  destroy() {
+    this.window.destroy();
   }
 }
