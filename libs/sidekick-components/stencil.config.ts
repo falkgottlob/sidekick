@@ -22,19 +22,23 @@ export const config: Config = {
   namespace: "sidekick-components",
   taskQueue: "async",
   plugins: [sass()],
-  globalStyle: "./src/global/global.scss",
+  globalStyle: "./src/styles.scss",
   outputTargets: [
     {
       type: "dist",
       esmLoaderPath: "../loader",
       dir: "../../dist/libs/sidekick-components/dist",
-      copy: [{ src: "global/fonts", dest: "./fonts", warn: true }]
+      copy: [
+        { src: "scss/fonts", dest: "fonts", warn: true },
+        { src: "scss/*.scss" },
+        { src: "styles.scss", dest: "sidekick-components.scss" }
+      ]
     },
     {
       type: "www",
       dir: "../../dist/libs/sidekick-components/www",
       serviceWorker: null, // disable service workers
-      copy: [{ src: "global/fonts", dest: "build/fonts" }]
+      copy: [{ src: "scss/fonts", dest: "build/fonts" }]
     },
     reactOutputTarget({
       componentCorePackage: "@sidekick/sidekick-components",

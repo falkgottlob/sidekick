@@ -5,6 +5,8 @@
   "module": "./dist/index.js",
   "es2015": "./dist/esm/index.mjs",
   "es2017": "./dist/esm/index.mjs",
+  "style": "./dist/sidekick-components/sidekick-components.css",
+  "sass": "./dist/sidekick-components/sidekick-components.scss",
   "types": "./dist/types/components.d.ts",
   "collection": "./dist/collection/collection-manifest.json",
   "collection:main": "./dist/collection/index.js",
