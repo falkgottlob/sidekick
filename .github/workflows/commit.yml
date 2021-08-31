@@ -3,6 +3,7 @@ on: [push]
 
 env:
   BEFORE_SHA: ${{ github.event.before }}
+  is_first_commit: ${{ github.event.before == 0 }}
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -18,9 +19,17 @@ jobs:
       - run: git fetch origin main
       - name: Install dependencies
         run: yarn
-      - name: Run Affected tests
+      - if: contains(env.is_first_commit, true)
+        name: Run tests
+        run: yarn test
+      - if: contains(env.is_first_commit, false)
+        name: Run Affected tests
         run: yarn affected:test --base=$BEFORE_SHA
-      - name: Run Affected Lint
+      - if: contains(env.is_first_commit, true)
+        name: Run Lint
+        run: yarn lint
+      - if: contains(env.is_first_commit, false)
+        name: Run Affected Lint
         run: yarn affected:lint --base=$BEFORE_SHA
       - name: Type-checking
         run: yarn type-check
