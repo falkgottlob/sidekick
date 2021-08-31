@@ -167,6 +167,6 @@ ipcMain.on("quitApp", async () => {
   if (!anAuthenticatedDeveloper()) {
     windowManager?.logout();
   }
-  // TODO: check if this can be done by using app.quit()
-  app.exit();
+
+  app.quit();
 });
