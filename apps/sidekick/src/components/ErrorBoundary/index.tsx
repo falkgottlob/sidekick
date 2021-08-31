@@ -1,5 +1,6 @@
 import React from "react";
 import { Button, Icon } from "@app/uikit/components";
+
 const BASE_CLASS = "error-boundary";
 
 interface ErrorBoundaryProps {
