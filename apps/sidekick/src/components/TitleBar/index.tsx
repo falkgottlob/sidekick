@@ -26,11 +26,13 @@ export const TitleBar: React.FC = () => {
     if (location.includes("/settings")) {
       if (history.length > 1) {
         history.goBack();
+        window.electron.toggleSettingsInBrowserView("appView");
       } else {
         history.push(`/appView`);
       }
     } else {
       history.push(`/settings`);
+      window.electron.toggleSettingsInBrowserView("settings");
     }
   };
 

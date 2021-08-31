@@ -236,6 +236,23 @@ export class WindowManager {
     return false;
   }
 
+  toggleBrowserView(view: string) {
+    const currentView = this.window.getBrowserView();
+    // handle toggle to settings with overlaying BrowserView
+    if (view === "settings" && currentView !== null) {
+      this.window.removeBrowserView(currentView);
+    }
+    // handle toggle back to overlaying BrowserView
+    if (view === "appView") {
+      if (this.googleAuthWindow) {
+        this.window.setBrowserView(this.googleAuthWindow);
+      }
+      if (this.appView) {
+        this.window.setBrowserView(this.appView);
+      }
+    }
+  }
+
   private toggleVisibilityOnMac() {
     if (this.isWindowHidden) {
       this.isWindowHidden = false;
