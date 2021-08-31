@@ -59,6 +59,7 @@ const availableIcons: { [key: string]: React.FC<IconSVGProps> } = {
   TASKS: Icons.IconTasks,
   UPLOAD: Icons.IconUpload,
   VERTICAL_TABLE: Icons.IconVerticalTable,
+  WARNING: Icons.IconWarning,
   WORKSPACE: Icons.IconWorkspace
 };
 
