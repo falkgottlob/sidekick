@@ -3,7 +3,7 @@ import { useHistory } from "react-router-dom";
 
 import { AppStatus, SidekickLocalApp } from "@sidekick/sidekick-utils";
 import { Icon } from "@uikit/components/Icon";
-import { AppCard } from "@app/components";
+import { AppCard, ErrorBoundary } from "@app/components";
 import { useStore } from "@app/storeContext";
 import { readSidekickInfo } from "@app/screens/helpers";
 
@@ -11,6 +11,7 @@ export const LocalApps: React.FC = () => {
   const store = useStore();
   const history = useHistory();
   const [localApps, setLocalApps] = useState<SidekickLocalApp[]>([]);
+  const [errorMessage, setErrorMessage] = useState<string>();
 
   const routeToLaunchApp = (paths: string[]) =>
     history.push({ pathname: "app-launch", state: { paths } });
@@ -40,8 +41,7 @@ export const LocalApps: React.FC = () => {
 
       routeToLaunchApp(paths);
     } catch (e) {
-      // TODO get design feedback on what error should look like
-      console.error(e);
+      setErrorMessage(e.message);
     }
   };
 
@@ -63,8 +63,16 @@ export const LocalApps: React.FC = () => {
     }
   }, [store]);
 
+  const handleCancel = () => setErrorMessage(undefined);
+
   return (
     <div>
+      {errorMessage && (
+        <ErrorBoundary
+          errorMessage={errorMessage}
+          handleCancel={handleCancel}
+        />
+      )}
       <div className="sidekick-home-title-section">
         <h4>Local Apps</h4>
         <button onClick={handleUploadLocalApp}>
