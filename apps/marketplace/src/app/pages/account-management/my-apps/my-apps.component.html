@@ -1,0 +1,48 @@
+<div class="bg-container height-unset">
+  <div class="container header-padding">
+    <img src="assets/img/arrow-left.svg" alt="arrow-icon" />
+    <a class="font-m font-med pl-1 cursor-pointer link" (click)="goBack()"
+      >Back</a
+    >
+    <h3 class="page-title page-title-size">My apps</h3>
+  </div>
+</div>
+
+<div class="container d-flex flex-column">
+  <div class="d-flex justify-content-end pt-4 pb-3">
+    <oc-dropdown
+      *ngIf="appSorts"
+      [options]="appSorts"
+      title="Show"
+      (selectedChange)="onSortChange($event)"
+      [selected]="selectedSort"
+    ></oc-dropdown>
+  </div>
+
+  <div (scrolled)="onScrollDown()" class="d-flex flex-column" infiniteScroll>
+    <oc-app-short-info
+      *ngFor="let app of appList"
+      [app]="app"
+      class="mb-2"
+      [customDropdown]="dropdownTemplate"
+      (clickByAppCard)="navigateTo(['details', $event.safeName[0]])"
+    >
+    </oc-app-short-info>
+  </div>
+</div>
+<div class="mt-8"></div>
+
+<ng-template #dropdownTemplate>
+  <div ngbDropdown placement="bottom-right" class="mr-2">
+    <button class="btn btn-outline-info menu-button" ngbDropdownToggle>
+      <img
+        src="assets/img/dots-hr-icon.svg"
+        alt="more-icon"
+        class="icon-dots"
+      />
+    </button>
+    <div ngbDropdownMenu>
+      <button class="dropdown-item">To Do...</button>
+    </div>
+  </div>
+</ng-template>
