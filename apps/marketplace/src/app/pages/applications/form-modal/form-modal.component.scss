@@ -1,0 +1,8 @@
+@import "~assets/styles/mixins";
+
+.confirm-modal-button {
+  max-width: 160px;
+  @include media-breakpoint-sm() {
+    max-width: 100%;
+  }
+}

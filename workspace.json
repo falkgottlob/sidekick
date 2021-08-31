@@ -1,6 +1,116 @@
 {
   "version": 2,
   "projects": {
+    "marketplace": {
+      "projectType": "application",
+      "root": "apps/marketplace",
+      "sourceRoot": "apps/marketplace/src",
+      "prefix": "sidekick",
+      "targets": {
+        "build": {
+          "executor": "@angular-devkit/build-angular:browser",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "outputPath": "dist/apps/marketplace",
+            "index": "apps/marketplace/src/index.html",
+            "main": "apps/marketplace/src/main.ts",
+            "polyfills": "apps/marketplace/src/polyfills.ts",
+            "tsConfig": "apps/marketplace/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "apps/marketplace/src/favicon.ico",
+              "apps/marketplace/src/assets"
+            ],
+            "styles": ["apps/marketplace/src/styles.scss"],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "1mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "apps/marketplace/src/environments/environment.ts",
+                  "with": "apps/marketplace/src/environments/environment.prod.ts"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "executor": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "marketplace:build:production"
+            },
+            "development": {
+              "browserTarget": "marketplace:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "executor": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "marketplace:build"
+          }
+        },
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "apps/marketplace/src/**/*.ts",
+              "apps/marketplace/src/**/*.html"
+            ]
+          }
+        }
+      }
+    },
+    "marketplace-e2e": {
+      "root": "apps/marketplace-e2e",
+      "sourceRoot": "apps/marketplace-e2e/src",
+      "projectType": "application",
+      "targets": {
+        "e2e": {
+          "executor": "@nrwl/cypress:cypress",
+          "options": {
+            "cypressConfig": "apps/marketplace-e2e/cypress.json",
+            "devServerTarget": "marketplace:serve:development"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "marketplace:serve:production"
+            }
+          }
+        },
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": ["apps/marketplace-e2e/**/*.{js,ts}"]
+          }
+        }
+      }
+    },
     "sidekick": {
       "root": "apps/sidekick",
       "sourceRoot": "apps/sidekick/src",
@@ -241,6 +351,20 @@
         "style": "scss",
         "linter": "eslint"
       }
+    },
+    "@nrwl/angular:application": {
+      "style": "scss",
+      "linter": "eslint",
+      "unitTestRunner": "jest",
+      "e2eTestRunner": "cypress"
+    },
+    "@nrwl/angular:library": {
+      "style": "scss",
+      "linter": "eslint",
+      "unitTestRunner": "jest"
+    },
+    "@nrwl/angular:component": {
+      "style": "scss"
     }
   },
   "defaultProject": "sidekick"
