@@ -63,10 +63,10 @@
     "zone.js": "~0.11.4"
   },
   "devDependencies": {
-    "@angular-devkit/architect": "^0.1202.3",
+    "@angular-devkit/architect": "^0.1100.7",
     "@angular-devkit/build-angular": "~12.2.3",
-    "@angular-devkit/build-webpack": "~0.1202.3",
-    "@angular-devkit/schematics": "~12.2.3",
+    "@angular-devkit/build-webpack": "^0.1100.7",
+    "@angular-devkit/schematics": "^11.0.7",
     "@angular-eslint/eslint-plugin": "~12.3.0",
     "@angular-eslint/eslint-plugin-template": "~12.3.0",
     "@angular-eslint/template-parser": "~12.3.0",
@@ -110,6 +110,7 @@
     "@vue/test-utils": "^1.0.3",
     "babel-core": "^7.0.0-bridge.0",
     "babel-jest": "27.0.6",
+    "copy-webpack-plugin": "6.4.1",
     "cypress": "^7.3.0",
     "dotenv": "~10.0.0",
     "electron": "^13.1.4",

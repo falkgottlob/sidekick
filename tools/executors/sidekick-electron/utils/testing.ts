@@ -36,7 +36,7 @@ export function callRule(rule: Rule, tree: Tree): Promise<Tree> {
 
 export async function getTestArchitect() {
   const architectHost = new TestingArchitectHost("/root", "/root");
-  const registry = new schema.CoreSchemaRegistry();
+  const registry: any = new schema.CoreSchemaRegistry();
   registry.addPostTransform(schema.transforms.addUndefinedDefaults);
 
   const architect = new Architect(architectHost, registry);
