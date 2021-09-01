@@ -93,6 +93,10 @@ ipcMain.on("openDocumentLink", (_, documentLink) =>
 
 ipcMain.on("toggleView", ElectronEvents.toggleWindowVisibility);
 
+ipcMain.on("toggleSettingsInBrowserView", (_, view: string) =>
+  windowManager.toggleBrowserView(view)
+);
+
 ipcMain.on(
   "trackEvent",
   (_, eventName: EventType, screenName: string, metadata?: EventMetadata) =>

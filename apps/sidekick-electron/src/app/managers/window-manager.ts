@@ -236,6 +236,33 @@ export class WindowManager {
     return false;
   }
 
+  toggleSettingsView() {
+    const currentView = this.window.getBrowserView();
+
+    if (currentView !== null) {
+      this.window.removeBrowserView(currentView);
+    }
+  }
+
+  toggleAppView() {
+    const nextBrowserView = this.googleAuthWindow || this.appView;
+
+    if (nextBrowserView) {
+      this.window.setBrowserView(nextBrowserView);
+    }
+  }
+
+  toggleBrowserView(view: string) {
+    switch (view) {
+      case "settings":
+        this.toggleSettingsView();
+        break;
+      case "appView":
+        this.toggleAppView();
+        break;
+    }
+  }
+
   private toggleVisibilityOnMac() {
     if (this.isWindowHidden) {
       this.isWindowHidden = false;

@@ -154,6 +154,8 @@ export class GoogleClientManager {
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
     if (code && this.OAuthClient && this.codeChallengeObject) {
+      StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
+      ElectronEvents.removeSetBrowserView();
       this.csrfToken = await getOpenChannelCSRF();
       try {
         const tokenObject = await this.OAuthClient.getToken({
@@ -163,7 +165,6 @@ export class GoogleClientManager {
         const tokens = tokenObject.tokens;
         this.setTokenExpiry(tokens.expiry_date);
         this.OAuthClient.setCredentials(tokens);
-        StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
         this.openChannelAccessToken = await authenticateOpenChannel(
           this.csrfToken,
           tokens.id_token,
@@ -184,8 +185,9 @@ export class GoogleClientManager {
         }
       } catch (error) {
         console.error(error);
+        StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
+        ElectronEvents.clearAuthWindow();
       }
-      ElectronEvents.removeSetBrowserView();
     } else {
       if (authRedirectUri.includes("error=access_denied#")) {
         ElectronEvents.removeSetBrowserView();

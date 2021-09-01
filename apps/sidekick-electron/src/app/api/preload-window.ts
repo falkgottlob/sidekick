@@ -45,6 +45,10 @@ const exposedMethods = {
     ipcRenderer.send("toggleView");
   },
 
+  toggleSettingsInBrowserView: (view: string) => {
+    ipcRenderer.send("toggleSettingsInBrowserView", view);
+  },
+
   trackEvent: (
     eventName: EventType,
     screenName: string,
