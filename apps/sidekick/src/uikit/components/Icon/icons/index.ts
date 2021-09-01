@@ -54,6 +54,7 @@ import { IconTable } from "./IconTable";
 import { IconTasks } from "./IconTasks";
 import { IconUpload } from "./IconUpload";
 import { IconVerticalTable } from "./IconVerticalTable";
+import { IconWarning } from "./IconWarning";
 import { IconWorkspace } from "./IconWorkspace";
 
 export {
@@ -113,5 +114,6 @@ export {
   IconTasks,
   IconUpload,
   IconVerticalTable,
+  IconWarning,
   IconWorkspace
 };

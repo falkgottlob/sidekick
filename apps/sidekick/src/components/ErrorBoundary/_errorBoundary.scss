@@ -29,6 +29,8 @@
 }
 
 .error-boundary--description {
+  @extend %body-semibold-14-18;
+  font-weight: 400;
   margin: 10px;
   width: 280px;
   word-wrap: break-word;

@@ -7,6 +7,9 @@ import { AppCard, ErrorBoundary } from "@app/components";
 import { useStore } from "@app/storeContext";
 import { readSidekickInfo } from "@app/screens/helpers";
 
+const MISSING_SIDEKICK_FILE_ERROR =
+  "Please check that the sidekick.json file exists in the project.";
+
 export const LocalApps: React.FC = () => {
   const store = useStore();
   const history = useHistory();
@@ -41,7 +44,7 @@ export const LocalApps: React.FC = () => {
 
       routeToLaunchApp(paths);
     } catch (e) {
-      setErrorMessage(e.message);
+      setErrorMessage(MISSING_SIDEKICK_FILE_ERROR);
     }
   };
 
@@ -63,7 +66,7 @@ export const LocalApps: React.FC = () => {
     }
   }, [store]);
 
-  const handleCancel = () => setErrorMessage(undefined);
+  const handleCancel = () => setErrorMessage("");
 
   return (
     <div>
