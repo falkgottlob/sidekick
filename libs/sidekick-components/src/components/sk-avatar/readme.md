@@ -1,0 +1,14 @@
+# sk-avatar
+
+<!-- Auto Generated Below -->
+
+## Properties
+
+| Property | Attribute | Description                          | Type     | Default     |
+| -------- | --------- | ------------------------------------ | -------- | ----------- |
+| `src`    | `src`     | Path to the avatar image to display. | `string` | `undefined` |
+| `styles` | `styles`  | (optional) Injected CSS styles       | `string` | `undefined` |
+
+---
+
+_Built with [StencilJS](https://stenciljs.com/)_

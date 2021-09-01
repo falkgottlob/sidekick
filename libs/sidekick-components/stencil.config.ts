@@ -1,22 +1,17 @@
 import { Config } from "@stencil/core";
-
 import { sass } from "@stencil/sass";
-
 import { reactOutputTarget } from "@stencil/react-output-target";
-
-const angularValueAccessorBindings: ValueAccessorConfig[] = [];
-
 import {
   angularOutputTarget,
   ValueAccessorConfig
 } from "@stencil/angular-output-target";
-
-const vueComponentModels: ComponentModelConfig[] = [];
-
 import {
   vueOutputTarget,
   ComponentModelConfig
 } from "@stencil/vue-output-target";
+
+const angularValueAccessorBindings: ValueAccessorConfig[] = [];
+const vueComponentModels: ComponentModelConfig[] = [];
 
 export const config: Config = {
   namespace: "sidekick-components",
@@ -33,6 +28,9 @@ export const config: Config = {
         { src: "scss/*.scss" },
         { src: "styles.scss", dest: "sidekick-components.scss" }
       ]
+    },
+    {
+      type: "docs-readme"
     },
     {
       type: "www",

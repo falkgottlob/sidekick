@@ -6,6 +6,16 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
+  interface SkAvatar {
+    /**
+     * Path to the avatar image to display.
+     */
+    src: string;
+    /**
+     * (optional) Injected CSS styles
+     */
+    styles?: string;
+  }
   interface SkButton {
     /**
      * The first name
@@ -22,6 +32,13 @@ export namespace Components {
   }
 }
 declare global {
+  interface HTMLSkAvatarElement
+    extends Components.SkAvatar,
+      HTMLStencilElement {}
+  var HTMLSkAvatarElement: {
+    prototype: HTMLSkAvatarElement;
+    new (): HTMLSkAvatarElement;
+  };
   interface HTMLSkButtonElement
     extends Components.SkButton,
       HTMLStencilElement {}
@@ -30,10 +47,21 @@ declare global {
     new (): HTMLSkButtonElement;
   };
   interface HTMLElementTagNameMap {
+    "sk-avatar": HTMLSkAvatarElement;
     "sk-button": HTMLSkButtonElement;
   }
 }
 declare namespace LocalJSX {
+  interface SkAvatar {
+    /**
+     * Path to the avatar image to display.
+     */
+    src?: string;
+    /**
+     * (optional) Injected CSS styles
+     */
+    styles?: string;
+  }
   interface SkButton {
     /**
      * The first name
@@ -49,6 +77,7 @@ declare namespace LocalJSX {
     middle?: string;
   }
   interface IntrinsicElements {
+    "sk-avatar": SkAvatar;
     "sk-button": SkButton;
   }
 }
@@ -56,6 +85,8 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
   export namespace JSX {
     interface IntrinsicElements {
+      "sk-avatar": LocalJSX.SkAvatar &
+        JSXBase.HTMLAttributes<HTMLSkAvatarElement>;
       "sk-button": LocalJSX.SkButton &
         JSXBase.HTMLAttributes<HTMLSkButtonElement>;
     }
