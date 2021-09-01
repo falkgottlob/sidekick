@@ -7,5 +7,6 @@ export const environment = {
   properties (googleClient...) They are needed to be replaced by
   CI when packaging executables (yarn update:envs) */
   googleClientId: "",
-  googleClientSecret: ""
+  googleClientSecret: "",
+  sumoLogUrl: ""
 };
