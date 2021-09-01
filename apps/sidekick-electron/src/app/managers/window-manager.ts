@@ -65,7 +65,6 @@ export class WindowManager {
           devTools: App.isDevelopmentMode()
         },
         backgroundColor: SIDECAR_BACKGROUND_COLOR,
-        alwaysOnTop: true,
         resizable: false,
         frame: false,
         closable: false
