@@ -1,7 +1,7 @@
 import { h } from "@stencil/core";
 
 export default {
-  title: "SkButton",
+  title: "Components/SkButton",
   args: {
     first: "John",
     middle: "S",

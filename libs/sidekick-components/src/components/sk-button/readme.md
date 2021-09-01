@@ -1,4 +1,4 @@
-# sk-button
+# <sk-button />
 
 <!-- Auto Generated Below -->
 
