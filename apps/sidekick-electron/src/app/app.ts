@@ -1,6 +1,7 @@
 import { BrowserWindow, shell, app } from "electron";
 import { environment } from "../environments/environment";
 import { ElectronEvents } from "./events/electron.events";
+import { ManagersContainer } from "./managers/managersContainer";
 import { registerTray } from "./utils/tray";
 
 export class App {
@@ -75,5 +76,15 @@ export class App {
     App.application.on("window-all-closed", App.onWindowAllClosed); // Quit when all windows are closed.
     App.application.on("ready", App.onReady); // App is ready to load data
     App.application.on("activate", App.onActivate); // App is activated
+
+    App.application.on("before-quit", () => {
+      /*
+        `app.quit()` attempts to close all open windows in the same way as a user might.
+        Because `windowManager` sets `closable: false` on the main window, which disables user closing,
+        `app.quit()` will fail to close the window and bail. Before we can proceed with the quit we must manually
+        destroy the main window.
+      */
+      ManagersContainer.getWindowManager().destroy();
+    });
   }
 }

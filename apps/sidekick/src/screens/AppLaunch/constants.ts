@@ -1,5 +1,6 @@
 export const ERROR_FOLDER = "Please select a valid folder";
-export const PROJECT_ERROR = "Please select a valid project";
+export const PROJECT_ERROR =
+  "It looks like some file(s) may be missing. Please check that the package.json, vite.config.ts, and sidekick.json files exist.";
 export const INSTALL_DEPS_ERROR =
   "Please install the project dependencies using 'yarn install'";
 export const PORT_ERROR =

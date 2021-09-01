@@ -3,6 +3,7 @@ import { useHistory, useLocation } from "react-router-dom";
 import { ansiCodesRegex } from "@app/static";
 import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
+import { ErrorBoundary } from "@app/components";
 import { AppInfo } from "@sidekick/sidekick-utils";
 import {
   BROWSER_VIEW_AUTO_RESIZE,
@@ -62,7 +63,6 @@ export const AppLaunch: React.FC = () => {
       setAppInfo(sidekickInfo);
     } catch (e) {
       addError(SIDEKICK_FILE_PARSE_ERROR);
-      // TODO get design feedback on what error should look like
       console.error(e.errorMessage);
       return false;
     }
@@ -147,6 +147,16 @@ export const AppLaunch: React.FC = () => {
     window.electron?.ipcRendererInvoke("reloadBrowserView");
   };
 
+  const handleCancel = () => {
+    setErrorMessage("");
+    history.push({ pathname: "/" });
+  };
+
+  if (errorMessage) {
+    return (
+      <ErrorBoundary errorMessage={errorMessage} handleCancel={handleCancel} />
+    );
+  }
   return (
     <>
       <AppDeveloperMenu
@@ -156,10 +166,7 @@ export const AppLaunch: React.FC = () => {
         onOpenDevTools={handleOpenDevTools}
         hideRuntimeActions={loading === undefined || loading || !!errorMessage}
       />
-      <AppDeveloperBody
-        errorMessage={errorMessage}
-        isLoading={loading === undefined || loading}
-      />
+      <AppDeveloperBody isLoading={loading === undefined || loading} />
     </>
   );
 };
