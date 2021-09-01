@@ -2,7 +2,7 @@ import { SquirrelEvents } from "./app/events/squirrel.events";
 import { ElectronEvents } from "./app/events/electron.events";
 import { app, BrowserWindow } from "electron";
 import { App } from "./app/app";
-import { fibonacci } from "@sidekick/bluejay";
+// import { fibonacci } from "@sidekick/bluejay";
 
 export class Main {
   static initialize() {
@@ -34,4 +34,4 @@ Main.bootstrapApp();
 Main.bootstrapAppEvents();
 
 // Blue jay test
-console.log(`Native dependency demo fibonacci: ${fibonacci(3)}`);
+// console.log(`Native dependency demo fibonacci: ${fibonacci(3)}`);

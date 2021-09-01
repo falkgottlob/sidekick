@@ -46,6 +46,7 @@ Thumbs.db
 
 # bluejay output
 libs/bluejay/target/release/.fingerprint/*
+bluejay
 
 # electron executor js
 tools/executors/sidekick-electron/**/*.js

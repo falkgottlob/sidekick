@@ -1,40 +1,6 @@
 {
   "version": 2,
   "projects": {
-    "bluejay": {
-      "root": "libs/bluejay",
-      "sourceRoot": "libs/bluejay/src",
-      "projectType": "library",
-      "targets": {
-        "build": {
-          "executor": "@nrwl/workspace:run-commands",
-          "options": {
-            "command": "cargo build --release",
-            "cwd": "libs/bluejay"
-          }
-        },
-        "lint": {
-          "executor": "@nrwl/linter:eslint",
-          "options": {
-            "lintFilePatterns": ["libs/bluejay/**/*.ts"]
-          }
-        },
-        "test": {
-          "executor": "@nrwl/jest:jest",
-          "outputs": ["coverage/libs/bluejay"],
-          "options": {
-            "jestConfig": "libs/bluejay/jest.config.js",
-            "passWithNoTests": true
-          }
-        },
-        "type-check": {
-          "executor": "@nrwl/workspace:run-commands",
-          "options": {
-            "command": "yarn tsc -b ./libs/bluejay/tsconfig.lib.json --incremental"
-          }
-        }
-      }
-    },
     "sidekick": {
       "root": "apps/sidekick",
       "sourceRoot": "apps/sidekick/src",

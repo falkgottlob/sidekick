@@ -17,7 +17,6 @@
     "baseUrl": ".",
     "paths": {
       "@app/*": ["apps/sidekick/src/*"],
-      "@sidekick/bluejay": ["libs/bluejay/src/index.ts"],
       "@sidekick/sidekick-utils": ["libs/sidekick-utils/src/index.ts"],
       "@uikit/*": ["apps/sidekick/src/uikit/*"]
     }
