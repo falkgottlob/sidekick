@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { Button, Icon } from "@uikit/components";
 import { IconApp, AppStatusTag } from "@app/components";
 import { AppStatus } from "@sidekick/sidekick-utils";
@@ -26,6 +26,7 @@ export const AppCard: React.FC<AppCardProps> = ({
   onDelete,
   onSelect
 }) => {
+  const node = useRef<HTMLDivElement>(null);
   const [menuState, setMenuState] = useState(false);
 
   const handleMenuState = (e: React.MouseEvent) => {
@@ -43,6 +44,25 @@ export const AppCard: React.FC<AppCardProps> = ({
     e.preventDefault();
     onSelect?.();
   };
+
+  const handleOutsideClick = (e: Event) => {
+    const currentNode = node.current;
+
+    const clickedOutside =
+      currentNode !== null && currentNode.contains(e.target as Node) === false;
+
+    if (clickedOutside) {
+      setMenuState(false);
+    }
+  };
+
+  useEffect(() => {
+    document.addEventListener("mousedown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
+  }, []);
 
   return (
     <div className="app-card" onClick={handleSelect}>
@@ -69,7 +89,7 @@ export const AppCard: React.FC<AppCardProps> = ({
             <h1 className="app-card__name">{name}</h1>
             <p className="app-card__desc">{description}</p>
           </div>
-          <div className="app-card__action">
+          <div className="app-card__action" ref={node}>
             <Button
               icon="KEBAB_MENU"
               buttonType="icon"
