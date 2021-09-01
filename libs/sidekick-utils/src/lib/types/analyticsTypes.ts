@@ -8,6 +8,13 @@ export enum EventType {
   INSTALL_APP = "installApp"
 }
 
+export enum EventScreen {
+  MAIN = "mainScreen",
+  LOGIN = "logIn",
+  TEST_APPS = "testApps",
+  EXPLORE_APPS = "exploreApps"
+}
+
 export enum EventUserRole {
   CLINICIAN = "clinician",
   DEVELOPER = "developer"
