@@ -236,20 +236,30 @@ export class WindowManager {
     return false;
   }
 
-  toggleBrowserView(view: string) {
+  toggleSettingsView() {
     const currentView = this.window.getBrowserView();
-    // handle toggle to settings with overlaying BrowserView
-    if (view === "settings" && currentView !== null) {
+
+    if (currentView !== null) {
       this.window.removeBrowserView(currentView);
     }
-    // handle toggle back to overlaying BrowserView
-    if (view === "appView") {
-      if (this.googleAuthWindow) {
-        this.window.setBrowserView(this.googleAuthWindow);
-      }
-      if (this.appView) {
-        this.window.setBrowserView(this.appView);
-      }
+  }
+
+  toggleAppView() {
+    const nextBrowserView = this.googleAuthWindow || this.appView;
+
+    if (nextBrowserView) {
+      this.window.setBrowserView(nextBrowserView);
+    }
+  }
+
+  toggleBrowserView(view: string) {
+    switch (view) {
+      case "settings":
+        this.toggleSettingsView();
+        break;
+      case "appView":
+        this.toggleAppView();
+        break;
     }
   }
 
