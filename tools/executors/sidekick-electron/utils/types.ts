@@ -1,5 +1,5 @@
 import { Path } from "@angular-devkit/core";
-import { Entry } from "webpack";
+import { EntryObject } from "webpack";
 
 export interface FileReplacement {
   replace: string;
@@ -39,7 +39,7 @@ export interface BuildBuilderOptions {
   verbose?: boolean;
 
   webpackConfig?: string;
-  webpackEntries?: Entry;
+  webpackEntries?: EntryObject;
 
   root?: string;
   sourceRoot?: Path;

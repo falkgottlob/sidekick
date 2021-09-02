@@ -58,7 +58,7 @@ function getElectronPartial(
     webpackConfig.externals = [nodeExternals()];
   } else if (Array.isArray(options.externalDependencies)) {
     webpackConfig.externals = [
-      function (context, request, callback: Function) {
+      function ({ context, request }, callback: Function) {
         if (options.externalDependencies.includes(request)) {
           // not bundled
           return callback(null, "commonjs " + request);
