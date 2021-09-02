@@ -32,21 +32,11 @@ export class GoogleClientManager {
   private openChannelAccessToken?: string;
   private csrfToken?: OpenChannelCSRFItems;
 
-  constructor() {
-    if (
-      environment.googleClientId !== "" &&
-      environment.googleClientSecret !== ""
-    ) {
-      process.env.GOOGLE_CLIENT_ID = environment.googleClientId;
-      process.env.GOOGLE_CLIENT_SECRET = environment.googleClientSecret;
-    }
-  }
-
   async getAuthUrl() {
     if (!this.OAuthClient) {
       this.OAuthClient = new OAuth2Client({
-        clientId: process.env.GOOGLE_CLIENT_ID!,
-        clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+        clientId: environment.googleClientId,
+        clientSecret: environment.googleClientSecret,
         redirectUri: SIDECAR_LOCAL_URL
       });
     }

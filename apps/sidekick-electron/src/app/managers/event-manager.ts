@@ -14,18 +14,9 @@ import { App } from "../app";
 import { environment } from "../../environments/environment";
 
 export class EventManager {
-  constructor() {
-    if (environment.sumoLogUrl !== "") {
-      process.env.SUMO_LOG_ENDPOINT = environment.sumoLogUrl;
-    }
-  }
-
   static async sendSumoEvent(eventObject: AnalyticsEvent) {
-    if (!process.env.SUMO_LOG_ENDPOINT) {
-      throw new Error("missing sumo endpoint url");
-    }
     try {
-      await fetch(process.env.SUMO_LOG_ENDPOINT, {
+      await fetch(environment.sumoLogUrl, {
         method: "POST",
         body: JSON.stringify(eventObject)
       });
