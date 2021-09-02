@@ -2,14 +2,13 @@ import {
   Configuration,
   ProgressPlugin,
   DefinePlugin,
-  Stats,
-  Plugin
+  WebpackPluginInstance as Plugin
 } from "webpack";
 
 import * as ts from "typescript";
 import { join } from "path";
 
-import CircularDependencyPlugin = require("circular-dependency-plugin");
+// import CircularDependencyPlugin = require("circular-dependency-plugin");
 
 import { LicenseWebpackPlugin } from "license-webpack-plugin";
 import TsConfigPathsPlugin from "tsconfig-paths-webpack-plugin";
@@ -132,11 +131,11 @@ export function getBaseWebpackPartial(
   }
 
   if (options.showCircularDependencies) {
-    extraPlugins.push(
+    /*extraPlugins.push(
       new CircularDependencyPlugin({
         exclude: /[\\\/]node_modules[\\\/]/
       })
-    );
+    );*/
   }
 
   webpackConfig.plugins = [...webpackConfig.plugins, ...extraPlugins];
@@ -154,7 +153,7 @@ function getAliases(options: BuildBuilderOptions): { [key: string]: string } {
   );
 }
 
-function getStatsConfig(options: BuildBuilderOptions): Stats.ToStringOptions {
+function getStatsConfig(options: BuildBuilderOptions): any {
   return {
     hash: true,
     timings: false,

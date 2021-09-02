@@ -1,5 +1,5 @@
 import { join } from "path";
-import { schema } from "@angular-devkit/core";
+import { schema, json } from "@angular-devkit/core";
 import { Rule, Tree } from "@angular-devkit/schematics";
 import { SchematicTestRunner } from "@angular-devkit/schematics/testing";
 import { Architect } from "@angular-devkit/architect";
@@ -39,7 +39,7 @@ export async function getTestArchitect() {
   const registry = new schema.CoreSchemaRegistry();
   registry.addPostTransform(schema.transforms.addUndefinedDefaults);
 
-  const architect = new Architect(architectHost, registry);
+  const architect = new Architect(architectHost, registry as any);
 
   await architectHost.addBuilderFromPackage(join(__dirname, "../.."));
 

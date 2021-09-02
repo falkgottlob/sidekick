@@ -169,7 +169,8 @@
                   "maximumWarning": "500kb",
                   "maximumError": "1mb"
                 }
-              ]
+              ],
+              "webpackConfig": "apps/sidekick/webpack.prod.js"
             }
           }
         },
