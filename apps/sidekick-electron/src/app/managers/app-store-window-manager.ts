@@ -7,7 +7,7 @@ import { APP_STORE_URL, DEFAULT_WEB_PREFERENCES } from "../utils/constants";
 import { getAppStoreBounds } from "../utils/helpers/helpers";
 import { App } from "../app";
 
-export class AppStoreWindowManager {
+class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
   _screenSize: Size | undefined;
 
@@ -49,3 +49,5 @@ export class AppStoreWindowManager {
     this.appStoreWindow?.focus();
   }
 }
+
+export const appStoreWindowManager = new AppStoreWindowManager();

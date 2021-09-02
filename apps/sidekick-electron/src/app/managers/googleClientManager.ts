@@ -26,7 +26,7 @@ import {
 import { StoreManager } from "../managers/store-manager";
 import { environment } from "../../environments/environment";
 
-export class GoogleClientManager {
+class GoogleClientManager {
   private OAuthClient?: OAuth2Client;
   private codeChallengeObject?: CodeVerifierResults;
   private openChannelAccessToken?: string;
@@ -187,3 +187,5 @@ export class GoogleClientManager {
     }
   }
 }
+
+export const googleClientManager = new GoogleClientManager();
