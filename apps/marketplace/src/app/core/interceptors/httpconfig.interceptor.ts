@@ -1,4 +1,3 @@
-import { OC_API_URL } from "app/app.module";
 import { Observable } from "rxjs";
 import {
   HttpInterceptor,
@@ -6,7 +5,9 @@ import {
   HttpHandler,
   HttpEvent
 } from "@angular/common/http";
-import { Injectable } from "@angular/core/core";
+import { Injectable } from "@angular/core";
+import { AuthHolderService } from "@openchannel/angular-common-services";
+import { OC_API_URL } from "../../app.module";
 
 @Injectable()
 export class HttpConfigInterceptor implements HttpInterceptor {

@@ -6,6 +6,11 @@
       "root": "apps/marketplace",
       "sourceRoot": "apps/marketplace/src",
       "prefix": "sidekick",
+      "generators": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
       "targets": {
         "build": {
           "executor": "@angular-devkit/build-angular:browser",
@@ -17,11 +22,21 @@
             "polyfills": "apps/marketplace/src/polyfills.ts",
             "tsConfig": "apps/marketplace/tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "aot": true,
+            "preserveSymlinks": true,
             "assets": [
               "apps/marketplace/src/favicon.ico",
-              "apps/marketplace/src/assets"
+              "apps/marketplace/src/assets",
+              {
+                "glob": "**/*",
+                "input": "node_modules/@openchannel/angular-common-components/assets/img",
+                "output": "apps/marketplace/src/assets/angular-common-components"
+              }
             ],
-            "styles": ["apps/marketplace/src/styles.scss"],
+            "styles": [
+              "apps/marketplace/src/styles.scss",
+              "node_modules/ngx-toastr/toastr.css"
+            ],
             "scripts": []
           },
           "configurations": {
@@ -30,7 +45,7 @@
                 {
                   "type": "initial",
                   "maximumWarning": "500kb",
-                  "maximumError": "1mb"
+                  "maximumError": "2mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -51,7 +66,7 @@
               "optimization": false,
               "vendorChunk": true,
               "extractLicenses": false,
-              "sourceMap": true,
+              "sourceMap": false,
               "namedChunks": true
             }
           },

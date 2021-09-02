@@ -17,7 +17,7 @@ const routes: Routes = [
       {
         path: "",
         loadChildren: () =>
-          import("./applications/applications.module").then(
+          import("./applications/application.module").then(
             m => m.ApplicationsModule
           )
       }

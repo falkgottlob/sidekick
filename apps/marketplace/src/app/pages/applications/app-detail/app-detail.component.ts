@@ -12,7 +12,6 @@ import {
 import { ActivatedRoute, Router } from "@angular/router";
 import { Subject, Observable } from "rxjs";
 import { map, mergeMap, takeUntil, tap } from "rxjs/operators";
-import { pageConfig } from "assets/data/configData";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { ToastrService } from "ngx-toastr";
 import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
@@ -32,6 +31,7 @@ import {
 import { get, find } from "lodash";
 import { forkJoin } from "rxjs/internal/observable/forkJoin";
 import { HttpHeaders } from "@angular/common/http";
+import { pageConfig } from "assets/data/configData";
 
 @Component({
   selector: "app-app-detail",
