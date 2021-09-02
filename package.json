@@ -31,7 +31,7 @@
     "dep-graph": "nx dep-graph",
     "help": "nx help",
     "postinstall": "exitzero electron-builder install-app-deps",
-    "update:envs": "nx workspace-generator updateGoogleCredentials && nx workspace-generator updateAppVersion"
+    "update:envs": "nx workspace-generator updateGoogleCredentials && nx workspace-generator updateAppVersion && nx workspace-generator updateSumoUrl"
   },
   "private": true,
   "dependencies": {

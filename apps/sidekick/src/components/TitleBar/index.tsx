@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useHistory, useLocation } from "react-router-dom";
+import { EventType, EventScreen } from "@sidekick/sidekick-utils";
 import { IconCollapse, IconCommure, IconSettings } from "@app/components";
 import { Icon } from "@uikit/components";
 
@@ -33,6 +34,7 @@ export const TitleBar: React.FC = () => {
     } else {
       history.push(`/settings`);
       window.electron.toggleSettingsInBrowserView("settings");
+      window.electron.trackEvent(EventType.OPEN_SETTINGS, EventScreen.MAIN);
     }
   };
 

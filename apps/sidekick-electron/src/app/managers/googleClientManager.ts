@@ -10,7 +10,7 @@ import {
   HTTP_OK
 } from "../utils/constants";
 import { ElectronEvents } from "../events/electron.events";
-import { extractUserInfo } from "../utils/helpers/authHelpers";
+import { extractUserInfo, sendAuthEvent } from "../utils/helpers/authHelpers";
 import {
   authenticateOpenChannel,
   getOpenChannelCSRF,
@@ -183,6 +183,7 @@ export class GoogleClientManager {
             }
           );
         }
+        sendAuthEvent();
       } catch (error) {
         console.error(error);
         StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
