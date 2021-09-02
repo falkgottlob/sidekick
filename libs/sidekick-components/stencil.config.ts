@@ -5,13 +5,8 @@ import {
   angularOutputTarget,
   ValueAccessorConfig
 } from "@stencil/angular-output-target";
-import {
-  vueOutputTarget,
-  ComponentModelConfig
-} from "@stencil/vue-output-target";
 
 const angularValueAccessorBindings: ValueAccessorConfig[] = [];
-const vueComponentModels: ComponentModelConfig[] = [];
 
 export const config: Config = {
   namespace: "sidekick-components",
@@ -49,12 +44,6 @@ export const config: Config = {
       directivesProxyFile:
         "../../../libs/sidekick-components-angular/src/generated/directives/proxies.ts",
       valueAccessorConfigs: angularValueAccessorBindings
-    }),
-    vueOutputTarget({
-      componentCorePackage: "@sidekick/sidekick-components",
-      proxiesFile:
-        "../../../libs/sidekick-components-vue/src/generated/components.ts",
-      componentModels: vueComponentModels
     })
   ]
 };

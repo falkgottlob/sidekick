@@ -256,21 +256,6 @@
         }
       }
     },
-    "sidekick-components-vue": {
-      "projectType": "library",
-      "targets": {
-        "build": {
-          "executor": "@nx-plus/vue:library",
-          "options": {
-            "dest": "dist/libs/sidekick-components-vue",
-            "entry": "libs/sidekick-components-vue/src/index.ts",
-            "tsConfig": "libs/sidekick-components-vue/tsconfig.lib.json"
-          }
-        }
-      },
-      "root": "libs/sidekick-components-vue",
-      "sourceRoot": "libs/sidekick-components-vue/src"
-    },
     "sidekick-e2e": {
       "root": "apps/sidekick-e2e",
       "sourceRoot": "apps/sidekick-e2e/src",

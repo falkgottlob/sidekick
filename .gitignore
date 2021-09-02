@@ -60,4 +60,3 @@ tools/executors/sidekick-electron/**/*.js
 # output target libraries
 libs/sidekick-components-react/**/generated
 libs/sidekick-components-angular/**/generated
-libs/sidekick-components-vue/**/generated

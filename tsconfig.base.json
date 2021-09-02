@@ -24,9 +24,6 @@
       "@sidekick/sidekick-components-react": [
         "libs/sidekick-components-react/src/index.ts"
       ],
-      "@sidekick/sidekick-components-vue": [
-        "libs/sidekick-components-vue/src/index.ts"
-      ],
       "@sidekick/sidekick-components/loader": [
         "dist/libs/sidekick-components/loader"
       ],
