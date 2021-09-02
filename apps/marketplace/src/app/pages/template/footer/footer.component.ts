@@ -49,7 +49,7 @@ export class FooterComponent implements OnInit {
         logoImageURL: "default-footer.logo",
         columnsDFA: "default-footer.menu.items"
       })
-      .subscribe(content => {
+      .subscribe((content: any) => {
         this.cmsData.logoImageURL = content.logoImageURL as string;
         this.cmsData.columnsDFA = content.columnsDFA as FooterColumn[];
       });

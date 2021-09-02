@@ -105,7 +105,7 @@ export class SignupComponent implements OnInit, OnDestroy {
       .injectTypeDataIntoConfigs(this.formConfigsWithoutTypeData, true, true)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        formConfigs => {
+        (formConfigs: any) => {
           this.loaderBar.complete();
           this.formConfigs = formConfigs;
           this.formConfigsLoading = false;

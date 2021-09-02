@@ -1,4 +1,4 @@
-import { takeUntil } from "rxjs/operators";
+import { first, takeUntil } from "rxjs/operators";
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
 import {
   AuthenticationService,
@@ -10,6 +10,7 @@ import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
 import { LoadingBarService } from "@ngx-loading-bar/core";
 import { Component, OnInit } from "@angular/core";
 import { Subject } from "rxjs";
+import { siteConfig } from "../assets/data/siteConfig";
 
 @Component({
   selector: "app-root",

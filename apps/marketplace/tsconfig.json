@@ -2,7 +2,17 @@
   "extends": "../../tsconfig.base.json",
   "files": [],
   "include": [],
-  "exclude": ["src/**/*.spec.ts", "src/**/*.d.ts"],
+  "compilerOptions": {
+    "baseUrl": "src",
+    "paths": {
+      "@angular/*": ["./node_modules/@angular/*"],
+      "@mixins": ["./node_modules/@angular/*"],
+      "@env": ["environments/environment"],
+      "@shared/*": ["app/shared/*"],
+      "@core/*": ["app/core/*"],
+      "moment": ["../node_modules/moment/min/moment.min.js"]
+    }
+  },
   "references": [
     {
       "path": "./tsconfig.app.json"
@@ -14,18 +24,10 @@
       "path": "./tsconfig.editor.json"
     }
   ],
-  "compilerOptions": {
-    "forceConsistentCasingInFileNames": true,
-    "strict": true,
-    "noImplicitReturns": true,
-    "noFallthroughCasesInSwitch": true
-  },
   "angularCompilerOptions": {
     "resolveJsonModule": true,
     "esModuleInterop": true,
     "fullTemplateTypeCheck": true,
-    "strictInjectionParameters": true,
-    "strictInputAccessModifiers": true,
-    "strictTemplates": true
+    "strictInjectionParameters": true
   }
 }

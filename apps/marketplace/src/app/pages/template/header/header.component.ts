@@ -96,7 +96,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.isCollapsed = true;
   }
 
-  checkIncludesUrl(url1, url2?): boolean {
+  checkIncludesUrl(url1: string, url2?: string): string | boolean | undefined {
     return (
       this.router.url.includes(url1) || (url2 && this.router.url.includes(url2))
     );
@@ -118,7 +118,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
         pageInfoTitle: "big-hero.title",
         pageInfoSubtext: "big-hero.subtext"
       })
-      .subscribe(content => (this.cmsData = content as CMSData));
+      .subscribe((content: any) => (this.cmsData = content as CMSData));
   }
 
   enterAction(searchText: string): void {
