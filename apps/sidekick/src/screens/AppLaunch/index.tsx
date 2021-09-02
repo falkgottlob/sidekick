@@ -19,24 +19,14 @@ import { readSidekickInfo } from "../helpers";
 import { useStore } from "../../storeContext";
 
 export const AppLaunch: React.FC = () => {
-  const location = useLocation<{ paths: string[] }>();
-  const pathsFromLocation = location.state?.paths;
-  const [updatedPaths, setPaths] = useState<string[]>(pathsFromLocation);
+  const store = useStore();
+  const { state: { paths } = { paths: store?.localApps[0].path } } =
+    useLocation<{ paths: string[] }>();
   const history = useHistory();
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState<boolean | undefined>(undefined);
   const [appInfo, setAppInfo] = useState<AppInfo | undefined>();
   const isServerUp = useRef<boolean>(false);
-  const store = useStore();
-
-  useEffect(() => {
-    if (!pathsFromLocation) {
-      const currentApp = store?.localApps;
-      if (currentApp) {
-        setPaths(currentApp[0].path);
-      }
-    }
-  }, []);
 
   const loadServedPage = useCallback((port: string) => {
     if (!port) {
@@ -108,15 +98,15 @@ export const AppLaunch: React.FC = () => {
   );
 
   useEffect(() => {
-    if (updatedPaths) {
-      onFolderSelected(updatedPaths).catch(e => console.error(e));
+    if (paths) {
+      onFolderSelected(paths).catch(e => console.error(e));
       window.electron?.receiveMessage("devServerUp", (log: unknown) => {
         const [[logMessage]] = log as [string[], string];
         setLoading(!isServerUp.current);
         if (logMessage) preloadPage(logMessage);
       });
     }
-  }, [onFolderSelected, updatedPaths, preloadPage]);
+  }, [onFolderSelected, paths, preloadPage]);
 
   const addError = (error: string) => {
     setErrorMessage(error);
