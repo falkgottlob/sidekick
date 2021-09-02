@@ -16,20 +16,6 @@ export namespace Components {
      */
     styles?: string;
   }
-  interface SkButton {
-    /**
-     * The first name
-     */
-    first: string;
-    /**
-     * The last name
-     */
-    last: string;
-    /**
-     * The middle name
-     */
-    middle: string;
-  }
 }
 declare global {
   interface HTMLSkAvatarElement
@@ -39,16 +25,8 @@ declare global {
     prototype: HTMLSkAvatarElement;
     new (): HTMLSkAvatarElement;
   };
-  interface HTMLSkButtonElement
-    extends Components.SkButton,
-      HTMLStencilElement {}
-  var HTMLSkButtonElement: {
-    prototype: HTMLSkButtonElement;
-    new (): HTMLSkButtonElement;
-  };
   interface HTMLElementTagNameMap {
     "sk-avatar": HTMLSkAvatarElement;
-    "sk-button": HTMLSkButtonElement;
   }
 }
 declare namespace LocalJSX {
@@ -62,23 +40,8 @@ declare namespace LocalJSX {
      */
     styles?: string;
   }
-  interface SkButton {
-    /**
-     * The first name
-     */
-    first?: string;
-    /**
-     * The last name
-     */
-    last?: string;
-    /**
-     * The middle name
-     */
-    middle?: string;
-  }
   interface IntrinsicElements {
     "sk-avatar": SkAvatar;
-    "sk-button": SkButton;
   }
 }
 export { LocalJSX as JSX };
@@ -87,8 +50,6 @@ declare module "@stencil/core" {
     interface IntrinsicElements {
       "sk-avatar": LocalJSX.SkAvatar &
         JSXBase.HTMLAttributes<HTMLSkAvatarElement>;
-      "sk-button": LocalJSX.SkButton &
-        JSXBase.HTMLAttributes<HTMLSkButtonElement>;
     }
   }
 }
