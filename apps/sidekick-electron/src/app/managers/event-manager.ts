@@ -1,5 +1,6 @@
 import OS from "os";
 import { v4 as uuidv4 } from "uuid";
+import fetch from "node-fetch";
 
 import {
   AnalyticsEvent,
@@ -10,8 +11,29 @@ import {
 } from "@sidekick/sidekick-utils";
 import { StoreManager } from "./store-manager";
 import { App } from "../app";
+import { environment } from "../../environments/environment";
 
 export class EventManager {
+  constructor() {
+    if (environment.sumoLogUrl !== "") {
+      process.env.SUMO_LOG_ENDPOINT = environment.sumoLogUrl;
+    }
+  }
+
+  static async sendSumoEvent(eventObject: AnalyticsEvent) {
+    if (!process.env.SUMO_LOG_ENDPOINT) {
+      throw new Error("missing sumo endpoint url");
+    }
+    try {
+      await fetch(process.env.SUMO_LOG_ENDPOINT, {
+        method: "POST",
+        body: JSON.stringify(eventObject)
+      });
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
   static track(
     event: EventType,
     screenName = "mainScreen",
@@ -42,8 +64,7 @@ export class EventManager {
         metadata
       );
 
-      // TODO: Replace log with SumoLogic event reporting
-      console.log(`Event: ${event}`, eventObject);
+      this.sendSumoEvent(eventObject).catch(e => console.error(e));
     }
   }
 }
