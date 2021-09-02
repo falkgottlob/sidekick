@@ -2,12 +2,13 @@
 
 :host {
   display: inline-block;
+  --sk-avatar-size: 36px;
 }
 
 .sk-avatar {
   display: inline-block;
-  width: 36px;
-  height: 36px;
+  width: var(--sk-avatar-size);
+  height: var(--sk-avatar-size);
   box-sizing: border-box;
 
   &__img,
