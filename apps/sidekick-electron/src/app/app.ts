@@ -77,19 +77,31 @@ export class App {
     App.BrowserWindow = browserWindow;
     App.application = app;
 
-    App.application.on("window-all-closed", App.onWindowAllClosed); // Quit when all windows are closed.
-    App.application.on("ready", App.onReady); // App is ready to load data
-    App.application.on("activate", App.onActivate); // App is activated
+    const gotTheLock = App.application.requestSingleInstanceLock();
 
-    App.application.on("before-quit", () => {
-      /*
-        `app.quit()` attempts to close all open windows in the same way as a user might.
-        Because `windowManager` sets `closable: false` on the main window, which disables user closing,
-        `app.quit()` will fail to close the window and bail. Before we can proceed with the quit we must manually
-        destroy the main window.
-      */
-      windowManager.destroy();
-      destroyTray();
-    });
+    // If you didn't get the lock it means that the app is already opened and this new instance should be closed.
+    if (!gotTheLock) {
+      App.application.quit();
+    } else {
+      // If someone tried to run a second instance, the already opened window should gain focus.
+      App.application.on("second-instance", windowManager.focusWindow);
+
+      App.application.on("window-all-closed", App.onWindowAllClosed); // Quit when all windows are closed.
+      App.application.on("activate", App.onActivate); // App is activated
+
+      App.application.on("before-quit", () => {
+        /*
+          `app.quit()` attempts to close all open windows in the same way as a user might.
+          Because `windowManager` sets `closable: false` on the main window, which disables user closing,
+          `app.quit()` will fail to close the window and bail. Before we can proceed with the quit we must manually
+          destroy the main window.
+        */
+        windowManager.destroy();
+        destroyTray();
+      });
+
+      // Create myWindow, load the rest of the app, etc...
+      App.application.on("ready", App.onReady); // App is ready to load data
+    }
   }
 }
