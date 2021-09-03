@@ -1,7 +1,10 @@
 import {
   DisplayUserInfo,
+  EventType,
+  EventScreen,
   GooglePersonResponse
 } from "@sidekick/sidekick-utils";
+import { EventManager } from "../../managers/event-manager";
 
 export const extractUserInfo = (
   personResponse: GooglePersonResponse
@@ -15,4 +18,11 @@ export const extractUserInfo = (
     userInfo.userEmail = personResponse.emailAddresses[0]?.value;
   }
   return userInfo;
+};
+
+export const sendAuthEvent = () => {
+  // TODO: create logic to choose between Google/Microsoft based on IAM auth impmentation
+  EventManager.track(EventType.LOGIN, EventScreen.LOGIN, {
+    auth_method: "google"
+  });
 };

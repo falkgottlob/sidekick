@@ -1,7 +1,7 @@
 import { BrowserWindow, shell, app } from "electron";
 import { environment } from "../environments/environment";
 import { ElectronEvents } from "./events/electron.events";
-import { ManagersContainer } from "./managers/managersContainer";
+import { windowManager } from "./managers";
 import { registerTray } from "./utils/tray";
 
 export class App {
@@ -84,7 +84,7 @@ export class App {
         `app.quit()` will fail to close the window and bail. Before we can proceed with the quit we must manually
         destroy the main window.
       */
-      ManagersContainer.getWindowManager().destroy();
+      windowManager.destroy();
     });
   }
 }
