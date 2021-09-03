@@ -10,7 +10,7 @@
     "package": "yarn build && nx run sidekick-electron:package",
     "make": "yarn build && nx run sidekick-electron:make",
     "test": "nx test",
-    "lint": "nx run-many --all --target=lint",
+    "lint": "nx workspace-lint && nx lint",
     "e2e": "nx run-many --all --target=e2e",
     "build:sk-executor": "nx run sidekick-electron:build-executor",
     "affected:apps": "nx affected:apps",
