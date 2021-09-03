@@ -69,6 +69,7 @@ export class GoogleClientManager {
 
   async fetchPersonData() {
     // NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
+    // Hello
     const url = GOOGLE_PEOPLE_API_URL;
     try {
       if (
