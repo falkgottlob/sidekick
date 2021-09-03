@@ -18,11 +18,14 @@ jobs:
       - run: git fetch origin main
       - name: Install dependencies
         run: yarn
-      - name: Run tests
+      - if: contains(env.is_first_commit, true)
+        name: Run tests
         run: yarn test
-      - name: Run Affected tests
+      - if: contains(env.is_first_commit, false)
+        name: Run Affected tests
         run: yarn affected:test --base=${{ github.ref }}
-      - name: Run Lint
+      - if: contains(env.is_first_commit, true)
+        name: Run Lint
         run: yarn lint
       - if: contains(env.is_first_commit, false)
         name: Run Affected Lint
