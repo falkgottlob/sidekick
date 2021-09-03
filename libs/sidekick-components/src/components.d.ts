@@ -5,51 +5,88 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { IconName } from "./types/icon.types";
+import { Color } from "./types/color.types";
 export namespace Components {
-  interface SkAvatar {
-    /**
-     * Path to the avatar image to display.
-     */
-    src: string;
-    /**
-     * (optional) Injected CSS styles
-     */
-    styles?: string;
-  }
+    interface SkAvatar {
+        /**
+          * Path to the avatar image to display.
+         */
+        "src": string;
+        /**
+          * (optional) Injected CSS styles
+         */
+        "styles"?: string;
+    }
+    interface SkIcon {
+        /**
+          * Color of the icon
+         */
+        "color": Color;
+        /**
+          * Icon name
+         */
+        "icon": IconName;
+        /**
+          * Size of the icon
+         */
+        "size": number;
+    }
 }
 declare global {
-  interface HTMLSkAvatarElement
-    extends Components.SkAvatar,
-      HTMLStencilElement {}
-  var HTMLSkAvatarElement: {
-    prototype: HTMLSkAvatarElement;
-    new (): HTMLSkAvatarElement;
-  };
-  interface HTMLElementTagNameMap {
-    "sk-avatar": HTMLSkAvatarElement;
-  }
+    interface HTMLSkAvatarElement extends Components.SkAvatar, HTMLStencilElement {
+    }
+    var HTMLSkAvatarElement: {
+        prototype: HTMLSkAvatarElement;
+        new (): HTMLSkAvatarElement;
+    };
+    interface HTMLSkIconElement extends Components.SkIcon, HTMLStencilElement {
+    }
+    var HTMLSkIconElement: {
+        prototype: HTMLSkIconElement;
+        new (): HTMLSkIconElement;
+    };
+    interface HTMLElementTagNameMap {
+        "sk-avatar": HTMLSkAvatarElement;
+        "sk-icon": HTMLSkIconElement;
+    }
 }
 declare namespace LocalJSX {
-  interface SkAvatar {
-    /**
-     * Path to the avatar image to display.
-     */
-    src?: string;
-    /**
-     * (optional) Injected CSS styles
-     */
-    styles?: string;
-  }
-  interface IntrinsicElements {
-    "sk-avatar": SkAvatar;
-  }
+    interface SkAvatar {
+        /**
+          * Path to the avatar image to display.
+         */
+        "src"?: string;
+        /**
+          * (optional) Injected CSS styles
+         */
+        "styles"?: string;
+    }
+    interface SkIcon {
+        /**
+          * Color of the icon
+         */
+        "color"?: Color;
+        /**
+          * Icon name
+         */
+        "icon"?: IconName;
+        /**
+          * Size of the icon
+         */
+        "size"?: number;
+    }
+    interface IntrinsicElements {
+        "sk-avatar": SkAvatar;
+        "sk-icon": SkIcon;
+    }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
-  export namespace JSX {
-    interface IntrinsicElements {
-      "sk-avatar": LocalJSX.SkAvatar &
-        JSXBase.HTMLAttributes<HTMLSkAvatarElement>;
+    export namespace JSX {
+        interface IntrinsicElements {
+            "sk-avatar": LocalJSX.SkAvatar & JSXBase.HTMLAttributes<HTMLSkAvatarElement>;
+            "sk-icon": LocalJSX.SkIcon & JSXBase.HTMLAttributes<HTMLSkIconElement>;
+        }
     }
-  }
 }
