@@ -39,6 +39,7 @@ const writeFileAsync = (path: string, data: string) =>
 export interface PackageElectronBuilderOptions extends Configuration {
   name: string;
   frontendProject: string;
+  appStoreProject: string;
   platform: string | string[];
   arch: string;
   root: string;
@@ -181,6 +182,11 @@ function _createBaseConfig(
         filter: ["**/!(*.+(js|css).map)", "assets"]
       },
       {
+        from: resolve(options.sourcePath, options.appStoreProject),
+        to: options.appStoreProject,
+        filter: ["**/!(*.+(js|css).map)"]
+      },
+      {
         from: resolve(options.sourcePath, options.name),
         to: options.name,
         filter: ["main.js", "preload-window.js", "preload-view.js", "assets"]
@@ -204,6 +210,7 @@ function _createConfigFromOptions(
 
   delete config.name;
   delete config.frontendProject;
+  delete config.appStoreProject;
   delete config.platform;
   delete config.arch;
   delete config.root;
