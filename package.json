@@ -4,8 +4,8 @@
   "description": "This is the sidekick monorepo",
   "scripts": {
     "nx": "nx",
-    "start": "yarn build:sk-executor && nx run-many --target=serve --projects=sidekick,sidekick-electron --parallel",
-    "build": "yarn build:sk-executor && nx run-many --target=build --projects=sidekick,sidekick-electron --parallel --prod",
+    "start": "yarn build:sk-executor && nx run-many --target=serve --projects=sidekick,sidekick-electron,marketplace --parallel",
+    "build": "yarn build:sk-executor && nx run-many --target=build --projects=sidekick,sidekick-electron,marketplace --parallel --prod",
     "build:electron": "yarn build:sk-executor && nx run sidekick-electron:build --prod",
     "package": "yarn build && nx run sidekick-electron:package",
     "make": "yarn build && nx run sidekick-electron:make",

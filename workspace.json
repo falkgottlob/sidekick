@@ -59,7 +59,8 @@
                   "with": "apps/marketplace/src/environments/environment.prod.ts"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "baseHref": "./"
             },
             "development": {
               "buildOptimizer": false,
@@ -79,7 +80,8 @@
               "browserTarget": "marketplace:build:production"
             },
             "development": {
-              "browserTarget": "marketplace:build:development"
+              "browserTarget": "marketplace:build:development",
+              "port": 4201
             }
           },
           "defaultConfiguration": "development"
@@ -461,6 +463,7 @@
           "options": {
             "name": "sidekick-electron",
             "frontendProject": "sidekick",
+            "appStoreProject": "marketplace",
             "outputPath": "dist/packages",
             "prepackageOnly": true
           }
@@ -470,6 +473,7 @@
           "options": {
             "name": "sidekick-electron",
             "frontendProject": "sidekick",
+            "appStoreProject": "marketplace",
             "outputPath": "dist/executables"
           }
         },

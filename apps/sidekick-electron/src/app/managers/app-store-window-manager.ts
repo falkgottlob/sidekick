@@ -1,11 +1,16 @@
 import { BrowserWindow, screen, Size } from "electron";
-import path from "path";
+import path, { join } from "path";
 
 import { EventType } from "@sidekick/sidekick-utils";
 import { EventManager } from "./event-manager";
-import { APP_STORE_URL, DEFAULT_WEB_PREFERENCES } from "../utils/constants";
+import {
+  APP_STORE_NAME,
+  APP_STORE_URL,
+  DEFAULT_WEB_PREFERENCES
+} from "../utils/constants";
 import { getAppStoreBounds } from "../utils/helpers/helpers";
 import { App } from "../app";
+import { format } from "url";
 
 class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
@@ -41,7 +46,24 @@ class AppStoreWindowManager {
 
       this.appStoreWindow.on("close", () => (this.appStoreWindow = undefined));
 
+      this.loadMainWindow();
+    }
+  }
+
+  loadMainWindow() {
+    if (!this.appStoreWindow) return;
+    if (App.isDevelopmentMode()) {
       this.appStoreWindow.loadURL(APP_STORE_URL).catch(e => console.error(e));
+    } else {
+      this.appStoreWindow
+        .loadURL(
+          format({
+            pathname: join(__dirname, "..", APP_STORE_NAME, "index.html"),
+            protocol: "file:",
+            slashes: true
+          })
+        )
+        .catch(e => console.error(e));
     }
   }
 
