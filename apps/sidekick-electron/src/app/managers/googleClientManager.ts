@@ -10,7 +10,8 @@ import {
   HTTP_OK
 } from "../utils/constants";
 import { ElectronEvents } from "../events/electron.events";
-import { extractUserInfo, sendAuthEvent } from "../utils/helpers/authHelpers";
+import { extractUserInfo } from "../utils/helpers/authHelpers";
+import { sendAuthEvent } from "../utils/helpers/eventHelpers";
 import {
   authenticateOpenChannel,
   getOpenChannelCSRF,
