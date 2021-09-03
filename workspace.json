@@ -83,6 +83,179 @@
         }
       }
     },
+    "sidekick-components": {
+      "root": "libs/sidekick-components",
+      "sourceRoot": "libs/sidekick-components/src",
+      "projectType": "library",
+      "generators": {
+        "@nxext/stencil:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "test": {
+          "executor": "@nxext/stencil:test",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "projectType": "library",
+            "tsConfig": "libs/sidekick-components/tsconfig.lib.json",
+            "configPath": "libs/sidekick-components/stencil.config.ts",
+            "outputPath": "dist/libs/sidekick-components"
+          }
+        },
+        "sidekick-components-react": {
+          "root": "libs/sidekick-components-react",
+          "sourceRoot": "libs/sidekick-components-react/src",
+          "projectType": "library",
+          "targets": {
+            "build": {
+              "executor": "@nrwl/web:package",
+              "outputs": ["{options.outputPath}"],
+              "options": {
+                "outputPath": "dist/libs/sidekick-components-react",
+                "tsConfig": "libs/sidekick-components-react/tsconfig.lib.json",
+                "project": "libs/sidekick-components-react/package.json",
+                "entryFile": "libs/sidekick-components-react/src/index.ts",
+                "external": ["react/jsx-runtime"],
+                "rollupConfig": "@nrwl/react/plugins/bundle-rollup",
+                "assets": [
+                  {
+                    "glob": "libs/sidekick-components-react/README.md",
+                    "input": ".",
+                    "output": "."
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": ["apps/sidekick/**/*.{ts,tsx,js,jsx}"]
+          }
+        },
+        "build": {
+          "executor": "@nxext/stencil:build",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "projectType": "library",
+            "tsConfig": "libs/sidekick-components/tsconfig.lib.json",
+            "configPath": "libs/sidekick-components/stencil.config.ts",
+            "outputPath": "dist/libs/sidekick-components"
+          },
+          "configurations": {
+            "production": {
+              "dev": false,
+              "prod": true
+            }
+          }
+        },
+        "serve": {
+          "executor": "@nxext/stencil:build",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "projectType": "library",
+            "tsConfig": "libs/sidekick-components/tsconfig.lib.json",
+            "configPath": "libs/sidekick-components/stencil.config.ts",
+            "outputPath": "dist/libs/sidekick-components",
+            "serve": true,
+            "watch": true
+          }
+        },
+        "e2e": {
+          "executor": "@nxext/stencil:e2e",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "projectType": "library",
+            "tsConfig": "libs/sidekick-components/tsconfig.lib.json",
+            "configPath": "libs/sidekick-components/stencil.config.ts",
+            "outputPath": "dist/libs/sidekick-components"
+          }
+        },
+        "storybook": {
+          "executor": "@nrwl/storybook:storybook",
+          "options": {
+            "uiFramework": "@storybook/html",
+            "port": 4400,
+            "config": {
+              "configFolder": "libs/sidekick-components/.storybook"
+            }
+          },
+          "configurations": {
+            "ci": {
+              "quiet": true
+            }
+          }
+        },
+        "build-storybook": {
+          "executor": "@nrwl/storybook:build",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "uiFramework": "@storybook/html",
+            "outputPath": "dist/storybook/sidekick-components",
+            "config": {
+              "configFolder": "libs/sidekick-components/.storybook"
+            }
+          },
+          "configurations": {
+            "ci": {
+              "quiet": true
+            }
+          }
+        }
+      }
+    },
+    "sidekick-components-angular": {
+      "projectType": "library",
+      "root": "libs/sidekick-components-angular",
+      "sourceRoot": "libs/sidekick-components-angular/src",
+      "prefix": "sidekick",
+      "targets": {
+        "build": {
+          "executor": "@nrwl/angular:package",
+          "outputs": ["dist/libs/sidekick-components-angular"],
+          "options": {
+            "project": "libs/sidekick-components-angular/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "libs/sidekick-components-angular/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "libs/sidekick-components-angular/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        }
+      }
+    },
+    "sidekick-components-react": {
+      "root": "libs/sidekick-components-react",
+      "sourceRoot": "libs/sidekick-components-react/src",
+      "projectType": "library",
+      "targets": {
+        "build": {
+          "executor": "@nrwl/web:package",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "outputPath": "dist/libs/sidekick-components-react",
+            "tsConfig": "libs/sidekick-components-react/tsconfig.lib.json",
+            "project": "libs/sidekick-components-react/package.json",
+            "entryFile": "libs/sidekick-components-react/src/index.ts",
+            "external": ["react/jsx-runtime"],
+            "rollupConfig": "@nrwl/react/plugins/bundle-rollup",
+            "assets": [
+              {
+                "glob": "libs/sidekick-components-react/README.md",
+                "input": ".",
+                "output": "."
+              }
+            ]
+          }
+        }
+      }
+    },
     "sidekick-e2e": {
       "root": "apps/sidekick-e2e",
       "sourceRoot": "apps/sidekick-e2e/src",
@@ -241,6 +414,19 @@
         "style": "scss",
         "linter": "eslint"
       }
+    },
+    "@nrwl/angular:application": {
+      "style": "css",
+      "linter": "eslint",
+      "unitTestRunner": "jest"
+    },
+    "@nrwl/angular:library": {
+      "style": "css",
+      "linter": "eslint",
+      "unitTestRunner": "jest"
+    },
+    "@nrwl/angular:component": {
+      "style": "css"
     }
   },
   "defaultProject": "sidekick"
