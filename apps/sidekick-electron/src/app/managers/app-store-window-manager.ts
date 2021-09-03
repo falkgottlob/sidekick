@@ -1,17 +1,13 @@
 import { BrowserWindow, screen, Size } from "electron";
 import path, { join } from "path";
 
-<<<<<<< HEAD
 import { EventType } from "@sidekick/sidekick-utils";
 import { EventManager } from "./event-manager";
-import { APP_STORE_URL, DEFAULT_WEB_PREFERENCES } from "../utils/constants";
-=======
 import {
   APP_STORE_NAME,
   APP_STORE_URL,
   DEFAULT_WEB_PREFERENCES
 } from "../utils/constants";
->>>>>>> 28b98b5af8a25aa45356f3fdc4428d826e62c052
 import { getAppStoreBounds } from "../utils/helpers/helpers";
 import { App } from "../app";
 import { format } from "url";
