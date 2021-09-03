@@ -4,6 +4,26 @@ import {
   GooglePersonResponse
 } from "@sidekick/sidekick-utils";
 
+jest.mock("../../environments/environment", () => ({
+  environment: {
+    production: false,
+    version: "1.0.0",
+
+    // These properties should reference `process.env` for development builds.
+    googleClientId: process.env.GOOGLE_CLIENT_ID,
+    googleClientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    sumoLogUrl: process.env.SUMO_LOG_ENDPOINT
+  }
+}));
+jest.mock("../events/electron.events", () => ({
+  ElectronEvents: {
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    clearAuthWindow: () => {},
+    // eslint-disable-next-line @typescript-eslint/no-empty-function
+    removeSetBrowserView: () => {}
+  }
+}));
+
 describe("extractUserInfo", () => {
   const formattedResult: DisplayUserInfo = {
     userName: "Bobick Diaz",
