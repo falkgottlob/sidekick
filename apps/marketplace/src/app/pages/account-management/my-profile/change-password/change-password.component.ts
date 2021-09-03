@@ -8,7 +8,7 @@ import { LoadingBarService } from "@ngx-loading-bar/core";
 import { takeUntil } from "rxjs/operators";
 
 @Component({
-  selector: "app-change-password",
+  selector: "sidekick-change-password",
   templateUrl: "./change-password.component.html",
   styleUrls: ["./change-password.component.scss"]
 })

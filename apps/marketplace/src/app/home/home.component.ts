@@ -39,7 +39,7 @@ interface CMSData {
 }
 
 @Component({
-  selector: "app-home",
+  selector: "sidekick-home",
   templateUrl: "./home.component.html",
   styleUrls: ["./home.component.scss"]
 })

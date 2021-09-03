@@ -22,7 +22,7 @@ import {
 } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-app-search",
+  selector: "sidekick-app-search",
   templateUrl: "./app-search.component.html",
   styleUrls: ["./app-search.component.scss"]
 })

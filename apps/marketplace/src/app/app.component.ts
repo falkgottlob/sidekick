@@ -13,7 +13,7 @@ import { Subject } from "rxjs";
 import { siteConfig } from "../assets/data/siteConfig";
 
 @Component({
-  selector: "app-root",
+  selector: "sidekick-root",
   templateUrl: "./app.component.html",
   styleUrls: ["./app.component.scss"]
 })

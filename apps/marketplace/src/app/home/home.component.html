@@ -22,13 +22,13 @@
     <div class="col-md-3 filter__container" id="main-content">
       <!--             <oc-text-search class="mb-3" (enterSearch)="catchSearchText($event)"></oc-text-search>
      -->
-      <app-collapse-with-title
+      <sidekick-collapse-with-title
         titleForClose="Close filter options"
         titleForOpen="Open filter options"
         [collapsed]="filterCollapsed"
         (collapseChanged)="onCollapseChanged($event)"
       >
-      </app-collapse-with-title>
+      </sidekick-collapse-with-title>
       <oc-sidebar
         *ngFor="let filter of sidebarFilters"
         class="d-md-block mb-1"

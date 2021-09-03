@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 
 @Component({
-  selector: "app-collapse-with-title",
+  selector: "sidekick-collapse-with-title",
   templateUrl: "./collapse-with-title.component.html",
   styleUrls: ["./collapse-with-title.component.scss"]
 })

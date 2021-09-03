@@ -5,7 +5,7 @@ import { takeUntil } from "rxjs/operators";
 import { ComponentsUserRegistrationModel } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-forgot-password",
+  selector: "sidekick-forgot-password",
   templateUrl: "./forgot-password.component.html",
   styleUrls: ["./forgot-password.component.scss"]
 })

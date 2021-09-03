@@ -11,7 +11,7 @@ import {
 import { OcEditUserTypeService } from "@core/services/user-type-service/user-type.service";
 
 @Component({
-  selector: "app-signup",
+  selector: "sidekick-signup",
   templateUrl: "./signup.component.html",
   styleUrls: ["./signup.component.scss"]
 })

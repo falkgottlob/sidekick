@@ -6,7 +6,7 @@ import { takeUntil } from "rxjs/operators";
 import { ComponentsUserResetPassword } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-reset-password",
+  selector: "sidekick-reset-password",
   templateUrl: "./reset-password.component.html",
   styleUrls: ["./reset-password.component.scss"]
 })

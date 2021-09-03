@@ -19,7 +19,7 @@ import { forkJoin } from "rxjs/internal/observable/forkJoin";
 import { OcEditUserTypeService } from "@core/services/user-type-service/user-type.service";
 
 @Component({
-  selector: "app-general-profile",
+  selector: "sidekick-general-profile",
   templateUrl: "./general-profile.component.html",
   styleUrls: ["./general-profile.component.scss"]
 })

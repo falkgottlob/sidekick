@@ -10,7 +10,7 @@ import {
   StatisticService
 } from "@openchannel/angular-common-services";
 import { ActivatedRoute, Router } from "@angular/router";
-import { Subject, Observable } from "rxjs";
+import { Subject, Observable, noop } from "rxjs";
 import { map, mergeMap, takeUntil, tap } from "rxjs/operators";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
 import { ToastrService } from "ngx-toastr";
@@ -34,7 +34,7 @@ import { HttpHeaders } from "@angular/common/http";
 import { pageConfig } from "assets/data/configData";
 
 @Component({
-  selector: "app-app-detail",
+  selector: "sidekick-app-detail",
   templateUrl: "./app-detail.component.html",
   styleUrls: ["./app-detail.component.scss"]
 })
@@ -59,11 +59,11 @@ export class AppDetailComponent implements OnInit, OnDestroy {
     new DropdownModel("1 Stars", `{'rating': 100}`)
   ];
   selectedFilter: DropdownModel<string> = this.reviewsFilter[0];
-  isDeveloperPreviewPage: boolean = false;
+  isDeveloperPreviewPage = false;
   // switch between the review form and the review list
-  isWritingReview: boolean = false;
+  isWritingReview = false;
   // flag for disabling a submit button and set a spinner while the request in process
-  reviewSubmitInProgress: boolean = false;
+  reviewSubmitInProgress = false;
   appListingActions: ButtonAction[];
   // id of the current user. Necessary for a review
   currentUserId: string;
@@ -72,6 +72,7 @@ export class AppDetailComponent implements OnInit, OnDestroy {
   private appConfigPipe = pageConfig.fieldMappings;
   private loader: LoadingBarState;
 
+  // eslint-disable-next-line no-useless-constructor
   constructor(
     private appService: AppsService,
     private appVersionService: AppVersionService,
@@ -204,7 +205,7 @@ export class AppDetailComponent implements OnInit, OnDestroy {
     this.appData$ = this.getApp(safeName, appId, appVersion);
     this.appData$
       .pipe(
-        tap(x => {
+        tap(() => {
           this.loader.complete();
           this.appListingActions = this.getButtonActions(pageConfig);
           this.loadReviews();
@@ -216,10 +217,7 @@ export class AppDetailComponent implements OnInit, OnDestroy {
           )
         )
       )
-      .subscribe(
-        () => {},
-        () => this.loader.complete()
-      );
+      .subscribe(noop, () => this.loader.complete());
   }
 
   onNewReview(): void {
@@ -238,6 +236,7 @@ export class AppDetailComponent implements OnInit, OnDestroy {
         reviewId: this.userReview.reviewId
       };
       this.reviewsService
+        // @ts-ignore
         .updateReview(reviewData)
         .pipe(takeUntil(this.destroy$))
         .subscribe(
@@ -316,7 +315,8 @@ export class AppDetailComponent implements OnInit, OnDestroy {
     );
   }
 
-  private getButtonActions(config: any): ButtonAction[] {
+  private getButtonActions(config: unknown): ButtonAction[] {
+    // @ts-ignore
     const buttonActions = config?.appDetailsPage["listing-actions"];
     if (buttonActions && this.app?.type) {
       return buttonActions.filter(action => {

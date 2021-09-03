@@ -39,7 +39,7 @@ import { HttpHeaders } from "@angular/common/http";
 declare type ActionType = "OWNED" | "UNOWNED";
 
 @Component({
-  selector: "app-button-action",
+  selector: "sidekick-button-action",
   templateUrl: "./button-action.component.html",
   styleUrls: ["./button-action.component.scss"]
 })
