@@ -72,6 +72,7 @@
     "@angular/compiler-cli": "~12.2.0",
     "@angular/language-service": "^12.1.0",
     "@arkweid/lefthook": "^0.7.6",
+    "@babel/plugin-proposal-private-methods": "^7.14.5",
     "@doyensec/electronegativity": "^1.9.1",
     "@nrwl/angular": "^12.7.2",
     "@nrwl/cli": "12.7.2",
