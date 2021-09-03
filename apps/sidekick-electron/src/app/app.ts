@@ -2,7 +2,7 @@ import { BrowserWindow, shell, app } from "electron";
 import { environment } from "../environments/environment";
 import { ElectronEvents } from "./events/electron.events";
 import { windowManager } from "./managers";
-import { registerTray } from "./utils/tray";
+import { destroyTray, registerTray } from "./utils/tray";
 
 export class App {
   // Keep a global reference of the window object, if you don't, the window will
@@ -20,7 +20,11 @@ export class App {
   }
 
   private static onWindowAllClosed(event: Event) {
-    event.preventDefault();
+    if (process.platform === "darwin") {
+      event.preventDefault();
+    } else {
+      App.application.quit();
+    }
   }
 
   private static onClose() {
@@ -85,6 +89,7 @@ export class App {
         destroy the main window.
       */
       windowManager.destroy();
+      destroyTray();
     });
   }
 }
