@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from "@angular/core";
 
 @Component({
-  selector: "app-page-title",
+  selector: "sidekick-page-title",
   templateUrl: "./page-title.component.html",
   styleUrls: ["./page-title.component.scss"]
 })

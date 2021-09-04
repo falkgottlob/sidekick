@@ -14,7 +14,7 @@ interface FooterRow {
 }
 
 @Component({
-  selector: "app-footer",
+  selector: "sidekick-footer",
   templateUrl: "./footer.component.html",
   styleUrls: ["./footer.component.scss"]
 })

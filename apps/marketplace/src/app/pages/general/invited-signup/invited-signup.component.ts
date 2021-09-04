@@ -13,7 +13,7 @@ import { LogOutService } from "@core/services/logout-service/log-out.service";
 import { takeUntil } from "rxjs/operators";
 
 @Component({
-  selector: "app-invited-signup",
+  selector: "sidekick-invited-signup",
   templateUrl: "./invited-signup.component.html",
   styleUrls: ["./invited-signup.component.scss"]
 })

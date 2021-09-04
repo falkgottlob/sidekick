@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 
 @Component({
-  selector: "app-my-profile",
+  selector: "sidekick-my-profile",
   templateUrl: "./my-profile.component.html",
   styleUrls: ["./my-profile.component.scss"]
 })

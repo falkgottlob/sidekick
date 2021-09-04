@@ -7,7 +7,7 @@ import { ToastrService } from "ngx-toastr";
 import { ComponentsUserActivationModel } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-activation",
+  selector: "sidekick-activation",
   templateUrl: "./activation.component.html",
   styleUrls: ["./activation.component.scss"]
 })

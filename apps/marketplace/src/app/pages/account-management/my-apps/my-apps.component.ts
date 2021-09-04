@@ -15,7 +15,7 @@ import {
 } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-my-apps",
+  selector: "sidekick-my-apps",
   templateUrl: "./my-apps.component.html",
   styleUrls: ["./my-apps.component.scss"]
 })

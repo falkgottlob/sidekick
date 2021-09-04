@@ -25,7 +25,7 @@ import { flatMap, map, takeUntil, tap } from "rxjs/operators";
 import { cloneDeep } from "lodash";
 
 @Component({
-  selector: "app-management",
+  selector: "sidekick-management",
   templateUrl: "./management.component.html",
   styleUrls: ["./management.component.scss"]
 })

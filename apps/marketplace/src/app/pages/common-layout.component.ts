@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 
 @Component({
-  selector: "app-common-layout",
+  selector: "sidekick-common-layout",
   templateUrl: "./common-layout.component.html",
   styleUrls: ["./common-layout.component.scss"]
 })

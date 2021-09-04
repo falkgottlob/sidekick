@@ -23,7 +23,7 @@ export interface Page {
 }
 
 @Component({
-  selector: "app-my-company",
+  selector: "sidekick-my-company",
   templateUrl: "./my-company.component.html",
   styleUrls: ["./my-company.component.scss"]
 })

@@ -6,7 +6,7 @@ import { Subject } from "rxjs";
 import { ComponentsUserActivationModel } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-resend-activation",
+  selector: "sidekick-resend-activation",
   templateUrl: "./resend-activation.component.html",
   styleUrls: ["./resend-activation.component.scss"]
 })
