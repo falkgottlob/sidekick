@@ -11,9 +11,10 @@ import { v4 as uuidv4 } from "uuid";
 import {
   EventManager,
   windowManager,
-  appStoreWindowManager
+  appStoreWindowManager,
+  terminalManager,
+  StoreManager
 } from "../managers";
-import { StoreManager } from "../managers/store-manager";
 
 import { EventMetadata, EventType, StoreKey } from "@sidekick/sidekick-utils";
 import { anAuthenticatedDeveloper } from "../utils/helpers/helpers";
@@ -138,12 +139,13 @@ ipcMain.handle("reloadBrowserView", () => windowManager.reloadBrowserView());
 
 ipcMain.handle(
   "startLocalServer",
-  (
-    event,
-    command: string,
-    args?: string[],
-    options?: Record<string, unknown>
-  ) => windowManager.startLocalServer(command, args, options)
+  (event, args?: string[], options?: Record<string, unknown>) => {
+    const process = terminalManager.startNewPtyProcess(args, options);
+    terminalManager.onData(
+      windowManager.sendLocalServerData.bind(windowManager)
+    );
+    return !!process;
+  }
 );
 
 ipcMain.handle("openBrowserView", (event, url, options) =>
@@ -156,7 +158,7 @@ ipcMain.handle("closeDevToolsDevApp", () =>
   windowManager.closeDevToolsAppView()
 );
 
-ipcMain.handle("killDevServer", () => windowManager.killLocalServer());
+ipcMain.handle("killDevServer", () => terminalManager.killProcess());
 
 ipcMain.on("openAppStore", () => {
   appStoreWindowManager.openWindow();
