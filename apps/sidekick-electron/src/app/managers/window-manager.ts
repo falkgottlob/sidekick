@@ -130,6 +130,13 @@ class WindowManager {
     await googleClientManager.clearAuthCredentials();
   }
 
+  focusWindow = () => {
+    if (this.window?.isMinimized()) {
+      this.window?.restore();
+    }
+    this.window?.focus();
+  };
+
   setOnWindowRestore = (onWindowRestore: () => void) => {
     this.window?.on("restore", onWindowRestore);
   };
