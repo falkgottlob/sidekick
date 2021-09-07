@@ -25,6 +25,10 @@ export const Settings: React.FC = () => {
     window.location.href = `mailto:${SUPPORT_EMAIL_TEXT}`;
   };
 
+  const onRoleSwitch = () => {
+    // TODO: once roles are implemented
+  };
+
   return (
     <div className={BASE_CLASS}>
       <h1>Settings</h1>
@@ -36,6 +40,12 @@ export const Settings: React.FC = () => {
         header={HELP_AND_SUPPORT_TEXT}
         subText={SUPPORT_EMAIL_TEXT}
         onClick={onMailTo}
+      />
+      <SettingsBlurb
+        icon="TABLE"
+        header={"Are you a developer?"}
+        subText={"[Coming Soon]"}
+        onClick={onRoleSwitch}
       />
       <Button
         theme="dark"
