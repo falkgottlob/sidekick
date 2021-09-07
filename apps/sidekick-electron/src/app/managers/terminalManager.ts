@@ -1,4 +1,5 @@
-import * as pty from "node-pty";
+// @ts-expect-error
+import * as pty from "profoundjs-node-pty";
 import { App } from "../app";
 
 class TerminalManager {
@@ -9,7 +10,8 @@ class TerminalManager {
     args?: string | string[],
     options?: Record<string, unknown>
   ) {
-    const initArgs = App.isDevelopmentMode() ? [] : ["-l"];
+    const initArgs =
+      App.isWindowsPlatform() || App.isDevelopmentMode() ? [] : ["-l"];
     this.currentTerminalProcess = pty.spawn(this.shell, initArgs, options);
     const [commands] = [Array.isArray(args) ? args.join(" ") : args].map(
       args => `${args}\r`
