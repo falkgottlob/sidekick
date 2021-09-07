@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { NativeLoginService } from "@openchannel/angular-common-services";
 import { Subject } from "rxjs";
 import { ToastrService } from "ngx-toastr";
@@ -12,7 +12,7 @@ import { takeUntil } from "rxjs/operators";
   templateUrl: "./change-password.component.html",
   styleUrls: ["./change-password.component.scss"]
 })
-export class ChangePasswordComponent implements OnInit, OnDestroy {
+export class ChangePasswordComponent implements OnInit {
   isSaveInProcess = false;
 
   formPasswordDefinition = {
@@ -49,8 +49,6 @@ export class ChangePasswordComponent implements OnInit, OnDestroy {
     this.loader.start();
     this.loader.complete();
   }
-
-  ngOnDestroy() {}
 
   changePassword() {
     if (this.passwordFormGroup) {

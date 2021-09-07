@@ -108,8 +108,8 @@ export class HttpErrorInterceptor implements HttpInterceptor {
     } else {
       return this.refreshTokenSubject.pipe(
         take(1),
-        switchMap((jwt, e) => {
-          if (jwt != null) {
+        switchMap(jwt => {
+          if (jwt !== null) {
             return next.handle(HttpConfigInterceptor.addToken(request, jwt));
           } else {
             return next.handle(request);

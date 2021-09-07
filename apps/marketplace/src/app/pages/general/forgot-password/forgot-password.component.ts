@@ -33,11 +33,11 @@ export class ForgotPasswordComponent implements OnDestroy {
       .sendResetCode(this.signIn.email)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        res => {
+        () => {
           this.showResultPage = true;
           this.inProcess = false;
         },
-        res => {
+        () => {
           this.inProcess = false;
         }
       );

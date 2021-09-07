@@ -37,11 +37,11 @@ export class ResetPasswordComponent implements OnDestroy {
         .resetPassword(this.resetModel)
         .pipe(takeUntil(this.destroy$))
         .subscribe(
-          res => {
+          () => {
             this.inProcess = false;
             this.router.navigate(["login"]).then();
           },
-          error => {
+          () => {
             this.inProcess = false;
           }
         );

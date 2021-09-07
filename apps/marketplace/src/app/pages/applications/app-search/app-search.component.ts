@@ -70,7 +70,7 @@ export class AppSearchComponent implements OnDestroy, OnInit {
     }
     // put filter values from the URL params
     const queryParams = { ...this.activatedRouter.snapshot.queryParams };
-    delete queryParams["search"];
+    delete queryParams.search;
 
     forEach(queryParams, (value, key) => {
       if (isString(value)) {
@@ -305,7 +305,7 @@ export class AppSearchComponent implements OnDestroy, OnInit {
     const urlFilterData: any = {};
 
     selectedFilters.forEach(filterValue => {
-      let values = urlFilterData[filterValue.filterId] as string[];
+      const values = urlFilterData[filterValue.filterId] as string[];
       urlFilterData[filterValue.filterId] = values
         ? [...values, filterValue.value.id]
         : [filterValue.value.id];
@@ -313,7 +313,7 @@ export class AppSearchComponent implements OnDestroy, OnInit {
 
     const urlFilterDataKeys = Object.keys(urlFilterData);
 
-    let isMonoFilterId = urlFilterDataKeys.length === 1;
+    const isMonoFilterId = urlFilterDataKeys.length === 1;
     let isMonoValueId = true;
 
     urlFilterDataKeys.forEach(key => {

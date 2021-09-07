@@ -33,11 +33,11 @@ export class ResendActivationComponent implements OnDestroy {
         .sendActivationCode(this.activationModel.email)
         .pipe(takeUntil(this.destroy$))
         .subscribe(
-          res => {
+          () => {
             this.inProcess = false;
             this.router.navigate(["login"]);
           },
-          error => {
+          () => {
             this.inProcess = false;
           }
         );

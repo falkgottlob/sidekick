@@ -5,7 +5,7 @@ import S from "string";
   name: "camelCaseToNormal"
 })
 export class CamelCaseToNormalPipe implements PipeTransform {
-  transform(value: string, ...args: any[]): string {
+  transform(value: string): string {
     return S(value).humanize().s;
   }
 }

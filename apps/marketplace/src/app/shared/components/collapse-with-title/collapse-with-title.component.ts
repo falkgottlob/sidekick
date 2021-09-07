@@ -13,8 +13,6 @@ export class CollapseWithTitleComponent {
   @Output() collapseChanged: EventEmitter<boolean> =
     new EventEmitter<boolean>();
 
-  constructor() {}
-
   changeCollapseStatus() {
     this.collapseChanged.emit(!this.collapsed);
   }

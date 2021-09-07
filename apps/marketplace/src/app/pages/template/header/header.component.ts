@@ -58,7 +58,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   constructor(
     public router: Router,
-    private activatedRouter: ActivatedRoute,
     public authHolderService: AuthHolderService,
     private openIdAuthService: AuthenticationService,
     private logOut: LogOutService,

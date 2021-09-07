@@ -168,7 +168,7 @@ export class InvitedSignupComponent implements OnInit, OnDestroy {
               .logOut()
               .pipe(takeUntil(this.destroy$))
               .subscribe(
-                r => {
+                () => {
                   this.inProcess = false;
                   this.router.navigate(["login"]).then();
                 },

@@ -5,5 +5,5 @@
     "types": ["jest", "node"]
   },
   "files": ["src/test-setup.ts", "src/polyfills.ts"],
-  "exclude": ["src/**/*.spec.ts", "src/**/*.d.ts"]
+  //"exclude": ["src/**/*.spec.ts", "src/**/*.d.ts"]
 }

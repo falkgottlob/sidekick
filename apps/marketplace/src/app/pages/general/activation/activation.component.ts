@@ -37,12 +37,12 @@ export class ActivationComponent implements OnDestroy {
         .activate(this.activationModel.code)
         .pipe(takeUntil(this.destroy$))
         .subscribe(
-          res => {
+          () => {
             this.inProcess = false;
             this.toastr.success("Account successfully activated!");
             this.router.navigate(["login"]);
           },
-          error => {
+          () => {
             this.inProcess = false;
           }
         );

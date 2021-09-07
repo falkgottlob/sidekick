@@ -129,7 +129,9 @@ export class MyCompanyComponent implements OnInit {
         this.toaster.success("Invitation sent");
         this.appManagement.getAllUsers(true);
       },
-      () => {}
+      error => {
+        console.log(error);
+      }
     );
   }
 }

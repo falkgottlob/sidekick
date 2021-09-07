@@ -285,14 +285,16 @@ export class ButtonActionComponent implements OnInit, OnDestroy {
       };
       modalRef.result.then(
         result => callback(result),
-        () => {}
+        err => {
+          console.log(err);
+        }
       );
     }
   }
 
   private downloadFile(actionConfig: DownloadButtonAction) {
     const file = get(this.appData, actionConfig.fileField);
-    const regex: RegExp = new RegExp(/^(http(s)?:)?\/\//gm);
+    const regex = new RegExp(/^(http(s)?:)?\/\//gm);
     if (regex.test(file)) {
       window.open(file);
     } else {
