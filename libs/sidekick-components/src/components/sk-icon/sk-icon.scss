@@ -1,0 +1,12 @@
+@import "../../scss";
+
+@each $colorName, $color in $color-list {
+  .sk-icon {
+    &--fill-#{$colorName} {
+      fill: $color;
+    }
+    &--stroke-#{$colorName} {
+      stroke: $color;
+    }
+  }
+}

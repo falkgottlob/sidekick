@@ -14875,6 +14875,11 @@ node-addon-api@^1.6.3:
   resolved "https://registry.yarnpkg.com/node-addon-api/-/node-addon-api-1.7.2.tgz#3df30b95720b53c24e59948b49532b662444f54d"
   integrity sha512-ibPK3iA+vaY1eEjESkQkM0BbCqFOaZMiXRTtdB0u7b4djtY6JnsjvPdUHVMg6xQt3B8fpTTWHI9A+ADjM9frzg==
 
+node-addon-api@^3.0.2:
+  version "3.2.1"
+  resolved "https://registry.yarnpkg.com/node-addon-api/-/node-addon-api-3.2.1.tgz#81325e0a2117789c0128dab65e7e38f07ceba161"
+  integrity sha512-mmcei9JghVNDYydghQmeDX8KoAm0FAiYyIcUt/N4nhyAipB17pllZQDOJD2fotxABnt4Mdz+dKTO7eftLg4d0A==
+
 node-dir@^0.1.17:
   version "0.1.17"
   resolved "https://registry.yarnpkg.com/node-dir/-/node-dir-0.1.17.tgz#5f5665d93351335caabef8f1c554516cf5f1e4e5"
@@ -16761,6 +16766,13 @@ process@^0.11.10:
   version "0.11.10"
   resolved "https://registry.yarnpkg.com/process/-/process-0.11.10.tgz#7332300e840161bda3e69a1d1d91a7d4bc16f182"
   integrity sha1-czIwDoQBYb2j5podHZGn1LwW8YI=
+
+profoundjs-node-pty@^2.0.3:
+  version "2.0.3"
+  resolved "https://registry.yarnpkg.com/profoundjs-node-pty/-/profoundjs-node-pty-2.0.3.tgz#5faf913ac24145048173fd6254fca1b14ac5d195"
+  integrity sha512-vAAONSX9GhTNXHfoJxb6l4MTN4LDa1G04hb8n5REOkzmZMbe+rtK2onQNx72gdfxfgckzZ5t+/CN0VUvnBC9wA==
+  dependencies:
+    node-addon-api "^3.0.2"
 
 progress@^2.0.0, progress@^2.0.3:
   version "2.0.3"
