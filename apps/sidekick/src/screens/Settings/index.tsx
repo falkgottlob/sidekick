@@ -76,7 +76,7 @@ export const Settings: React.FC = () => {
           }}
         />
         <div className={`${BASE_CLASS}__version-text`}>
-          Sidekick version: {SIDEKICK_VERSION}
+          {`Sidekick Version: ${SIDEKICK_VERSION}`}
         </div>
       </div>
     </div>
