@@ -1,0 +1,18 @@
+import { Component } from "@angular/core";
+
+@Component({
+  selector: "sidekick-my-profile",
+  templateUrl: "./my-profile.component.html",
+  styleUrls: ["./my-profile.component.scss"]
+})
+export class MyProfileComponent {
+  selectedPage: "myProfile" | "changePassword" = "myProfile";
+
+  gotoPage(pageName) {
+    this.selectedPage = pageName;
+  }
+
+  goBack() {
+    history.back();
+  }
+}

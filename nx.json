@@ -33,6 +33,13 @@
     ]
   },
   "projects": {
+    "marketplace": {
+      "tags": []
+    },
+    "marketplace-e2e": {
+      "tags": [],
+      "implicitDependencies": ["marketplace"]
+    },
     "sidekick": {
       "tags": []
     },

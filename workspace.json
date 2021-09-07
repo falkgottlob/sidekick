@@ -1,6 +1,133 @@
 {
   "version": 2,
   "projects": {
+    "marketplace": {
+      "projectType": "application",
+      "root": "apps/marketplace",
+      "sourceRoot": "apps/marketplace/src",
+      "prefix": "sidekick",
+      "generators": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "targets": {
+        "build": {
+          "executor": "@angular-devkit/build-angular:browser",
+          "outputs": ["{options.outputPath}"],
+          "options": {
+            "outputPath": "dist/apps/marketplace",
+            "index": "apps/marketplace/src/index.html",
+            "main": "apps/marketplace/src/main.ts",
+            "polyfills": "apps/marketplace/src/polyfills.ts",
+            "tsConfig": "apps/marketplace/tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "aot": true,
+            "preserveSymlinks": true,
+            "assets": [
+              "apps/marketplace/src/favicon.ico",
+              "apps/marketplace/src/assets",
+              {
+                "glob": "**/*",
+                "input": "node_modules/@openchannel/angular-common-components/assets/img",
+                "output": "apps/marketplace/src/assets/angular-common-components"
+              }
+            ],
+            "styles": [
+              "apps/marketplace/src/styles.scss",
+              "node_modules/ngx-toastr/toastr.css"
+            ],
+            "scripts": []
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "500kb",
+                  "maximumError": "2mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "2kb",
+                  "maximumError": "4kb"
+                }
+              ],
+              "fileReplacements": [
+                {
+                  "replace": "apps/marketplace/src/environments/environment.ts",
+                  "with": "apps/marketplace/src/environments/environment.prod.ts"
+                }
+              ],
+              "outputHashing": "all",
+              "baseHref": "./"
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": false,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "executor": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "marketplace:build:production"
+            },
+            "development": {
+              "browserTarget": "marketplace:build:development",
+              "port": 4201
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "executor": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "marketplace:build"
+          }
+        },
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": [
+              "apps/marketplace/src/**/*.ts",
+              "apps/marketplace/src/**/*.html"
+            ]
+          }
+        }
+      }
+    },
+    "marketplace-e2e": {
+      "root": "apps/marketplace-e2e",
+      "sourceRoot": "apps/marketplace-e2e/src",
+      "projectType": "application",
+      "targets": {
+        "e2e": {
+          "executor": "@nrwl/cypress:cypress",
+          "options": {
+            "cypressConfig": "apps/marketplace-e2e/cypress.json",
+            "devServerTarget": "marketplace:serve:development"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "marketplace:serve:production"
+            }
+          }
+        },
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": ["apps/marketplace-e2e/**/*.{js,ts}"]
+          }
+        }
+      }
+    },
     "sidekick": {
       "root": "apps/sidekick",
       "sourceRoot": "apps/sidekick/src",
@@ -44,7 +171,8 @@
                   "maximumWarning": "500kb",
                   "maximumError": "1mb"
                 }
-              ]
+              ],
+              "webpackConfig": "apps/sidekick/webpack.prod.js"
             }
           }
         },
@@ -335,6 +463,7 @@
           "options": {
             "name": "sidekick-electron",
             "frontendProject": "sidekick",
+            "appStoreProject": "marketplace",
             "outputPath": "dist/packages",
             "prepackageOnly": true
           }
@@ -344,6 +473,7 @@
           "options": {
             "name": "sidekick-electron",
             "frontendProject": "sidekick",
+            "appStoreProject": "marketplace",
             "outputPath": "dist/executables"
           }
         },
@@ -416,17 +546,18 @@
       }
     },
     "@nrwl/angular:application": {
-      "style": "css",
+      "style": "scss",
       "linter": "eslint",
-      "unitTestRunner": "jest"
+      "unitTestRunner": "jest",
+      "e2eTestRunner": "cypress"
     },
     "@nrwl/angular:library": {
-      "style": "css",
+      "style": "scss",
       "linter": "eslint",
       "unitTestRunner": "jest"
     },
     "@nrwl/angular:component": {
-      "style": "css"
+      "style": "scss"
     }
   },
   "defaultProject": "sidekick"

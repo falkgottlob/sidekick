@@ -1,0 +1,33 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "files": [],
+  "include": [],
+  "compilerOptions": {
+    "baseUrl": "src",
+    "paths": {
+      "@angular/*": ["./node_modules/@angular/*"],
+      "@mixins": ["./node_modules/@angular/*"],
+      "@env": ["environments/environment"],
+      "@shared/*": ["app/shared/*"],
+      "@core/*": ["app/core/*"],
+      "moment": ["../node_modules/moment/min/moment.min.js"]
+    }
+  },
+  "references": [
+    {
+      "path": "./tsconfig.app.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    },
+    {
+      "path": "./tsconfig.editor.json"
+    }
+  ],
+  "angularCompilerOptions": {
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "fullTemplateTypeCheck": true,
+    "strictInjectionParameters": true
+  }
+}
