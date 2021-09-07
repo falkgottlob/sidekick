@@ -103,7 +103,6 @@ export const AppLaunch: React.FC = () => {
       window.electron?.receiveMessage("devServerUp", (log: unknown) => {
         const [[logMessage]] = log as [string[], string];
         setLoading(!isServerUp.current);
-        console.log(log);
         if (logMessage) preloadPage(logMessage);
       });
     }
