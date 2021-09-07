@@ -95,7 +95,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
     return routerPath;
   }
-  // TODO: change the default header found in apps/marketplace/_defaultContent.json
+  // TODO: PLAT2-8509 change the default header found in apps/marketplace/_defaultContent.json
   initCMSData(): void {
     this.cmsService
       .getContentByPaths({
