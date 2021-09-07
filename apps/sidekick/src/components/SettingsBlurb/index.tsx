@@ -3,7 +3,7 @@ import { Icon } from "@uikit/components";
 
 const HELP_AND_SUPPORT_TEXT = "Help and Support";
 const SUPPORT_EMAIL_TEXT = "support@commure.com";
-const BASE_CLASS = "help-and-support-container";
+const BASE_CLASS = "settings-blurb-container";
 
 export const SettingsBlurb: React.FC = () => {
   return (
