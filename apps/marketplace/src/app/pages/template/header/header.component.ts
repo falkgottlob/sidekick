@@ -25,7 +25,7 @@ interface CMSData {
 }
 
 @Component({
-  selector: "app-header",
+  selector: "sidekick-header",
   templateUrl: "./header.component.html",
   styleUrls: ["./header.component.scss"]
 })
@@ -55,7 +55,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   constructor(
     public router: Router,
-    private activatedRouter: ActivatedRoute,
     public authHolderService: AuthHolderService,
     private openIdAuthService: AuthenticationService,
     private activatedRoute: ActivatedRoute,

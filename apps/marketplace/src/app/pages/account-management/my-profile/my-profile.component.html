@@ -1,9 +1,9 @@
 <div class="bg-container height-unset">
-  <app-page-title
+  <sidekick-page-title
     pageTitle="My profile"
     navigateText="Back"
     (navigateClick)="goBack()"
-  ></app-page-title>
+  ></sidekick-page-title>
 </div>
 
 <div class="container">
@@ -31,12 +31,12 @@
       </ul>
     </div>
     <div class="col-md-5 col-lg-4 pt-1">
-      <app-general-profile
+      <sidekick-general-profile
         *ngIf="selectedPage === 'myProfile'"
-      ></app-general-profile>
-      <app-change-password
+      ></sidekick-general-profile>
+      <sidekick-change-password
         *ngIf="selectedPage === 'changePassword'"
-      ></app-change-password>
+      ></sidekick-change-password>
     </div>
   </div>
 </div>

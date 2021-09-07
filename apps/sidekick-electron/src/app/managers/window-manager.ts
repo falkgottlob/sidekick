@@ -19,17 +19,15 @@ import {
   shouldRefreshTokens,
   anAuthenticatedDeveloper
 } from "../utils/helpers/helpers";
-import { GoogleClientManager } from "./googleClientManager";
+import { googleClientManager } from "./googleClientManager";
 import { StoreManager } from "./store-manager";
 import { format } from "url";
-import { ManagersContainer } from "./managersContainer";
 import { App } from "../app";
 
-export class WindowManager {
+class WindowManager {
   private window?: BrowserWindow;
   private appView?: BrowserView;
   private googleAuthWindow?: BrowserView;
-  private googleClientManager?: GoogleClientManager;
   private devServer: ChildProcessWithoutNullStreams | undefined;
   private isWindowHidden = true;
   _screenSize?: Size;
@@ -61,8 +59,10 @@ export class WindowManager {
         ...initialBounds,
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
-          preload: resolve(join(__dirname, "preload-window.js")),
-          devTools: App.isDevelopmentMode()
+          preload: resolve(join(__dirname, "preload-window.js"))
+          // TODO: Remove commented out section for when
+          // we're ready to be in production
+          // devTools: App.isDevelopmentMode()
         },
         backgroundColor: SIDECAR_BACKGROUND_COLOR,
         resizable: false,
@@ -92,7 +92,7 @@ export class WindowManager {
           this.logout().catch(e => console.error(e));
         }
         if (shouldRefreshTokens(tokenExpiry)) {
-          this.googleClientManager?.refreshTokens();
+          googleClientManager.refreshTokens();
         }
       });
 
@@ -127,10 +127,15 @@ export class WindowManager {
   }
 
   async logout() {
-    if (await this.googleClientManager?.clearAuthCredentials()) {
-      this.googleClientManager = undefined;
-    }
+    await googleClientManager.clearAuthCredentials();
   }
+
+  focusWindow = () => {
+    if (this.window?.isMinimized()) {
+      this.window?.restore();
+    }
+    this.window?.focus();
+  };
 
   setOnWindowRestore = (onWindowRestore: () => void) => {
     this.window?.on("restore", onWindowRestore);
@@ -289,9 +294,6 @@ export class WindowManager {
   }
 
   async createGoogleAuthView() {
-    if (!this.googleClientManager) {
-      this.googleClientManager = ManagersContainer.getGoogleClientManager();
-    }
     if (!this.googleAuthWindow) {
       this.googleAuthWindow = new BrowserView({
         webPreferences: {
@@ -299,22 +301,16 @@ export class WindowManager {
         }
       });
       try {
-        const authUrl = await this.googleClientManager.getAuthUrl();
+        const authUrl = await googleClientManager.getAuthUrl();
         authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
         this.window?.setBrowserView(this.googleAuthWindow);
         this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
-        if (
-          !process.env.GOOGLE_CLIENT_ID ||
-          !process.env.GOOGLE_CLIENT_SECRET
-        ) {
-          throw new Error("Environment variables not set, see README");
-        }
       } catch (error) {
         console.error(error);
       }
       const getTokens = (authRedirectUri: string) =>
-        this.googleClientManager?.getTokens(authRedirectUri);
-      const fetchPersonData = () => this.googleClientManager?.fetchPersonData();
+        googleClientManager.getTokens(authRedirectUri);
+      const fetchPersonData = () => googleClientManager.fetchPersonData();
       this.googleAuthWindow.webContents.on(
         "did-redirect-navigation",
         async (_, authRedirectUri) => {
@@ -333,3 +329,5 @@ export class WindowManager {
     this.window.destroy();
   }
 }
+
+export const windowManager = new WindowManager();

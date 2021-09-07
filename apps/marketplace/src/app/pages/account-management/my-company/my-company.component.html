@@ -1,5 +1,5 @@
 <div class="bg-container height-unset">
-  <app-page-title
+  <sidekick-page-title
     pageTitle="My company"
     navigateText="Back"
     (navigateClick)="goBack()"
@@ -7,7 +7,7 @@
       selectedPage?.pageId === pages[1].pageId ? 'Invite a member' : null
     "
     (buttonClick)="openInviteModal()"
-  ></app-page-title>
+  ></sidekick-page-title>
 </div>
 
 <div class="container">
@@ -27,13 +27,13 @@
       [ngSwitch]="selectedPage?.pageId"
       class="col-md-9 col-lg-10 col-xl-9 pt-1"
     >
-      <app-company-details
+      <sidekick-company-details
         *ngSwitchCase="pages[0].pageId"
-      ></app-company-details>
-      <app-management
+      ></sidekick-company-details>
+      <sidekick-management
         #appManagement
         *ngSwitchCase="pages[1].pageId"
-      ></app-management>
+      ></sidekick-management>
     </div>
   </div>
 </div>

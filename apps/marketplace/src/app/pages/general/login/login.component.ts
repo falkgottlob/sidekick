@@ -17,7 +17,7 @@ import { ComponentsUserLoginModel } from "@openchannel/angular-common-components
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
 
 @Component({
-  selector: "app-login",
+  selector: "sidekick-login",
   templateUrl: "./login.component.html",
   styleUrls: ["./login.component.scss"]
 })

@@ -1,32 +1,32 @@
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, Input } from "@angular/core";
 import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
-  selector: "app-confirmation-modal",
+  selector: "sidekick-confirmation-modal",
   templateUrl: "./confirmation-modal.component.html",
   styleUrls: ["./confirmation-modal.component.scss"]
 })
 export class ConfirmationModalComponent {
   /** Title at the top of the modal */
-  @Input() modalTitle: string = "";
+  @Input() modalTitle = "";
   /**
    * Main text of the modal. Confirmation text
    */
-  @Input() modalText: string = "";
+  @Input() modalText = "";
   /**
    * Text on the Confirm button
    * Default value: OK
    */
-  @Input() buttonText: string = "OK";
+  @Input() buttonText = "OK";
   /**
    * Show or hide cancel button
    * Default: true
    */
-  @Input() showCancel: boolean = true;
+  @Input() showCancel = true;
   /**
    * Custom text for the Cancel button
    */
-  @Input() cancelButtonText: string = "No, cancel";
+  @Input() cancelButtonText = "No, cancel";
   /**
    * Confirm button type.
    */

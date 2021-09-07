@@ -56,3 +56,7 @@ tools/executors/sidekick-electron/**/*.js
 
 # macOS specific files
 .DS_Store
+
+# output target libraries
+libs/sidekick-components-react/**/generated
+libs/sidekick-components-angular/**/generated

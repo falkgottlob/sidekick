@@ -3,3 +3,4 @@
 /dist
 /coverage
 libs/bluejay/target/*
+.vscode/settings.json

@@ -1,6 +1,8 @@
 import { BrowserWindow, screen, Size } from "electron";
 import path, { join } from "path";
 
+import { EventType } from "@sidekick/sidekick-utils";
+import { EventManager } from "./event-manager";
 import {
   APP_STORE_NAME,
   APP_STORE_URL,
@@ -10,7 +12,7 @@ import { getAppStoreBounds } from "../utils/helpers/helpers";
 import { App } from "../app";
 import { format } from "url";
 
-export class AppStoreWindowManager {
+class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
   _screenSize: Size | undefined;
 
@@ -39,6 +41,7 @@ export class AppStoreWindowManager {
         autoHideMenuBar: true
       });
 
+      EventManager.track(EventType.OPEN_APP_STORE);
       this.appStoreWindow.removeMenu();
 
       this.appStoreWindow.on("close", () => (this.appStoreWindow = undefined));
@@ -68,3 +71,5 @@ export class AppStoreWindowManager {
     this.appStoreWindow?.focus();
   }
 }
+
+export const appStoreWindowManager = new AppStoreWindowManager();

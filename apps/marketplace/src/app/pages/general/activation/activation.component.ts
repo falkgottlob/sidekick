@@ -7,7 +7,7 @@ import { ToastrService } from "ngx-toastr";
 import { ComponentsUserActivationModel } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-activation",
+  selector: "sidekick-activation",
   templateUrl: "./activation.component.html",
   styleUrls: ["./activation.component.scss"]
 })
@@ -37,12 +37,12 @@ export class ActivationComponent implements OnDestroy {
         .activate(this.activationModel.code)
         .pipe(takeUntil(this.destroy$))
         .subscribe(
-          res => {
+          () => {
             this.inProcess = false;
             this.toastr.success("Account successfully activated!");
             this.router.navigate(["login"]);
           },
-          error => {
+          () => {
             this.inProcess = false;
           }
         );

@@ -6,7 +6,7 @@ import { Subject } from "rxjs";
 import { ComponentsUserActivationModel } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-resend-activation",
+  selector: "sidekick-resend-activation",
   templateUrl: "./resend-activation.component.html",
   styleUrls: ["./resend-activation.component.scss"]
 })
@@ -33,11 +33,11 @@ export class ResendActivationComponent implements OnDestroy {
         .sendActivationCode(this.activationModel.email)
         .pipe(takeUntil(this.destroy$))
         .subscribe(
-          res => {
+          () => {
             this.inProcess = false;
             this.router.navigate(["login"]);
           },
-          error => {
+          () => {
             this.inProcess = false;
           }
         );

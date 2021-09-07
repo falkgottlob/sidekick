@@ -16,11 +16,12 @@ import {
   SIDEKICK_FILE_PARSE_ERROR
 } from "@app/screens/AppLaunch/constants";
 import { readSidekickInfo } from "../helpers";
+import { useStore } from "../../storeContext";
 
 export const AppLaunch: React.FC = () => {
-  const {
-    state: { paths }
-  } = useLocation<{ paths: string[] }>();
+  const store = useStore();
+  const { state: { paths } = { paths: store?.localApps[0].path } } =
+    useLocation<{ paths: string[] }>();
   const history = useHistory();
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState<boolean | undefined>(undefined);
@@ -97,12 +98,14 @@ export const AppLaunch: React.FC = () => {
   );
 
   useEffect(() => {
-    onFolderSelected(paths).catch(e => console.error(e));
-    window.electron?.receiveMessage("devServerUp", (log: unknown) => {
-      const [[logMessage]] = log as [string[], string];
-      setLoading(!isServerUp.current);
-      if (logMessage) preloadPage(logMessage);
-    });
+    if (paths) {
+      onFolderSelected(paths).catch(e => console.error(e));
+      window.electron?.receiveMessage("devServerUp", (log: unknown) => {
+        const [[logMessage]] = log as [string[], string];
+        setLoading(!isServerUp.current);
+        if (logMessage) preloadPage(logMessage);
+      });
+    }
   }, [onFolderSelected, paths, preloadPage]);
 
   const addError = (error: string) => {

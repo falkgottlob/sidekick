@@ -11,6 +11,7 @@ import {
 } from "../utils/constants";
 import { ElectronEvents } from "../events/electron.events";
 import { extractUserInfo } from "../utils/helpers/authHelpers";
+import { sendAuthEvent } from "../utils/helpers/eventHelpers";
 import {
   authenticateOpenChannel,
   getOpenChannelCSRF,
@@ -26,27 +27,17 @@ import {
 import { StoreManager } from "../managers/store-manager";
 import { environment } from "../../environments/environment";
 
-export class GoogleClientManager {
+class GoogleClientManager {
   private OAuthClient?: OAuth2Client;
   private codeChallengeObject?: CodeVerifierResults;
   private openChannelAccessToken?: string;
   private csrfToken?: OpenChannelCSRFItems;
 
-  constructor() {
-    if (
-      environment.googleClientId !== "" &&
-      environment.googleClientSecret !== ""
-    ) {
-      process.env.GOOGLE_CLIENT_ID = environment.googleClientId;
-      process.env.GOOGLE_CLIENT_SECRET = environment.googleClientSecret;
-    }
-  }
-
   async getAuthUrl() {
     if (!this.OAuthClient) {
       this.OAuthClient = new OAuth2Client({
-        clientId: process.env.GOOGLE_CLIENT_ID!,
-        clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+        clientId: environment.googleClientId,
+        clientSecret: environment.googleClientSecret,
         redirectUri: SIDECAR_LOCAL_URL
       });
     }
@@ -184,6 +175,7 @@ export class GoogleClientManager {
             }
           );
         }
+        sendAuthEvent();
       } catch (error) {
         console.error(error);
         StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
@@ -197,3 +189,5 @@ export class GoogleClientManager {
     }
   }
 }
+
+export const googleClientManager = new GoogleClientManager();

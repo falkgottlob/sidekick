@@ -5,7 +5,7 @@ import { takeUntil } from "rxjs/operators";
 import { ComponentsUserRegistrationModel } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-forgot-password",
+  selector: "sidekick-forgot-password",
   templateUrl: "./forgot-password.component.html",
   styleUrls: ["./forgot-password.component.scss"]
 })
@@ -33,11 +33,11 @@ export class ForgotPasswordComponent implements OnDestroy {
       .sendResetCode(this.signIn.email)
       .pipe(takeUntil(this.destroy$))
       .subscribe(
-        res => {
+        () => {
           this.showResultPage = true;
           this.inProcess = false;
         },
-        res => {
+        () => {
           this.inProcess = false;
         }
       );

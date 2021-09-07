@@ -19,7 +19,7 @@ import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
 import { FormGroup } from "@angular/forms";
 
 @Component({
-  selector: "app-company-details",
+  selector: "sidekick-company-details",
   templateUrl: "./company-details.component.html",
   styleUrls: ["./company-details.component.scss"]
 })

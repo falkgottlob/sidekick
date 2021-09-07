@@ -1,0 +1,23 @@
+@import "../../scss";
+
+:host {
+  display: inline-block;
+  --sk-avatar-size: 36px;
+}
+
+.sk-avatar {
+  display: inline-block;
+  width: var(--sk-avatar-size);
+  height: var(--sk-avatar-size);
+  box-sizing: border-box;
+
+  &__img,
+  &__svg {
+    border-radius: 50%;
+    width: 100%;
+    height: 100%;
+    vertical-align: middle;
+    object-fit: cover;
+    box-sizing: border-box;
+  }
+}

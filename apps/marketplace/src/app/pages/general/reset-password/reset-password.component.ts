@@ -6,7 +6,7 @@ import { takeUntil } from "rxjs/operators";
 import { ComponentsUserResetPassword } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-reset-password",
+  selector: "sidekick-reset-password",
   templateUrl: "./reset-password.component.html",
   styleUrls: ["./reset-password.component.scss"]
 })
@@ -37,11 +37,11 @@ export class ResetPasswordComponent implements OnDestroy {
         .resetPassword(this.resetModel)
         .pipe(takeUntil(this.destroy$))
         .subscribe(
-          res => {
+          () => {
             this.inProcess = false;
             this.router.navigate(["login"]).then();
           },
-          error => {
+          () => {
             this.inProcess = false;
           }
         );

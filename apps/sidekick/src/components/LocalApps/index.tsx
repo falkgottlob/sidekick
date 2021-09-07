@@ -1,7 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useHistory } from "react-router-dom";
 
-import { AppStatus, SidekickLocalApp } from "@sidekick/sidekick-utils";
+import {
+  AppStatus,
+  EventType,
+  EventScreen,
+  SidekickLocalApp
+} from "@sidekick/sidekick-utils";
 import { Icon } from "@uikit/components/Icon";
 import { AppCard, ErrorBoundary } from "@app/components";
 import { useStore } from "@app/storeContext";
@@ -16,8 +21,10 @@ export const LocalApps: React.FC = () => {
   const [localApps, setLocalApps] = useState<SidekickLocalApp[]>([]);
   const [errorMessage, setErrorMessage] = useState<string>();
 
-  const routeToLaunchApp = (paths: string[]) =>
+  const routeToLaunchApp = (paths: string[]) => {
     history.push({ pathname: "app-launch", state: { paths } });
+    window.electron.trackEvent(EventType.OPEN_TEST_APPS, EventScreen.TEST_APPS);
+  };
 
   const handleUploadLocalApp = async () => {
     const paths = await window.electron?.ipcRendererInvoke("folderSelector");

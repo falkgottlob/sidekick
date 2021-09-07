@@ -3,7 +3,7 @@ import { NgbActiveModal } from "@ng-bootstrap/ng-bootstrap";
 import { FormGroup } from "@angular/forms";
 
 @Component({
-  selector: "app-form-modal",
+  selector: "sidekick-form-modal",
   templateUrl: "./form-modal.component.html",
   styleUrls: ["./form-modal.component.scss"]
 })

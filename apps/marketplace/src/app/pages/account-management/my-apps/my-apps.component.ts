@@ -15,7 +15,7 @@ import {
 } from "@openchannel/angular-common-components";
 
 @Component({
-  selector: "app-my-apps",
+  selector: "sidekick-my-apps",
   templateUrl: "./my-apps.component.html",
   styleUrls: ["./my-apps.component.scss"]
 })
@@ -56,7 +56,7 @@ export class MyAppsComponent implements OnInit, OnDestroy {
 
           this.loadApps();
         },
-        error => this.loader.complete(),
+        () => this.loader.complete(),
         () => this.loader.complete()
       );
   }
@@ -80,7 +80,7 @@ export class MyAppsComponent implements OnInit, OnDestroy {
             )
           ];
         },
-        error => this.loader.complete(),
+        () => this.loader.complete(),
         () => this.loader.complete()
       );
   }

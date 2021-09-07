@@ -37,7 +37,7 @@ export class OcAppsSearchService extends AppsSearchService {
   }
 
   private mapToFullAppData(appsPage: Page<AppResponse>): FullAppData[] {
-    //@ts-ignore
+    // @ts-ignore
     return appsPage.list.map(appResponse => new FullAppData(appResponse, null));
   }
 }

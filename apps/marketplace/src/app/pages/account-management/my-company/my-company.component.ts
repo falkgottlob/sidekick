@@ -23,7 +23,7 @@ export interface Page {
 }
 
 @Component({
-  selector: "app-my-company",
+  selector: "sidekick-my-company",
   templateUrl: "./my-company.component.html",
   styleUrls: ["./my-company.component.scss"]
 })
@@ -129,7 +129,9 @@ export class MyCompanyComponent implements OnInit {
         this.toaster.success("Invitation sent");
         this.appManagement.getAllUsers(true);
       },
-      () => {}
+      error => {
+        console.log(error);
+      }
     );
   }
 }

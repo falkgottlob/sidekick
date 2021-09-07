@@ -1,7 +1,7 @@
 <div *ngIf="appData$ | async">
   <div class="bg-container bg bg-s pb-7">
     <div class="container container_custom">
-      <div class="app-detail__back-link height-unset">
+      <div class="sidekick-detail__back-link height-unset">
         <div>
           <div class="d-flex flex-row align-items-center">
             <img src="./assets/img/arrow-left.svg" alt="arrow-icon" />
@@ -19,16 +19,16 @@
           ></oc-button>
         </div>
       </div>
-      <div class="app-detail__data">
-        <div class="app-detail__data-description">
+      <div class="sidekick-detail__data">
+        <div class="sidekick-detail__data-description">
           <div class="col-md-auto mb-2 app-logo" *ngIf="app.logo">
-            <img [src]="app.logo" alt="app-icon" />
+            <img [src]="app.logo" alt="sidekick-icon" />
           </div>
           <div class="d-flex flex-column">
             <h1 class="mb-2 page-title-size">{{ app.name }}</h1>
             <a
               href="#"
-              class="app-detail__price"
+              class="sidekick-detail__price"
               (click)="$event.preventDefault()"
               >{{ app.model[0] | price }}</a
             >
@@ -45,13 +45,13 @@
               *ngIf="appListingActions?.length > 0"
               class="actions-container"
             >
-              <app-button-action
+              <sidekick-button-action
                 *ngFor="let action of appListingActions"
                 [appData]="app"
                 [buttonAction]="action"
                 (updateAppData)="getAppData()"
                 class="action-button"
-              ></app-button-action>
+              ></sidekick-button-action>
             </div>
           </div>
         </div>

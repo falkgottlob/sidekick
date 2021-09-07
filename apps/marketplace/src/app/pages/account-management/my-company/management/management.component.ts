@@ -25,7 +25,7 @@ import { flatMap, map, takeUntil, tap } from "rxjs/operators";
 import { cloneDeep } from "lodash";
 
 @Component({
-  selector: "app-management",
+  selector: "sidekick-management",
   templateUrl: "./management.component.html",
   styleUrls: ["./management.component.scss"]
 })
@@ -142,7 +142,7 @@ export class ManagementComponent implements OnInit, OnDestroy {
               this.userProperties.data.list = [];
             }
 
-            let invites = inviteResponse.list.map(userInvite =>
+            const invites = inviteResponse.list.map(userInvite =>
               this.mapToGridUserFromInvite(userInvite)
             );
 
@@ -218,10 +218,10 @@ export class ManagementComponent implements OnInit, OnDestroy {
     if (user) {
       switch (userAction.action) {
         case "DELETE":
-          this.deleteUser(userAction, user);
+          this.deleteUser(user);
           break;
         case "EDIT":
-          this.editUser(userAction, user);
+          this.editUser(user);
           break;
         default:
           console.error("Not implement");
@@ -248,10 +248,7 @@ export class ManagementComponent implements OnInit, OnDestroy {
     return null;
   }
 
-  deleteUser(
-    userAction: UserGridActionModel,
-    user: UserAccountGridModel
-  ): void {
+  deleteUser(user: UserAccountGridModel): void {
     if (user?.inviteStatus === "INVITED") {
       this.deleteInvite(user);
     } else if (user?.inviteStatus === "ACTIVE") {
@@ -308,14 +305,13 @@ export class ManagementComponent implements OnInit, OnDestroy {
     modalSuspendRef.componentInstance.confirmButtonType = "danger";
     modalSuspendRef.result.then(
       () => deleteCallback(),
-      () => {}
+      err => {
+        console.log(err);
+      }
     );
   }
 
-  private editUser(
-    userAction: UserGridActionModel,
-    user: UserAccountGridModel
-  ) {
+  private editUser(user: UserAccountGridModel) {
     const userAccount = { ...user };
     if (user?.inviteStatus === "INVITED") {
       this.editUserInvite(userAccount);
@@ -353,7 +349,9 @@ export class ManagementComponent implements OnInit, OnDestroy {
         this.getAllUsers(true);
         this.toaster.success("User details have been updated");
       },
-      () => {}
+      err => {
+        console.log(err);
+      }
     );
   }
 
@@ -382,7 +380,9 @@ export class ManagementComponent implements OnInit, OnDestroy {
         this.getAllUsers(true);
         this.toaster.success("User details have been updated");
       },
-      () => {}
+      err => {
+        console.log(err);
+      }
     );
   }
 }

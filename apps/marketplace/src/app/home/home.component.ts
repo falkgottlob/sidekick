@@ -1,7 +1,5 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import {
-  AppsService,
-  FrontendService,
   SiteConfigService,
   TitleService
 } from "@openchannel/angular-common-services";
@@ -10,7 +8,7 @@ import { Router } from "@angular/router";
 import { pageConfig } from "../../assets/data/configData";
 import { LoadingBarService } from "@ngx-loading-bar/core";
 import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
-import { catchError, map, takeUntil, tap } from "rxjs/operators";
+import { takeUntil, tap } from "rxjs/operators";
 import { forkJoin } from "rxjs/internal/observable/forkJoin";
 import { forIn } from "lodash";
 import {
@@ -39,7 +37,7 @@ interface CMSData {
 }
 
 @Component({
-  selector: "app-home",
+  selector: "sidekick-home",
   templateUrl: "./home.component.html",
   styleUrls: ["./home.component.scss"]
 })
@@ -69,14 +67,8 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   private readonly DEFAULT_FILTER_ID = "collections";
   private readonly DEFAULT_FILTER_VALUE_ID = "allApps";
-  private readonly featuredFilter = JSON.stringify({
-    "attributes.featured": "yes"
-  });
-  private readonly featuredSort = JSON.stringify({ randomize: 1 });
 
   constructor(
-    private appService: AppsService,
-    private frontendService: FrontendService,
     private loadingBar: LoadingBarService,
     private siteService: SiteConfigService,
     private titleService: TitleService,
@@ -108,13 +100,13 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   getPageConfig(): void {
     this.homePageConfig = pageConfig;
-    //this.getFeaturedApps();
+    // this.getFeaturedApps();
     this.getFilters();
   }
 
   // Getting featured apps separately
   getFeaturedApps(): void {
-    this.getApps(this.featuredSort, this.featuredFilter).subscribe(apps => {
+    this.getApps().subscribe(apps => {
       this.featuredApp = apps;
     });
   }
@@ -139,9 +131,7 @@ export class HomeComponent implements OnInit, OnDestroy {
           )
       );
 
-      forkJoin(
-        tempGallery.map(gallery => this.getApps(gallery.sort, gallery.query))
-      )
+      forkJoin(tempGallery.map(() => this.getApps()))
         .pipe(
           tap(allApps =>
             forIn(allApps, (apps, i) => (tempGallery[i].data = apps))
@@ -154,7 +144,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   }
 
-  getApps(sort: string, filter: string): Observable<FullAppData[]> {
+  getApps(): Observable<FullAppData[]> {
     const res = {
       count: 111,
       pages: 28,
