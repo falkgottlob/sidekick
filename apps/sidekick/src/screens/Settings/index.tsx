@@ -6,7 +6,9 @@ import {
   SIDEKICK_VERSION,
   TERMS_AND_CONDITIONS_URL,
   TERMS_AND_CONDITION_TEXT,
-  PRIVACY_POLICY_TEXT
+  PRIVACY_POLICY_TEXT,
+  SUPPORT_EMAIL_TEXT,
+  HELP_AND_SUPPORT_TEXT
 } from "@app/static";
 import { useStore } from "@app/storeContext";
 
@@ -19,13 +21,22 @@ export const Settings: React.FC = () => {
     window.electron.openDocumentLink(url);
   };
 
+  const onMailTo = () => {
+    window.location.href = `mailto:${SUPPORT_EMAIL_TEXT}`;
+  };
+
   return (
     <div className={BASE_CLASS}>
       <h1>Settings</h1>
       {store?.isAuthenticated && (
         <LogOutCard className={`${BASE_CLASS}__logout-card`} />
       )}
-      <SettingsBlurb />
+      <SettingsBlurb
+        icon="INFO"
+        header={HELP_AND_SUPPORT_TEXT}
+        subText={SUPPORT_EMAIL_TEXT}
+        onClick={onMailTo}
+      />
       <Button
         theme="dark"
         text="Quit Sidekick"

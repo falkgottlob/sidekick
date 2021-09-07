@@ -15,3 +15,7 @@ export const PRIVACY_POLICY_TEXT = "Privacy Policy";
 
 // SIDEKICK VERSION DETAILS
 export const SIDEKICK_VERSION = "DEV-VERSION"; // Sidekick version replace during build
+
+// HELP AND SUPPORT
+export const HELP_AND_SUPPORT_TEXT = "Help and Support";
+export const SUPPORT_EMAIL_TEXT = "support@commure.com";
