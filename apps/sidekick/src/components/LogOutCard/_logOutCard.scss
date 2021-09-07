@@ -19,11 +19,10 @@
     display: flex;
     padding: 0;
     width: fit-content;
+    width: 100%;
+    cursor: pointer;
     &-text {
       margin-left: 5px;
-    }
-    &:hover {
-      cursor: pointer;
     }
   }
 }

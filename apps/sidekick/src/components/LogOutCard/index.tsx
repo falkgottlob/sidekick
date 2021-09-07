@@ -2,7 +2,7 @@ import { useStore } from "@app/storeContext";
 import { Icon } from "@uikit/components";
 import React, { HtmlHTMLAttributes } from "react";
 import { useHistory } from "react-router-dom";
-import { UserDisplay } from "..";
+import { UserDisplay } from "@app/components";
 
 const BASE_CLASS = "sk-logout-card";
 const LOG_OUT_TEXT = "Log Out";
@@ -14,24 +14,23 @@ export const LogOutCard: React.FC<HtmlHTMLAttributes<HTMLDivElement>> = ({
   const store = useStore();
   const userInfo = store?.userInfo;
 
+  if (userInfo === undefined) {
+    return <div></div>;
+  }
   return (
-    <>
-      {userInfo && (
-        <div className={`${BASE_CLASS} ${className ?? ""}`}>
-          <UserDisplay />
-          <hr className={`${BASE_CLASS}__separator`} />
-          <button
-            className={`${BASE_CLASS}__logout`}
-            onClick={() => {
-              window.electron.logout();
-              history.replace("/");
-            }}
-          >
-            <Icon icon="LOG_OUT" fill="neutral-white" />
-            <span className={`${BASE_CLASS}__logout-text`}>{LOG_OUT_TEXT}</span>
-          </button>
-        </div>
-      )}
-    </>
+    <div className={`${BASE_CLASS} ${className ?? ""}`}>
+      <UserDisplay />
+      <hr className={`${BASE_CLASS}__separator`} />
+      <button
+        className={`${BASE_CLASS}__logout`}
+        onClick={() => {
+          window.electron.logout();
+          history.replace("/");
+        }}
+      >
+        <Icon icon="LOG_OUT" fill="neutral-white" />
+        <span className={`${BASE_CLASS}__logout-text`}>{LOG_OUT_TEXT}</span>
+      </button>
+    </div>
   );
 };
