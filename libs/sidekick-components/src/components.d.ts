@@ -8,78 +8,103 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { IconName } from "./types/icon.types";
 import { Color } from "./types/color.types";
 export namespace Components {
-    interface SkAvatar {
-        /**
-          * Path to the avatar image to display.
-         */
-        "src": string;
-        /**
-          * (optional) Injected CSS styles
-         */
-        "styles"?: string;
-    }
-    interface SkIcon {
-        /**
-          * Color of the icon
-         */
-        "color": Color;
-        /**
-          * Icon name
-         */
-        "icon": IconName;
-        /**
-          * Size of the icon
-         */
-        "size": number;
-    }
+  interface SkAvatar {
+    /**
+     * Path to the avatar image to display.
+     */
+    src: string;
+    /**
+     * (optional) Injected CSS styles
+     */
+    styles?: string;
+  }
+  interface SkButton {
+    /**
+     * (optional) aria-label attribute needed for icon-only buttons
+     */
+    ariaLabel: string;
+    /**
+     * (optional) If `true`, the button is disabled
+     */
+    disabled?: boolean;
+    /**
+     * (optional) If `true`, a download is triggrered
+     */
+    download?: boolean;
+    /**
+     * (optional) When present, an <a> tag will be used
+     */
+    href?: string;
+    /**
+     * (optional) Set to `true` when the button contains only an icon
+     */
+    iconOnly?: boolean;
+    /**
+     * (optional) Icon position related to the label
+     */
+    iconPosition: "before" | "after";
+    /**
+     * (optional) whether the button is on a primary color surface
+     */
+    isOnPrimary?: boolean;
+    /**
+     * (optional) The size of the button
+     */
+    size?: "small" | "large";
+    /**
+     * (optional) Injected CSS styles
+     */
+    styles?: string;
+    /**
+     * (optional) The target attribute for the <a> tag
+     */
+    target?: string;
+    /**
+     * (optional) Button type
+     */
+    type?: "reset" | "submit" | "button";
+    /**
+     * (optional) Button variant
+     */
+    variant?: "primary" | "secondary";
+    /**
+     * (optional) The size of the button
+     */
+    width?: "tight" | "loose";
+  }
+  interface SkLoader {
+    /**
+     * (optional) Injected CSS styles
+     */
+    styles?: string;
+  }
 }
 declare global {
-    interface HTMLSkAvatarElement extends Components.SkAvatar, HTMLStencilElement {
-    }
-    var HTMLSkAvatarElement: {
-        prototype: HTMLSkAvatarElement;
-        new (): HTMLSkAvatarElement;
-    };
-    interface HTMLSkIconElement extends Components.SkIcon, HTMLStencilElement {
-    }
-    var HTMLSkIconElement: {
-        prototype: HTMLSkIconElement;
-        new (): HTMLSkIconElement;
-    };
-    interface HTMLElementTagNameMap {
-        "sk-avatar": HTMLSkAvatarElement;
-        "sk-icon": HTMLSkIconElement;
-    }
+  interface HTMLSkAvatarElement
+    extends Components.SkAvatar,
+      HTMLStencilElement {}
+  var HTMLSkAvatarElement: {
+    prototype: HTMLSkAvatarElement;
+    new (): HTMLSkAvatarElement;
+  };
+  interface HTMLElementTagNameMap {
+    "sk-avatar": HTMLSkAvatarElement;
+  }
 }
 declare namespace LocalJSX {
-    interface SkAvatar {
-        /**
-          * Path to the avatar image to display.
-         */
-        "src"?: string;
-        /**
-          * (optional) Injected CSS styles
-         */
-        "styles"?: string;
-    }
-    interface SkIcon {
-        /**
-          * Color of the icon
-         */
-        "color"?: Color;
-        /**
-          * Icon name
-         */
-        "icon"?: IconName;
-        /**
-          * Size of the icon
-         */
-        "size"?: number;
-    }
-    interface IntrinsicElements {
-        "sk-avatar": SkAvatar;
-        "sk-icon": SkIcon;
-    }
+  interface SkAvatar {
+    /**
+     * Path to the avatar image to display.
+     */
+    src?: string;
+    /**
+     * (optional) Injected CSS styles
+     */
+    styles?: string;
+  }
+  interface IntrinsicElements {
+    "sk-avatar": SkAvatar;
+  }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
@@ -87,6 +112,10 @@ declare module "@stencil/core" {
         interface IntrinsicElements {
             "sk-avatar": LocalJSX.SkAvatar & JSXBase.HTMLAttributes<HTMLSkAvatarElement>;
             "sk-icon": LocalJSX.SkIcon & JSXBase.HTMLAttributes<HTMLSkIconElement>;
-        }
+      "sk-button": LocalJSX.SkButton &
+        JSXBase.HTMLAttributes<HTMLSkButtonElement>;
+      "sk-loader": LocalJSX.SkLoader &
+        JSXBase.HTMLAttributes<HTMLSkLoaderElement>;
     }
+  }
 }

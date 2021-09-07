@@ -1,0 +1,24 @@
+@import "../../scss";
+
+:host {
+  display: inline-block;
+  --sk-loader-size: 34px;
+  --sk-loader-bg-color: color(primary, 100);
+  --sk-loader-path-color: color(primary, 400);
+}
+
+.sk-loader {
+  width: var(--sk-avatar-size);
+  height: var(--sk-avatar-size);
+  animation: rotate 2s linear infinite;
+
+  &__bg {
+    fill: var(--sk-loader-path-color);
+  }
+
+  &__path {
+    fill: var(--sk-loader-path-color);
+    stroke-linecap: round;
+    animation: dash 1.5s ease-in-out infinite;
+  }
+}
