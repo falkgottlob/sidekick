@@ -1,6 +1,6 @@
 import React from "react";
 
-import { termsAndConditionsLink, privacyPolicyLink } from "@app/static";
+import { TERMS_AND_CONDITIONS_URL, PRIVACY_POLICY_URL } from "@app/static";
 
 const openDocumentLink = (documentLink: string) => {
   window.electron.openDocumentLink(documentLink);
@@ -12,7 +12,7 @@ export const Conditions: React.FC = () => {
       <button
         className="documentation-link"
         onClick={() => {
-          openDocumentLink(termsAndConditionsLink);
+          openDocumentLink(TERMS_AND_CONDITIONS_URL);
         }}
       >
         Terms and Conditions
@@ -21,7 +21,7 @@ export const Conditions: React.FC = () => {
       <button
         className="documentation-link"
         onClick={() => {
-          openDocumentLink(privacyPolicyLink);
+          openDocumentLink(PRIVACY_POLICY_URL);
         }}
       >
         Privacy Policy
