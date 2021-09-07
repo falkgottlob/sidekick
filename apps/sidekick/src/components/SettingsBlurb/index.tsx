@@ -5,7 +5,7 @@ const HELP_AND_SUPPORT_TEXT = "Help and Support";
 const SUPPORT_EMAIL_TEXT = "support@commure.com";
 const BASE_CLASS = "help-and-support-container";
 
-export const HelpAndSupport: React.FC = () => {
+export const SettingsBlurb: React.FC = () => {
   return (
     <div className={BASE_CLASS}>
       <Icon icon="INFO" size={16} fill="neutral-white" />

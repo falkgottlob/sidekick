@@ -1,5 +1,5 @@
 import React from "react";
-import { HelpAndSupport, LogOutCard } from "@app/components";
+import { SettingsBlurb, LogOutCard } from "@app/components";
 import { Button } from "@uikit/components";
 import {
   PRIVACY_POLICY_URL,
@@ -27,7 +27,7 @@ export const Settings: React.FC = () => {
       {store?.isAuthenticated && (
         <LogOutCard className={`${BASE_CLASS}__logout-card`} />
       )}
-      <HelpAndSupport />
+      <SettingsBlurb />
       <Button
         theme="dark"
         text={QUIT_TEXT}
