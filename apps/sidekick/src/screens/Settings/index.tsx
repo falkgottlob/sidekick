@@ -41,12 +41,14 @@ export const Settings: React.FC = () => {
         subText={SUPPORT_EMAIL_TEXT}
         onClick={onMailTo}
       />
-      <SettingsBlurb
-        icon="TABLE"
-        header={"Are you a developer?"}
-        subText={"[Coming Soon]"}
-        onClick={onRoleSwitch}
-      />
+      {store?.isAuthenticated && (
+        <SettingsBlurb
+          icon="TABLE"
+          header={"Are you a developer?"}
+          subText={"[Coming Soon]"}
+          onClick={onRoleSwitch}
+        />
+      )}
       <Button
         theme="dark"
         text="Quit Sidekick"
@@ -76,7 +78,7 @@ export const Settings: React.FC = () => {
           }}
         />
         <div className={`${BASE_CLASS}__version-text`}>
-          {`Sidekick Version: ${SIDEKICK_VERSION}`}
+          Sidekick Version: {SIDEKICK_VERSION}
         </div>
       </div>
     </div>

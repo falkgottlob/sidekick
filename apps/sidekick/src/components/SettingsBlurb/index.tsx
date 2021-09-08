@@ -18,7 +18,7 @@ export const SettingsBlurb: React.FC<SettingsBlurbProps> = ({
   icon
 }) => {
   return (
-    <div className={BASE_CLASS} onClick={onClick}>
+    <button className={BASE_CLASS} onClick={onClick}>
       <Icon icon={icon} size={16} fill="neutral-white" />
       <section className={`${BASE_CLASS}__text-section`}>
         <span className={`${BASE_CLASS}__text-section__header`}>{header}</span>
@@ -26,6 +26,6 @@ export const SettingsBlurb: React.FC<SettingsBlurbProps> = ({
           {subText}
         </span>
       </section>
-    </div>
+    </button>
   );
 };
