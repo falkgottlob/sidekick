@@ -180,7 +180,7 @@
           "executor": "@nrwl/web:dev-server",
           "options": {
             "buildTarget": "sidekick:build",
-            "hmr": true
+            "hmr": false
           },
           "configurations": {
             "production": {
