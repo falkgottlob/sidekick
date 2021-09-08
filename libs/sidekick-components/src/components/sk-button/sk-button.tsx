@@ -2,6 +2,8 @@ import { Component, h, Host, Prop, Listen, Element } from "@stencil/core";
 import { hasShadowDom } from "../../utils";
 import clsx from "clsx";
 
+const BASE_CLASS = "sk-button";
+
 @Component({
   tag: "sk-button",
   styleUrl: "sk-button.scss",
@@ -135,16 +137,16 @@ export class SkButton {
 
   private getCssClassMap() {
     return clsx(
-      "sk-button",
-      this.size && !this.isIconOnly && `sk-button--size-${this.size}`,
-      this.fit && !this.isIconOnly && `sk-button--fit-${this.fit}`,
-      this.variant && !this.isIconOnly && `sk-button--${this.variant}`,
-      this.isOnPrimary && `sk-button--on-primary`,
-      this.isIconOnly && `sk-button--icon-only`,
+      BASE_CLASS,
+      this.size && !this.isIconOnly && `${BASE_CLASS}--size-${this.size}`,
+      this.fit && !this.isIconOnly && `${BASE_CLASS}--fit-${this.fit}`,
+      this.variant && !this.isIconOnly && `${BASE_CLASS}--${this.variant}`,
+      this.isOnPrimary && `${BASE_CLASS}--on-primary`,
+      this.isIconOnly && `${BASE_CLASS}--icon-only`,
       !this.isIconOnly &&
         this.iconPosition &&
-        `sk-button--icon-${this.iconPosition}`,
-      this.isDisabled && !this.href && `sk-button--disabled`
+        `${BASE_CLASS}--icon-${this.iconPosition}`,
+      this.isDisabled && !this.href && `${BASE_CLASS}--disabled`
     );
   }
 }

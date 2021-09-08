@@ -32,7 +32,7 @@ describe("sk-button", () => {
     element.variant = "primary";
     expect(element.getCssClassMap()).toContain("sk-button--primary");
 
-    element.disabled = true;
+    element.isDisabled = true;
     expect(element.getCssClassMap()).toContain("sk-button--disabled");
   });
 
