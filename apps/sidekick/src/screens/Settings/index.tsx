@@ -26,7 +26,7 @@ export const Settings: React.FC = () => {
   };
 
   const onRoleSwitch = () => {
-    // TODO: once roles are implemented
+    // TODO PLAT2-8228: once roles are implemented
   };
 
   return (

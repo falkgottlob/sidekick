@@ -1,8 +1,7 @@
-import { useStore } from "@app/storeContext";
-import { Icon } from "@uikit/components";
 import React, { HtmlHTMLAttributes } from "react";
 import { useHistory } from "react-router-dom";
 import { UserDisplay } from "@app/components";
+import { Icon } from "@uikit/components";
 
 const BASE_CLASS = "sk-logout-card";
 const LOG_OUT_TEXT = "Log Out";
@@ -11,12 +10,7 @@ export const LogOutCard: React.FC<HtmlHTMLAttributes<HTMLDivElement>> = ({
   className
 }): React.ReactElement => {
   const history = useHistory();
-  const store = useStore();
-  const userInfo = store?.userInfo;
 
-  if (userInfo === undefined) {
-    return <div></div>;
-  }
   return (
     <div className={`${BASE_CLASS} ${className ?? ""}`}>
       <UserDisplay />
