@@ -20,9 +20,8 @@ export default {
   }
 };
 
-const Template = args => {
-  return <sk-button {...args}>{args.label}</sk-button>;
-};
+// @ts-ignore
+const Template = args => <sk-button {...args}>{args.label}</sk-button>;
 
 export const Primary = Template.bind({});
 Primary.args = {

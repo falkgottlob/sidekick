@@ -72,6 +72,20 @@ export namespace Components {
      */
     variant?: "primary" | "secondary";
   }
+  interface SkIcon {
+    /**
+     * Color of the icon
+     */
+    color: Color;
+    /**
+     * Icon name
+     */
+    icon: IconName;
+    /**
+     * Size of the icon
+     */
+    size: number;
+  }
   interface SkLoader {
     /**
      * (optional) Injected CSS styles
@@ -87,8 +101,30 @@ declare global {
     prototype: HTMLSkAvatarElement;
     new (): HTMLSkAvatarElement;
   };
+  interface HTMLSkButtonElement
+    extends Components.SkButton,
+      HTMLStencilElement {}
+  var HTMLSkButtonElement: {
+    prototype: HTMLSkButtonElement;
+    new (): HTMLSkButtonElement;
+  };
+  interface HTMLSkIconElement extends Components.SkIcon, HTMLStencilElement {}
+  var HTMLSkIconElement: {
+    prototype: HTMLSkIconElement;
+    new (): HTMLSkIconElement;
+  };
+  interface HTMLSkLoaderElement
+    extends Components.SkLoader,
+      HTMLStencilElement {}
+  var HTMLSkLoaderElement: {
+    prototype: HTMLSkLoaderElement;
+    new (): HTMLSkLoaderElement;
+  };
   interface HTMLElementTagNameMap {
     "sk-avatar": HTMLSkAvatarElement;
+    "sk-button": HTMLSkButtonElement;
+    "sk-icon": HTMLSkIconElement;
+    "sk-loader": HTMLSkLoaderElement;
   }
 }
 declare namespace LocalJSX {
@@ -156,6 +192,20 @@ declare namespace LocalJSX {
      */
     variant?: "primary" | "secondary";
   }
+  interface SkIcon {
+    /**
+     * Color of the icon
+     */
+    color?: Color;
+    /**
+     * Icon name
+     */
+    icon?: IconName;
+    /**
+     * Size of the icon
+     */
+    size?: number;
+  }
   interface SkLoader {
     /**
      * (optional) Injected CSS styles
@@ -164,16 +214,20 @@ declare namespace LocalJSX {
   }
   interface IntrinsicElements {
     "sk-avatar": SkAvatar;
+    "sk-button": SkButton;
+    "sk-icon": SkIcon;
+    "sk-loader": SkLoader;
   }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
-    export namespace JSX {
-        interface IntrinsicElements {
-            "sk-avatar": LocalJSX.SkAvatar & JSXBase.HTMLAttributes<HTMLSkAvatarElement>;
-            "sk-icon": LocalJSX.SkIcon & JSXBase.HTMLAttributes<HTMLSkIconElement>;
+  export namespace JSX {
+    interface IntrinsicElements {
+      "sk-avatar": LocalJSX.SkAvatar &
+        JSXBase.HTMLAttributes<HTMLSkAvatarElement>;
       "sk-button": LocalJSX.SkButton &
         JSXBase.HTMLAttributes<HTMLSkButtonElement>;
+      "sk-icon": LocalJSX.SkIcon & JSXBase.HTMLAttributes<HTMLSkIconElement>;
       "sk-loader": LocalJSX.SkLoader &
         JSXBase.HTMLAttributes<HTMLSkLoaderElement>;
     }

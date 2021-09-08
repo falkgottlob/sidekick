@@ -3,7 +3,7 @@ import readme from "./readme.md";
 
 // eslint-disable-next-line import/no-default-export
 export default {
-  title: "Components/SkAvatar",
+  title: "Components/SkLoader",
   parameters: {
     docs: {
       description: {
@@ -12,11 +12,6 @@ export default {
     }
   },
   argTypes: {
-    src: {
-      control: {
-        type: "text"
-      }
-    },
     styles: {
       control: {
         type: "text"
@@ -25,27 +20,19 @@ export default {
   }
 };
 
-const Template = args => <sk-avatar {...args}></sk-avatar>;
+// @ts-ignore
+const Template = args => <sk-loader {...args}></sk-loader>;
 
 export const Default = Template.bind({});
-
-Default.args = {
-  src: undefined
-};
-
-export const WithPhoto = Template.bind({});
-
-WithPhoto.args = {
-  src: "https://avatars.githubusercontent.com/u/39318269"
-};
 
 export const WithInjectedCSSStyles = Template.bind({});
 
 WithInjectedCSSStyles.args = {
-  src: "https://avatars.githubusercontent.com/u/39318269",
   styles: `
-    .sk-avatar__img {
-      border: 2px solid blue;
+    .sk-loader {
+      --sk-loader-size: 50px;
+      --sk-loader-bg-color: #f5f5dc;
+      --sk-loader-path-color: #a52a2a;
     }
   `
 };
