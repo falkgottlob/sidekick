@@ -12,6 +12,11 @@ export default {
     }
   },
   argTypes: {
+    size: {
+      control: {
+        type: "number"
+      }
+    },
     styles: {
       control: {
         type: "text"
@@ -28,11 +33,10 @@ export const Default = Template.bind({});
 export const WithInjectedCSSStyles = Template.bind({});
 
 WithInjectedCSSStyles.args = {
+  size: 50,
   styles: `
     .sk-loader {
-      --sk-loader-size: 50px;
-      --sk-loader-bg-color: #f5f5dc;
-      --sk-loader-path-color: #a52a2a;
+      margin: 20px;
     }
   `
 };

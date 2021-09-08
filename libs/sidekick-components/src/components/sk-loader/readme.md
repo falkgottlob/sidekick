@@ -4,9 +4,10 @@ Loading spinners are used when retrieving data or performing slow computations, 
 
 ## Properties
 
-| Property | Attribute | Description                    | Type     | Default     |
-| -------- | --------- | ------------------------------ | -------- | ----------- |
-| `styles` | `styles`  | (optional) Injected CSS styles | `string` | `undefined` |
+| Property | Attribute | Description                             | Type     | Default     |
+| -------- | --------- | --------------------------------------- | -------- | ----------- |
+| `size`   | `size`    | (optional) The size of the loader in px | `number` | `34`        |
+| `styles` | `styles`  | (optional) Injected CSS styles          | `string` | `undefined` |
 
 ---
 

@@ -88,6 +88,10 @@ export namespace Components {
   }
   interface SkLoader {
     /**
+     * (optional) The size of the loader in px
+     */
+    size?: number;
+    /**
      * (optional) Injected CSS styles
      */
     styles?: string;
@@ -207,6 +211,10 @@ declare namespace LocalJSX {
     size?: number;
   }
   interface SkLoader {
+    /**
+     * (optional) The size of the loader in px
+     */
+    size?: number;
     /**
      * (optional) Injected CSS styles
      */
