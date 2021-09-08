@@ -52,8 +52,7 @@ export const Settings: React.FC = () => {
       <Button
         theme="dark"
         text="Quit Sidekick"
-        buttonType="primary"
-        className={`${BASE_CLASS}__external-link`}
+        buttonType="secondary"
         onClick={() => {
           window.electron.quitApp();
         }}
