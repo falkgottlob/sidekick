@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useHistory, useLocation } from "react-router-dom";
-import { ansiCodesRegex } from "@app/static";
+import { ANSI_CODES_REGEX } from "@app/static";
 import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import { ErrorBoundary } from "@app/components";
@@ -48,7 +48,7 @@ export const AppLaunch: React.FC = () => {
     (log: string) => {
       console.log(`Sidekick log dev server info: ${log}`);
       if (!isServerUp.current && log.includes("localhost")) {
-        const strippedAnsi = log.replace(ansiCodesRegex, "");
+        const strippedAnsi = log.replace(ANSI_CODES_REGEX, "");
         const [portFound] = LOCAL_HOST_PORT_REGEX.exec(strippedAnsi) ?? [];
         isServerUp.current = true;
         loadServedPage(portFound);

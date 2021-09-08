@@ -1,22 +1,30 @@
-.help-and-support-container {
+.settings-blurb-container {
   display: flex;
   flex-direction: row;
   background-color: color(primary, 700, 0.3);
   border-radius: 4px;
   padding: 13px;
+  cursor: pointer;
+  margin-bottom: 16px;
+
+  border: none;
 
   &__text-section {
     display: flex;
     flex-direction: column;
     color: color(neutral, white);
     margin-left: 10px;
-
+    text-align: left;
     &__header {
       @extend %body-semibold-12-16;
       margin-bottom: 2px;
     }
-    &__email {
+    &__sub-text {
       @extend %body-regular-12-16;
     }
   }
+}
+
+.settings-blurb-container:hover {
+  background-color: color(primary, 300);
 }
