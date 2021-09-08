@@ -29,5 +29,3 @@ jobs:
         run: yarn scan
       - name: Formatting
         run: yarn format:check --base=${{ github.ref }}
-      - name: Audit
-        run: npm_config_yes=true npx yarn-audit-fix
