@@ -24,14 +24,6 @@ export namespace Components {
      */
     ariaLabel: string;
     /**
-     * (optional) If `true`, the button is disabled
-     */
-    disabled?: boolean;
-    /**
-     * (optional) If `true`, a download is triggrered
-     */
-    download?: boolean;
-    /**
      * (optional) The size adjustment of the button
      */
     fit?: "tight" | "loose";
@@ -40,13 +32,21 @@ export namespace Components {
      */
     href?: string;
     /**
-     * (optional) Set to `true` when the button contains only an icon
-     */
-    iconOnly?: boolean;
-    /**
      * (optional) Icon position related to the label
      */
     iconPosition: "before" | "after";
+    /**
+     * (optional) If `true`, the button is disabled
+     */
+    isDisabled?: boolean;
+    /**
+     * (optional) If `true`, a download is triggrered
+     */
+    isDownload?: boolean;
+    /**
+     * (optional) Set to `true` when the button contains only an icon
+     */
+    isIconOnly?: boolean;
     /**
      * (optional) whether the button is on a primary color surface
      */
@@ -144,14 +144,6 @@ declare namespace LocalJSX {
      */
     ariaLabel?: string;
     /**
-     * (optional) If `true`, the button is disabled
-     */
-    disabled?: boolean;
-    /**
-     * (optional) If `true`, a download is triggrered
-     */
-    download?: boolean;
-    /**
      * (optional) The size adjustment of the button
      */
     fit?: "tight" | "loose";
@@ -160,13 +152,21 @@ declare namespace LocalJSX {
      */
     href?: string;
     /**
-     * (optional) Set to `true` when the button contains only an icon
-     */
-    iconOnly?: boolean;
-    /**
      * (optional) Icon position related to the label
      */
     iconPosition?: "before" | "after";
+    /**
+     * (optional) If `true`, the button is disabled
+     */
+    isDisabled?: boolean;
+    /**
+     * (optional) If `true`, a download is triggrered
+     */
+    isDownload?: boolean;
+    /**
+     * (optional) Set to `true` when the button contains only an icon
+     */
+    isIconOnly?: boolean;
     /**
      * (optional) whether the button is on a primary color surface
      */

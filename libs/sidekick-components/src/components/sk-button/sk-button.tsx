@@ -19,11 +19,11 @@ export class SkButton {
   /** (optional) whether the button is on a primary color surface */
   @Prop() isOnPrimary?: boolean = false;
   /** (optional) If `true`, the button is disabled */
-  @Prop() disabled?: boolean = false;
+  @Prop() isDisabled?: boolean = false;
   /** (optional) Button type */
   @Prop() type?: "reset" | "submit" | "button";
   /** (optional) Set to `true` when the button contains only an icon */
-  @Prop() iconOnly?: boolean = false;
+  @Prop() isIconOnly?: boolean = false;
   /** (optional) Icon position related to the label */
   @Prop({ reflect: true }) iconPosition: "before" | "after" = "before";
   /** (optional) aria-label attribute needed for icon-only buttons */
@@ -35,7 +35,7 @@ export class SkButton {
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
   /** (optional) If `true`, a download is triggrered */
-  @Prop() download?: boolean = false;
+  @Prop() isDownload?: boolean = false;
 
   /**
    * Prevent clicks from being emitted from the host
@@ -43,7 +43,7 @@ export class SkButton {
    */
   @Listen("click", { capture: true })
   handleHostClick(event: Event) {
-    if (this.disabled === true) {
+    if (this.isDisabled === true) {
       event.stopImmediatePropagation();
     }
   }
@@ -85,7 +85,7 @@ export class SkButton {
       return !(node.nodeType === 3 && node.nodeValue.trim() === "");
     });
     if (
-      !this.iconOnly &&
+      !this.isIconOnly &&
       nodes[nodes.length - 1].nodeName.substr(0, 10) === "SK-ICON"
     ) {
       this.iconPosition = "after";
@@ -96,9 +96,9 @@ export class SkButton {
     const basePart = clsx(
       "base",
       this.variant && `${this.variant}`,
-      this.iconOnly && "icon-only",
-      !this.iconOnly && this.iconPosition,
-      this.disabled && "disabled"
+      this.isIconOnly && "icon-only",
+      !this.isIconOnly && this.iconPosition,
+      this.isDisabled && "disabled"
     );
 
     return (
@@ -109,7 +109,7 @@ export class SkButton {
           <a
             class={this.getCssClassMap()}
             href={this.href}
-            download={this.download}
+            download={this.isDownload}
             target={this.target}
             rel={this.target === "_blank" ? "noopener noreferrer" : undefined}
             aria-label={this.ariaLabel}
@@ -121,7 +121,7 @@ export class SkButton {
           <button
             class={this.getCssClassMap()}
             onClick={this.handleClick}
-            disabled={this.disabled}
+            disabled={this.isDisabled}
             type={this.type}
             aria-label={this.ariaLabel}
             part={basePart}
@@ -136,15 +136,15 @@ export class SkButton {
   private getCssClassMap() {
     return clsx(
       "sk-button",
-      this.size && !this.iconOnly && `sk-button--size-${this.size}`,
-      this.fit && !this.iconOnly && `sk-button--fit-${this.fit}`,
-      this.variant && !this.iconOnly && `sk-button--${this.variant}`,
+      this.size && !this.isIconOnly && `sk-button--size-${this.size}`,
+      this.fit && !this.isIconOnly && `sk-button--fit-${this.fit}`,
+      this.variant && !this.isIconOnly && `sk-button--${this.variant}`,
       this.isOnPrimary && `sk-button--on-primary`,
-      this.iconOnly && `sk-button--icon-only`,
-      !this.iconOnly &&
+      this.isIconOnly && `sk-button--icon-only`,
+      !this.isIconOnly &&
         this.iconPosition &&
         `sk-button--icon-${this.iconPosition}`,
-      this.disabled && !this.href && `sk-button--disabled`
+      this.isDisabled && !this.href && `sk-button--disabled`
     );
   }
 }
