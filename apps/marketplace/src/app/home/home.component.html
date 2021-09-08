@@ -20,32 +20,7 @@
 <div class="container">
   <div class="row mt-7">
     <div class="col-md-9">
-      <sidekick-app-details label="All apps" class="sidekick-app-list">
-        <p class="app-section-title">Recently Added</p>
-        <div class="app-list-container">
-          <div *ngFor="let app of apps" class="app-details-section">
-            <img src="../../assets/img/app-icon.svg" class="app-icon" />
-            <div>
-              <h3 class="app-name">
-                {{ app.name }}
-              </h3>
-              <p *ngIf="app.categories" class="app-categories">
-                {{ app.categories }}
-              </p>
-              <p *ngIf="app.summary" class="app-summary">
-                {{ app.summary }}
-              </p>
-              <button
-                (click)="install()"
-                class="app-install-button"
-                name="install app"
-              >
-                <img src="../../assets/img/arrow-down.png" />
-                Install
-              </button>
-            </div>
-          </div>
-        </div>
+      <sidekick-app-details label="All apps" [apps]="generatedDisplay">
       </sidekick-app-details>
     </div>
   </div>
