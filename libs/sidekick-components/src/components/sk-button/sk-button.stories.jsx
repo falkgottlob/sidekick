@@ -1,6 +1,7 @@
-import { h } from "@stencil/core";
+import React from "react";
 import readme from "./readme.md";
 
+// eslint-disable-next-line import/no-default-export
 export default {
   title: "Components/SkButton",
   parameters: {
@@ -19,9 +20,23 @@ export default {
   }
 };
 
-const Template = (args, label) => {
-  return <sk-button {...args}>{label}</sk-button>;
+const Template = args => {
+  return <sk-button {...args}>{args.label}</sk-button>;
 };
 
-export const Default = Template.bind({});
-Default.label = "Default Button";
+export const Primary = Template.bind({});
+Primary.args = {
+  label: "Primary"
+};
+
+export const Secondary = Template.bind({});
+Secondary.args = {
+  label: "Secondary",
+  variant: "secondary"
+};
+
+export const Disabled = Template.bind({});
+Disabled.args = {
+  label: "Disabled",
+  disabled: true
+};

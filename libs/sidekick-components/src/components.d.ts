@@ -32,6 +32,10 @@ export namespace Components {
      */
     download?: boolean;
     /**
+     * (optional) The size adjustment of the button
+     */
+    fit?: "tight" | "loose";
+    /**
      * (optional) When present, an <a> tag will be used
      */
     href?: string;
@@ -67,10 +71,6 @@ export namespace Components {
      * (optional) Button variant
      */
     variant?: "primary" | "secondary";
-    /**
-     * (optional) The size of the button
-     */
-    width?: "tight" | "loose";
   }
   interface SkLoader {
     /**
@@ -97,6 +97,66 @@ declare namespace LocalJSX {
      * Path to the avatar image to display.
      */
     src?: string;
+    /**
+     * (optional) Injected CSS styles
+     */
+    styles?: string;
+  }
+  interface SkButton {
+    /**
+     * (optional) aria-label attribute needed for icon-only buttons
+     */
+    ariaLabel?: string;
+    /**
+     * (optional) If `true`, the button is disabled
+     */
+    disabled?: boolean;
+    /**
+     * (optional) If `true`, a download is triggrered
+     */
+    download?: boolean;
+    /**
+     * (optional) The size adjustment of the button
+     */
+    fit?: "tight" | "loose";
+    /**
+     * (optional) When present, an <a> tag will be used
+     */
+    href?: string;
+    /**
+     * (optional) Set to `true` when the button contains only an icon
+     */
+    iconOnly?: boolean;
+    /**
+     * (optional) Icon position related to the label
+     */
+    iconPosition?: "before" | "after";
+    /**
+     * (optional) whether the button is on a primary color surface
+     */
+    isOnPrimary?: boolean;
+    /**
+     * (optional) The size of the button
+     */
+    size?: "small" | "large";
+    /**
+     * (optional) Injected CSS styles
+     */
+    styles?: string;
+    /**
+     * (optional) The target attribute for the <a> tag
+     */
+    target?: string;
+    /**
+     * (optional) Button type
+     */
+    type?: "reset" | "submit" | "button";
+    /**
+     * (optional) Button variant
+     */
+    variant?: "primary" | "secondary";
+  }
+  interface SkLoader {
     /**
      * (optional) Injected CSS styles
      */

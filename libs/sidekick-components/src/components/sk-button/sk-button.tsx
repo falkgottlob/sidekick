@@ -12,8 +12,8 @@ export class SkButton {
 
   /** (optional) The size of the button */
   @Prop() size?: "small" | "large" = "large";
-  /** (optional) The size of the button */
-  @Prop() width?: "tight" | "loose" = "tight";
+  /** (optional) The size adjustment of the button */
+  @Prop() fit?: "tight" | "loose" = "tight";
   /** (optional) Button variant */
   @Prop() variant?: "primary" | "secondary" = "primary";
   /** (optional) whether the button is on a primary color surface */
@@ -86,7 +86,7 @@ export class SkButton {
     });
     if (
       !this.iconOnly &&
-      nodes[nodes.length - 1].nodeName.substr(0, 10) === "SCALE-ICON"
+      nodes[nodes.length - 1].nodeName.substr(0, 10) === "SK-ICON"
     ) {
       this.iconPosition = "after";
     }
@@ -137,7 +137,7 @@ export class SkButton {
     return clsx(
       "sk-button",
       this.size && !this.iconOnly && `sk-button--size-${this.size}`,
-      this.width && !this.iconOnly && `sk-button--width-${this.width}`,
+      this.fit && !this.iconOnly && `sk-button--fit-${this.fit}`,
       this.variant && !this.iconOnly && `sk-button--${this.variant}`,
       this.isOnPrimary && `sk-button--on-primary`,
       this.iconOnly && `sk-button--icon-only`,

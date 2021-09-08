@@ -112,6 +112,7 @@
     "@stencil/sass": "1.4.1",
     "@storybook/addon-essentials": "~6.3.0",
     "@storybook/html": "~6.3.0",
+    "@storybook/react": "^6.3.8",
     "@testing-library/jest-dom": "^5.14.1",
     "@testing-library/react": "11.2.6",
     "@types/chart.js": "^2.9.20",

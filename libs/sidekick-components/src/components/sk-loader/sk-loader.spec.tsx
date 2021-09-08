@@ -10,25 +10,22 @@ describe("sk-loader", () => {
     expect(root).toEqualHtml(`
       <sk-loader>
         <mock:shadow-root>
-          <div>
-            Hello, World! I'm
-          </div>
+          <div class="sk-loader"></div>
         </mock:shadow-root>
       </sk-loader>
     `);
   });
 
-  it("renders with values", async () => {
+  it("renders with custom styles", async () => {
     const { root } = await newSpecPage({
       components: [SkLoader],
-      html: `<sk-loader first="Stencil" last="'Don't call me a framework' JS"></sk-loader>`
+      html: `<sk-loader styles=".sk-loader { --sk-loader-size: 50px; }"></sk-loader>`
     });
     expect(root).toEqualHtml(`
-      <sk-loader first="Stencil" last="'Don't call me a framework' JS">
+      <sk-loader styles=".sk-loader { --sk-loader-size: 50px; }">
         <mock:shadow-root>
-          <div>
-            Hello, World! I'm Stencil 'Don't call me a framework' JS
-          </div>
+          <style>.sk-loader { --sk-loader-size: 50px; }</style>
+          <div class="sk-loader"></div>
         </mock:shadow-root>
       </sk-loader>
     `);

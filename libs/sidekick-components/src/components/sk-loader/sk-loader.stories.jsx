@@ -1,6 +1,7 @@
-import { h } from "@stencil/core";
+import React from "react";
 import readme from "./readme.md";
 
+// eslint-disable-next-line import/no-default-export
 export default {
   title: "Components/SkLoader",
   parameters: {
@@ -19,9 +20,7 @@ export default {
   }
 };
 
-const Template = args => {
-  return <sk-loader {...args}></sk-loader>;
-};
+const Template = args => <sk-loader {...args}></sk-loader>;
 
 export const Default = Template.bind({});
 
@@ -29,10 +28,10 @@ export const WithInjectedCSSStyles = Template.bind({});
 
 WithInjectedCSSStyles.args = {
   styles: `
-    .sk-avatar {
+    .sk-loader {
       --sk-loader-size: 50px;
-      --sk-loader-bg-color: gray;
-      --sk-loader-path-color: red;
+      --sk-loader-bg-color: #f5f5dc;
+      --sk-loader-path-color: #a52a2a;
     }
   `
 };
