@@ -1,6 +1,5 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import { join, resolve } from "path";
-import { ChildProcessWithoutNullStreams, spawn } from "child_process";
 
 import { StoreKey, StoreValue, EventToApp } from "@sidekick/sidekick-utils";
 import {
@@ -28,7 +27,6 @@ class WindowManager {
   private window?: BrowserWindow;
   private appView?: BrowserView;
   private googleAuthWindow?: BrowserView;
-  private devServer: ChildProcessWithoutNullStreams | undefined;
   private isWindowHidden = true;
   _screenSize?: Size;
 
@@ -162,28 +160,8 @@ class WindowManager {
     this.appView?.webContents.send("mainEvent", message);
   }
 
-  startLocalServer(
-    command: string,
-    args?: string[],
-    options?: Record<string, unknown>
-  ) {
-    this.devServer = spawn(command, args, options);
-    this.devServer.stdout.on("data", (data: string) => {
-      this.window?.webContents.send("devServerUp", [data.toString()]);
-    });
-
-    this.devServer.on("error", (error: Error) => {
-      this.window?.webContents.send("devServerUp", [undefined, error.message]);
-    });
-    return this.devServer.pid;
-  }
-
-  killLocalServer() {
-    if (this.devServer) {
-      this.devServer.kill();
-      return true;
-    }
-    return false;
+  sendLocalServerData(data: string) {
+    this.window?.webContents.send("devServerUp", [data.toString()]);
   }
 
   openBrowserView(
@@ -212,7 +190,7 @@ class WindowManager {
   }
 
   openDevToolsAppView() {
-    if (this.devServer && this.appView) {
+    if (this.appView) {
       this.appView.webContents.openDevTools({ mode: "undocked" });
       return true;
     }
@@ -233,7 +211,7 @@ class WindowManager {
   }
 
   closeDevToolsAppView() {
-    if (this.devServer && this.appView) {
+    if (this.appView) {
       this.appView.webContents.closeDevTools();
       return true;
     }

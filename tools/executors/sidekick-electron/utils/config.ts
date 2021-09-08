@@ -68,14 +68,7 @@ export function getBaseWebpackPartial(
     performance: {
       hints: false
     },
-    plugins: [
-      new DefinePlugin({
-        __BUILD_VERSION__: JSON.stringify(
-          require(join(options.root, "package.json")).version
-        ),
-        __BUILD_DATE__: Date.now()
-      })
-    ],
+    plugins: [],
     watch: options.watch,
     watchOptions: {
       poll: options.poll

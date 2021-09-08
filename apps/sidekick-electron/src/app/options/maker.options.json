@@ -35,7 +35,6 @@
     "perMachine": true,
     "installerIcon": "dist/apps/sidekick-electron/assets/installer-assets/icon.ico",
     "installerSidebar": "dist/apps/sidekick-electron/assets/installer-assets/sidePanel.bmp",
-    "uninstallerSidebar": "dist/apps/sidekick-electron/assets/installer-assets/sidePanel.bmp",
-    "license": "dist/apps/sidekick-electron/assets/installer-assets/LICENSE.txt"
+    "uninstallerSidebar": "dist/apps/sidekick-electron/assets/installer-assets/sidePanel.bmp"
   }
 }

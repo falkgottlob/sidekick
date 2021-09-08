@@ -7,7 +7,6 @@ import {
   Permission,
   PermissionType
 } from "@openchannel/angular-common-services";
-import { LogOutService } from "@core/services/logout-service/log-out.service";
 import { map, takeUntil } from "rxjs/operators";
 import { Subject } from "rxjs";
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
@@ -33,8 +32,6 @@ interface CMSData {
 export class HeaderComponent implements OnInit, OnDestroy {
   isSSO: any;
   isSsoConfigExist = true;
-  isCollapsed = true;
-  isMenuCollapsed = true;
 
   cmsData = {
     headerItemsDFA: [] as HeaderItemDFA[],
@@ -60,7 +57,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
     public router: Router,
     public authHolderService: AuthHolderService,
     private openIdAuthService: AuthenticationService,
-    private logOut: LogOutService,
     private activatedRoute: ActivatedRoute,
     private cmsService: CmsContentService
   ) {}
@@ -86,15 +82,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
-  logout(): void {
-    this.logOut.logOutAndRedirect("/");
-  }
-
-  closedMenu(): void {
-    this.isMenuCollapsed = true;
-    this.isCollapsed = true;
-  }
-
   checkIncludesUrl(url1: string, url2?: string): string | boolean | undefined {
     return (
       this.router.url.includes(url1) || (url2 && this.router.url.includes(url2))
@@ -108,7 +95,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
     return routerPath;
   }
-
+  // TODO: PLAT2-8509 change the default header found in apps/marketplace/_defaultContent.json
   initCMSData(): void {
     this.cmsService
       .getContentByPaths({

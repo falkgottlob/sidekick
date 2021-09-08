@@ -1,4 +1,5 @@
 import { BrowserWindow, shell, app } from "electron";
+import os from "os";
 import { environment } from "../environments/environment";
 import { ElectronEvents } from "./events/electron.events";
 import { windowManager } from "./managers";
@@ -17,6 +18,14 @@ export class App {
       parseInt(process.env.ELECTRON_IS_DEV, 10) === 1;
 
     return isEnvironmentSet ? getFromEnvironment : !environment.production;
+  }
+
+  public static isWindowsPlatform() {
+    return os.platform() === "win32";
+  }
+
+  public static isMacPlatform() {
+    return os.platform() === "darwin";
   }
 
   private static onWindowAllClosed(event: Event) {

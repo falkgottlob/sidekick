@@ -4,6 +4,7 @@ import { ANSI_CODES_REGEX } from "@app/static";
 import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import { ErrorBoundary } from "@app/components";
+import { useStore } from "@app/storeContext";
 import { AppInfo } from "@sidekick/sidekick-utils";
 import {
   BROWSER_VIEW_AUTO_RESIZE,
@@ -16,7 +17,6 @@ import {
   SIDEKICK_FILE_PARSE_ERROR
 } from "@app/screens/AppLaunch/constants";
 import { readSidekickInfo } from "../helpers";
-import { useStore } from "../../storeContext";
 
 export const AppLaunch: React.FC = () => {
   const store = useStore();
@@ -123,9 +123,13 @@ export const AppLaunch: React.FC = () => {
   };
 
   const startServer = (path: string) => {
-    window.electron?.ipcRendererInvoke("startLocalServer", "yarn", ["dev"], {
-      cwd: path
-    });
+    window.electron?.ipcRendererInvoke(
+      "startLocalServer",
+      ["npm", "run", "dev"],
+      {
+        cwd: path
+      }
+    );
   };
 
   const handleClose = async () => {
