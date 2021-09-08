@@ -1,4 +1,4 @@
-import { h } from "@stencil/core";
+import React from "react";
 import { Color } from "../../types/color.types";
 
 import { availableIcons } from "./constants";
@@ -32,8 +32,9 @@ export default {
   }
 };
 
+// @ts-ignore
 const Default = args => <sk-icon {...args}></sk-icon>;
 
-Default.bind({ h });
+Default.bind({});
 
 export { Default };

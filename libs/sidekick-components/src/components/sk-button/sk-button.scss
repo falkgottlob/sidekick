@@ -1,0 +1,166 @@
+@import "../../scss";
+
+:host {
+  display: inline-flex;
+}
+
+.sk-button {
+  border: 0;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  outline: none;
+  cursor: pointer;
+  user-select: none;
+  font-family: inherit;
+  word-spacing: inherit;
+  letter-spacing: inherit;
+  font-weight: 600;
+  font-size: 1.4rem;
+  line-height: 1.8rem;
+  padding: 1.1rem 1.6rem;
+
+  &.sk-button--icon-before {
+    &::slotted(*) {
+      margin-right: 0;
+    }
+  }
+
+  &.sk-button--icon-after {
+    &::slotted(*) {
+      margin-left: 0;
+    }
+  }
+
+  &--size-small {
+    padding: 0.5rem 1.2rem;
+  }
+
+  &--fit-loose {
+    min-width: 100%;
+  }
+
+  &--icon-only {
+    background: color(neutral, white);
+    padding: 1.2rem;
+    border-radius: 50%;
+    line-height: 1;
+
+    &:hover {
+      background: color(neutral, 50);
+    }
+
+    &:active {
+      background: color(neutral, 100);
+    }
+
+    &.button--on-primary {
+      background: color(primary, 400);
+      border-radius: 50%;
+      line-height: 1;
+
+      &:hover {
+        background: color(primary, 300);
+      }
+
+      &:active {
+        background: color(primary, 700);
+      }
+    }
+  }
+
+  &--disabled {
+    cursor: not-allowed;
+
+    &.sk-button--primary {
+      background: color(primary, 200);
+      color: color(neutral, white);
+    }
+
+    &.sk-button--secondary {
+      color: color(primary, 200);
+      border-color: color(primary, 200);
+      background: color(primary, 400);
+    }
+
+    &.sk-button--primary.sk-button--on-primary {
+      background: color(primary, 100);
+      color: color(neutral, white);
+    }
+
+    &.sk-button--secondary.sk-button--on-primary {
+      background: color(primary, 400);
+      color: color(neutral, white);
+      border-color: color(neutral, white);
+    }
+  }
+
+  &--primary {
+    text-align: center;
+    border-radius: 0.4rem;
+    background: color(primary, 400);
+    color: color(neutral, white);
+
+    &:not(.sk-button--disabled) {
+      &:hover {
+        background: color(primary, 300);
+      }
+    }
+
+    &.sk-button--on-primary {
+      background: color(primary, 300);
+      color: color(neutral, white);
+
+      &:not(.sk-button--disabled) {
+        &:hover {
+          background: color(primary, 200);
+        }
+
+        &:active {
+          background: color(primary, 700);
+        }
+      }
+    }
+  }
+
+  &--secondary {
+    background: color(neutral, white);
+    text-align: center;
+    border-radius: 0.4rem;
+    border: 0.2rem solid color(primary, 400);
+    color: color(primary, 400);
+
+    &:not(.sk-button--disabled) {
+      &:hover {
+        color: color(primary, 300);
+        border-color: color(primary, 300);
+      }
+
+      &:active {
+        color: color(primary, 600);
+        border-color: color(primary, 600);
+      }
+    }
+
+    &.sk-button--on-primary {
+      border-color: color(primary, 300);
+      background: color(primary, 400);
+      color: color(neutral, white);
+
+      &:not(.sk-button--disabled) {
+        &:hover {
+          background: color(primary, 300);
+          color: color(neutral, white);
+        }
+
+        &:active {
+          background: color(primary, 700);
+          color: color(neutral, white);
+        }
+      }
+    }
+  }
+}
