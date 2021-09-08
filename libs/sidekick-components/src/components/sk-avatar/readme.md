@@ -1,4 +1,4 @@
-# <sk-avatar />
+The Avatar is use inside the navigations and form, and can display a photo of the current user.
 
 <!-- Auto Generated Below -->
 

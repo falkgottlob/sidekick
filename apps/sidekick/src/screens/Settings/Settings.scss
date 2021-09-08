@@ -63,17 +63,19 @@
     background: color(primary, 700, 0.3);
     padding: 0;
     border: none;
-    margin-top: 16px;
     padding-left: 10px;
     display: flex;
     align-items: center;
     color: color(neutral, white);
     cursor: pointer;
+    margin-bottom: 16px;
   }
 
+  &__external-link:hover {
+    background-color: color(primary, 300);
+  }
   &__bottom-placement {
     position: fixed;
     bottom: 0;
-    width: 100%;
   }
 }

@@ -180,7 +180,7 @@
           "executor": "@nrwl/web:dev-server",
           "options": {
             "buildTarget": "sidekick:build",
-            "hmr": true
+            "hmr": false
           },
           "configurations": {
             "production": {
@@ -304,7 +304,7 @@
         "storybook": {
           "executor": "@nrwl/storybook:storybook",
           "options": {
-            "uiFramework": "@storybook/html",
+            "uiFramework": "@storybook/react",
             "port": 4400,
             "config": {
               "configFolder": "libs/sidekick-components/.storybook"
@@ -320,7 +320,7 @@
           "executor": "@nrwl/storybook:build",
           "outputs": ["{options.outputPath}"],
           "options": {
-            "uiFramework": "@storybook/html",
+            "uiFramework": "@storybook/react",
             "outputPath": "dist/storybook/sidekick-components",
             "config": {
               "configFolder": "libs/sidekick-components/.storybook"

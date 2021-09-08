@@ -37,7 +37,7 @@ import { IconInfo } from "./IconInfo";
 import { IconInline } from "./IconInline";
 import { IconKebabMenu } from "./IconKebabMenu";
 import { IconList } from "./IconList";
-import { IconLogIn } from "./IconLogin";
+import { IconLogIn } from "./IconLogIn";
 import { IconLogOut } from "./IconLogOut";
 import { IconMessageBubble } from "./IconMessageBubble";
 import { IconMessages } from "./IconMessages";

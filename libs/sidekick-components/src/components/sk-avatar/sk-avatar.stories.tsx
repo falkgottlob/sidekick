@@ -1,6 +1,7 @@
-import { h } from "@stencil/core";
+import React from "react";
 import readme from "./readme.md";
 
+// eslint-disable-next-line import/no-default-export
 export default {
   title: "Components/SkAvatar",
   parameters: {
@@ -24,6 +25,7 @@ export default {
   }
 };
 
+// @ts-ignore
 const Template = args => <sk-avatar {...args}></sk-avatar>;
 
 export const Default = Template.bind({});

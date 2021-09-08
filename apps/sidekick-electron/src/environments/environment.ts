@@ -1,7 +1,5 @@
 import assert from "assert";
 
-declare const __BUILD_VERSION__: string;
-
 /*
  * IMPORTANT
  * This file is replaced by `environment.prod.ts` when the app is built for production.
@@ -12,9 +10,9 @@ declare const __BUILD_VERSION__: string;
 
 export const environment = {
   production: false,
-  version: __BUILD_VERSION__,
 
   // These properties should reference `process.env` for development builds.
+  version: "DEV-VERSION",
   googleClientId: process.env.GOOGLE_CLIENT_ID,
   googleClientSecret: process.env.GOOGLE_CLIENT_SECRET,
   sumoLogUrl: process.env.SUMO_LOG_ENDPOINT

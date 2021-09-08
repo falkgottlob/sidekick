@@ -4,6 +4,7 @@ on: [push]
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v2
         with:
@@ -28,5 +29,3 @@ jobs:
         run: yarn scan
       - name: Formatting
         run: yarn format:check --base=${{ github.ref }}
-      - name: Audit
-        run: npm_config_yes=true npx yarn-audit-fix

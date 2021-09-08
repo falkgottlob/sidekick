@@ -7,7 +7,12 @@ export default async function (tree: Tree, schema: any) {
   const contents = tree.read(filePath);
   let text = contents.toString();
 
+  const { version } = JSON.parse(
+    tree.read(normalizePath("package.json")).toString()
+  );
+
   const variablesToUpdate = {
+    version,
     googleClientId: process.env.GOOGLE_CLIENT_ID,
     googleClientSecret: process.env.GOOGLE_CLIENT_SECRET,
     sumoLogUrl: process.env.SUMO_LOG_ENDPOINT

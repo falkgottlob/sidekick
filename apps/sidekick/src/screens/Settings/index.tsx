@@ -1,19 +1,19 @@
 import React from "react";
-import { HelpAndSupport, LogOutCard } from "@app/components";
+import { SettingsBlurb, LogOutCard } from "@app/components";
 import { Button, Icon } from "@uikit/components";
 import {
   PRIVACY_POLICY_URL,
   SIDEKICK_VERSION,
-  TERMS_AND_CONDITIONS_URL
+  TERMS_AND_CONDITIONS_URL,
+  TERMS_AND_CONDITION_TEXT,
+  PRIVACY_POLICY_TEXT,
+  SUPPORT_EMAIL_TEXT,
+  HELP_AND_SUPPORT_TEXT
 } from "@app/static";
 import { useStore } from "@app/storeContext";
 import { useHistory } from "react-router";
 
-const SETTINGS_TEXT = "Settings";
-const QUIT_TEXT = "Quit Sidekick";
 const BASE_CLASS = "sk-settings";
-const TERMS_AND_CONDITION_TEXT = "Terms and Conditions";
-const PRIVACY_POLICY_TEXT = "Privacy Policy";
 const LOG_IN_TEXT = "Log in";
 
 export const Settings: React.FC = () => {
@@ -39,15 +39,35 @@ export const Settings: React.FC = () => {
       </button>
     );
   };
+  const onMailTo = () => {
+    window.location.href = `mailto:${SUPPORT_EMAIL_TEXT}`;
+  };
+
+  const onRoleSwitch = () => {
+    // TODO PLAT2-8228: once roles are implemented
+  };
 
   return (
     <div className={BASE_CLASS}>
-      <h1>{SETTINGS_TEXT}</h1>
+      <h1>Settings</h1>
       {signInOption()}
-      <HelpAndSupport />
+      <SettingsBlurb
+        icon="INFO"
+        header={HELP_AND_SUPPORT_TEXT}
+        subText={SUPPORT_EMAIL_TEXT}
+        onClick={onMailTo}
+      />
+      {store?.isAuthenticated && (
+        <SettingsBlurb
+          icon="TABLE"
+          header={"Are you a developer?"}
+          subText={"[Coming Soon]"}
+          onClick={onRoleSwitch}
+        />
+      )}
       <Button
         theme="dark"
-        text={QUIT_TEXT}
+        text="Quit Sidekick"
         buttonType="primary"
         className={`${BASE_CLASS}__external-link`}
         onClick={() => {
@@ -74,7 +94,7 @@ export const Settings: React.FC = () => {
           }}
         />
         <div className={`${BASE_CLASS}__version-text`}>
-          Sidekick version: {SIDEKICK_VERSION}
+          Sidekick Version: {SIDEKICK_VERSION}
         </div>
       </div>
     </div>
