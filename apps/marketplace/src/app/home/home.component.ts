@@ -5,10 +5,11 @@ import {
 } from "@openchannel/angular-common-services";
 import { Observable, of, Subject } from "rxjs";
 import { Router } from "@angular/router";
+import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { pageConfig } from "../../assets/data/configData";
 import { LoadingBarService } from "@ngx-loading-bar/core";
 import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
-import { takeUntil, tap } from "rxjs/operators";
+import { catchError, takeUntil, tap, map } from "rxjs/operators";
 import { forkJoin } from "rxjs/internal/observable/forkJoin";
 import { forIn } from "lodash";
 import {
@@ -16,6 +17,7 @@ import {
   Filter
 } from "@openchannel/angular-common-components";
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
+import { ElectronService } from "@core/services/electron-ipc-service/electron-ipc-service";
 import { AppDisplayDetails } from "../appDetails/app.details";
 
 export interface GalleryItem {
@@ -70,6 +72,8 @@ export class HomeComponent implements OnInit, OnDestroy {
   private readonly DEFAULT_FILTER_VALUE_ID = "allApps";
 
   constructor(
+    private electronService: ElectronService,
+    private http: HttpClient,
     private loadingBar: LoadingBarService,
     private siteService: SiteConfigService,
     private titleService: TitleService,
@@ -143,6 +147,40 @@ export class HomeComponent implements OnInit, OnDestroy {
           this.gallery = tempGallery.filter(g => g.data.length > 0);
         });
     }
+  }
+
+  private handleError<T>(operation = "operation", result?: T) {
+    return (error: any): Observable<T> => {
+      // TODO: send the error to remote logging infrastructure
+      console.error(error); // log to console instead
+
+      // TODO: better job of transforming error for user consumption
+      console.error(`${operation} failed: ${error.message}`);
+
+      // Let the app keep running by returning an empty result.
+      return of(result as T);
+    };
+  }
+
+  async fetchOpenChannelApps() {
+    const OPENCHANNEL_SITE = "https://dev.local.commure.com";
+    const electron = this.electronService.getElectronConnection();
+    const openChannelCreds = await electron.getOpenChannelCreds();
+    console.log("fetchOpenChannelApps -> openChannelCreds", openChannelCreds);
+    const cookie = openChannelCreds.csrfToken.cookie;
+    console.log("HomeComponent -> fetchOpenChannelApps -> cookie", cookie);
+    return this.http
+      .get("https://client-api.openchannel.io/v2/apps", {
+        headers: {
+          Origin: OPENCHANNEL_SITE
+        }
+      })
+      .pipe(
+        tap(res => console.log("HTTP response:", res)),
+        map((res: Response) => console.log(res)),
+        catchError(this.handleError("fetchOpenChannelApps", []))
+      )
+      .subscribe(result => console.log(result));
   }
 
   getApps(): Observable<AppDisplayDetails[]> {
@@ -883,6 +921,11 @@ export class HomeComponent implements OnInit, OnDestroy {
         }
       ]
     };
+
+    const newRes = this.fetchOpenChannelApps();
+    const newTHing = of(newRes);
+    console.log("HomeComponent -> altered", newTHing);
+
     const mapped: AppDisplayDetails[] = res.list.map(app => {
       return {
         id: app.appId,
