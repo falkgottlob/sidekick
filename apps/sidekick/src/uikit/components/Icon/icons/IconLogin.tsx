@@ -1,7 +1,7 @@
 import React from "react";
 import { IconSVGProps } from "@uikit/types";
 
-export const IconLogin: React.FC<IconSVGProps> = ({
+export const IconLogIn: React.FC<IconSVGProps> = ({
   baseClass,
   size,
   fill
