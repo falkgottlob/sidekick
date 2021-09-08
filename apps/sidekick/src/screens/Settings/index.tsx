@@ -1,6 +1,6 @@
 import React from "react";
 import { SettingsBlurb, LogOutCard } from "@app/components";
-import { Button, Icon } from "@uikit/components";
+import { Button } from "@uikit/components";
 import {
   PRIVACY_POLICY_URL,
   SIDEKICK_VERSION,
@@ -28,15 +28,13 @@ export const Settings: React.FC = () => {
     return store?.isAuthenticated ? (
       <LogOutCard className={`${BASE_CLASS}__logout-card`} />
     ) : (
-      <button
-        className={`${BASE_CLASS}__login-button`}
+      <SettingsBlurb
+        icon="LOGIN"
+        header={LOG_IN_TEXT}
         onClick={() => {
           history.replace("/");
         }}
-      >
-        <Icon icon="LOGIN" fill="neutral-white" />
-        <span className={`${BASE_CLASS}__login-text`}>{LOG_IN_TEXT}</span>
-      </button>
+      />
     );
   };
   const onMailTo = () => {
