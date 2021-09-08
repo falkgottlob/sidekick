@@ -32,6 +32,16 @@
     cursor: pointer;
   }
 
+  &__login-button:hover {
+    background: color(primary, 300);
+  }
+
+  &__login-button:disabled {
+    background: color(primary, 700, 0.3);
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
   &__login-text {
     margin-left: 10px;
   }
@@ -59,10 +69,6 @@
     align-items: center;
     color: color(neutral, white);
     cursor: pointer;
-
-    svg {
-      fill: color(neutral, white);
-    }
   }
 
   &__bottom-placement {

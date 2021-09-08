@@ -103,8 +103,10 @@ describe("Setting page", () => {
       );
     });
 
-    it("doesnt renders the LogOutCard", () => {
-      expect(screen.queryByText(/log out/i)).toBeNull();
+    it("Render the Login button", () => {
+      expect(
+        screen.queryByText(/log in/i)?.closest("button")
+      ).toBeInTheDocument();
     });
   });
 });
