@@ -39,6 +39,7 @@ testem.log
 lerna-debug.log*
 .pnpm-debug.log*
 /typings
+package-lock.json
 
 # System Files
 .DS_Store
