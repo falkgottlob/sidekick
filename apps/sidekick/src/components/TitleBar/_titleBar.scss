@@ -1,23 +1,44 @@
 .sidekick-title-bar {
-  height: 48px;
+  flex: 0 0 48px;
   background-color: inherit;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 0 17px;
+  padding: 0 10px;
 
   &_collapse-button,
   &_settings-button {
     background-color: transparent;
     border-color: transparent;
     padding: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 100%;
+
+    &:disabled {
+      opacity: 0.3;
+    }
+
+    &:not(:disabled) {
+      &:hover {
+        background-color: color(primary, 300);
+      }
+
+      &:active {
+        background-color: adjust-color(
+          $color: color(primary, 700),
+          $alpha: -0.7
+        );
+      }
+    }
   }
 
   &_collapse-icon,
   &_settings-icon {
     width: 16px;
     height: 16px;
+    z-index: 1;
   }
 
   &_commure-logo {

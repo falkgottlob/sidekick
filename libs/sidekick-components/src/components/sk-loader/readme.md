@@ -2,6 +2,7 @@ Loading spinners are used when retrieving data or performing slow computations, 
 
 <!-- Auto Generated Below -->
 
+
 ## Properties
 
 | Property | Attribute | Description                             | Type     | Default     |
@@ -9,6 +10,7 @@ Loading spinners are used when retrieving data or performing slow computations, 
 | `size`   | `size`    | (optional) The size of the loader in px | `number` | `34`        |
 | `styles` | `styles`  | (optional) Injected CSS styles          | `string` | `undefined` |
 
----
 
-_Built with [StencilJS](https://stenciljs.com/)_
+----------------------------------------------
+
+*Built with [StencilJS](https://stenciljs.com/)*

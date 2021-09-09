@@ -8,7 +8,7 @@ describe("sk-loader", () => {
       html: "<sk-loader></sk-loader>"
     });
     expect(root).toEqualHtml(`
-      <sk-loader>
+      <sk-loader style="--sk-loader-size: 34px;">
         <mock:shadow-root>
           <div class="sk-loader"></div>
         </mock:shadow-root>
@@ -22,7 +22,7 @@ describe("sk-loader", () => {
       html: `<sk-loader styles=".sk-loader { --sk-loader-size: 50px; }"></sk-loader>`
     });
     expect(root).toEqualHtml(`
-      <sk-loader styles=".sk-loader { --sk-loader-size: 50px; }">
+      <sk-loader styles=".sk-loader { --sk-loader-size: 50px; }" style="--sk-loader-size: 34px;">
         <mock:shadow-root>
           <style>.sk-loader { --sk-loader-size: 50px; }</style>
           <div class="sk-loader"></div>

@@ -42,7 +42,7 @@ const availableIcons: { [key: string]: React.FC<IconSVGProps> } = {
   INLINE: Icons.IconInline,
   KEBAB_MENU: Icons.IconKebabMenu,
   LIST: Icons.IconList,
-  LOGIN: Icons.IconLogIn,
+  LOG_IN: Icons.IconLogIn,
   LOG_OUT: Icons.IconLogOut,
   MESSAGES: Icons.IconMessages,
   MESSAGE_BUBBLE: Icons.IconMessageBubble,
