@@ -29,7 +29,7 @@ export const Settings: React.FC = () => {
       <LogOutCard className={`${BASE_CLASS}__logout-card`} />
     ) : (
       <SettingsBlurb
-        icon="LOGIN"
+        icon="LOG_IN"
         header={LOG_IN_TEXT}
         onClick={() => {
           history.replace("/");
