@@ -46,6 +46,7 @@ export type IconName =
   | "INLINE"
   | "KEBAB_MENU"
   | "LIST"
+  | "LOG_IN"
   | "LOG_OUT"
   | "MESSAGES"
   | "MESSAGE_BUBBLE"

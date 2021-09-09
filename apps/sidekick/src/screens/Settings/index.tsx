@@ -11,16 +11,32 @@ import {
   HELP_AND_SUPPORT_TEXT
 } from "@app/static";
 import { useStore } from "@app/storeContext";
+import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";
+const LOG_IN_TEXT = "Log in";
 
 export const Settings: React.FC = () => {
   const store = useStore();
+  const history = useHistory();
 
   const openWindow = (url: string) => {
     window.electron.openDocumentLink(url);
   };
 
+  const signInOption = () => {
+    return store?.isAuthenticated ? (
+      <LogOutCard className={`${BASE_CLASS}__logout-card`} />
+    ) : (
+      <SettingsBlurb
+        icon="LOG_IN"
+        header={LOG_IN_TEXT}
+        onClick={() => {
+          history.replace("/");
+        }}
+      />
+    );
+  };
   const onMailTo = () => {
     window.location.href = `mailto:${SUPPORT_EMAIL_TEXT}`;
   };
@@ -32,9 +48,7 @@ export const Settings: React.FC = () => {
   return (
     <div className={BASE_CLASS}>
       <h1>Settings</h1>
-      {store?.isAuthenticated && (
-        <LogOutCard className={`${BASE_CLASS}__logout-card`} />
-      )}
+      {signInOption()}
       <SettingsBlurb
         icon="INFO"
         header={HELP_AND_SUPPORT_TEXT}
