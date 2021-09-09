@@ -37,6 +37,7 @@ export * from "./IconInfo";
 export * from "./IconInline";
 export * from "./IconKebabMenu";
 export * from "./IconList";
+export * from "./IconLogIn";
 export * from "./IconLogOut";
 export * from "./IconMessageBubble";
 export * from "./IconMessages";
