@@ -25,7 +25,7 @@ import {
 import { FileService } from "@core/services/file.service";
 import { OcAppsSearchService } from "@core/services/oc-apps-search.service";
 import { AppsSearchService } from "@openchannel/angular-common-components/src/lib/form-components";
-import { AppDetails } from "../app/appDetails/app.details";
+import { AppDetails } from "./appDetails/app.details";
 
 function getApiUrl(): string {
   if (environment.enableProxy) {

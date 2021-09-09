@@ -5,8 +5,7 @@ import {
 } from "@openchannel/angular-common-services";
 import { Observable, of, Subject } from "rxjs";
 import { Router } from "@angular/router";
-import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { pageConfig } from "../../assets/data/configData";
+import { HttpClient } from "@angular/common/http";
 import { LoadingBarService } from "@ngx-loading-bar/core";
 import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
 import { catchError, takeUntil, tap, map } from "rxjs/operators";
@@ -18,6 +17,8 @@ import {
 } from "@openchannel/angular-common-components";
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
 import { ElectronService } from "@core/services/electron-ipc-service/electron-ipc-service";
+import { environment } from "@env";
+import { pageConfig } from "../../assets/data/configData";
 import { AppDisplayDetails } from "../appDetails/app.details";
 
 export interface GalleryItem {
@@ -163,18 +164,14 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   async fetchOpenChannelApps() {
-    const OPENCHANNEL_SITE = "https://dev.local.commure.com";
+    const OPENCHANNEL_SITE = "https://dev-market.commure-openchannel.io";
     const electron = this.electronService.getElectronConnection();
     const openChannelCreds = await electron.getOpenChannelCreds();
     console.log("fetchOpenChannelApps -> openChannelCreds", openChannelCreds);
     const cookie = openChannelCreds.csrfToken.cookie;
     console.log("HomeComponent -> fetchOpenChannelApps -> cookie", cookie);
     return this.http
-      .get("https://client-api.openchannel.io/v2/apps", {
-        headers: {
-          Origin: OPENCHANNEL_SITE
-        }
-      })
+      .get(`${environment.apiUrl}v2/apps`)
       .pipe(
         tap(res => console.log("HTTP response:", res)),
         map((res: Response) => console.log(res)),

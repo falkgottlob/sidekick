@@ -31,7 +31,7 @@ import {
 import { get, find } from "lodash";
 import { forkJoin } from "rxjs/internal/observable/forkJoin";
 import { HttpHeaders } from "@angular/common/http";
-import { pageConfig } from "assets/data/configData";
+import { pageConfig } from "../../../../assets/data/configData";
 
 @Component({
   selector: "sidekick-app-detail",
