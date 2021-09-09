@@ -11,7 +11,9 @@
       "@shared/*": ["app/shared/*"],
       "@core/*": ["app/core/*"],
       "moment": ["../node_modules/moment/min/moment.min.js"]
-    }
+    },
+    "resolveJsonModule": true,
+    "esModuleInterop": true
   },
   "references": [
     {

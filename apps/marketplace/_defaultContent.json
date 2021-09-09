@@ -35,11 +35,33 @@
     "menu": {
       "items": [
         {
-          "label": "",
+          "label": "Browse",
           "location": "",
           "items": [
             {
-              "label": "",
+              "label": "1",
+              "location": ""
+            }
+          ]
+        },{
+          "label": "Developers",
+          "location": "",
+          "items": [
+            {
+              "label": "2",
+              "location": ""
+            }
+          ]
+        },{
+          "label": "Company",
+          "location": "",
+          "items": [
+            {
+              "label": "Contact Us",
+              "location": ""
+            },
+            {
+              "label": "Blog",
               "location": ""
             }
           ]
