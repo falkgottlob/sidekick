@@ -22,11 +22,6 @@ export default {
       }
     }
   },
-  args: {
-    text: "Hello World!",
-    icon: "APPOINTMENT"
-  },
-
   argTypes: {
     text: {
       control: { name: "string", required: true },
@@ -70,8 +65,50 @@ export default {
   }
 };
 // @ts-ignore
-const Default = args => <sk-tag {...args}></sk-tag>;
+const Template = args => <sk-tag {...args}></sk-tag>;
 
-Default.bind({});
+export const Default = Template.bind({});
 
-export { Default };
+Default.args = {
+  text: "Hello World!"
+};
+
+export const Test = Template.bind({});
+
+Test.args = {
+  text: "Test",
+  "background-color": "neutral-50",
+  "text-color": "neutral-800"
+};
+
+export const Pending = Template.bind({});
+
+Pending.args = {
+  text: "Pending",
+  "background-color": "primary-50",
+  "text-color": "primary-500"
+};
+
+export const Approved = Template.bind({});
+
+Approved.args = {
+  text: "Approved",
+  "background-color": "success-50",
+  "text-color": "success-800"
+};
+
+export const Suspended = Template.bind({});
+
+Suspended.args = {
+  text: "Suspended",
+  "background-color": "warning-50",
+  "text-color": "neutral-800"
+};
+
+export const Rejected = Template.bind({});
+
+Rejected.args = {
+  text: "Rejected",
+  "background-color": "alert-50",
+  "text-color": "alert-600"
+};
