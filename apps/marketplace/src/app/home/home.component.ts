@@ -164,7 +164,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   async fetchOpenChannelApps() {
-    const OPENCHANNEL_SITE = "https://dev-market.commure-openchannel.io";
     const electron = this.electronService.getElectronConnection();
     const openChannelCreds = await electron.getOpenChannelCreds();
     console.log("fetchOpenChannelApps -> openChannelCreds", openChannelCreds);
