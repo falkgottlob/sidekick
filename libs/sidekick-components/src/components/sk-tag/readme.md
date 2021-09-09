@@ -1,9 +1,6 @@
 # sk-tag
 
-
-
 <!-- Auto Generated Below -->
-
 
 ## Properties
 
@@ -15,7 +12,6 @@
 | `text`            | `text`             | Tag text          | `string`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | `undefined`       |
 | `textColor`       | `text-color`       | Text color        | `Neutrals \| Primaries \| Success \| "warning-50" \| Alert`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | `"neutral-white"` |
 
-
 ## Dependencies
 
 ### Depends on
@@ -23,12 +19,13 @@
 - [sk-icon](../sk-icon)
 
 ### Graph
+
 ```mermaid
 graph TD;
   sk-tag --> sk-icon
   style sk-tag fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
-----------------------------------------------
+---
 
-*Built with [StencilJS](https://stenciljs.com/)*
+_Built with [StencilJS](https://stenciljs.com/)_

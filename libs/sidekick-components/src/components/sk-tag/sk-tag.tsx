@@ -8,7 +8,7 @@ import { IconName, IconPosition } from "../../types/icon.types";
   styleUrl: "sk-tag.scss",
   shadow: true
 })
-export class SkIcon {
+export class SkTag {
   /**
    * Tag text
    */
@@ -43,14 +43,11 @@ export class SkIcon {
           <sk-icon
             class={`${this.BASE_CLASS}__icon`}
             color={this.textColor}
-            data-testid="tag-icon"
             icon={this.icon}
             size={16}
           />
         )}
-        <span data-testid="tag-text" class={`${this.BASE_CLASS}__text`}>
-          {this.text}
-        </span>
+        <span class={`${this.BASE_CLASS}__text`}>{this.text}</span>
       </div>
     );
   }

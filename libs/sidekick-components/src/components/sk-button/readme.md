@@ -2,7 +2,6 @@ Buttons express what action will occur when the user clicks or touches it. Butto
 
 <!-- Auto Generated Below -->
 
-
 ## Properties
 
 | Property       | Attribute       | Description                                                    | Type                              | Default     |
@@ -21,7 +20,6 @@ Buttons express what action will occur when the user clicks or touches it. Butto
 | `type`         | `type`          | (optional) Button type                                         | `"button" \| "reset" \| "submit"` | `undefined` |
 | `variant`      | `variant`       | (optional) Button variant                                      | `"primary" \| "secondary"`        | `"primary"` |
 
+---
 
-----------------------------------------------
-
-*Built with [StencilJS](https://stenciljs.com/)*
+_Built with [StencilJS](https://stenciljs.com/)_

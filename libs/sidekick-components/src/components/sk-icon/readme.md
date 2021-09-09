@@ -2,7 +2,6 @@
 
 <!-- Auto Generated Below -->
 
-
 ## Properties
 
 | Property | Attribute | Description       | Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Default         |
@@ -12,20 +11,20 @@
 | `size`   | `size`    | Size of the icon  | `number`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | `16`            |
 
 
-
 ## Dependencies
 
 ### Used by
 
- - [sk-tag](../sk-tag)
+- [sk-tag](../sk-tag)
 
 ### Graph
+
 ```mermaid
 graph TD;
   sk-tag --> sk-icon
   style sk-icon fill:#f9f,stroke:#333,stroke-width:4px
 ```
 
-----------------------------------------------
+---
 
-*Built with [StencilJS](https://stenciljs.com/)*
+_Built with [StencilJS](https://stenciljs.com/)_
