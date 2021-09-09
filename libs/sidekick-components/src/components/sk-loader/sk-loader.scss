@@ -1,0 +1,31 @@
+@import "../../scss";
+
+:host {
+  display: inline-block;
+  --sk-loader-size: 34px;
+  --sk-loader-bg-color: #{color(primary, 100)};
+  --sk-loader-path-color: #{color(primary, 400)};
+}
+
+.sk-loader {
+  display: inline-block;
+  width: var(--sk-loader-size);
+  height: var(--sk-loader-size);
+  border-style: solid;
+  border-width: 3px;
+  border-top-color: var(--sk-loader-bg-color);
+  border-right-color: var(--sk-loader-path-color);
+  border-bottom-color: var(--sk-loader-path-color);
+  border-left-color: var(--sk-loader-bg-color);
+  border-radius: var(--sk-loader-size);
+  animation: rotating 0.5s linear infinite;
+}
+
+@keyframes rotating {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(1turn);
+  }
+}

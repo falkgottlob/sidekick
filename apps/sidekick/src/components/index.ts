@@ -1,5 +1,5 @@
 export * from "./AppCard";
-export * from "./HelpAndSupport";
+export * from "./SettingsBlurb";
 export * from "./ErrorBoundary";
 export * from "./Icons";
 export * from "./TitleBar";

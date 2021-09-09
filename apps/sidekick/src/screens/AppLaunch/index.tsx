@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useHistory, useLocation } from "react-router-dom";
-import { ansiCodesRegex } from "@app/static";
+import { ANSI_CODES_REGEX } from "@app/static";
 import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import { ErrorBoundary } from "@app/components";
+import { useStore } from "@app/storeContext";
 import { AppInfo } from "@sidekick/sidekick-utils";
 import {
   BROWSER_VIEW_AUTO_RESIZE,
@@ -16,7 +17,6 @@ import {
   SIDEKICK_FILE_PARSE_ERROR
 } from "@app/screens/AppLaunch/constants";
 import { readSidekickInfo } from "../helpers";
-import { useStore } from "../../storeContext";
 
 export const AppLaunch: React.FC = () => {
   const store = useStore();
@@ -48,7 +48,7 @@ export const AppLaunch: React.FC = () => {
     (log: string) => {
       console.log(`Sidekick log dev server info: ${log}`);
       if (!isServerUp.current && log.includes("localhost")) {
-        const strippedAnsi = log.replace(ansiCodesRegex, "");
+        const strippedAnsi = log.replace(ANSI_CODES_REGEX, "");
         const [portFound] = LOCAL_HOST_PORT_REGEX.exec(strippedAnsi) ?? [];
         isServerUp.current = true;
         loadServedPage(portFound);
@@ -123,9 +123,13 @@ export const AppLaunch: React.FC = () => {
   };
 
   const startServer = (path: string) => {
-    window.electron?.ipcRendererInvoke("startLocalServer", "yarn", ["dev"], {
-      cwd: path
-    });
+    window.electron?.ipcRendererInvoke(
+      "startLocalServer",
+      ["npm", "run", "dev"],
+      {
+        cwd: path
+      }
+    );
   };
 
   const handleClose = async () => {

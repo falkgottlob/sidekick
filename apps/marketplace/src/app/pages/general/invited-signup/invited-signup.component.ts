@@ -9,7 +9,6 @@ import {
 import { Subject } from "rxjs";
 import { FormControl, FormGroup, Validators } from "@angular/forms";
 import { merge } from "lodash";
-import { LogOutService } from "@core/services/logout-service/log-out.service";
 import { takeUntil } from "rxjs/operators";
 
 @Component({
@@ -36,7 +35,6 @@ export class InvitedSignupComponent implements OnInit, OnDestroy {
     private router: Router,
     private inviteUserService: InviteUserService,
     private typeService: UserAccountTypesService,
-    private logOutService: LogOutService,
     private nativeLoginService: NativeLoginService
   ) {}
 
@@ -163,21 +161,7 @@ export class InvitedSignupComponent implements OnInit, OnDestroy {
         })
         .pipe(takeUntil(this.destroy$))
         .subscribe(
-          () => {
-            this.logOutService
-              .logOut()
-              .pipe(takeUntil(this.destroy$))
-              .subscribe(
-                () => {
-                  this.inProcess = false;
-                  this.router.navigate(["login"]).then();
-                },
-                () => {
-                  this.inProcess = false;
-                  this.router.navigate(["login"]).then();
-                }
-              );
-          },
+          () => {},
           () => {
             this.inProcess = false;
           }
