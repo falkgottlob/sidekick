@@ -86,7 +86,7 @@ export const LocalApps: React.FC = () => {
       <div className="sidekick-home-title-section">
         <h4>Local Apps</h4>
         <button onClick={handleUploadLocalApp}>
-          <Icon icon="PLUS" fill="neutral-white" />
+          <SkIcon icon="PLUS" color="neutral-white" />
         </button>
       </div>
 

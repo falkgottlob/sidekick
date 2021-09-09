@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useHistory } from "react-router-dom";
-import { Icon } from "@uikit/components/Icon";
+import { SkIcon } from "@commure/sidekick-components-react";
+import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
 import { LocalApps } from "@app/components";
 import { useStore } from "@app/storeContext";
-import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
 
@@ -27,7 +27,7 @@ export const Home: React.FC = () => {
         <div className="sidekick-home-title-section">
           <h4>Sidekick Apps</h4>
           <button onClick={handleOpenAppStore}>
-            <Icon icon="PLUS" fill="neutral-white" />
+            <SkIcon icon="PLUS" color="neutral-white" />
           </button>
         </div>
 

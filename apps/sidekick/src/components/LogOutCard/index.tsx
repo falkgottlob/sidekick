@@ -1,7 +1,7 @@
 import React, { HtmlHTMLAttributes } from "react";
 import { useHistory } from "react-router-dom";
 import { UserDisplay } from "@app/components";
-import { Icon } from "@uikit/components";
+import { SkIcon } from "@sidekick/sidekick-components-react";
 
 const BASE_CLASS = "sk-logout-card";
 const LOG_OUT_TEXT = "Log Out";
@@ -22,7 +22,7 @@ export const LogOutCard: React.FC<HtmlHTMLAttributes<HTMLDivElement>> = ({
           history.replace("/");
         }}
       >
-        <Icon icon="LOG_OUT" fill="neutral-white" />
+        <SkIcon icon="LOG_OUT" color="neutral-white" />
         <span className={`${BASE_CLASS}__logout-text`}>{LOG_OUT_TEXT}</span>
       </button>
     </div>

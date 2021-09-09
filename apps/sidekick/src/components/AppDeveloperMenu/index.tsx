@@ -1,5 +1,5 @@
 import React from "react";
-import { Icon } from "@uikit/components";
+import { SkIcon } from "@commure/sidekick-components-react";
 import { AppInfo } from "@commure/sidekick-utils";
 
 const BASE_CLASS = "app-developer-menu";
@@ -35,16 +35,16 @@ export const AppDeveloperMenu: React.FC<Props> = ({
               className={`${BASE_CLASS}__devtools-icon`}
               onClick={onOpenDevTools}
             >
-              <Icon icon="CODE" size={14} />
+              <SkIcon icon="CODE" size={14} />
             </button>
           )}
           {!hideRuntimeActions && (
             <button className={`${BASE_CLASS}__reload-icon`} onClick={onReload}>
-              <Icon icon="REFRESH" size={14} />
+              <SkIcon icon="REFRESH" size={14} />
             </button>
           )}
           <button className={`${BASE_CLASS}__close-icon`} onClick={onClose}>
-            <Icon icon="CLOSE" size={14} />
+            <SkIcon icon="CLOSE" size={14} />
           </button>
         </div>
       </div>
