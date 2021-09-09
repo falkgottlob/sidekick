@@ -7,7 +7,6 @@ import {
   Permission,
   PermissionType
 } from "@openchannel/angular-common-services";
-import { LogOutService } from "@core/services/logout-service/log-out.service";
 import { map, takeUntil } from "rxjs/operators";
 import { Subject } from "rxjs";
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
@@ -33,8 +32,6 @@ interface CMSData {
 export class HeaderComponent implements OnInit, OnDestroy {
   isSSO: any;
   isSsoConfigExist = true;
-  isCollapsed = true;
-  isMenuCollapsed = true;
 
   cmsData = {
     headerItemsDFA: [] as HeaderItemDFA[],
@@ -60,7 +57,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
     public router: Router,
     public authHolderService: AuthHolderService,
     private openIdAuthService: AuthenticationService,
-    private logOut: LogOutService,
     private activatedRoute: ActivatedRoute,
     private cmsService: CmsContentService
   ) {}
@@ -84,15 +80,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
-  }
-
-  logout(): void {
-    this.logOut.logOutAndRedirect("/");
-  }
-
-  closedMenu(): void {
-    this.isMenuCollapsed = true;
-    this.isCollapsed = true;
   }
 
   checkIncludesUrl(url1: string, url2?: string): string | boolean | undefined {

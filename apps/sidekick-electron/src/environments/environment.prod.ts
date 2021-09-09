@@ -1,5 +1,3 @@
-declare const __BUILD_VERSION__: string;
-
 /*
  * IMPORTANT
  * This file replaces `environment.ts` when the app is built for production.
@@ -10,13 +8,13 @@ declare const __BUILD_VERSION__: string;
 
 export const environment = {
   production: true,
-  version: __BUILD_VERSION__,
 
   /*
    * Warning!
    * These properties are automatically replaced by the updateEnvVars task when building in production.
    * When adding an environment variable, update the `updateEnvVars` task as well.
    */
+  version: "",
   googleClientId: "",
   googleClientSecret: "",
   sumoLogUrl: ""
