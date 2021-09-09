@@ -1,6 +1,6 @@
 import fetch from "node-fetch";
 import { HTTP_OK } from "../utils/constants";
-import { OpenChannelCSRFItems, StoreKey } from "@sidekick/sidekick-utils";
+import { OpenChannelCSRFItems, OpenChannelUserObject, StoreKey } from "@sidekick/sidekick-utils";
 import { StoreManager } from "./store-manager";
 
 const OPENCHANNEL_SITE = "https://dev.local.commure.com";
@@ -85,7 +85,7 @@ class OpenChannelManager {
     }
   }
 
-  async updateOpenChannelUser() {
+  async updateOpenChannelUser(updateData: OpenChannelUserObject) {
     const csrfToken = await this.csrfToken;
     if (csrfToken && (!csrfToken.token || !csrfToken.cookie)) {
       throw new Error("Trying to update user without a csrfToken object");
@@ -96,15 +96,17 @@ class OpenChannelManager {
     const uniqueDeviceId = StoreManager.getElectronStoreValue(
       StoreKey.UNIQUE_DEVICE_ID
     );
-    const body = JSON.stringify({
+    const dataToUpdate = {
+      ...updateData,
       customData: {
+        ...updateData?.customData,
         uniqueDeviceId
       }
-    });
+    }
     try {
       await fetch(USER_ACCOUNT_ENDPOINT, {
         method: "PATCH",
-        body,
+        body: JSON.stringify(dataToUpdate),
         headers: {
           Origin: OPENCHANNEL_SITE,
           "Content-Type": "application/json",

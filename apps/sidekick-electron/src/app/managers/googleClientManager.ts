@@ -64,7 +64,10 @@ class GoogleClientManager {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
           StoreManager.setReactStoreValue(StoreKey.USER_INFO, userInfo);
           try {
-            await openChannelManager.updateOpenChannelUser();
+            await openChannelManager.updateOpenChannelUser({
+              name: userInfo?.userName,
+              email: userInfo?.userEmail
+            });
           } catch (e) {
             console.error(e);
           }
