@@ -13,18 +13,11 @@ import { ElectronEvents } from "../events/electron.events";
 import { extractUserInfo } from "../utils/helpers/authHelpers";
 import { sendAuthEvent } from "../utils/helpers/eventHelpers";
 import {
-  authenticateOpenChannel,
-  getOpenChannelCSRF,
-  getOpenChannelUserID,
-  updateOpenChannelUser
-} from "../utils/helpers/openChannelHelpers";
-import {
   DisplayUserInfo,
-  OpenChannelCSRFItems,
   GooglePersonResponse,
   StoreKey
 } from "@commure/sidekick-utils";
-import { StoreManager } from "../managers/store-manager";
+import { StoreManager, openChannelManager } from "./";
 import { environment } from "../../environments/environment";
 
 class GoogleClientManager {
@@ -34,8 +27,6 @@ class GoogleClientManager {
     redirectUri: SIDECAR_LOCAL_URL
   });
   private codeChallengeObject?: CodeVerifierResults;
-  private openChannelAccessToken?: string;
-  private csrfToken?: OpenChannelCSRFItems;
 
   async getAuthUrl() {
     if (!this.OAuthClient) {
@@ -60,7 +51,6 @@ class GoogleClientManager {
 
   async fetchPersonData() {
     // NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
-    // Hello
     const url = GOOGLE_PEOPLE_API_URL;
     try {
       if (
@@ -73,11 +63,10 @@ class GoogleClientManager {
         if (result?.status === HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
           StoreManager.setReactStoreValue(StoreKey.USER_INFO, userInfo);
-          if (this.csrfToken && this.openChannelAccessToken) {
-            updateOpenChannelUser(
-              this.openChannelAccessToken,
-              this.csrfToken
-            ).catch(e => console.error(e));
+          try {
+            await openChannelManager.updateOpenChannelUser();
+          } catch (e) {
+            console.error(e);
           }
           ElectronEvents.clearAuthWindow(); // NOTE: clear GoogleAuth window once person fetch is complete
         }
@@ -96,25 +85,26 @@ class GoogleClientManager {
     }
   }
 
-  refreshTokens() {
+  async refreshTokens() {
     if (!this.OAuthClient) {
       throw new Error("Trying to refresh tokens, missing oAuthClient");
     }
-    this.OAuthClient.refreshAccessToken()
-      .then(async response => {
-        if (response.res?.status !== HTTP_OK) {
-          throw new Error("error refreshing access tokens");
-        }
-        const tokens = response.res.data;
-        this.OAuthClient.setCredentials(tokens);
-        this.setTokenExpiry(tokens.expiry_date);
-        this.openChannelAccessToken = await authenticateOpenChannel(
-          this.csrfToken,
-          tokens.id_token,
-          tokens.access_token
-        );
-      })
-      .catch(e => console.log(e));
+    let tokensResponse;
+    try {
+      tokensResponse = await this.OAuthClient.refreshAccessToken();
+    } catch (e) {
+      console.log(e);
+    }
+    if (tokensResponse.res?.status !== HTTP_OK) {
+      throw new Error("error refreshing access tokens");
+    }
+    const tokens = tokensResponse.res.data;
+    this.OAuthClient.setCredentials(tokens);
+    this.setTokenExpiry(tokens.expiry_date);
+    await openChannelManager.authenticateOpenChannel(
+      tokens.id_token,
+      tokens.access_token
+    );
   }
 
   async clearAuthCredentials(): Promise<boolean> {
@@ -122,9 +112,8 @@ class GoogleClientManager {
       try {
         await this.OAuthClient?.revokeCredentials();
         this.codeChallengeObject = undefined;
-        this.openChannelAccessToken = undefined;
-        this.csrfToken = undefined;
         this.clearAuthStoreValues();
+        openChannelManager.clearAuthTokens();
         return true;
       } catch (e) {
         console.error(e);
@@ -138,7 +127,6 @@ class GoogleClientManager {
     StoreManager.deleteFromReactStore(StoreKey.USER_INFO);
     StoreManager.deleteFromElectronStore(StoreKey.TOKEN_EXPIRY);
     StoreManager.deleteFromElectronStore(StoreKey.INACTIVE_TIME);
-    StoreManager.deleteFromElectronStore(StoreKey.OPEN_CHANNEL_CREDENTIALS);
   }
 
   async getTokens(authRedirectUri: string) {
@@ -147,7 +135,6 @@ class GoogleClientManager {
     if (code && this.OAuthClient && this.codeChallengeObject) {
       StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
       ElectronEvents.removeSetBrowserView();
-      this.csrfToken = await getOpenChannelCSRF();
       try {
         const tokenObject = await this.OAuthClient.getToken({
           code,
@@ -156,24 +143,10 @@ class GoogleClientManager {
         const tokens = tokenObject.tokens;
         this.setTokenExpiry(tokens.expiry_date);
         this.OAuthClient.setCredentials(tokens);
-        this.openChannelAccessToken = await authenticateOpenChannel(
-          this.csrfToken,
+        await openChannelManager.authenticateOpenChannel(
           tokens.id_token,
           tokens.access_token
         );
-        if (this.openChannelAccessToken) {
-          const openChannelUserID = await getOpenChannelUserID(
-            this.openChannelAccessToken
-          );
-          StoreManager.setElectronStoreValue(
-            StoreKey.OPEN_CHANNEL_CREDENTIALS,
-            {
-              userID: openChannelUserID,
-              accessToken: this.openChannelAccessToken,
-              csrfToken: this.csrfToken
-            }
-          );
-        }
         sendAuthEvent();
       } catch (error) {
         console.error(error);
