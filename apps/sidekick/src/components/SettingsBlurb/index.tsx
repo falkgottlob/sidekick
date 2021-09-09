@@ -6,7 +6,7 @@ const BASE_CLASS = "settings-blurb-container";
 
 interface SettingsBlurbProps {
   header: string;
-  subText: string;
+  subText?: string;
   icon: IconName;
   onClick: () => void;
 }
@@ -22,9 +22,11 @@ export const SettingsBlurb: React.FC<SettingsBlurbProps> = ({
       <Icon icon={icon} size={16} fill="neutral-white" />
       <section className={`${BASE_CLASS}__text-section`}>
         <span className={`${BASE_CLASS}__text-section__header`}>{header}</span>
-        <span className={`${BASE_CLASS}__text-section__sub-text`}>
-          {subText}
-        </span>
+        {subText && (
+          <span className={`${BASE_CLASS}__text-section__sub-text`}>
+            {subText}
+          </span>
+        )}
       </section>
     </button>
   );
