@@ -162,27 +162,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     };
   }
 
-  async fetchOpenChannelApps() {
-    const OPENCHANNEL_SITE = "https://dev.local.commure.com";
-    const electron = this.electronService.getElectronConnection();
-    const openChannelCreds = await electron.getOpenChannelCreds();
-    console.log("fetchOpenChannelApps -> openChannelCreds", openChannelCreds);
-    const cookie = openChannelCreds.csrfToken.cookie;
-    console.log("HomeComponent -> fetchOpenChannelApps -> cookie", cookie);
-    return this.http
-      .get("https://client-api.openchannel.io/v2/apps", {
-        headers: {
-          Origin: OPENCHANNEL_SITE
-        }
-      })
-      .pipe(
-        tap(res => console.log("HTTP response:", res)),
-        map((res: Response) => console.log(res)),
-        catchError(this.handleError("fetchOpenChannelApps", []))
-      )
-      .subscribe(result => console.log(result));
-  }
-
   getApps(): Observable<AppDisplayDetails[]> {
     const res = {
       count: 111,
@@ -922,10 +901,6 @@ export class HomeComponent implements OnInit, OnDestroy {
       ]
     };
 
-    const newRes = this.fetchOpenChannelApps();
-    const newTHing = of(newRes);
-    console.log("HomeComponent -> altered", newTHing);
-
     const mapped: AppDisplayDetails[] = res.list.map(app => {
       return {
         id: app.appId,
@@ -937,16 +912,6 @@ export class HomeComponent implements OnInit, OnDestroy {
     });
     this.generatedDisplay = mapped;
     return of(mapped);
-    /* return this.appService.getApps(1, 4, sort, filter).pipe(
-            tap(() => this.loader.start()),
-            map(res => res.list.map(app => new FullAppData(app, this.homePageConfig.fieldMappings))),
-            tap(() => this.loader.complete()),
-            catchError(err => {
-                this.loader.complete();
-                throw err;
-            }),
-            takeUntil(this.destroy$),
-        ); */
   }
 
   getCategoriesToExplore(filters: Filter[]): void {
