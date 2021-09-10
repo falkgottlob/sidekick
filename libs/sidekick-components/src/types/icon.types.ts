@@ -66,3 +66,5 @@ export type IconName =
   | "VERTICAL_TABLE"
   | "WARNING"
   | "WORKSPACE";
+
+export type IconPosition = "left" | "right";
