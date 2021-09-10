@@ -49,6 +49,7 @@
     "@ngx-loading-bar/core": "^5.1.1",
     "@openchannel/angular-common-components": "2.13.0",
     "@openchannel/angular-common-services": "2.13.0",
+    "@sidekick/sidekick-components-react": "./libs/sidekick-components-react",
     "@stencil/core": "2.6.0",
     "@tinymce/tinymce-angular": "^4.2.1",
     "angular-oauth2-oidc": "^10.0.3",

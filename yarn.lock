@@ -1517,7 +1517,7 @@
     core-js-compat "^3.16.0"
     semver "^6.3.0"
 
-"@babel/preset-flow@^7.12.1":
+"@babel/preset-flow@7.14.5", "@babel/preset-flow@^7.12.1":
   version "7.14.5"
   resolved "https://registry.yarnpkg.com/@babel/preset-flow/-/preset-flow-7.14.5.tgz#a1810b0780c8b48ab0bece8e7ab8d0d37712751c"
   integrity sha512-pP5QEb4qRUSVGzzKx9xqRuHUrM/jEzMqdrZpdMA+oUCRgd5zM1qGr5y5+ZgAL/1tVv1H0dyk5t4SKJntqyiVtg==
@@ -3003,6 +3003,9 @@
     "@angular-devkit/core" "12.2.5"
     "@angular-devkit/schematics" "12.2.5"
     jsonc-parser "3.0.0"
+
+"@sidekick/sidekick-components-react@./libs/sidekick-components-react":
+  version "0.0.1"
 
 "@sindresorhus/is@^0.14.0":
   version "0.14.0"
