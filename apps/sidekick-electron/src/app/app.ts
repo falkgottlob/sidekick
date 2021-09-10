@@ -3,6 +3,7 @@ import os from "os";
 import { environment } from "../environments/environment";
 import { ElectronEvents } from "./events/electron.events";
 import { windowManager } from "./managers";
+import { initializeMenu } from "./utils/menu";
 import { destroyTray, registerTray } from "./utils/tray";
 
 export class App {
@@ -92,6 +93,8 @@ export class App {
     if (!gotTheLock) {
       App.application.quit();
     } else {
+      initializeMenu();
+
       // If someone tried to run a second instance, the already opened window should gain focus.
       App.application.on("second-instance", windowManager.focusWindow);
 
