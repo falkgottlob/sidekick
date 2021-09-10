@@ -6,6 +6,8 @@
 
 .sk-input {
   display: inline-block;
+  font-family: inherit;
+  font-size: 1.4rem;
 
   &__control {
     width: 100%;
@@ -16,8 +18,6 @@
     padding: 0.8rem;
     z-index: 1;
     box-sizing: border-box;
-    font-family: inherit;
-    font-size: 1.4rem;
     border-radius: 0.4rem;
     border: 0.1rem solid color(neutral, 100);
     color: color(neutral, 800);

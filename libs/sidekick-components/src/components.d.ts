@@ -135,7 +135,7 @@ export namespace Components {
         /**
           * (optional) Input size
          */
-        "size"?: string;
+        "size"?: "normal" | "medium" | "small";
         /**
           * (optional) Injected CSS styles
          */
@@ -143,7 +143,14 @@ export namespace Components {
         /**
           * (optional) Input type
          */
-        "type"?: 'email' | 'hidden' | 'number' | 'password' | 'tel' | 'text' | 'date' | 'url';
+        "type"?: | "email"
+    | "hidden"
+    | "number"
+    | "password"
+    | "tel"
+    | "text"
+    | "date"
+    | "url";
         /**
           * (optional) Input value
          */
@@ -375,7 +382,7 @@ declare namespace LocalJSX {
         /**
           * (optional) Input size
          */
-        "size"?: string;
+        "size"?: "normal" | "medium" | "small";
         /**
           * (optional) Injected CSS styles
          */
@@ -383,7 +390,14 @@ declare namespace LocalJSX {
         /**
           * (optional) Input type
          */
-        "type"?: 'email' | 'hidden' | 'number' | 'password' | 'tel' | 'text' | 'date' | 'url';
+        "type"?: | "email"
+    | "hidden"
+    | "number"
+    | "password"
+    | "tel"
+    | "text"
+    | "date"
+    | "url";
         /**
           * (optional) Input value
          */

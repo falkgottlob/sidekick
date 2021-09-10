@@ -37,7 +37,7 @@ export class SkInput {
   /** (optional) Input label */
   @Prop() label: string = "";
   /** (optional) Input size */
-  @Prop() size?: string = "";
+  @Prop() size?: "normal" | "medium" | "small" = "normal";
   /** (optional) Input helper text */
   @Prop() helperText?: string = "";
   /** (optional) Input error status */
@@ -78,12 +78,12 @@ export class SkInput {
 
   componentWillLoad() {
     if (this.inputId == null) {
-      this.inputId = "input-" + i++;
+      this.inputId = "sk-input-" + i++;
     }
   }
 
   // We're not watching `value` like we used to
-  // because we get unwanted `scaleChange` events
+  // because we get unwanted `skChange` events
   // because how we keep this.value up-to-date for type="select"
   // `this.value = selectedValue`
   private emitChange() {
