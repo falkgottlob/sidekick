@@ -1,6 +1,12 @@
 import fetch from "node-fetch";
 import { HTTP_OK } from "../utils/constants";
-import { OpenChannelCSRFItems, OpenChannelUserObject, StoreKey } from "@sidekick/sidekick-utils";
+import {
+  OpenChannelCredentials,
+  OpenChannelCSRFItems,
+  OpenChannelUserObject,
+  StoreKey,
+  UpdateOpenChannelUser
+} from "@sidekick/sidekick-utils";
 import { StoreManager } from "./store-manager";
 
 const OPENCHANNEL_SITE = "https://dev.local.commure.com";
@@ -11,15 +17,18 @@ const USER_ACCOUNT_ENDPOINT =
 const CSRF_TOKEN_ENDPOINT = "https://client-api.openchannel.io/auth/csrf";
 
 class OpenChannelManager {
-  openChannelAccessToken: string;
+  public openChannelAccessToken?: string;
+  public currentUser?: OpenChannelUserObject;
   private openChannelCsrfToken?: OpenChannelCSRFItems;
-
-  get csrfToken(): Promise<OpenChannelCSRFItems> {
-    if (!this.openChannelCsrfToken) {
-      return this.getOpenChannelCSRF();
-    }
-    return Promise.resolve(this.openChannelCsrfToken);
-  }
+  static readonly primaryData = [
+    "name",
+    "email",
+    "userAccountId",
+    "userId",
+    "permissions",
+    "roles",
+    "type"
+  ];
 
   // TODO: correspond with OpenChannel to avoid needing this function
   /**
@@ -49,7 +58,7 @@ class OpenChannelManager {
     idToken: string | null | undefined,
     accessToken: string | null | undefined
   ) {
-    const csrfToken = await this.csrfToken;
+    const csrfToken = await this.getOpenChannelCSRF();
     if (!csrfToken) {
       throw new Error("Missing CSRF token from OpenChannel");
     }
@@ -70,14 +79,17 @@ class OpenChannelManager {
           "X-CSRF-TOKEN": csrfToken.token
         }
       });
-      const responseData = await response.json();
+      const responseData: Partial<OpenChannelCredentials> =
+        await response.json();
 
       this.openChannelAccessToken = responseData.accessToken;
+      this.currentUser = await this.getUser();
+
       if (this.openChannelAccessToken) {
         StoreManager.setElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS, {
           accessToken: this.openChannelAccessToken,
-          userID: await this.getOpenChannelUserID(),
-          csrfToken: await this.csrfToken
+          userID: this.currentUser?.userId,
+          csrfToken: await this.getOpenChannelCSRF()
         });
       }
     } catch (error) {
@@ -85,28 +97,43 @@ class OpenChannelManager {
     }
   }
 
-  async updateOpenChannelUser(updateData: OpenChannelUserObject) {
-    const csrfToken = await this.csrfToken;
+  async getUser(): Promise<OpenChannelUserObject> {
+    if (!this.openChannelAccessToken) {
+      throw new Error("Missing Access token from OpenChannel");
+    }
+    const csrfToken = await this.getOpenChannelCSRF();
+    const response = await fetch(USER_ACCOUNT_ENDPOINT, {
+      method: "GET",
+      headers: {
+        Origin: OPENCHANNEL_SITE,
+        "Content-Type": "application/json",
+        "X-CSRF-TOKEN": csrfToken.token,
+        Authorization: `Bearer ${this.openChannelAccessToken}`,
+        Cookie: csrfToken.cookie
+      }
+    });
+
+    return await response.json();
+  }
+
+  async updateOpenChannelUser(updateData: UpdateOpenChannelUser) {
+    let userToUpdate: OpenChannelUserObject = this.currentUser;
+    const csrfToken = await this.getOpenChannelCSRF();
     if (csrfToken && (!csrfToken.token || !csrfToken.cookie)) {
       throw new Error("Trying to update user without a csrfToken object");
     }
     if (!this.openChannelAccessToken) {
       throw new Error("Missing Access token from OpenChannel");
     }
-    const uniqueDeviceId = StoreManager.getElectronStoreValue(
-      StoreKey.UNIQUE_DEVICE_ID
-    );
-    const dataToUpdate = {
-      ...updateData,
-      customData: {
-        ...updateData?.customData,
-        uniqueDeviceId
-      }
-    }
+
+    userToUpdate = this.updatePrimaryData(userToUpdate, updateData);
+    userToUpdate = this.updateCustomData(userToUpdate, updateData);
+    userToUpdate = this.updateDeviceId(userToUpdate, updateData.deviceId);
+
     try {
-      await fetch(USER_ACCOUNT_ENDPOINT, {
+      const response = await fetch(USER_ACCOUNT_ENDPOINT, {
         method: "PATCH",
-        body: JSON.stringify(dataToUpdate),
+        body: JSON.stringify(userToUpdate),
         headers: {
           Origin: OPENCHANNEL_SITE,
           "Content-Type": "application/json",
@@ -115,33 +142,17 @@ class OpenChannelManager {
           Cookie: csrfToken.cookie
         }
       });
+      this.currentUser = await response.json();
     } catch (error) {
       console.error(error);
     }
   }
 
-  async getOpenChannelUserID() {
-    if (!this.openChannelAccessToken) {
-      throw new Error("Missing Access token from OpenChannel");
+  private async getOpenChannelCSRF(): Promise<OpenChannelCSRFItems> {
+    if (this.openChannelCsrfToken) {
+      return Promise.resolve(this.openChannelCsrfToken);
     }
-    try {
-      const response = await fetch(USER_ACCOUNT_ENDPOINT, {
-        method: "GET",
-        headers: {
-          Origin: OPENCHANNEL_SITE,
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${this.openChannelAccessToken}`
-        }
-      });
-      const responseData = await response.json();
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-      return responseData.userId;
-    } catch (error) {
-      console.error(error);
-    }
-  }
 
-  private getOpenChannelCSRF = async () => {
     const response = await fetch(CSRF_TOKEN_ENDPOINT, {
       method: "GET",
       headers: { Origin: OPENCHANNEL_SITE }
@@ -159,16 +170,69 @@ class OpenChannelManager {
           "OpenChannelCSRF fetch did not return the expected token"
         );
       }
-      return {
+      this.openChannelCsrfToken = {
         token,
         cookie: cookiesToStore
       };
+      return this.openChannelCsrfToken;
     } else {
       throw new Error(
         "The CSRF request did not return expected header structure"
       );
     }
-  };
+  }
+
+  private updatePrimaryData(
+    userToUpdate: OpenChannelUserObject,
+    updateData: UpdateOpenChannelUser
+  ): OpenChannelUserObject {
+    const newUser = { ...userToUpdate };
+    Object.keys(updateData).forEach(key => {
+      if (OpenChannelManager.primaryData.includes(key)) {
+        newUser[key] = updateData[key];
+      }
+    });
+    return newUser;
+  }
+
+  private updateCustomData(
+    userToUpdate: OpenChannelUserObject,
+    updateData: UpdateOpenChannelUser
+  ): OpenChannelUserObject {
+    const newUser = { ...userToUpdate };
+    const customData = { ...newUser.customData };
+    Object.keys(updateData).forEach(key => {
+      if (!OpenChannelManager.primaryData.includes(key) && key !== "deviceId") {
+        customData[key] = updateData[key];
+      }
+    });
+    newUser.customData = customData;
+    return newUser;
+  }
+
+  private updateDeviceId(
+    userToUpdate: OpenChannelUserObject,
+    deviceId: string
+  ): OpenChannelUserObject {
+    const newUser = { ...userToUpdate };
+    const customData = {
+      ...newUser.customData,
+      ...(!newUser?.customData?.developerTosAgreements && {
+        developerTosAgreements: []
+      })
+    };
+    if (
+      customData.developerTosAgreements.some(info => info.deviceId === deviceId)
+    ) {
+      return newUser;
+    }
+    customData.developerTosAgreements.push({
+      deviceId,
+      timestamp: Date.now()
+    });
+    newUser.customData = customData;
+    return newUser;
+  }
 }
 
 export const openChannelManager = new OpenChannelManager();

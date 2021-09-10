@@ -63,10 +63,14 @@ class GoogleClientManager {
         if (result?.status === HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
           StoreManager.setReactStoreValue(StoreKey.USER_INFO, userInfo);
+          const uniqueDeviceId = StoreManager.getElectronStoreValue(
+            StoreKey.UNIQUE_DEVICE_ID
+          );
           try {
             await openChannelManager.updateOpenChannelUser({
               name: userInfo?.userName,
-              email: userInfo?.userEmail
+              email: userInfo?.userEmail,
+              deviceId: uniqueDeviceId as string
             });
           } catch (e) {
             console.error(e);

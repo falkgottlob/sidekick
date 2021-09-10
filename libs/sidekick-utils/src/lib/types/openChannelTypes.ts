@@ -7,12 +7,28 @@ export type OpenChannelCredentials = {
   csrfToken: string;
 };
 
+export interface UpdateOpenChannelUser
+  extends Omit<OpenChannelUserObject, "customData" | "created"> {
+  deviceId?: string;
+}
+
 export interface OpenChannelUserObject {
   name?: string;
   email?: string;
+  userAccountId?: string;
+  userId?: string;
+  created?: number;
+  permissions?: string[];
+  roles?: string[];
+  type?: string;
   customData?: UserObjectCustomData;
 }
 
 interface UserObjectCustomData {
-  uniqueDeviceId: string;
+  developerTosAgreements: DeveloperTosAgreements[];
+}
+
+interface DeveloperTosAgreements {
+  deviceId: string;
+  timestamp: number;
 }
