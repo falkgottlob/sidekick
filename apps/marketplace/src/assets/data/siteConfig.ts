@@ -7,5 +7,9 @@ export const siteConfig: SiteConfig = {
     { name: "author", content: "Commure" },
     { name: "description", content: "Commure" },
     { name: "generator", content: "Commure" }
-  ]
+  ],
+  favicon: {
+    href: "assets/img/favicon.png",
+    type: "image/x-icon"
+  }
 };
