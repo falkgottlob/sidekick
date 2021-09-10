@@ -27,6 +27,7 @@
 
   .login-button {
     &_google {
+      cursor: pointer;
       display: flex;
       flex-direction: row;
       align-items: center;
@@ -44,6 +45,7 @@
         padding-right: 10px;
       }
       &:disabled {
+        cursor: not-allowed;
         background-color: #a3b6fa;
         opacity: 65%;
       }
@@ -64,6 +66,7 @@
         padding-left: 10px;
       }
       .documentation-link {
+        cursor: pointer;
         padding-left: 0px;
         font-weight: 600;
         font-size: 12px;
