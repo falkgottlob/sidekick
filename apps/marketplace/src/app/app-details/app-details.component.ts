@@ -9,8 +9,8 @@ export type AppDisplayDetails = {
 };
 @Component({
   selector: "sidekick-app-details",
-  templateUrl: "./app.details.html",
-  styleUrls: ["./app.details.scss"]
+  templateUrl: "./app-details.component.html",
+  styleUrls: ["./app-details.component.scss"]
 })
 export class AppDetails {
   @Input() apps: AppDisplayDetails[];
