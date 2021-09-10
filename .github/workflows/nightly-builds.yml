@@ -68,6 +68,7 @@ jobs:
         env:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID}}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          SUMO_LOG_ENDPOINT: ${{ secrets.SUMO_LOG_ENDPOINT }}
       - name: Build app
         run: yarn build
       - name: Build installer
