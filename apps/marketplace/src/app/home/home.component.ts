@@ -238,12 +238,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.cmsService
       .getContentByPaths({
         pageInfoTitle: "big-hero.title",
-        pageInfoSubtext: "big-hero.subtext",
-        bottomCalloutHeader: "content-callout.title",
-        bottomCalloutImageURL: "content-callout.image",
-        bottomCalloutDescription: "content-callout.body",
-        bottomCalloutButtonText: "content-callout.button.text",
-        bottomCalloutButtonLocation: "content-callout.button.location"
+        pageInfoSubtext: "big-hero.subtext"
       })
       .subscribe((content: any) => (this.cmsData = content as CMSData));
   }

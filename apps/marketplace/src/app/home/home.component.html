@@ -25,16 +25,3 @@
     </div>
   </div>
 </div>
-<div class="bg-container mt-5 py-8 min-height-auto">
-  <div class="container">
-    <oc-app-get-started
-      [getStartedImage]="cmsData.bottomCalloutImageURL"
-      [getStartedHeader]="cmsData.bottomCalloutHeader"
-      [getStartedDescription]="cmsData.bottomCalloutDescription"
-      [getStartedButtonText]="cmsData.bottomCalloutButtonText"
-      (getStarted)="
-        router.navigate([cmsData.bottomCalloutButtonLocation || ''])
-      "
-    ></oc-app-get-started>
-  </div>
-</div>
