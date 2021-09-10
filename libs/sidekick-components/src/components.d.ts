@@ -7,6 +7,7 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { IconName, IconPosition } from "./types/icon.types";
 import { Color } from "./types/color.types";
+import { InputChangeEventDetail } from "./components/sk-input/sk-input";
 export namespace Components {
     interface SkAvatar {
         /**
@@ -86,6 +87,68 @@ export namespace Components {
          */
         "size": number;
     }
+    interface SkInput {
+        /**
+          * (optional) Input error status
+         */
+        "hasError"?: boolean;
+        /**
+          * (optional) Input helper text
+         */
+        "helperText"?: string;
+        /**
+          * (optional) Input checkbox id
+         */
+        "inputId"?: string;
+        /**
+          * (optional) Input disabled
+         */
+        "isDisabled"?: boolean;
+        /**
+          * (optional) Input readonly
+         */
+        "isReadonly"?: boolean;
+        /**
+          * (optional) Input required
+         */
+        "isRequired"?: boolean;
+        /**
+          * (optional) Input label
+         */
+        "label": string;
+        /**
+          * (optional) Input max length
+         */
+        "maxLength"?: number;
+        /**
+          * (optional) Input min length
+         */
+        "minLength"?: number;
+        /**
+          * (optional) Input name
+         */
+        "name"?: string;
+        /**
+          * (optional) Input placeHolder
+         */
+        "placeholder"?: string;
+        /**
+          * (optional) Input size
+         */
+        "size"?: string;
+        /**
+          * (optional) Injected CSS styles
+         */
+        "styles"?: string;
+        /**
+          * (optional) Input type
+         */
+        "type"?: 'email' | 'hidden' | 'number' | 'password' | 'tel' | 'text' | 'date' | 'url';
+        /**
+          * (optional) Input value
+         */
+        "value"?: string | number | null;
+    }
     interface SkLoader {
         /**
           * (optional) The size of the loader in px
@@ -138,6 +201,12 @@ declare global {
         prototype: HTMLSkIconElement;
         new (): HTMLSkIconElement;
     };
+    interface HTMLSkInputElement extends Components.SkInput, HTMLStencilElement {
+    }
+    var HTMLSkInputElement: {
+        prototype: HTMLSkInputElement;
+        new (): HTMLSkInputElement;
+    };
     interface HTMLSkLoaderElement extends Components.SkLoader, HTMLStencilElement {
     }
     var HTMLSkLoaderElement: {
@@ -154,6 +223,7 @@ declare global {
         "sk-avatar": HTMLSkAvatarElement;
         "sk-button": HTMLSkButtonElement;
         "sk-icon": HTMLSkIconElement;
+        "sk-input": HTMLSkInputElement;
         "sk-loader": HTMLSkLoaderElement;
         "sk-tag": HTMLSkTagElement;
     }
@@ -237,6 +307,88 @@ declare namespace LocalJSX {
          */
         "size"?: number;
     }
+    interface SkInput {
+        /**
+          * (optional) Input error status
+         */
+        "hasError"?: boolean;
+        /**
+          * (optional) Input helper text
+         */
+        "helperText"?: string;
+        /**
+          * (optional) Input checkbox id
+         */
+        "inputId"?: string;
+        /**
+          * (optional) Input disabled
+         */
+        "isDisabled"?: boolean;
+        /**
+          * (optional) Input readonly
+         */
+        "isReadonly"?: boolean;
+        /**
+          * (optional) Input required
+         */
+        "isRequired"?: boolean;
+        /**
+          * (optional) Input label
+         */
+        "label"?: string;
+        /**
+          * (optional) Input max length
+         */
+        "maxLength"?: number;
+        /**
+          * (optional) Input min length
+         */
+        "minLength"?: number;
+        /**
+          * (optional) Input name
+         */
+        "name"?: string;
+        /**
+          * Emitted when the input loses focus.
+         */
+        "onSkBlur"?: (event: CustomEvent<void>) => void;
+        /**
+          * Emitted when the value has changed.
+         */
+        "onSkChange"?: (event: CustomEvent<InputChangeEventDetail>) => void;
+        /**
+          * Emitted when the input has focus.
+         */
+        "onSkFocus"?: (event: CustomEvent<void>) => void;
+        /**
+          * Emitted when a keyboard input occurred.
+         */
+        "onSkInput"?: (event: CustomEvent<KeyboardEvent>) => void;
+        /**
+          * Emitted on keydown.
+         */
+        "onSkKeyDown"?: (event: CustomEvent<KeyboardEvent>) => void;
+        /**
+          * (optional) Input placeHolder
+         */
+        "placeholder"?: string;
+        /**
+          * (optional) Input size
+         */
+        "size"?: string;
+        /**
+          * (optional) Injected CSS styles
+         */
+        "styles"?: string;
+        /**
+          * (optional) Input type
+         */
+        "type"?: 'email' | 'hidden' | 'number' | 'password' | 'tel' | 'text' | 'date' | 'url';
+        /**
+          * (optional) Input value
+         */
+        "value"?: string | number | null;
+    }
     interface SkLoader {
         /**
           * (optional) The size of the loader in px
@@ -273,6 +425,7 @@ declare namespace LocalJSX {
         "sk-avatar": SkAvatar;
         "sk-button": SkButton;
         "sk-icon": SkIcon;
+        "sk-input": SkInput;
         "sk-loader": SkLoader;
         "sk-tag": SkTag;
     }
@@ -284,6 +437,7 @@ declare module "@stencil/core" {
             "sk-avatar": LocalJSX.SkAvatar & JSXBase.HTMLAttributes<HTMLSkAvatarElement>;
             "sk-button": LocalJSX.SkButton & JSXBase.HTMLAttributes<HTMLSkButtonElement>;
             "sk-icon": LocalJSX.SkIcon & JSXBase.HTMLAttributes<HTMLSkIconElement>;
+            "sk-input": LocalJSX.SkInput & JSXBase.HTMLAttributes<HTMLSkInputElement>;
             "sk-loader": LocalJSX.SkLoader & JSXBase.HTMLAttributes<HTMLSkLoaderElement>;
             "sk-tag": LocalJSX.SkTag & JSXBase.HTMLAttributes<HTMLSkTagElement>;
         }
