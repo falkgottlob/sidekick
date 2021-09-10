@@ -63,15 +63,15 @@ export class SkInput {
   @Prop() styles?: string;
 
   /** Emitted when a keyboard input occurred. */
-  @Event() skInput!: EventEmitter<KeyboardEvent>;
+  @Event() skInput: EventEmitter<KeyboardEvent>;
   /** Emitted when the value has changed. */
-  @Event() skChange!: EventEmitter<InputChangeEventDetail>;
+  @Event() skChange: EventEmitter<InputChangeEventDetail>;
   /** Emitted when the input has focus. */
-  @Event() skFocus!: EventEmitter<void>;
+  @Event() skFocus: EventEmitter<void>;
   /** Emitted when the input loses focus. */
-  @Event() skBlur!: EventEmitter<void>;
+  @Event() skBlur: EventEmitter<void>;
   /** Emitted on keydown. */
-  @Event() skKeyDown!: EventEmitter<KeyboardEvent>;
+  @Event() skKeyDown: EventEmitter<KeyboardEvent>;
 
   /** Whether the input element has focus */
   @State() hasFocus: boolean = false;
