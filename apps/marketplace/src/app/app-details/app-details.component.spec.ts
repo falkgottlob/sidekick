@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed, waitForAsync } from "@angular/core/testing";
 
-import { AppDetails } from "./app.details";
+import { AppDetails } from "./app-details.component";
 
 describe("AppDetails", () => {
   let component: AppDetails;

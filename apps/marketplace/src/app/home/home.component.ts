@@ -18,7 +18,7 @@ import {
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
 import { environment } from "@env";
 import { pageConfig } from "../../assets/data/configData";
-import { AppDisplayDetails } from "../appDetails/app.details";
+import { AppDisplayDetails } from "../app-details/app-details.component";
 
 interface ExpectedAppFetch {
   count: number;
