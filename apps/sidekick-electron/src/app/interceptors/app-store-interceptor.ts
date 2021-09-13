@@ -1,5 +1,5 @@
 import { session } from "electron";
-import { OPENCHANNEL_API, OPENCHANNEL_ORIGIN } from "@sidekick/sidekick-utils";
+import { OPENCHANNEL_API, OPENCHANNEL_ORIGIN } from "@commure/sidekick-utils";
 
 const urlsToIntercept = {
   urls: [`${OPENCHANNEL_API}/*`]

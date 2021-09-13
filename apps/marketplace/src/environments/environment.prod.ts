@@ -1,4 +1,4 @@
-import { OPENCHANNEL_API } from "@sidekick/sidekick-utils";
+import { OPENCHANNEL_API } from "@commure/sidekick-utils";
 
 export const environment = {
   production: true,
