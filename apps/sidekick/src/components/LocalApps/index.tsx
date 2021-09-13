@@ -6,7 +6,7 @@ import {
   EventType,
   EventScreen,
   SidekickLocalApp
-} from "@sidekick/sidekick-utils";
+} from "@commure/sidekick-utils";
 import { Icon } from "@uikit/components/Icon";
 import { AppCard, ErrorBoundary } from "@app/components";
 import { useStore } from "@app/storeContext";

@@ -1,4 +1,4 @@
-import { AppStatus } from "@sidekick/sidekick-utils";
+import { AppStatus } from "@commure/sidekick-utils";
 import { TagProps } from "@uikit/types";
 
 const getAppStatusTagProps = (status: AppStatus): TagProps => {

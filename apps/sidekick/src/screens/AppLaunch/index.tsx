@@ -5,7 +5,7 @@ import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import { ErrorBoundary } from "@app/components";
 import { useStore } from "@app/storeContext";
-import { AppInfo } from "@sidekick/sidekick-utils";
+import { AppInfo } from "@commure/sidekick-utils";
 import {
   BROWSER_VIEW_AUTO_RESIZE,
   BROWSER_VIEW_DEV_BOUNDARIES,

@@ -34,13 +34,13 @@ export const config: Config = {
       copy: [{ src: "scss/fonts", dest: "build/fonts" }]
     },
     reactOutputTarget({
-      componentCorePackage: "@sidekick/sidekick-components",
+      componentCorePackage: "@commure/sidekick-components",
       proxiesFile:
         "../../../libs/sidekick-components-react/src/generated/components.ts",
       includeDefineCustomElements: true
     }),
     angularOutputTarget({
-      componentCorePackage: "@sidekick/sidekick-components",
+      componentCorePackage: "@commure/sidekick-components",
       directivesProxyFile:
         "../../../libs/sidekick-components-angular/src/generated/directives/proxies.ts",
       valueAccessorConfigs: angularValueAccessorBindings

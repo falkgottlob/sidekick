@@ -1,5 +1,5 @@
 import React from "react";
-import { AppStatus } from "@sidekick/sidekick-utils";
+import { AppStatus } from "@commure/sidekick-utils";
 import { Tag } from "../Tag/index";
 import { getAppStatusTagProps } from "./helpers";
 

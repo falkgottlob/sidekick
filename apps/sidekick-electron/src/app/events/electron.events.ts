@@ -16,7 +16,7 @@ import {
   StoreManager
 } from "../managers";
 
-import { EventMetadata, EventType, StoreKey } from "@sidekick/sidekick-utils";
+import { EventMetadata, EventType, StoreKey } from "@commure/sidekick-utils";
 import { anAuthenticatedDeveloper } from "../utils/helpers/helpers";
 
 export class ElectronEvents {

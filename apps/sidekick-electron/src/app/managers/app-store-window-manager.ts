@@ -1,7 +1,7 @@
 import { BrowserWindow, screen, Size } from "electron";
 import path, { join } from "path";
 
-import { EventType } from "@sidekick/sidekick-utils";
+import { EventType } from "@commure/sidekick-utils";
 import { EventManager } from "./event-manager";
 import {
   APP_STORE_NAME,

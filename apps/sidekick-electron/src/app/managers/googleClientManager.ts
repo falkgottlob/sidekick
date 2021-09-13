@@ -23,7 +23,7 @@ import {
   OpenChannelCSRFItems,
   GooglePersonResponse,
   StoreKey
-} from "@sidekick/sidekick-utils";
+} from "@commure/sidekick-utils";
 import { StoreManager } from "../managers/store-manager";
 import { environment } from "../../environments/environment";
 

@@ -22,17 +22,17 @@
       "@env": ["apps/marketplace/src/environments/environment"],
       "@mixins": ["node_modules/@angular/*"],
       "@shared/*": ["apps/marketplace/src/app/shared/*"],
-      "@sidekick/sidekick-components": ["dist/libs/sidekick-components"],
-      "@sidekick/sidekick-components-angular": [
-        "libs/sidekick-components-angular/src/index.ts"
+      "@commure/sidekick-components": ["dist/libs/sidekick-components"],
+      "@commure/sidekick-components-angular": [
+        "dist/libs/sidekick-components-angular"
       ],
-      "@sidekick/sidekick-components-react": [
-        "libs/sidekick-components-react/src/index.ts"
+      "@commure/sidekick-components-react": [
+        "dist/libs/sidekick-components-react"
       ],
-      "@sidekick/sidekick-components/loader": [
+      "@commure/sidekick-components/loader": [
         "dist/libs/sidekick-components/loader"
       ],
-      "@sidekick/sidekick-utils": ["libs/sidekick-utils/src/index.ts"],
+      "@commure/sidekick-utils": ["libs/sidekick-utils/src/index.ts"],
       "@uikit/*": ["apps/sidekick/src/uikit/*"],
       "moment": ["node_modules/moment/min/moment.min.js"]
     }
