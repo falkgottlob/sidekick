@@ -26,18 +26,58 @@
     "menu": {
       "items": [
         {
-          "label": "",
+          "label": "Browse",
           "location": "",
           "items": [
             {
-              "label": "",
+              "label": "Most Popular",
+              "location": ""
+            },
+            {
+              "label": "Essential Apps",
+              "location": ""
+            }
+          ]
+        },
+        {
+          "label": "Developers",
+          "location": "",
+          "items": [
+            {
+              "label": "Documentation",
+              "location": ""
+            },
+            {
+              "label": "Getting Started",
+              "location": ""
+            },
+            {
+              "label": "API Reference",
+              "location": ""
+            },
+            {
+              "label": "Sample Code",
+              "location": ""
+            }
+          ]
+        },
+        {
+          "label": "Company",
+          "location": "",
+          "items": [
+            {
+              "label": "Contact Us",
+              "location": ""
+            },
+            {
+              "label": "Blog",
               "location": ""
             }
           ]
         }
       ]
     },
-    "logo": "assets/img/logo-commure.png"
+    "logo": "assets/img/logo-commure-blue.png"
   },
   "login": {
     "logo": "assets/img/logo-commure.png"

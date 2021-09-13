@@ -15,4 +15,6 @@ security import $SIDEKICK_P12 -k $KEY_CHAIN -P $CERT_PWD -T /usr/bin/codesign
 
 security set-key-partition-list -S apple-tool:,apple: -s -k actions $KEY_CHAIN
 
+security set-keychain-settings -t 3600 $KEY_CHAIN
+
 rm -fr *.p12

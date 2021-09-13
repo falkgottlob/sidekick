@@ -5,7 +5,7 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { IconName } from "./types/icon.types";
+import { IconName, IconPosition } from "./types/icon.types";
 import { Color } from "./types/color.types";
 export namespace Components {
     interface SkAvatar {
@@ -96,6 +96,28 @@ export namespace Components {
          */
         "styles"?: string;
     }
+    interface SkTag {
+        /**
+          * Background color
+         */
+        "backgroundColor"?: Color;
+        /**
+          * Tag icon
+         */
+        "icon"?: IconName;
+        /**
+          * Tag icon position
+         */
+        "iconPosition"?: IconPosition;
+        /**
+          * Tag text
+         */
+        "text": string;
+        /**
+          * Text color
+         */
+        "textColor"?: Color;
+    }
 }
 declare global {
     interface HTMLSkAvatarElement extends Components.SkAvatar, HTMLStencilElement {
@@ -122,11 +144,18 @@ declare global {
         prototype: HTMLSkLoaderElement;
         new (): HTMLSkLoaderElement;
     };
+    interface HTMLSkTagElement extends Components.SkTag, HTMLStencilElement {
+    }
+    var HTMLSkTagElement: {
+        prototype: HTMLSkTagElement;
+        new (): HTMLSkTagElement;
+    };
     interface HTMLElementTagNameMap {
         "sk-avatar": HTMLSkAvatarElement;
         "sk-button": HTMLSkButtonElement;
         "sk-icon": HTMLSkIconElement;
         "sk-loader": HTMLSkLoaderElement;
+        "sk-tag": HTMLSkTagElement;
     }
 }
 declare namespace LocalJSX {
@@ -218,11 +247,34 @@ declare namespace LocalJSX {
          */
         "styles"?: string;
     }
+    interface SkTag {
+        /**
+          * Background color
+         */
+        "backgroundColor"?: Color;
+        /**
+          * Tag icon
+         */
+        "icon"?: IconName;
+        /**
+          * Tag icon position
+         */
+        "iconPosition"?: IconPosition;
+        /**
+          * Tag text
+         */
+        "text"?: string;
+        /**
+          * Text color
+         */
+        "textColor"?: Color;
+    }
     interface IntrinsicElements {
         "sk-avatar": SkAvatar;
         "sk-button": SkButton;
         "sk-icon": SkIcon;
         "sk-loader": SkLoader;
+        "sk-tag": SkTag;
     }
 }
 export { LocalJSX as JSX };
@@ -233,6 +285,7 @@ declare module "@stencil/core" {
             "sk-button": LocalJSX.SkButton & JSXBase.HTMLAttributes<HTMLSkButtonElement>;
             "sk-icon": LocalJSX.SkIcon & JSXBase.HTMLAttributes<HTMLSkIconElement>;
             "sk-loader": LocalJSX.SkLoader & JSXBase.HTMLAttributes<HTMLSkLoaderElement>;
+            "sk-tag": LocalJSX.SkTag & JSXBase.HTMLAttributes<HTMLSkTagElement>;
         }
     }
 }
