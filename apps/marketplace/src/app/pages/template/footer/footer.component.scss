@@ -4,6 +4,7 @@
 
 .footer {
   border-top: 1px solid rgba(201, 213, 234, 0.5);
+  background-color: #ecf0fe;
 
   .container {
     padding: 48px 0;
@@ -13,7 +14,6 @@
 
     .footer-direction {
       display: flex;
-      justify-content: space-between;
       @include media-breakpoint-md() {
         flex-direction: column;
         justify-content: center;
@@ -21,6 +21,8 @@
       }
 
       .company-logo {
+        flex-grow: 1;
+        text-align: left;
         @include media-breakpoint-md() {
           margin-bottom: 24px;
         }
@@ -29,7 +31,6 @@
       .info-column {
         white-space: nowrap;
         width: 16%;
-        margin: 0 8px;
 
         h5 {
           @include font-bold();
@@ -64,6 +65,7 @@
 
       .social-networks {
         max-width: 30%;
+        flex-grow: 1;
         @include media-breakpoint-md() {
           max-width: 100%;
         }
