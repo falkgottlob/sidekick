@@ -68,6 +68,10 @@ ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
 ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
 
+ipcMain.handle("getOpenChannelCreds", () =>
+  StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
+);
+
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );

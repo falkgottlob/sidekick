@@ -16,7 +16,12 @@
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
     "paths": {
+      "@angular/*": ["node_modules/@angular/*"],
       "@app/*": ["apps/sidekick/src/*"],
+      "@core/*": ["apps/marketplace/src/app/core/*"],
+      "@env": ["apps/marketplace/src/environments/environment"],
+      "@mixins": ["node_modules/@angular/*"],
+      "@shared/*": ["apps/marketplace/src/app/shared/*"],
       "@sidekick/sidekick-components": ["dist/libs/sidekick-components"],
       "@sidekick/sidekick-components-angular": [
         "libs/sidekick-components-angular/src/index.ts"
@@ -28,7 +33,8 @@
         "dist/libs/sidekick-components/loader"
       ],
       "@sidekick/sidekick-utils": ["libs/sidekick-utils/src/index.ts"],
-      "@uikit/*": ["apps/sidekick/src/uikit/*"]
+      "@uikit/*": ["apps/sidekick/src/uikit/*"],
+      "moment": ["node_modules/moment/min/moment.min.js"]
     }
   },
   "exclude": ["node_modules", "tmp"]

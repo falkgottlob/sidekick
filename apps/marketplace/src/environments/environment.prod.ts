@@ -1,6 +1,8 @@
+import { OPENCHANNEL_API } from "@sidekick/sidekick-utils";
+
 export const environment = {
   production: true,
-  apiUrl: "https://client-api.openchannel.io/",
+  apiUrl: `${OPENCHANNEL_API}/`,
   marketplaceName: "OpenChannel",
   enableProxy: false,
   enableCMS: true

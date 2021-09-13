@@ -3,6 +3,7 @@ import {
   EventMetadata,
   EventToApp,
   EventType,
+  OpenChannelCredentials,
   ReactStore
 } from "@sidekick/sidekick-utils";
 
@@ -21,6 +22,12 @@ const exposedMethods = {
 
   receiveMessage: (channel: string, func: (args: unknown[]) => void) => {
     ipcRenderer.on(channel, (event, ...args) => func(args));
+  },
+
+  getOpenChannelCreds: () => {
+    return ipcRenderer.invoke(
+      "getOpenChannelCreds"
+    ) as Promise<OpenChannelCredentials>;
   },
 
   getPlatform: (): Promise<string> => {
