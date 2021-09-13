@@ -1,90 +1,219 @@
-# Sidekick
+# Sidekick platform
 
-This project was generated using [Nx](https://nx.dev).
+The new AIO platform for running your healthcare web-apps on desktop.
 
-<p style="text-align: center;"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="450"></p>
+Modern and lightweight boilerplate built with electron, typescript and webpack.
 
-🔎 **Smart, Extensible Build Framework**
+This project was generated using Nx and nx-electron.
 
-## Adding capabilities to your workspace
+<p style="text-align: center;"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="300"></p>
 
 Nx supports many plugins which add capabilities for developing different types of applications and different tools.
 
 These capabilities include generating applications, libraries, etc as well as the devtools to test, and build projects as well.
 
-Below are our core plugins:
+## Major technologies
 
-- [React](https://reactjs.org)
-  - `npm install --save-dev @nrwl/react`
-- Web (no framework frontends)
-  - `npm install --save-dev @nrwl/web`
-- [Angular](https://angular.io)
-  - `npm install --save-dev @nrwl/angular`
-- [Nest](https://nestjs.com)
-  - `npm install --save-dev @nrwl/nest`
-- [Express](https://expressjs.com)
-  - `npm install --save-dev @nrwl/express`
-- [Node](https://nodejs.org)
-  - `npm install --save-dev @nrwl/node`
+- [Nx](https://nx.dev)
+- [Electron 13](https://www.electronjs.org/)
+- [Node.js 14.17.1](https://nodejs.org/)
+- [Webpack 5](https://webpack.js.org/)
+- [Nx Electron](https://github.com/bennymeg/nx-electron) provides builders and schematics for Electron inside Nx
+- Typescript and Prettier are used to improve the developer experience
 
-There are also many [community plugins](https://nx.dev/community) you could add.
+## Pre requisites
 
-## Generate an application
+- Install Volta (`curl https://get.volta.sh | bash`)
 
-Run `nx g @nrwl/react:app my-app` to generate an application.
+## Getting Started
+
+1. Clone this repo
+
+2. Install rust following the [onboarding documentation](https://onboarding.commure.com/setup/setup.html) section under **Rust**. Needed to install BlueJay.
+
+3. In Windows you might need to install phython as well.
+
+4. Install dependencies by running `yarn`.
+
+If you run into issues check the [Troubleshooting Guide](#troubleshooting-guide) below
+
+5. Load Google Auth client credentials.
+   Search for _Sidekick development env variables_ in 1Password. Copy the `client_id` and `client_secret` into your `.env` file.
+
+   > `.env` file shold be placed at the root of the monorepo
+
+6. Run with live reload server
+
+```sh
+yarn start
+```
+
+## Folder structure
+
+```
+├── .github                 //- Github actions workflows config
+├── apps                    //- Monorepo apps
+│   ├── marketplace         //- Angular app for App Marketplace
+│   ├── marketplace-e2e
+│   ├── sidekick            //- Frontend components for the Electron app
+│   ├── sidekick-e2e
+│   └── sidekick-electron   //- Backend modules for the Electron app
+├── dist                    //- Generated bundles on build time
+│   ├── apps
+│   ├── executables         //- Windows and macOS built executables
+│   └── libs
+├── libs                    //- Libraries shared between apps
+├── node_modules
+├── tools                   //- Scripts that act on our code base.
+│   ├── executors           //- Builder and Maker
+│   └── generators          //- File modifing scripts
+├── babel.config.json       //- Babel config
+├── jest.config.js
+├── jest.preset.js
+├── lefthook.yml            //- Pre-push hook config
+├── nx.json                 //- Extra information about projects
+├── package.json
+├── tsconfig.base.json      //- Global TypeScript settings
+├── workspace.json          //- Definition of how executors run over projects
+```
+
+## Packaging
+
+[Electron-builder](https://www.electron.build/) is our go tool for building packaging and distribution. It is included inside Nx-Electron out of the box.
+
+## _Installers_
+
+Running the installation maker job is easy, just run `yarn make` and it will magically do the job, wether you are on a mac or a windows device, Electron Builder will detect the platform and build for it.
+
+### _OS-X_
+
+The output package is a `.dmg` file and it will be located inside the `dist/executables/` folder.
+
+The signature and notarization will fail, please ignore it, at the moment we are working on a better strategy so all devs can sign the packages locally.
+
+### _WINDOWS_
+
+The output package is a `.exe` file and it will be located inside the `dist/executables/` folder.
+
+## Nx Tooling
+
+### _Generate an application_
+
+Run `yarn nx g @nrwl/react:app my-app` to generate an application.
 
 > You can use any of the plugins above to generate applications as well.
 
 When using Nx, you can create multiple applications and libraries in the same workspace.
 
-## Generate a library
+### _Generate a library_
 
-Run `nx g @nrwl/react:lib my-lib` to generate a library.
+Run `yarn nx g @nrwl/react:lib my-lib` to generate a library.
 
 > You can also use any of the plugins above to generate libraries as well.
 
 Libraries are shareable across libraries and applications. They can be imported from `@sidekick/mylib`.
 
-## Development server
+### _Create and execute a generator_
 
-Run `nx serve my-app` for a dev server. Navigate to http://localhost:4200/. The app will automatically reload if you change any of the source files.
+Run `yarn nx g @nrwl/workspace:workspace-generator my-generator` to create a generator.
 
-## Code scaffolding
+Run `yarn nx workspace-generator ny-generator` to execute a generator.
 
-Run `nx g @nrwl/react:component my-component --project=my-app` to generate a new component.
+### _Build_
 
-## Build
+Run `yarn nx build my-app` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
 
-Run `nx build my-app` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+### _Running unit tests_
 
-## Running unit tests
+Run `yarn nx test my-app` to execute the unit tests via [Jest](https://jestjs.io).
 
-Run `nx test my-app` to execute the unit tests via [Jest](https://jestjs.io).
+Run `yarn affected:test` to execute the unit tests affected by a change.
 
-Run `nx affected:test` to execute the unit tests affected by a change.
-
-## Running end-to-end tests
-
-Run `ng e2e my-app` to execute the end-to-end tests via [Cypress](https://www.cypress.io).
-
-Run `nx affected:e2e` to execute the end-to-end tests affected by a change.
-
-## Understand your workspace
+### _Understand the workspace_
 
 Run `nx dep-graph` to see a diagram of the dependencies of your projects.
 
-## Further help
+## Troubleshooting Guide
 
-Visit the [Nx Documentation](https://nx.dev) to learn more.
+When trying to run `yarn` and you have recently migrated from MacOS Catalina to BigSure you may get errors like these
 
-## ☁ Nx Cloud
+```sh
+No receipt for 'com.apple.pkg.CLTools_Executables' found at '/'.
 
-### Distributed Computation Caching & Distributed Task Execution
+No receipt for 'com.apple.pkg.DeveloperToolsCLILeo' found at '/'.
 
-<p style="text-align: center;"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-cloud-card.png"></p>
+No receipt for 'com.apple.pkg.DeveloperToolsCLI' found at '/'.
 
-Nx Cloud pairs with Nx in order to enable you to build and test code more rapidly, by up to 10 times. Even teams that are new to Nx can connect to Nx Cloud and start saving time instantly.
+gyp: No Xcode or CLT version detected!
+gyp ERR! configure error
+```
 
-Teams using Nx gain the advantage of building full-stack applications with their preferred framework alongside Nx’s advanced code generation and project dependency graph, plus a unified experience for both frontend and backend developers.
+If you have already installed Xcode command line tools try these steps. The second one worked for me on Mac OS Bigsur recently upgraded from BigSur
 
-Visit [Nx Cloud](https://nx.app/) to learn more.
+```sh
+sudo xcode-select --reset
+```
+
+If the above command doesn't work then follow these steps. The tried and true paradigm of uninstall & reinstall, or turn it off and back on technique (this worked for me):
+
+```sh
+xcode-select --print-path
+```
+
+Take a note of the path Xcode command line tools are installed in and then run this command to uninstall
+
+```sh
+sudo rm -rf <Path printed out from above command>
+# Reinstall
+xcode-select --install
+```
+
+### Bluejay
+
+⚠️ Currently disabled -> https://commure.atlassian.net/browse/PLAT2-8427 ⚠️
+
+When pulling new changes to `bluejay` (the native module associated with Sidekick),
+you will need to run `yarn upgrade bluejay` in the root directory to force `yarn`
+to build and use new changes to that package. This is something that we should
+improve in the future.
+
+## Contributing
+
+Pull requests are always welcome 😃.
+
+### - Recomendations
+
+Please add to your commits;
+feat: your feature,
+bug: your fix,
+or chore: your chore work,
+
+if possible. Try to rebase multiple commits on final PR, or make use of `git commit --amend`
+
+## License
+
+TBD
+
+# ADITIONAL INFO
+
+### | Previously Archived Repos
+
+- [Sidecar](https://github.com/commure/sidecar)
+- [cupcake-crew](https://github.com/commure/cupcake-crew)
+- [cupcake-crew-electron](https://github.com/commure/cup-cake-crew-electron)
+
+### | Jira Epic
+
+[PLAT2-7171](https://commure.atlassian.net/browse/PLAT2-7171)
+
+### | Coda Doc
+
+[Coda doc](https://coda.io/d/Sidekick_dsOHRton2lb/Overview_suZQt#_lud7i)
+
+### | Feature flags
+
+`libs/sidekick-utils/src/lib/feature-flags.ts`
+We do not have a current feature flag system for this electron app, however we do want to implement one. This ticket item is in the Bugs / Tech Debt Epic: [PLAT2-8272](https://commure.atlassian.net/browse/PLAT2-8272?atlOrigin=eyJpIjoiZGRkMmYzMDQ2MjEzNGM3NTg3NTUwZWYwNTkzODY5MDkiLCJwIjoiaiJ9)
+
+For lack of a better phrase, the following are mock feature flags:
+**_isDevBypassLoginFeatureFlag_**: When true a sidekick developer can persist login credentials past app quit. Each developer will need to login once and anytime there is a force logout due to access token expiry. This will allow developers to restart the app multiple times without having to login each time.

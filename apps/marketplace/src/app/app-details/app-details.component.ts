@@ -4,7 +4,7 @@ export type AppDisplayDetails = {
   id: string;
   name: string;
   summary: string;
-  categories: string[];
+  categories?: string[];
   icon: string;
 };
 @Component({
