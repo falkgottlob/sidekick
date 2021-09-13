@@ -1,3 +1,8 @@
+export enum UserRole {
+  CLINICIAN = "clinician",
+  DEVELOPER = "developer"
+}
+
 export type OpenChannelCSRFItems = {
   token: string;
   cookie: string;
@@ -10,6 +15,7 @@ export type OpenChannelCredentials = {
 export interface UpdateOpenChannelUser
   extends Omit<OpenChannelUserObject, "customData" | "created"> {
   deviceId?: string;
+  sidekickRole?: UserRole;
 }
 
 export interface OpenChannelUserObject {
@@ -26,6 +32,7 @@ export interface OpenChannelUserObject {
 
 interface UserObjectCustomData {
   developerTosAgreements: DeveloperTosAgreements[];
+  sidekickRole: UserRole;
 }
 
 interface DeveloperTosAgreements {

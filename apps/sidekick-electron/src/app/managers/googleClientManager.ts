@@ -1,13 +1,13 @@
 import {
-  OAuth2Client,
   CodeChallengeMethod,
-  CodeVerifierResults
+  CodeVerifierResults,
+  OAuth2Client
 } from "google-auth-library";
 
 import {
-  SIDECAR_LOCAL_URL,
   GOOGLE_PEOPLE_API_URL,
-  HTTP_OK
+  HTTP_OK,
+  SIDECAR_LOCAL_URL
 } from "../utils/constants";
 import { ElectronEvents } from "../events/electron.events";
 import { extractUserInfo } from "../utils/helpers/authHelpers";
@@ -15,9 +15,10 @@ import { sendAuthEvent } from "../utils/helpers/eventHelpers";
 import {
   DisplayUserInfo,
   GooglePersonResponse,
-  StoreKey
+  StoreKey,
+  UserRole
 } from "@commure/sidekick-utils";
-import { StoreManager, openChannelManager } from "./";
+import { openChannelManager, StoreManager } from "./";
 import { environment } from "../../environments/environment";
 
 class GoogleClientManager {
@@ -67,10 +68,14 @@ class GoogleClientManager {
             StoreKey.UNIQUE_DEVICE_ID
           );
           try {
+            const currentUser = await openChannelManager.user;
             await openChannelManager.updateOpenChannelUser({
               name: userInfo?.userName,
               email: userInfo?.userEmail,
-              deviceId: uniqueDeviceId as string
+              deviceId: uniqueDeviceId as string,
+              ...(!currentUser?.customData?.sidekickRole && {
+                sidekickRole: UserRole.CLINICIAN
+              })
             });
           } catch (e) {
             console.error(e);

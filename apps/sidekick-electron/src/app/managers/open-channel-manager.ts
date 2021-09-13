@@ -1,7 +1,12 @@
 import fetch from "node-fetch";
-import { HTTP_OK } from "../utils/constants";
 import {
-  OpenChannelCredentials,
+  CSRF_TOKEN_ENDPOINT,
+  EXTERNAL_AUTH_ENDPOINT,
+  HTTP_OK,
+  OPENCHANNEL_SITE,
+  USER_ACCOUNT_ENDPOINT
+} from "../utils/constants";
+import {
   OpenChannelCSRFItems,
   OpenChannelUserObject,
   StoreKey,
@@ -9,16 +14,9 @@ import {
 } from "@sidekick/sidekick-utils";
 import { StoreManager } from "./store-manager";
 
-const OPENCHANNEL_SITE = "https://dev.local.commure.com";
-const EXTERNAL_AUTH_ENDPOINT =
-  "https://client-api.openchannel.io/auth/external/token";
-const USER_ACCOUNT_ENDPOINT =
-  "https://client-api.openchannel.io/v2/userAccounts/this";
-const CSRF_TOKEN_ENDPOINT = "https://client-api.openchannel.io/auth/csrf";
-
 class OpenChannelManager {
   public openChannelAccessToken?: string;
-  public currentUser?: OpenChannelUserObject;
+  private currentUser?: OpenChannelUserObject;
   private openChannelCsrfToken?: OpenChannelCSRFItems;
   static readonly primaryData = [
     "name",
@@ -29,6 +27,13 @@ class OpenChannelManager {
     "roles",
     "type"
   ];
+
+  get user(): Promise<OpenChannelUserObject> {
+    if (this.currentUser) {
+      return Promise.resolve(this.currentUser);
+    }
+    return this.getUser();
+  }
 
   // TODO: correspond with OpenChannel to avoid needing this function
   /**
@@ -79,8 +84,7 @@ class OpenChannelManager {
           "X-CSRF-TOKEN": csrfToken.token
         }
       });
-      const responseData: Partial<OpenChannelCredentials> =
-        await response.json();
+      const responseData = await response.json();
 
       this.openChannelAccessToken = responseData.accessToken;
       this.currentUser = await this.getUser();
