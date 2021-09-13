@@ -8,13 +8,13 @@ import {
   State
 } from "@stencil/core";
 import clsx from "clsx";
+import { randomId } from "../../utils";
 
 export interface InputChangeEventDetail {
   value: string | number | boolean | undefined | null;
 }
 
 const BASE_CLASS = "sk-input";
-let i = 0;
 
 @Component({
   tag: "sk-input",
@@ -78,7 +78,7 @@ export class SkInput {
 
   componentWillLoad() {
     if (this.inputId == null) {
-      this.inputId = "sk-input-" + i++;
+      this.inputId = `sk-input-${randomId()}`;
     }
   }
 
@@ -125,7 +125,7 @@ export class SkInput {
 
   render() {
     const ariaInvalidAttr = this.hasError ? { "aria-invalid": true } : {};
-    const helperTextId = `helper-message-${i}`;
+    const helperTextId = `helper-message-${randomId()}`;
     const ariaDescribedByAttr = { "aria-describedBy": helperTextId };
 
     return (
