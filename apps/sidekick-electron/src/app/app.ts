@@ -66,7 +66,12 @@ export class App {
     if (app.isPackaged) {
       // new SidekickApplicationUpdater(SIDEKICK_UPDATE_URL, autoUpdater);
     }
-    registerTray(ElectronEvents.toggleWindowVisibility);
+    registerTray(() => {
+      App.application.focus({
+        steal: true
+      });
+      ElectronEvents.toggleWindowVisibility();
+    });
     appStoreInterceptor();
   }
 
