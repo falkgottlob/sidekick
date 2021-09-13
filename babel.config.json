@@ -1,8 +1,8 @@
 {
   "babelrcRoots": ["*"],
-
-  "assumptions": {
-    "setPublicClassFields": true,
-    "privateFieldsAsProperties": true
-  }
+  "presets": ["@babel/preset-typescript"],
+  "plugins": [
+    "@babel/plugin-transform-typescript",
+    ["@babel/plugin-proposal-private-property-in-object", { "loose": false }]
+  ]
 }
