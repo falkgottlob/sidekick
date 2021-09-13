@@ -8,7 +8,7 @@ import {
   EventType,
   EventUserRole,
   StoreKey
-} from "@sidekick/sidekick-utils";
+} from "@commure/sidekick-utils";
 import { StoreManager } from "./store-manager";
 import { App } from "../app";
 import { environment } from "../../environments/environment";

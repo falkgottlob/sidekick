@@ -3,7 +3,7 @@ import {
   ReactStore,
   StoreValue,
   StoreKey
-} from "@sidekick/sidekick-utils";
+} from "@commure/sidekick-utils";
 import Store from "electron-store";
 
 const store = new Store<ElectronStore>({ watch: true });

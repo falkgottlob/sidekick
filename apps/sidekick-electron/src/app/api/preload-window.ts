@@ -5,7 +5,7 @@ import {
   EventType,
   OpenChannelCredentials,
   ReactStore
-} from "@sidekick/sidekick-utils";
+} from "@commure/sidekick-utils";
 
 const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
