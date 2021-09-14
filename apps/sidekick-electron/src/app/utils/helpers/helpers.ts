@@ -5,7 +5,7 @@ import {
   SIDECAR_WIDTH,
   TITLE_BAR_HEIGHT
 } from "../constants";
-import { StoreManager } from "../../managers/store-manager";
+import { StoreManager } from "../../managers";
 import { App } from "../../app";
 
 export function shouldForceLogout(inactiveTime: string): boolean {

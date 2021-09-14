@@ -6,7 +6,7 @@ import {
   AnalyticsEvent,
   EventMetadata,
   EventType,
-  EventUserRole,
+  UserRole,
   StoreKey
 } from "@commure/sidekick-utils";
 import { StoreManager } from "./store-manager";
@@ -41,7 +41,7 @@ export class EventManager {
         `${StoreKey.OPEN_CHANNEL_CREDENTIALS}.${StoreKey.USER_ID}` as StoreKey
       ) as string;
       // TODO: Hardcoded until we implement user roles inside the app
-      const userRole = EventUserRole.CLINICIAN;
+      const userRole = UserRole.CLINICIAN;
 
       const eventObject = buildEventObject(
         event,
@@ -67,7 +67,7 @@ const buildEventObject = (
   screenName: string,
   deviceID: string,
   timestamp: number,
-  userRole: EventUserRole,
+  userRole: UserRole,
   userID: string,
   metadata?: EventMetadata
 ): AnalyticsEvent => {

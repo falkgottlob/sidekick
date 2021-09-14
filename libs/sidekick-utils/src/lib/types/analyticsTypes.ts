@@ -1,3 +1,5 @@
+import { UserRole } from "./openChannelTypes";
+
 export enum EventType {
   INSTALL_SIDEKICK = "installSidekick",
   LOGIN = "logIn",
@@ -15,19 +17,14 @@ export enum EventScreen {
   EXPLORE_APPS = "exploreApps"
 }
 
-export enum EventUserRole {
-  CLINICIAN = "clinician",
-  DEVELOPER = "developer"
-}
-
 export type EventMetadata = { [key: string]: unknown };
 
-export type AnalyticsEvent = {
+export interface AnalyticsEvent {
   event_id: string;
   platform: string;
   application: string;
   app_version: string;
-  user_role: EventUserRole;
+  user_role: UserRole;
   user_id?: string;
   screen_name: string;
   event_name: EventType;
@@ -36,4 +33,4 @@ export type AnalyticsEvent = {
     device_id: string;
     metadata?: EventMetadata;
   };
-};
+}

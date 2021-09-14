@@ -4,3 +4,4 @@ export * from "./googleClientManager";
 export * from "./store-manager";
 export * from "./window-manager";
 export * from "./terminalManager";
+export * from "./open-channel-manager";

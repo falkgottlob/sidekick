@@ -8,5 +8,6 @@ export enum StoreKey {
   TOKEN_EXPIRY = "tokenExpiry",
   USER_ID = "userID",
   USER_INFO = "userInfo",
+  OPEN_CHANNEL_USER_INFO = "openChannelUserInfo",
   UNIQUE_DEVICE_ID = "uniqueDeviceID"
 }
