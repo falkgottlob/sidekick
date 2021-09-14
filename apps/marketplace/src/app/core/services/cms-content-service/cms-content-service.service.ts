@@ -5,8 +5,9 @@ import {
 } from "@openchannel/angular-common-services";
 import { Observable } from "rxjs/internal/Observable";
 import { map } from "rxjs/operators";
-import { environment } from "../../../../environments/environment";
+import { environment } from "@env";
 import { of } from "rxjs";
+// @ts-ignore
 import defaultCMSData from "../../../../../_defaultContent.json";
 
 @Injectable({

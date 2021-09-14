@@ -1,7 +1,7 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import { join, resolve } from "path";
 
-import { StoreKey, StoreValue, EventToApp } from "@sidekick/sidekick-utils";
+import { StoreKey, StoreValue, EventToApp } from "@commure/sidekick-utils";
 import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,

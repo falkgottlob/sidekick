@@ -16,7 +16,7 @@ import {
   StoreManager
 } from "../managers";
 
-import { EventMetadata, EventType, StoreKey } from "@sidekick/sidekick-utils";
+import { EventMetadata, EventType, StoreKey } from "@commure/sidekick-utils";
 import { anAuthenticatedDeveloper } from "../utils/helpers/helpers";
 
 export class ElectronEvents {
@@ -67,6 +67,10 @@ export class ElectronEvents {
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
 ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
+
+ipcMain.handle("getOpenChannelCreds", () =>
+  StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
+);
 
 ipcMain.on("ping", (_, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)

@@ -1,6 +1,6 @@
 import React from "react";
 import { Icon } from "@uikit/components";
-import { AppInfo } from "@sidekick/sidekick-utils";
+import { AppInfo } from "@commure/sidekick-utils";
 
 const BASE_CLASS = "app-developer-menu";
 

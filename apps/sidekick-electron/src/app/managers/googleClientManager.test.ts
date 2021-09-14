@@ -1,8 +1,5 @@
 import { extractUserInfo } from "../utils/helpers/authHelpers";
-import {
-  DisplayUserInfo,
-  GooglePersonResponse
-} from "@sidekick/sidekick-utils";
+import { DisplayUserInfo, GooglePersonResponse } from "@commure/sidekick-utils";
 
 jest.mock("../../environments/environment", () => ({
   environment: {

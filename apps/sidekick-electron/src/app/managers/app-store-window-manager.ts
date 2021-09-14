@@ -1,7 +1,7 @@
 import { BrowserWindow, screen, Size } from "electron";
 import path, { join } from "path";
 
-import { EventType } from "@sidekick/sidekick-utils";
+import { EventType } from "@commure/sidekick-utils";
 import { EventManager } from "./event-manager";
 import {
   APP_STORE_NAME,
@@ -33,7 +33,8 @@ class AppStoreWindowManager {
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-window.js")),
-          devTools: App.isDevelopmentMode()
+          devTools: App.isDevelopmentMode(),
+          webSecurity: false
         },
         resizable: false,
         minimizable: false,

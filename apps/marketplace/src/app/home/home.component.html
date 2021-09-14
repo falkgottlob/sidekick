@@ -19,51 +19,9 @@
 </div>
 <div class="container">
   <div class="row mt-7">
-    <div class="col-md-3 filter__container" id="main-content">
-      <!--             <oc-text-search class="mb-3" (enterSearch)="catchSearchText($event)"></oc-text-search>
-     -->
-      <sidekick-collapse-with-title
-        titleForClose="Close filter options"
-        titleForOpen="Open filter options"
-        [collapsed]="filterCollapsed"
-        (collapseChanged)="onCollapseChanged($event)"
-      >
-      </sidekick-collapse-with-title>
-      <oc-sidebar
-        *ngFor="let filter of sidebarFilters"
-        class="d-md-block mb-1"
-        [ngbCollapse]="filterCollapsed"
-        [baseNavigation]="'browse/' + filter.id"
-        [title]="filter.name"
-        [sidebarModel]="filter.values"
-      ></oc-sidebar>
-    </div>
     <div class="col-md-9">
-      <ng-container *ngFor="let configElement of homePageConfig?.appListPage">
-        <div [ngSwitch]="configElement?.type">
-          <div *ngSwitchCase="'filter-values-card-list'" class="mb-7">
-            <oc-app-categories
-              *ngIf="categoriesData?.length > 0"
-              [data]="categories"
-              [categoryHeaderTitle]="configElement.name"
-              categoryRouterLink="browse"
-            >
-            </oc-app-categories>
-          </div>
-        </div>
-      </ng-container>
-      <oc-app-gallery
-        class="section-wrapper"
-        *ngFor="let gallery of this.gallery"
-        moreAppsTitle="See All"
-        [appsArr]="gallery?.data"
-        [appGalleryTitle]="gallery.label"
-        [appGalleryDescription]="gallery.description"
-        [seeAllUrl]="['browse', gallery.filterId, gallery.valueId]"
-        routerLinkForOneApp="details"
-        appNavigationParam="safeName[0]"
-      >
-      </oc-app-gallery>
+      <sidekick-app-details label="All apps" [apps]="generatedDisplay">
+      </sidekick-app-details>
     </div>
   </div>
 </div>

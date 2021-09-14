@@ -1,14 +1,14 @@
 import fetch from "node-fetch";
-import { OpenChannelCSRFItems, StoreKey } from "@sidekick/sidekick-utils";
+import {
+  CSRF_TOKEN_ENDPOINT,
+  EXTERNAL_AUTH_ENDPOINT,
+  OPENCHANNEL_SITE,
+  USER_ACCOUNT_ENDPOINT,
+  OpenChannelCSRFItems,
+  StoreKey
+} from "@commure/sidekick-utils";
 import { HTTP_OK } from "../constants";
-import { StoreManager } from "../../managers/store-manager";
-
-const OPENCHANNEL_SITE = "https://dev.local.commure.com";
-const EXTERNAL_AUTH_ENDPOINT =
-  "https://client-api.openchannel.io/auth/external/token";
-const USER_ACCOUNT_ENDPOINT =
-  "https://client-api.openchannel.io/v2/userAccounts/this";
-const CSRF_TOKEN_ENDPOINT = "https://client-api.openchannel.io/auth/csrf";
+import { StoreManager } from "../../managers";
 
 // TODO: correspond with OpenChannel to avoid needing this function
 /**

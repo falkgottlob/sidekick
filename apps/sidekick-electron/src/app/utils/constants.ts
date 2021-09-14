@@ -30,12 +30,3 @@ export const DEFAULT_INACTIVE_LOGOUT_SECONDS = 30 * 60;
 
 // http request responses
 export const HTTP_OK = 200;
-
-// openChannel endpoints
-export const OPENCHANNEL_SITE = "https://dev.local.commure.com";
-export const EXTERNAL_AUTH_ENDPOINT =
-  "https://client-api.openchannel.io/auth/external/token";
-export const USER_ACCOUNT_ENDPOINT =
-  "https://client-api.openchannel.io/v2/userAccounts/this";
-export const CSRF_TOKEN_ENDPOINT =
-  "https://client-api.openchannel.io/auth/csrf";

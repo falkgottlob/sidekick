@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { Settings } from ".";
 import "@testing-library/jest-dom";
 import { PRIVACY_POLICY_URL, TERMS_AND_CONDITIONS_URL } from "@app/static";
-import { SIDEKICK_DEV_USER_INFO } from "@sidekick/sidekick-utils";
+import { SIDEKICK_DEV_USER_INFO } from "@commure/sidekick-utils";
 import { StoreContext } from "@app/storeContext";
 
 describe("Setting page", () => {

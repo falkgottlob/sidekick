@@ -1,8 +1,5 @@
 import { Size, Rectangle } from "electron";
-import {
-  isDevBypassLoginFeatureFlag,
-  StoreKey
-} from "@sidekick/sidekick-utils";
+import { isDevBypassLoginFeatureFlag, StoreKey } from "@commure/sidekick-utils";
 import {
   DEFAULT_INACTIVE_LOGOUT_SECONDS,
   SIDECAR_WIDTH,

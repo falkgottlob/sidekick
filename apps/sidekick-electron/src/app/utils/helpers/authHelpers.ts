@@ -1,7 +1,4 @@
-import {
-  DisplayUserInfo,
-  GooglePersonResponse
-} from "@sidekick/sidekick-utils";
+import { DisplayUserInfo, GooglePersonResponse } from "@commure/sidekick-utils";
 
 export const extractUserInfo = (
   personResponse: GooglePersonResponse

@@ -5,6 +5,7 @@ import { ElectronEvents } from "./events/electron.events";
 import { windowManager } from "./managers";
 import { initializeMenu } from "./utils/menu";
 import { destroyTray, registerTray } from "./utils/tray";
+import { appStoreInterceptor } from "./interceptors";
 
 export class App {
   // Keep a global reference of the window object, if you don't, the window will
@@ -66,6 +67,7 @@ export class App {
       // new SidekickApplicationUpdater(SIDEKICK_UPDATE_URL, autoUpdater);
     }
     registerTray(ElectronEvents.toggleWindowVisibility);
+    appStoreInterceptor();
   }
 
   private static onActivate() {
