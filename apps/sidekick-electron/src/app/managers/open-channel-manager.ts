@@ -16,7 +16,6 @@ import { StoreManager } from "./store-manager";
 
 class OpenChannelManager {
   public openChannelAccessToken?: string;
-  private currentUser?: OpenChannelUserObject;
   private openChannelCsrfToken?: OpenChannelCSRFItems;
   static readonly primaryData = [
     "name",
@@ -29,8 +28,8 @@ class OpenChannelManager {
   ];
 
   get user(): Promise<OpenChannelUserObject> {
-    if (this.currentUser) {
-      return Promise.resolve(this.currentUser);
+    if (this.getUserFromStore()) {
+      return Promise.resolve(this.getUserFromStore());
     }
     return this.getUser();
   }
@@ -57,6 +56,7 @@ class OpenChannelManager {
     this.openChannelAccessToken = undefined;
     this.openChannelCsrfToken = undefined;
     StoreManager.deleteFromElectronStore(StoreKey.OPEN_CHANNEL_CREDENTIALS);
+    StoreManager.deleteFromReactStore(StoreKey.OPEN_CHANNEL_USER_INFO);
   }
 
   async authenticateOpenChannel(
@@ -87,12 +87,12 @@ class OpenChannelManager {
       const responseData = await response.json();
 
       this.openChannelAccessToken = responseData.accessToken;
-      this.currentUser = await this.getUser();
+      this.saveUserToStore(await this.getUser());
 
       if (this.openChannelAccessToken) {
         StoreManager.setElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS, {
           accessToken: this.openChannelAccessToken,
-          userID: this.currentUser?.userId,
+          userID: this.getUserFromStore()?.userId,
           csrfToken: await this.getOpenChannelCSRF()
         });
       }
@@ -101,27 +101,8 @@ class OpenChannelManager {
     }
   }
 
-  async getUser(): Promise<OpenChannelUserObject> {
-    if (!this.openChannelAccessToken) {
-      throw new Error("Missing Access token from OpenChannel");
-    }
-    const csrfToken = await this.getOpenChannelCSRF();
-    const response = await fetch(USER_ACCOUNT_ENDPOINT, {
-      method: "GET",
-      headers: {
-        Origin: OPENCHANNEL_SITE,
-        "Content-Type": "application/json",
-        "X-CSRF-TOKEN": csrfToken.token,
-        Authorization: `Bearer ${this.openChannelAccessToken}`,
-        Cookie: csrfToken.cookie
-      }
-    });
-    this.currentUser = await response.json();
-    return this.currentUser;
-  }
-
   async updateOpenChannelUser(updateData: UpdateOpenChannelUser) {
-    let userToUpdate: OpenChannelUserObject = this.currentUser;
+    let userToUpdate: OpenChannelUserObject = this.getUserFromStore();
     const csrfToken = await this.getOpenChannelCSRF();
     if (csrfToken && (!csrfToken.token || !csrfToken.cookie)) {
       throw new Error("Trying to update user without a csrfToken object");
@@ -146,10 +127,40 @@ class OpenChannelManager {
           Cookie: csrfToken.cookie
         }
       });
-      this.currentUser = await response.json();
+      this.saveUserToStore(await response.json());
     } catch (error) {
       console.error(error);
     }
+  }
+
+  private async getUser(): Promise<OpenChannelUserObject> {
+    if (!this.openChannelAccessToken) {
+      throw new Error("Missing Access token from OpenChannel");
+    }
+    const csrfToken = await this.getOpenChannelCSRF();
+    const response = await fetch(USER_ACCOUNT_ENDPOINT, {
+      method: "GET",
+      headers: {
+        Origin: OPENCHANNEL_SITE,
+        "Content-Type": "application/json",
+        "X-CSRF-TOKEN": csrfToken.token,
+        Authorization: `Bearer ${this.openChannelAccessToken}`,
+        Cookie: csrfToken.cookie
+      }
+    });
+    const user = await response.json();
+    this.saveUserToStore(user);
+    return user;
+  }
+
+  private getUserFromStore(): OpenChannelUserObject {
+    return StoreManager.getReactStoreValue(
+      StoreKey.OPEN_CHANNEL_USER_INFO
+    ) as OpenChannelUserObject;
+  }
+
+  private saveUserToStore(user: OpenChannelUserObject) {
+    StoreManager.setReactStoreValue(StoreKey.OPEN_CHANNEL_USER_INFO, user);
   }
 
   private async getOpenChannelCSRF(): Promise<OpenChannelCSRFItems> {
