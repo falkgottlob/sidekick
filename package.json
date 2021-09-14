@@ -1,5 +1,5 @@
 {
-  "name": "sidekick",
+  "name": "@commure/sidekick",
   "version": "1.0.0",
   "description": "This is the sidekick monorepo",
   "scripts": {

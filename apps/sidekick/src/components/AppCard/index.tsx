@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { Button, Icon } from "@uikit/components";
 import { IconApp, AppStatusTag } from "@app/components";
-import { AppStatus } from "@sidekick/sidekick-utils";
+import { AppStatus } from "@commure/sidekick-utils";
 
 type AppCardProps = {
   id: string;

@@ -1,7 +1,7 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import { join, resolve } from "path";
 
-import { StoreKey, StoreValue, EventToApp } from "@sidekick/sidekick-utils";
+import { StoreKey, StoreValue, EventToApp } from "@commure/sidekick-utils";
 import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
@@ -89,7 +89,10 @@ class WindowManager {
         if (shouldForceLogout(inactiveTime)) {
           this.logout().catch(e => console.error(e));
         }
-        if (shouldRefreshTokens(tokenExpiry)) {
+        if (
+          StoreManager.getElectronStoreValue(StoreKey.IS_AUTHENTICATED) &&
+          shouldRefreshTokens(tokenExpiry)
+        ) {
           googleClientManager.refreshTokens();
         }
       });

@@ -1,5 +1,5 @@
 import { EventManager } from "../../managers";
-import { EventScreen, EventType } from "@sidekick/sidekick-utils";
+import { EventScreen, EventType } from "@commure/sidekick-utils";
 
 export const sendAuthEvent = () => {
   // TODO: create logic to choose between Google/Microsoft based on IAM auth impmentation

@@ -23,30 +23,30 @@ import {
   OpenChannelCSRFItems,
   GooglePersonResponse,
   StoreKey
-} from "@sidekick/sidekick-utils";
+} from "@commure/sidekick-utils";
 import { StoreManager } from "../managers/store-manager";
 import { environment } from "../../environments/environment";
 
 class GoogleClientManager {
-  private OAuthClient?: OAuth2Client;
+  private OAuthClient = new OAuth2Client({
+    clientId: environment.googleClientId,
+    clientSecret: environment.googleClientSecret,
+    redirectUri: SIDECAR_LOCAL_URL
+  });
   private codeChallengeObject?: CodeVerifierResults;
   private openChannelAccessToken?: string;
   private csrfToken?: OpenChannelCSRFItems;
 
   async getAuthUrl() {
     if (!this.OAuthClient) {
-      this.OAuthClient = new OAuth2Client({
-        clientId: environment.googleClientId,
-        clientSecret: environment.googleClientSecret,
-        redirectUri: SIDECAR_LOCAL_URL
-      });
+      throw new Error("An error occured initializing the OAuthClient");
     }
-    if (!this.codeChallengeObject && this.OAuthClient) {
+    if (!this.codeChallengeObject) {
       this.codeChallengeObject =
         await this.OAuthClient.generateCodeVerifierAsync();
     }
     let authURL = null;
-    if (this.OAuthClient && this.codeChallengeObject) {
+    if (this.codeChallengeObject) {
       authURL = this.OAuthClient.generateAuthUrl({
         access_type: "offline",
         scope: ["email", "profile"],
@@ -106,7 +106,7 @@ class GoogleClientManager {
           throw new Error("error refreshing access tokens");
         }
         const tokens = response.res.data;
-        this.OAuthClient?.setCredentials(tokens);
+        this.OAuthClient.setCredentials(tokens);
         this.setTokenExpiry(tokens.expiry_date);
         this.openChannelAccessToken = await authenticateOpenChannel(
           this.csrfToken,
@@ -121,7 +121,6 @@ class GoogleClientManager {
     if (this.OAuthClient?.credentials.access_token) {
       try {
         await this.OAuthClient?.revokeCredentials();
-        this.OAuthClient = undefined;
         this.codeChallengeObject = undefined;
         this.openChannelAccessToken = undefined;
         this.csrfToken = undefined;

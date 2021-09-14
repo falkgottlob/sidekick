@@ -1,5 +1,5 @@
 import React from "react";
-import { SvgProps } from "@sidekick/sidekick-utils";
+import { SvgProps } from "@commure/sidekick-utils";
 
 export const IconApp: React.FC<SvgProps> = ({ className }) => {
   return (

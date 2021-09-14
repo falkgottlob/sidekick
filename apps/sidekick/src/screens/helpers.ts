@@ -1,4 +1,4 @@
-import { AppInfo } from "@sidekick/sidekick-utils";
+import { AppInfo } from "@commure/sidekick-utils";
 
 export const readSidekickInfo = async (path: string) => {
   const folderInfo = await window.electron.ipcRendererInvoke(

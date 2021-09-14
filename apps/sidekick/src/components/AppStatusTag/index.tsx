@@ -1,7 +1,7 @@
 import React from "react";
 import { Tag } from "@uikit/components";
 import { getAppStatusTagProps } from "./helpers";
-import { AppStatus } from "@sidekick/sidekick-utils";
+import { AppStatus } from "@commure/sidekick-utils";
 
 interface AppStatusTagProps {
   status: AppStatus;

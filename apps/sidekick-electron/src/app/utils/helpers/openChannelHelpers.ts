@@ -6,7 +6,7 @@ import {
   USER_ACCOUNT_ENDPOINT,
   OpenChannelCSRFItems,
   StoreKey
-} from "@sidekick/sidekick-utils";
+} from "@commure/sidekick-utils";
 import { HTTP_OK } from "../constants";
 import { StoreManager } from "../../managers";
 

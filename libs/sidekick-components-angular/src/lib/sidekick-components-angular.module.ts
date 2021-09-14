@@ -3,7 +3,7 @@ import { CommonModule } from "@angular/common";
 
 defineCustomElements(window);
 
-import { defineCustomElements } from "@sidekick/sidekick-components/loader";
+import { defineCustomElements } from "@commure/sidekick-components/loader";
 
 @NgModule({
   imports: [CommonModule]

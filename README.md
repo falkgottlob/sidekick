@@ -111,7 +111,7 @@ Run `yarn nx g @nrwl/react:lib my-lib` to generate a library.
 
 > You can also use any of the plugins above to generate libraries as well.
 
-Libraries are shareable across libraries and applications. They can be imported from `@sidekick/mylib`.
+Libraries are shareable across libraries and applications. They can be imported from `@commure/sidekick-mylib`.
 
 ### _Create and execute a generator_
 

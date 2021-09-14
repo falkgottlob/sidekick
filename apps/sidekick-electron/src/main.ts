@@ -2,7 +2,7 @@ import { SquirrelEvents } from "./app/events/squirrel.events";
 import { ElectronEvents } from "./app/events/electron.events";
 import { app, BrowserWindow } from "electron";
 import { App } from "./app/app";
-// import { fibonacci } from "@sidekick/bluejay";
+// import { fibonacci } from "@commure/bluejay";
 
 export class Main {
   static initialize() {
