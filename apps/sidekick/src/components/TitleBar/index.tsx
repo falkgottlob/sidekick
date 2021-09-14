@@ -5,8 +5,13 @@ import { IconCollapse, IconCommure, IconSettings } from "@app/components";
 import { Icon } from "@uikit/components";
 
 const BASE_CLASS = "sidekick-title-bar";
+
 export const TitleBar: React.FC = () => {
   const [platform, setPlatform] = useState<string | undefined>();
+  const [settingsActive, setSettingsActive] = useState<boolean | undefined>(
+    false
+  );
+
   const history = useHistory();
   const location = useLocation().pathname;
 
@@ -22,6 +27,14 @@ export const TitleBar: React.FC = () => {
   const handleToggleView = () => {
     window.electron.toggleView();
   };
+
+  useEffect(() => {
+    if (location.includes("/settings")) {
+      setSettingsActive(true);
+    } else {
+      setSettingsActive(false);
+    }
+  }, [location]);
 
   const handleSettingsToggle = () => {
     if (location.includes("/settings")) {
@@ -40,6 +53,13 @@ export const TitleBar: React.FC = () => {
 
   const isMacOS = platform === "darwin";
 
+  const getSettingsButtonClass = () => {
+    const settingsBaseClass = `${BASE_CLASS}_settings-button`;
+    return settingsActive
+      ? `${settingsBaseClass} ${settingsBaseClass}--active`
+      : settingsBaseClass;
+  };
+
   return (
     <div className={BASE_CLASS}>
       <button
@@ -51,7 +71,7 @@ export const TitleBar: React.FC = () => {
       </button>
       <IconCommure className={`${BASE_CLASS}_commure-logo`} />
       <button
-        className={`${BASE_CLASS}_settings-button`}
+        className={getSettingsButtonClass()}
         onClick={handleSettingsToggle}
       >
         <IconSettings className={`${BASE_CLASS}_settings-icon`} />
