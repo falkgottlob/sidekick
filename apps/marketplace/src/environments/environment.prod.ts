@@ -1,8 +1,8 @@
-import { OPENCHANNEL_API } from "@commure/sidekick-utils";
+import { OPEN_CHANNEL_API } from "@commure/sidekick-utils";
 
 export const environment = {
   production: true,
-  apiUrl: `${OPENCHANNEL_API}/`,
+  apiUrl: `${OPEN_CHANNEL_API}/`,
   marketplaceName: "OpenChannel",
   enableProxy: false,
   enableCMS: true

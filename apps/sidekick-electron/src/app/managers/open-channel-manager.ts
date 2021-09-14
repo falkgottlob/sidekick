@@ -2,7 +2,7 @@ import fetch from "node-fetch";
 import {
   CSRF_TOKEN_ENDPOINT,
   EXTERNAL_AUTH_ENDPOINT,
-  OPENCHANNEL_SITE,
+  OPEN_CHANNEL_SITE,
   OpenChannelCSRFItems,
   OpenChannelUserObject,
   StoreKey,
@@ -61,7 +61,7 @@ class OpenChannelManager {
     idToken: string | null | undefined,
     accessToken: string | null | undefined
   ) {
-    const csrfToken = await this.getOpenChannelCSRF();
+    const csrfToken = await this.getOpenChannelCsrf();
     if (!csrfToken) {
       throw new Error("Missing CSRF token from OpenChannel");
     }
@@ -77,7 +77,7 @@ class OpenChannelManager {
         method: "POST",
         body,
         headers: {
-          Origin: OPENCHANNEL_SITE,
+          Origin: OPEN_CHANNEL_SITE,
           "Content-Type": "application/json",
           "X-CSRF-TOKEN": csrfToken.token
         }
@@ -91,7 +91,7 @@ class OpenChannelManager {
         StoreManager.setElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS, {
           accessToken: this.openChannelAccessToken,
           userID: this.getUserFromStore()?.userId,
-          csrfToken: await this.getOpenChannelCSRF()
+          csrfToken: await this.getOpenChannelCsrf()
         });
       }
     } catch (error) {
@@ -101,7 +101,7 @@ class OpenChannelManager {
 
   async updateOpenChannelUser(updateData: UpdateOpenChannelUser) {
     let userToUpdate: OpenChannelUserObject = this.getUserFromStore();
-    const csrfToken = await this.getOpenChannelCSRF();
+    const csrfToken = await this.getOpenChannelCsrf();
     if (csrfToken && (!csrfToken.token || !csrfToken.cookie)) {
       throw new Error("Trying to update user without a csrfToken object");
     }
@@ -118,7 +118,7 @@ class OpenChannelManager {
         method: "PATCH",
         body: JSON.stringify(userToUpdate),
         headers: {
-          Origin: OPENCHANNEL_SITE,
+          Origin: OPEN_CHANNEL_SITE,
           "Content-Type": "application/json",
           "X-CSRF-TOKEN": csrfToken.token,
           Authorization: `Bearer ${this.openChannelAccessToken}`,
@@ -135,11 +135,11 @@ class OpenChannelManager {
     if (!this.openChannelAccessToken) {
       throw new Error("Missing Access token from OpenChannel");
     }
-    const csrfToken = await this.getOpenChannelCSRF();
+    const csrfToken = await this.getOpenChannelCsrf();
     const response = await fetch(USER_ACCOUNT_ENDPOINT, {
       method: "GET",
       headers: {
-        Origin: OPENCHANNEL_SITE,
+        Origin: OPEN_CHANNEL_SITE,
         "Content-Type": "application/json",
         "X-CSRF-TOKEN": csrfToken.token,
         Authorization: `Bearer ${this.openChannelAccessToken}`,
@@ -161,14 +161,14 @@ class OpenChannelManager {
     StoreManager.setReactStoreValue(StoreKey.OPEN_CHANNEL_USER_INFO, user);
   }
 
-  private async getOpenChannelCSRF(): Promise<OpenChannelCSRFItems> {
+  private async getOpenChannelCsrf(): Promise<OpenChannelCSRFItems> {
     if (this.openChannelCsrfToken) {
       return Promise.resolve(this.openChannelCsrfToken);
     }
 
     const response = await fetch(CSRF_TOKEN_ENDPOINT, {
       method: "GET",
-      headers: { Origin: OPENCHANNEL_SITE }
+      headers: { Origin: OPEN_CHANNEL_SITE }
     });
     if (response.status !== HTTP_OK) {
       throw new Error("An error occurred fetching openChannel CSRF tokens");

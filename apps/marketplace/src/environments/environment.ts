@@ -2,11 +2,11 @@
 // `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
-import { OPENCHANNEL_API } from "@commure/sidekick-utils";
+import { OPEN_CHANNEL_API } from "@commure/sidekick-utils";
 
 export const environment = {
   production: false,
-  apiUrl: `${OPENCHANNEL_API}/`,
+  apiUrl: `${OPEN_CHANNEL_API}/`,
   marketplaceName: "OpenChannel",
   enableProxy: false,
   enableCMS: true

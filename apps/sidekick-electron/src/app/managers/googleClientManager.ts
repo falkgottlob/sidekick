@@ -106,7 +106,7 @@ class GoogleClientManager {
     try {
       tokensResponse = await this.OAuthClient.refreshAccessToken();
     } catch (e) {
-      console.log(e);
+      console.error(e);
     }
     if (tokensResponse.res?.status !== HTTP_OK) {
       throw new Error("error refreshing access tokens");
