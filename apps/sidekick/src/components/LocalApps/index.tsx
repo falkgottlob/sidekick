@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useHistory } from "react-router-dom";
-
+import { SkIcon } from "@commure/sidekick-components-react";
 import {
   AppStatus,
   EventType,
   EventScreen,
   SidekickLocalApp
 } from "@commure/sidekick-utils";
-import { Icon } from "@uikit/components/Icon";
 import { AppCard, ErrorBoundary } from "@app/components";
 import { useStore } from "@app/storeContext";
 import { readSidekickInfo } from "@app/screens/helpers";

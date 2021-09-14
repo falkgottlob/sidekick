@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useHistory, useLocation } from "react-router-dom";
 import { EventType, EventScreen } from "@commure/sidekick-utils";
+import { SkIcon } from "@commure/sidekick-components-react";
 import { IconCollapse, IconCommure, IconSettings } from "@app/components";
 
 const BASE_CLASS = "sidekick-title-bar";

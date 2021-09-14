@@ -3004,9 +3004,6 @@
     "@angular-devkit/schematics" "12.2.5"
     jsonc-parser "3.0.0"
 
-"@sidekick/sidekick-components-react@./libs/sidekick-components-react":
-  version "0.0.1"
-
 "@sindresorhus/is@^0.14.0":
   version "0.14.0"
   resolved "https://registry.yarnpkg.com/@sindresorhus/is/-/is-0.14.0.tgz#9fb3a3cf3132328151f353de4632e01e52102bea"

@@ -1,7 +1,7 @@
 import React, { HtmlHTMLAttributes } from "react";
 import { useHistory } from "react-router-dom";
 import { UserDisplay } from "@app/components";
-import { SkIcon } from "@sidekick/sidekick-components-react";
+import { SkIcon } from "@commure/sidekick-components-react";
 
 const BASE_CLASS = "sk-logout-card";
 const LOG_OUT_TEXT = "Log Out";

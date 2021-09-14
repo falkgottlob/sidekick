@@ -1,5 +1,5 @@
 import React from "react";
-import { SkIcon } from "@sidekick/sidekick-components-react";
+import { SkIcon } from "@commure/sidekick-components-react";
 import { IconName } from "@app/uikit/types";
 
 const BASE_CLASS = "settings-blurb-container";
