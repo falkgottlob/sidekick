@@ -116,8 +116,8 @@ class OpenChannelManager {
         Cookie: csrfToken.cookie
       }
     });
-
-    return await response.json();
+    this.currentUser = await response.json();
+    return this.currentUser;
   }
 
   async updateOpenChannelUser(updateData: UpdateOpenChannelUser) {
