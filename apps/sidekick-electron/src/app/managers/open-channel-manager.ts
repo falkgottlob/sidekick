@@ -2,17 +2,15 @@ import fetch from "node-fetch";
 import {
   CSRF_TOKEN_ENDPOINT,
   EXTERNAL_AUTH_ENDPOINT,
-  HTTP_OK,
   OPENCHANNEL_SITE,
-  USER_ACCOUNT_ENDPOINT
-} from "../utils/constants";
-import {
   OpenChannelCSRFItems,
   OpenChannelUserObject,
   StoreKey,
-  UpdateOpenChannelUser
-} from "@sidekick/sidekick-utils";
+  UpdateOpenChannelUser,
+  USER_ACCOUNT_ENDPOINT
+} from "@commure/sidekick-utils";
 import { StoreManager } from "./store-manager";
+import { HTTP_OK } from "../utils/constants";
 
 class OpenChannelManager {
   public openChannelAccessToken?: string;

@@ -3,7 +3,7 @@ import { useHistory } from "react-router-dom";
 import { Icon } from "@uikit/components/Icon";
 import { LocalApps } from "@app/components";
 import { useStore } from "@app/storeContext";
-import { OpenChannelUserObject, UserRole } from "@sidekick/sidekick-utils";
+import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
 
