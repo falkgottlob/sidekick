@@ -74,7 +74,8 @@ class GoogleClientManager {
               email: userInfo?.userEmail,
               deviceId: uniqueDeviceId as string,
               ...(!currentUser?.customData?.sidekickRole && {
-                sidekickRole: UserRole.CLINICIAN
+                // TODO: Change the role to UserRole.CLINICIAN once we can switch it through settings
+                sidekickRole: UserRole.DEVELOPER
               })
             });
           } catch (e) {
