@@ -89,7 +89,10 @@ class WindowManager {
         if (shouldForceLogout(inactiveTime)) {
           this.logout().catch(e => console.error(e));
         }
-        if (shouldRefreshTokens(tokenExpiry)) {
+        if (
+          StoreManager.getElectronStoreValue(StoreKey.IS_AUTHENTICATED) &&
+          shouldRefreshTokens(tokenExpiry)
+        ) {
           googleClientManager.refreshTokens();
         }
       });
