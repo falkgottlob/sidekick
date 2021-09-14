@@ -32,6 +32,10 @@
         );
       }
     }
+
+    &--active {
+      background-color: adjust-color($color: color(primary, 700), $alpha: -0.7);
+    }
   }
 
   &_collapse-icon,
