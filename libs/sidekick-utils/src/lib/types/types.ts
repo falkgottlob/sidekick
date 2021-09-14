@@ -1,3 +1,5 @@
+import { OpenChannelUserObject } from "./openChannelTypes";
+
 export type SvgProps = {
   fill?: string;
   className?: string;
@@ -25,6 +27,7 @@ export type ReactStore = {
   userInfo: DisplayUserInfo;
   isAuthenticated: boolean;
   localApps: SidekickLocalApp[];
+  openChannelUserInfo?: OpenChannelUserObject;
 };
 
 export type StoreValue =
@@ -32,7 +35,9 @@ export type StoreValue =
   | Date
   | boolean
   | string
-  | SidekickLocalApp[];
+  | SidekickLocalApp[]
+  | OpenChannelUserObject
+  | undefined;
 
 export interface SidekickJSONFile {
   name: string;
