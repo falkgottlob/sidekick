@@ -34,7 +34,7 @@ class AppStoreWindowManager {
           ...DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preload-window.js")),
           devTools: App.isDevelopmentMode(),
-          webSecurity: false
+          webSecurity: true
         },
         resizable: false,
         minimizable: false,
