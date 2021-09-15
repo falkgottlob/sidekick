@@ -178,7 +178,7 @@ export class HomeComponent implements OnInit, OnDestroy {
             name: app.name,
             summary: app.customData.summary,
             categories: app.customData.categories,
-            icon: app.customData.icon
+            icon: `https:${app.customData.icon}`
           };
         }
       );

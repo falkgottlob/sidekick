@@ -1,5 +1,6 @@
 import { session } from "electron";
 import { OPEN_CHANNEL_API, OPEN_CHANNEL_ORIGIN } from "@commure/sidekick-utils";
+import { APP_STORE_URL } from "../utils/constants";
 
 const urlsToIntercept = {
   urls: [`${OPEN_CHANNEL_API}/*`]
@@ -18,9 +19,7 @@ export const appStoreInterceptor = () => {
   session.defaultSession.webRequest.onHeadersReceived(
     urlsToIntercept,
     (details, callback) => {
-      details.responseHeaders["access-control-allow-origin"] = [
-        "http://localhost:4201"
-      ];
+      details.responseHeaders["access-control-allow-origin"] = [APP_STORE_URL];
       callback({ responseHeaders: details.responseHeaders });
     }
   );

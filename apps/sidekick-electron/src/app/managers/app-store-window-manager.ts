@@ -14,7 +14,16 @@ import { format } from "url";
 
 class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
+  private _isFocused = false;
   _screenSize: Size | undefined;
+
+  get isFocused() {
+    return this._isFocused;
+  }
+
+  private set isFocused(newVal) {
+    this._isFocused = newVal;
+  }
 
   get screenSize() {
     this._screenSize ??= screen.getPrimaryDisplay().workAreaSize;
@@ -42,10 +51,27 @@ class AppStoreWindowManager {
         autoHideMenuBar: true
       });
 
+      this.isFocused = this.appStoreWindow.isFocused();
+
+      const focus = () => {
+        this.isFocused = true;
+      };
+
+      const blur = () => {
+        this.isFocused = false;
+      };
+
+      this.appStoreWindow.on("focus", focus);
+
+      this.appStoreWindow.on("blur", blur);
+
       EventManager.track(EventType.OPEN_APP_STORE);
       this.appStoreWindow.removeMenu();
 
-      this.appStoreWindow.on("close", () => (this.appStoreWindow = undefined));
+      this.appStoreWindow.on("close", () => {
+        this.appStoreWindow = undefined;
+        blur();
+      });
 
       this.loadMainWindow();
     }
@@ -70,6 +96,13 @@ class AppStoreWindowManager {
 
   focusWindow() {
     this.appStoreWindow?.focus();
+  }
+
+  isOpen() {
+    if (this.appStoreWindow) {
+      return !this.appStoreWindow.isDestroyed();
+    }
+    return false;
   }
 }
 
