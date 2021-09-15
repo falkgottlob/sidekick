@@ -44,14 +44,21 @@ export class FooterComponent implements OnInit {
   }
 
   initCMSData(): void {
-    this.cmsService
+    const defaultFooter = {
+      ...this.cmsService.getContentDefault()["default-footer"]
+    };
+    this.cmsData = {
+      logoImageURL: defaultFooter.logo,
+      columnsDFA: defaultFooter.menu.items
+    };
+    /* this.cmsService
       .getContentByPaths({
         logoImageURL: "default-footer.logo",
         columnsDFA: "default-footer.menu.items"
       })
       .subscribe((content: any) => {
-        this.cmsData.logoImageURL = content.logoImageURL as string;
+         this.cmsData.logoImageURL = content.logoImageURL as string;
         this.cmsData.columnsDFA = content.columnsDFA as FooterColumn[];
-      });
+      });*/
   }
 }

@@ -14,4 +14,14 @@ export const appStoreInterceptor = () => {
       callback({ requestHeaders: details.requestHeaders });
     }
   );
+
+  session.defaultSession.webRequest.onHeadersReceived(
+    urlsToIntercept,
+    (details, callback) => {
+      details.responseHeaders["access-control-allow-origin"] = [
+        "http://localhost:4201"
+      ];
+      callback({ responseHeaders: details.responseHeaders });
+    }
+  );
 };

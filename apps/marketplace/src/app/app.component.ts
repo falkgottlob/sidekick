@@ -53,16 +53,21 @@ export class AppComponent implements OnInit {
   }
 
   initSiteConfig(): void {
-    this.cmsService
-      .getContentByPaths({
+    const config = { ...siteConfig };
+    const content = { ...this.cmsService.getContentDefault().site };
+    config.title = content.title as string;
+    config.favicon.href = content.favicon as string;
+    this.siteService.initSiteConfiguration(config);
+    /* this.cmsService
+      .getContentByPaths({x
         siteTitle: "site.title",
         siteFaviconHref: "site.favicon"
       })
       .subscribe(content => {
         const config = { ...siteConfig };
-        config.title = content.siteTitle as string;
+         config.title = content.siteTitle as string;
         config.favicon.href = content.siteFaviconHref as string;
         this.siteService.initSiteConfiguration(config);
-      });
+      });*/
   }
 }

@@ -1,12 +1,13 @@
 import { Component, Input } from "@angular/core";
 
-export type AppDisplayDetails = {
+export interface AppDisplayDetails {
   id: string;
   name: string;
   summary: string;
   categories?: string[];
-  icon: string;
-};
+  icon?: string;
+}
+
 @Component({
   selector: "sidekick-app-details",
   templateUrl: "./app-details.component.html",
