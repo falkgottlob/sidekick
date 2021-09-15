@@ -50,7 +50,6 @@ interface CMSData {
   styleUrls: ["./home.component.scss"]
 })
 export class HomeComponent implements OnInit, OnDestroy {
-  featuredApp: AppDisplayDetails[] = [];
   categories: AppCategoryDetail[] = [];
   sidebarFilters: Filter[] = [];
 
@@ -112,13 +111,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   getPageConfig(): void {
     this.homePageConfig = pageConfig;
     this.getFilters();
-  }
-
-  // Getting featured apps separately
-  getFeaturedApps(): void {
-    this.getApps().subscribe(apps => {
-      this.featuredApp = apps;
-    });
   }
 
   getAppsForFilters(filters: Filter[]): void {
@@ -248,11 +240,5 @@ export class HomeComponent implements OnInit, OnDestroy {
       bottomCalloutButtonText: contentCallout.button.text,
       bottomCalloutButtonLocation: contentCallout.button.location
     };
-    /* this.cmsService
-      .getContentByPaths({
-        pageInfoTitle: "big-hero.title",
-        pageInfoSubtext: "big-hero.subtext"
-      })
-      .subscribe((content: any) => (this.cmsData = content as CMSData));*/
   }
 }
