@@ -1,40 +1,8 @@
-<div class="bg-container height-unset d-flex flex-column align-items-center">
-  <!--     <div class="container">
-            <div class="row">
-                <div class="page-info col-md-6 col-lg-5 text-left">
-                    <h1 class="page-title">{{cmsData.pageInfoTitle}}</h1>
-                    <p class="page-description mb-4 text-secondary">{{cmsData.pageInfoSubtext}}</p>
-                </div>
-            </div>
-        </div> -->
-  <div class="container featured-apps-container">
-    <oc-featured-apps
-      *ngIf="featuredApp?.length"
-      [data]="featuredApp"
-      mainRouterLink="details"
-      navigationParam="safeName[0]"
-      label="Featured"
-    ></oc-featured-apps>
-  </div>
-</div>
 <div class="container">
   <div class="row mt-7">
     <div class="col-md-9">
       <sidekick-app-details label="All apps" [apps]="generatedDisplay">
       </sidekick-app-details>
     </div>
-  </div>
-</div>
-<div class="bg-container mt-5 py-8 min-height-auto">
-  <div class="container">
-    <oc-app-get-started
-      [getStartedImage]="cmsData.bottomCalloutImageURL"
-      [getStartedHeader]="cmsData.bottomCalloutHeader"
-      [getStartedDescription]="cmsData.bottomCalloutDescription"
-      [getStartedButtonText]="cmsData.bottomCalloutButtonText"
-      (getStarted)="
-        router.navigate([cmsData.bottomCalloutButtonLocation || ''])
-      "
-    ></oc-app-get-started>
   </div>
 </div>

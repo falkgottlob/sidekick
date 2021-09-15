@@ -1,12 +1,12 @@
 import { SiteConfig } from "@openchannel/angular-common-services";
 
 export const siteConfig: SiteConfig = {
-  title: "",
-  tagline: "All the apps and integrations that you need",
+  title: "Commure Sidekick",
+  tagline: "Complement everyday workflows with Sidekick Apps",
   metaTags: [
-    { name: "author", content: "OpenChannel" },
-    { name: "description", content: "OpenChannel" },
-    { name: "generator", content: "OpenChannel" }
+    { name: "author", content: "Commure" },
+    { name: "description", content: "Commure" },
+    { name: "generator", content: "Commure" }
   ],
   favicon: {
     href: "assets/img/favicon.png",
