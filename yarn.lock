@@ -1650,17 +1650,6 @@
     exec-sh "^0.3.2"
     minimist "^1.2.0"
 
-"@commure/sidekick-components-angular@./dist/libs/sidekick-components-angular":
-  version "0.0.1"
-  dependencies:
-    tslib "^2.2.0"
-
-"@commure/sidekick-components-react@./dist/libs/sidekick-components-react":
-  version "0.0.1"
-
-"@commure/sidekick-components@./dist/libs/sidekick-components":
-  version "0.0.1"
-
 "@compodoc/compodoc@^1.1.11":
   version "1.1.14"
   resolved "https://registry.yarnpkg.com/@compodoc/compodoc/-/compodoc-1.1.14.tgz#90221fc9755ab23c1596d960814e3758342a0af7"
