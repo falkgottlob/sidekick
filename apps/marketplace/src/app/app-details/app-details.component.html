@@ -2,7 +2,7 @@
   <p class="app-section-title">Recently Added</p>
   <div class="app-list-container">
     <div *ngFor="let app of apps" class="app-details-section">
-      <img src="apps.icon" class="app-icon" />
+      <img [src]="app.icon" class="app-icon" />
       <div>
         <h3 class="app-name">{{ app.name }}</h3>
         <p *ngIf="app.categories" class="app-categories">
@@ -14,7 +14,7 @@
           class="app-install-button"
           name="install app"
         >
-          <img src="../../assets/img/arrow-down.png" />
+          <img src="assets/img/arrow-down.png" />
           Install
         </button>
       </div>

@@ -1,5 +1,6 @@
 import { session } from "electron";
 import { OPEN_CHANNEL_API, OPEN_CHANNEL_ORIGIN } from "@commure/sidekick-utils";
+import { APP_STORE_URL } from "../utils/constants";
 
 const urlsToIntercept = {
   urls: [`${OPEN_CHANNEL_API}/*`]
@@ -12,6 +13,14 @@ export const appStoreInterceptor = () => {
       details.requestHeaders.Origin = OPEN_CHANNEL_ORIGIN;
       details.requestHeaders.Referer = `${OPEN_CHANNEL_ORIGIN}/`;
       callback({ requestHeaders: details.requestHeaders });
+    }
+  );
+
+  session.defaultSession.webRequest.onHeadersReceived(
+    urlsToIntercept,
+    (details, callback) => {
+      details.responseHeaders["access-control-allow-origin"] = [APP_STORE_URL];
+      callback({ responseHeaders: details.responseHeaders });
     }
   );
 };
