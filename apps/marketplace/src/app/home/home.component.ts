@@ -235,11 +235,24 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   initCMSData(): void {
-    this.cmsService
+    const contentCallout = {
+      ...this.cmsService.getContentDefault()["content-callout"]
+    };
+    const bigHeroData = { ...this.cmsService.getContentDefault()["big-hero"] };
+    this.cmsData = {
+      pageInfoTitle: bigHeroData.title,
+      pageInfoSubtext: bigHeroData.subtext,
+      bottomCalloutHeader: contentCallout.title,
+      bottomCalloutImageURL: contentCallout.image,
+      bottomCalloutDescription: contentCallout.body,
+      bottomCalloutButtonText: contentCallout.button.text,
+      bottomCalloutButtonLocation: contentCallout.button.location
+    };
+    /* this.cmsService
       .getContentByPaths({
         pageInfoTitle: "big-hero.title",
         pageInfoSubtext: "big-hero.subtext"
       })
-      .subscribe((content: any) => (this.cmsData = content as CMSData));
+      .subscribe((content: any) => (this.cmsData = content as CMSData));*/
   }
 }

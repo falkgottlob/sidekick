@@ -97,14 +97,16 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   initCMSData(): void {
-    this.cmsService
-      .getContentByPaths({
-        headerLogoURL: "default-header.logo",
-        headerItemsDFA: "default-header.menu.items",
-        pageInfoTitle: "big-hero.title",
-        pageInfoSubtext: "big-hero.subtext"
-      })
-      .subscribe((content: any) => (this.cmsData = content as CMSData));
+    const headerData = {
+      ...this.cmsService.getContentDefault()["default-header"]
+    };
+    const bigHeroData = { ...this.cmsService.getContentDefault()["big-hero"] };
+    this.cmsData = {
+      headerLogoURL: headerData.logo,
+      headerItemsDFA: headerData.menu.items,
+      pageInfoTitle: bigHeroData.title,
+      pageInfoSubtext: bigHeroData.subtext
+    };
   }
 
   enterAction(searchText: string): void {
