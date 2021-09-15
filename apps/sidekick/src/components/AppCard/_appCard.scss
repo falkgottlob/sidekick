@@ -57,7 +57,7 @@
     position: relative;
 
     &--active {
-      background-color: #e3e5ed;
+      background-color: color(neutral, 100);
       border-radius: 50%;
     }
   }
