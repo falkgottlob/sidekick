@@ -184,7 +184,7 @@ function _createBaseConfig(
       {
         from: resolve(options.sourcePath, options.appStoreProject),
         to: options.appStoreProject,
-        filter: ["**/!(*.+(js|css).map)"]
+        filter: ["**/!(*.+(js|css).map)", "assets"]
       },
       {
         from: resolve(options.sourcePath, options.name),
