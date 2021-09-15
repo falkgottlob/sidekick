@@ -3,6 +3,7 @@
   background-color: color(neutral, white);
   border-radius: 4px;
   padding: 13px;
+  margin-bottom: 16px;
 
   &__icon {
     margin-right: 10px;
@@ -54,6 +55,11 @@
     display: flex;
     align-items: center;
     position: relative;
+
+    &--active {
+      background-color: color(neutral, 100);
+      border-radius: 50%;
+    }
   }
 
   &__menu {
