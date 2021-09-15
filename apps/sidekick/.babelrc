@@ -1,17 +1,10 @@
 {
   "presets": [
-    "@babel/preset-typescript",
     [
       "@nrwl/react/babel",
       {
         "runtime": "automatic"
       }
     ]
-  ],
-  "plugins": [
-    "@babel/plugin-proposal-class-properties",
-    "@babel/plugin-proposal-private-methods",
-    "@babel/plugin-transform-typescript",
-    ["@babel/plugin-proposal-private-property-in-object", { "loose": false }]
   ]
 }
