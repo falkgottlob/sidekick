@@ -21,7 +21,9 @@ import { anAuthenticatedDeveloper } from "../utils/helpers/helpers";
 
 export class ElectronEvents {
   static toggleWindowVisibility = () => {
-    windowManager.toggleWindowVisibility();
+    if (ElectronEvents.isFocused() || windowManager.isWindowHidden) {
+      windowManager.toggleWindowVisibility();
+    }
   };
 
   static folderSelector = () => {
@@ -61,6 +63,14 @@ export class ElectronEvents {
   static bootstrapElectronEvents(): Electron.IpcMain {
     this.initEventTrackingId();
     return ipcMain;
+  }
+
+  static isFocused(): boolean {
+    let focused = windowManager.isFocused;
+    if (appStoreWindowManager.isOpen()) {
+      focused ||= appStoreWindowManager.isFocused;
+    }
+    return focused;
   }
 }
 
