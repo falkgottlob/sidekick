@@ -15,6 +15,8 @@ type AppCardProps = {
   onSelect?: () => void;
 };
 
+const BASE_CLASS = "app-card";
+
 export const AppCard: React.FC<AppCardProps> = ({
   id,
   name,
@@ -64,42 +66,57 @@ export const AppCard: React.FC<AppCardProps> = ({
     };
   }, []);
 
+  const getToggleButtonClass = () => {
+    const toggleButtonClass = `${BASE_CLASS}__action`;
+    return menuState
+      ? `${toggleButtonClass} ${toggleButtonClass}--active`
+      : toggleButtonClass;
+  };
+
+  const getIconNotifyButtonClass = () => {
+    const iconNotifyClass = `${BASE_CLASS}__icon`;
+    return iconNotify
+      ? `${iconNotifyClass} ${iconNotifyClass}--notify`
+      : iconNotifyClass;
+  };
+
   return (
-    <div className="app-card" onClick={handleSelect}>
+    <div className={BASE_CLASS} onClick={handleSelect}>
       {icon && (
-        <div
-          className={`app-card__icon ${
-            iconNotify ? "app-card__icon--notify" : ""
-          }`}
-        >
+        <div className={getIconNotifyButtonClass()}>
           {icon === "default" ? (
-            <IconApp className="app-card__icon-image" />
+            <IconApp className={`${BASE_CLASS}__icon-image`} />
           ) : (
             <img
-              className="app-card__icon-image"
+              className={`${BASE_CLASS}__icon-image`}
               src={icon}
               alt="App card icon"
             />
           )}
         </div>
       )}
-      <div className="app-card__content">
-        <div className="app-card__content-main">
-          <div className="app-card__info">
-            <h1 className="app-card__name">{name}</h1>
-            <p className="app-card__desc">{description}</p>
+      <div className={`${BASE_CLASS}__content`}>
+        <div className={`${BASE_CLASS}__content-main`}>
+          <div className={`${BASE_CLASS}__info`}>
+            <h1 className={`${BASE_CLASS}__name`}>{name}</h1>
+            <p className={`${BASE_CLASS}__desc`}>{description}</p>
           </div>
-          <div className="app-card__action" ref={node}>
+          <div className={getToggleButtonClass()} ref={node}>
             <Button
               icon="KEBAB_MENU"
               buttonType="icon"
               onClick={handleMenuState}
             />
             {menuState && (
-              <ul className="app-card__menu">
-                <li className="app-card__menu-item" onClick={handleDelete}>
+              <ul className={`${BASE_CLASS}__menu`}>
+                <li
+                  className={`${BASE_CLASS}__menu-item`}
+                  onClick={handleDelete}
+                >
                   <Icon icon="MINUS_CIRCLE" fill="neutral-800" />
-                  <span className="app-card__menu-item-text">Delete</span>
+                  <span className={`${BASE_CLASS}__menu-item-text`}>
+                    Delete
+                  </span>
                 </li>
               </ul>
             )}
@@ -107,8 +124,10 @@ export const AppCard: React.FC<AppCardProps> = ({
         </div>
 
         {(version || status) && (
-          <div className="app-card__content-status">
-            {version && <p className="app-card__version">Version {version}</p>}
+          <div className={`${BASE_CLASS}__content-status`}>
+            {version && (
+              <p className={`${BASE_CLASS}__version`}>Version {version}</p>
+            )}
             {status && <AppStatusTag status={status} />}
           </div>
         )}

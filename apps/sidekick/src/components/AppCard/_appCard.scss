@@ -54,6 +54,11 @@
     display: flex;
     align-items: center;
     position: relative;
+
+    &--active {
+      background-color: #e3e5ed;
+      border-radius: 50%;
+    }
   }
 
   &__menu {
