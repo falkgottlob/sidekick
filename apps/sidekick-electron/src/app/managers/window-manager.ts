@@ -27,8 +27,25 @@ class WindowManager {
   private window?: BrowserWindow;
   private appView?: BrowserView;
   private googleAuthWindow?: BrowserView;
-  private isWindowHidden = true;
+  private _isWindowHidden = true;
+  private _isFocused = false;
   _screenSize?: Size;
+
+  get isWindowHidden() {
+    return this._isWindowHidden;
+  }
+
+  private set isWindowHidden(newVal) {
+    this._isWindowHidden = newVal;
+  }
+
+  get isFocused() {
+    return this._isFocused;
+  }
+
+  private set isFocused(newVal) {
+    this._isFocused = newVal;
+  }
 
   constructor() {
     // default to login screen if not an authenticated developer
@@ -78,8 +95,10 @@ class WindowManager {
           }
         );
       });
+      this.isFocused = this.window.isFocused();
 
       this.window.on("focus", () => {
+        this.isFocused = true;
         const inactiveTime = StoreManager.getElectronStoreValue(
           StoreKey.INACTIVE_TIME
         ) as string;
@@ -98,6 +117,7 @@ class WindowManager {
       });
 
       this.window.on("blur", () => {
+        this.isFocused = false;
         StoreManager.setElectronStoreValue(StoreKey.INACTIVE_TIME, new Date());
       });
     }
