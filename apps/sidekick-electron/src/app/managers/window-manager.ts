@@ -295,35 +295,34 @@ class WindowManager {
   }
 
   async createGoogleAuthView() {
-    if (!this.googleAuthWindow) {
-      this.googleAuthWindow = new BrowserView({
-        webPreferences: {
-          ...DEFAULT_WEB_PREFERENCES
-        }
-      });
-      try {
-        const authUrl = await googleClientManager.getAuthUrl();
-        authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
-        this.window?.setBrowserView(this.googleAuthWindow);
-        this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
-      } catch (error) {
-        console.error(error);
+    this.googleAuthWindow = new BrowserView({
+      webPreferences: {
+        ...DEFAULT_WEB_PREFERENCES
       }
-      const getTokens = (authRedirectUri: string) =>
-        googleClientManager.getTokens(authRedirectUri);
-      const fetchPersonData = () => googleClientManager.fetchPersonData();
-      this.googleAuthWindow.webContents.on(
-        "did-redirect-navigation",
-        async (_, authRedirectUri) => {
-          try {
-            await getTokens(authRedirectUri);
-            await fetchPersonData();
-          } catch (error) {
-            console.error(error);
-          }
-        }
-      );
+    });
+    try {
+      const authUrl = await googleClientManager.getAuthUrl();
+      authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
+      this.window?.setBrowserView(this.googleAuthWindow);
+      this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
+    } catch (error) {
+      console.error(error);
     }
+
+    const getTokens = (authRedirectUri: string) =>
+      googleClientManager.getTokens(authRedirectUri);
+    const fetchPersonData = () => googleClientManager.fetchPersonData();
+    this.googleAuthWindow.webContents.on(
+      "did-redirect-navigation",
+      async (_, authRedirectUri) => {
+        try {
+          await getTokens(authRedirectUri);
+          await fetchPersonData();
+        } catch (error) {
+          console.error(error);
+        }
+      }
+    );
   }
 
   destroy() {
