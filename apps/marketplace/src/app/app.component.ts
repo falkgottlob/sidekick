@@ -2,8 +2,7 @@ import { first, takeUntil } from "rxjs/operators";
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
 import {
   AuthenticationService,
-  SiteConfigService,
-  TitleService
+  SiteConfigService
 } from "@openchannel/angular-common-services";
 import { Router } from "@angular/router";
 import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
@@ -26,7 +25,6 @@ export class AppComponent implements OnInit {
     private authenticationService: AuthenticationService,
     private siteService: SiteConfigService,
     public loadingBar: LoadingBarService,
-    private titleService: TitleService,
     private cmsService: CmsContentService
   ) {
     this.loader = this.loadingBar.useRef();
@@ -53,16 +51,21 @@ export class AppComponent implements OnInit {
   }
 
   initSiteConfig(): void {
-    this.cmsService
-      .getContentByPaths({
+    const config = { ...siteConfig };
+    const content = { ...this.cmsService.getContentDefault().site };
+    config.title = content.title as string;
+    config.favicon.href = content.favicon as string;
+    this.siteService.initSiteConfiguration(config);
+    /* this.cmsService
+      .getContentByPaths({x
         siteTitle: "site.title",
         siteFaviconHref: "site.favicon"
       })
       .subscribe(content => {
         const config = { ...siteConfig };
-        config.title = content.siteTitle as string;
+         config.title = content.siteTitle as string;
         config.favicon.href = content.siteFaviconHref as string;
         this.siteService.initSiteConfiguration(config);
-      });
+      });*/
   }
 }

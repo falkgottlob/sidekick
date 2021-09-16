@@ -1,7 +1,6 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { AppSearchComponent } from "./app-search/app-search.component";
-import { AppDetailComponent } from "./app-detail/app-detail.component";
 
 const routes: Routes = [
   {
@@ -17,13 +16,6 @@ const routes: Routes = [
         component: AppSearchComponent,
         data: { title: "Search apps" }
       }
-    ]
-  },
-  {
-    path: "details",
-    children: [
-      { path: ":appId/:appVersion", component: AppDetailComponent },
-      { path: ":safeName", component: AppDetailComponent }
     ]
   }
 ];

@@ -13,11 +13,11 @@ export class SkButton {
   @Element() hostElement: HTMLSkButtonElement;
 
   /** (optional) The size of the button */
-  @Prop() size?: "small" | "large" = "large";
+  @Prop() size: "small" | "large" = "large";
   /** (optional) The size adjustment of the button */
-  @Prop() fit?: "tight" | "loose" = "tight";
+  @Prop() fit: "tight" | "loose" = "tight";
   /** (optional) Button variant */
-  @Prop() variant?: "primary" | "secondary" = "primary";
+  @Prop() variant: "primary" | "secondary" = "primary";
   /** (optional) whether the button is on a primary color surface */
   @Prop() isOnPrimary?: boolean = false;
   /** (optional) If `true`, the button is disabled */
@@ -36,7 +36,7 @@ export class SkButton {
   @Prop() target?: string = "_self";
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
-  /** (optional) If `true`, a download is triggrered */
+  /** (optional) If `true`, a download is triggered */
   @Prop() isDownload?: boolean = false;
 
   /**

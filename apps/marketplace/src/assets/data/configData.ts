@@ -12,9 +12,8 @@ export const pageConfig = {
   },
   appListPage: [
     {
-      name: "Your App Store Platform",
-      description:
-        "A design template for implementing your app store with OpenChannel",
+      name: "Commure Sidekick",
+      description: "Complement everyday workflows with Sidekick Apps",
       type: "search"
     },
     {
@@ -26,68 +25,5 @@ export const pageConfig = {
       valueId: "featured",
       sort: "{randomize: 1}"
     }
-  ],
-  appDetailsPage: {
-    "listing-actions": [
-      {
-        type: "form",
-        appTypes: ["web_plugin", "marketing", "code_with_fun"],
-        formId: "buy-now",
-        message: {
-          success: "Thank you for submitting, we'll get back to you shortly",
-          fail: "Due to an error, we were not able to send your form"
-        },
-        button: {
-          class: "oc-button_primary",
-          text: "Buy now"
-        }
-      },
-      {
-        type: "form",
-        appTypes: ["web_plugin", "marketing", "code_with_fun"],
-        formId: "contact-us",
-        message: {
-          success: "Thank you for submitting, we'll get back to you shortly",
-          fail: "Due to an error, we were not able to send your form"
-        },
-        button: {
-          class: "oc-button_secondary",
-          text: "Contact"
-        }
-      },
-      {
-        type: "install",
-        appTypes: ["web_plugin", "web_integration", "internal_feature"],
-        unowned: {
-          message: {
-            success: "Your app has been installed",
-            fail: "Due to an error we were not able to install your app"
-          },
-          button: {
-            class: "oc-button_primary",
-            text: "Install"
-          }
-        },
-        owned: {
-          message: {
-            success: "Your app has been uninstalled",
-            fail: "Due to an error we were not able to uninstall your app"
-          },
-          button: {
-            class: "oc-button_primary",
-            text: "Uninstall"
-          }
-        }
-      },
-      {
-        type: "download",
-        appTypes: ["downloadable"],
-        fileField: "customData.releases[0].file",
-        button: {
-          class: "oc-button_primary",
-          text: "Download"
-        }
-      }
-    ]
-  }
+  ]
 };

@@ -20,10 +20,10 @@
       "@app/*": ["apps/sidekick/src/*"],
       "@commure/sidekick-components": ["dist/libs/sidekick-components"],
       "@commure/sidekick-components-angular": [
-        "dist/libs/sidekick-components-angular"
+        "libs/sidekick-components-angular/src/index.ts"
       ],
       "@commure/sidekick-components-react": [
-        "dist/libs/sidekick-components-react"
+        "libs/sidekick-components-react/src/index.ts"
       ],
       "@commure/sidekick-components/loader": [
         "dist/libs/sidekick-components/loader"
