@@ -1,5 +1,5 @@
 import React from "react";
-import { Icon } from "@uikit/components";
+import { SkIcon } from "@commure/sidekick-components-react";
 import { IconName } from "@app/uikit/types";
 
 const BASE_CLASS = "settings-blurb-container";
@@ -19,7 +19,7 @@ export const SettingsBlurb: React.FC<SettingsBlurbProps> = ({
 }) => {
   return (
     <button className={BASE_CLASS} onClick={onClick}>
-      <Icon icon={icon} size={16} fill="neutral-white" />
+      <SkIcon icon={icon} size={16} color="neutral-white" />
       <section className={`${BASE_CLASS}__text-section`}>
         <span className={`${BASE_CLASS}__text-section__header`}>{header}</span>
         {subText && (

@@ -1,5 +1,6 @@
 import React from "react";
-import { Button, Icon } from "@app/uikit/components";
+import { SkIcon } from "@commure/sidekick-components-react";
+import { Button } from "@app/uikit/components";
 
 const BASE_CLASS = "error-boundary";
 
@@ -14,7 +15,7 @@ export const ErrorBoundary: React.FC<ErrorBoundaryProps> = ({
 }) => {
   return (
     <div className={BASE_CLASS}>
-      <Icon icon="WARNING" size={100} fill="neutral-white" />
+      <SkIcon icon="WARNING" size={100} color="neutral-white" />
       <div className={`${BASE_CLASS}--title`}> Something went wrong</div>
       <div className={`${BASE_CLASS}--description`}>{errorMessage}</div>
 
