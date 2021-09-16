@@ -51,30 +51,33 @@ yarn start
 ## Folder structure
 
 ```
-├── .github                 //- Github actions workflows config
-├── apps                    //- Monorepo apps
-│   ├── marketplace         //- Angular app for App Marketplace
+├── .github                            //- Github actions workflows config
+├── apps                               //- Monorepo apps
+│   ├── marketplace                    //- Angular app for App Marketplace
 │   ├── marketplace-e2e
-│   ├── sidekick            //- Frontend components for the Electron app
+│   ├── sidekick                       //- Frontend components for the Electron app
 │   ├── sidekick-e2e
-│   └── sidekick-electron   //- Backend modules for the Electron app
-├── dist                    //- Generated bundles on build time
+│   └── sidekick-electron              //- Backend modules for the Electron app
+├── dist                               //- Generated bundles on build time
 │   ├── apps
-│   ├── executables         //- Windows and macOS built executables
+│   ├── executables                    //- Windows and macOS built executables
 │   └── libs
-├── libs                    //- Libraries shared between apps
+├── libs                               //- Libraries shared between apps
+│   ├── sidekick-components
+│   ├── sidekick-components-angular    //- Shared components library
+│   └── sidekick-components-react
 ├── node_modules
-├── tools                   //- Scripts that act on our code base.
-│   ├── executors           //- Builder and Maker
-│   └── generators          //- File modifing scripts
-├── babel.config.json       //- Babel config
+├── tools                              //- Scripts that act on our code base.
+│   ├── executors                      //- Builder and Maker
+│   └── generators                     //- File modifying scripts
+├── babel.config.json                  //- Babel config
 ├── jest.config.js
 ├── jest.preset.js
-├── lefthook.yml            //- Pre-push hook config
-├── nx.json                 //- Extra information about projects
+├── lefthook.yml                       //- Pre-push hook config
+├── nx.json                            //- Extra information about projects
 ├── package.json
-├── tsconfig.base.json      //- Global TypeScript settings
-├── workspace.json          //- Definition of how executors run over projects
+├── tsconfig.base.json                 //- Global TypeScript settings
+├── workspace.json                     //- Definition of how executors run over projects
 ```
 
 ## Packaging
@@ -122,6 +125,8 @@ Run `yarn nx workspace-generator ny-generator` to execute a generator.
 ### _Build_
 
 Run `yarn nx build my-app` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+
+Run `yarn build:libraries` to build the shared components library. The build artifacts will be stored within the `dist/` directory. This command is initiated as part of the `yarn start` script.
 
 ### _Running unit tests_
 
