@@ -208,7 +208,7 @@ class WindowManager {
         .loadURL(url)
         .then(() => {
           this.window?.setBrowserView(this.appView);
-          this.appView.setBounds(boundaries);
+          this.appView?.setBounds(boundaries);
         })
         .catch(e => console.error(e));
     }
