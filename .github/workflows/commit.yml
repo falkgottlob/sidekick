@@ -17,6 +17,8 @@ jobs:
       - run: git fetch origin main
       - name: Install dependencies
         run: yarn
+      - name: Build libraries
+        run: yarn build:libraries
       - name: Run tests
         run: yarn test
       - name: Run Lint

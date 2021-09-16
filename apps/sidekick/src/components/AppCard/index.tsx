@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Button, Icon } from "@uikit/components";
-import { IconApp, AppStatusTag } from "@app/components";
+import { SkIcon } from "@commure/sidekick-components-react";
 import { AppStatus } from "@commure/sidekick-utils";
+import { Button } from "@uikit/components";
+import { IconApp, AppStatusTag } from "@app/components";
 
 type AppCardProps = {
   id: string;
@@ -113,7 +114,7 @@ export const AppCard: React.FC<AppCardProps> = ({
                   className={`${BASE_CLASS}__menu-item`}
                   onClick={handleDelete}
                 >
-                  <Icon icon="MINUS_CIRCLE" fill="neutral-800" />
+                  <SkIcon icon="MINUS_CIRCLE" color="neutral-800" />
                   <span className={`${BASE_CLASS}__menu-item-text`}>
                     Delete
                   </span>

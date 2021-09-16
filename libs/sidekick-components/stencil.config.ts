@@ -37,7 +37,7 @@ export const config: Config = {
       componentCorePackage: "@commure/sidekick-components",
       proxiesFile:
         "../../../libs/sidekick-components-react/src/generated/components.ts",
-      includeDefineCustomElements: true
+      includeDefineCustomElements: false
     }),
     angularOutputTarget({
       componentCorePackage: "@commure/sidekick-components",

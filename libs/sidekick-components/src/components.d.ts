@@ -27,7 +27,7 @@ export namespace Components {
         /**
           * (optional) The size adjustment of the button
          */
-        "fit"?: "tight" | "loose";
+        "fit": "tight" | "loose";
         /**
           * (optional) When present, an <a> tag will be used
          */
@@ -41,7 +41,7 @@ export namespace Components {
          */
         "isDisabled"?: boolean;
         /**
-          * (optional) If `true`, a download is triggrered
+          * (optional) If `true`, a download is triggered
          */
         "isDownload"?: boolean;
         /**
@@ -55,7 +55,7 @@ export namespace Components {
         /**
           * (optional) The size of the button
          */
-        "size"?: "small" | "large";
+        "size": "small" | "large";
         /**
           * (optional) Injected CSS styles
          */
@@ -71,7 +71,7 @@ export namespace Components {
         /**
           * (optional) Button variant
          */
-        "variant"?: "primary" | "secondary";
+        "variant": "primary" | "secondary";
     }
     interface SkIcon {
         /**
@@ -268,7 +268,7 @@ declare namespace LocalJSX {
          */
         "isDisabled"?: boolean;
         /**
-          * (optional) If `true`, a download is triggrered
+          * (optional) If `true`, a download is triggered
          */
         "isDownload"?: boolean;
         /**
