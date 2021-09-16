@@ -82,7 +82,8 @@ class WindowManager {
         backgroundColor: SIDECAR_BACKGROUND_COLOR,
         resizable: false,
         frame: false,
-        closable: false
+        closable: false,
+        movable: false
       });
       this.window.once("ready-to-show", () => {
         const notifyReact = (newValue: StoreValue) => {
