@@ -205,12 +205,14 @@ class WindowManager {
         }
       });
       this.appView.setAutoResize(autoResize);
-      this.appView.webContents.loadURL(url).catch(e => console.error(e));
+      this.appView.webContents
+        .loadURL(url)
+        .then(() => {
+          this.window?.setBrowserView(this.appView);
+          this.appView?.setBounds(boundaries);
+        })
+        .catch(e => console.error(e));
     }
-    this.window?.setBrowserView(this.appView);
-    this.appView.setBounds(boundaries);
-    // Show devtools for the embedded app process
-    // view.webContents.openDevTools({mode: 'undocked'});
   }
 
   openDevToolsAppView() {
