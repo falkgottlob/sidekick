@@ -1,3 +1,5 @@
+import "source-map-support/register";
+
 import { SquirrelEvents } from "./app/events/squirrel.events";
 import { ElectronEvents } from "./app/events/electron.events";
 import { app, BrowserWindow } from "electron";
