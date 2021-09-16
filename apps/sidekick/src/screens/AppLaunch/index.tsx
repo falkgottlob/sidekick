@@ -136,13 +136,12 @@ export const AppLaunch: React.FC = () => {
     if (isServerUp.current) {
       window.electron?.ipcRendererInvoke("closeDevToolsDevApp");
       window.electron?.closeBrowserView("developerView");
-      if (await window.electron?.ipcRendererInvoke("killDevServer")) {
-        isServerUp.current = false;
-        history.push("/app-view");
-        return;
-      }
     }
-    history.push("/app-view");
+    if (await window.electron?.ipcRendererInvoke("killDevServer")) {
+      isServerUp.current = false;
+      history.push("/app-view");
+      return;
+    }
   };
 
   const handleOpenDevTools = () => {
