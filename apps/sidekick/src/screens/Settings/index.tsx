@@ -1,6 +1,6 @@
 import React, { useState } from "react";
+import { SkButton } from "@commure/sidekick-components-react";
 import { SettingsBlurb, LogOutCard, DeveloperProgram } from "@app/components";
-import { Button } from "@uikit/components";
 import {
   PRIVACY_POLICY_URL,
   SIDEKICK_VERSION,
@@ -53,50 +53,63 @@ export const Settings: React.FC = () => {
 
   return (
     <div className={BASE_CLASS}>
-      <h1>Settings</h1>
-      {signInOption()}
-      <SettingsBlurb
-        icon="INFO"
-        header={HELP_AND_SUPPORT_TEXT}
-        subText={SUPPORT_EMAIL_TEXT}
-        onClick={onMailTo}
-      />
-      {store?.isAuthenticated && (
+      <div className={`${BASE_CLASS}__content`}>
+        <h1 className={`${BASE_CLASS}__title`}>Settings</h1>
+        {signInOption()}
         <SettingsBlurb
-          icon="TABLE"
-          header={"Are you a developer?"}
-          subText={"Join our developer program"}
-          onClick={onRoleSwitch}
+          icon="INFO"
+          header={HELP_AND_SUPPORT_TEXT}
+          subText={SUPPORT_EMAIL_TEXT}
+          onClick={onMailTo}
         />
-      )}
-      <Button
-        theme="dark"
-        text="Quit Sidekick"
-        buttonType="secondary"
-        onClick={() => {
-          window.electron.quitApp();
-        }}
-      />
-      <div className={`${BASE_CLASS}__bottom-placement`}>
-        <Button
-          theme="dark"
-          className={`${BASE_CLASS}__external-link`}
-          text={TERMS_AND_CONDITION_TEXT}
-          buttonType="primary"
+        {store?.isAuthenticated && (
+          <SettingsBlurb
+            icon="TABLE"
+            header={"Are you a developer?"}
+            subText={"Join our developer program"}
+            onClick={onRoleSwitch}
+          />
+        )}
+        <SkButton
+          onClick={() => {
+            window.electron.quitApp();
+          }}
+          fit="loose"
+          variant="secondary"
+          data-testid="sk-settings-quit"
+          isOnPrimary
+        >
+          Quit Sidekick
+        </SkButton>
+      </div>
+      <div className={`${BASE_CLASS}__footer`}>
+        <SkButton
           onClick={() => {
             openWindow(TERMS_AND_CONDITIONS_URL);
           }}
-        />
-        <Button
-          theme="dark"
-          className={`${BASE_CLASS}__external-link`}
-          text={PRIVACY_POLICY_TEXT}
-          buttonType="primary"
+          fit="loose"
+          variant="secondary"
+          data-testid="sk-settings-terms"
+          isOnPrimary
+        >
+          {TERMS_AND_CONDITION_TEXT}
+        </SkButton>
+        <SkButton
           onClick={() => {
             openWindow(PRIVACY_POLICY_URL);
           }}
-        />
-        <div className={`${BASE_CLASS}__version-text`}>
+          fit="loose"
+          variant="secondary"
+          styles={`.sk-button`}
+          data-testid="sk-settings-privacy"
+          isOnPrimary
+        >
+          {PRIVACY_POLICY_TEXT}
+        </SkButton>
+        <div
+          className={`${BASE_CLASS}__version`}
+          data-testid="sk-settings-version"
+        >
           Sidekick Version: {SIDEKICK_VERSION}
         </div>
       </div>

@@ -22,51 +22,37 @@ describe("Setting page", () => {
     });
 
     test("contains sidekick version text", () => {
-      expect(
-        screen.getByText(/Sidekick version: DEV-VERSION/i)
-      ).toBeInTheDocument();
-    });
-
-    test("contains 3 buttons on the page: terms & conditions, privacy policy, and quit application", () => {
-      expect(screen.getAllByTestId("sk-uikit-button-text")).toHaveLength(3);
+      expect(screen.getByTestId("sk-settings-version")).toBeInTheDocument();
     });
 
     test("contains button for Terms and conditions", () => {
-      expect(
-        screen.getByText("Terms and Conditions").closest("button")
-      ).toBeInTheDocument();
+      expect(screen.getByTestId("sk-settings-terms")).toBeInTheDocument();
     });
 
     test("contains button for Privacy Policy", () => {
-      expect(
-        screen.getByText("Privacy Policy").closest("button")
-      ).toBeInTheDocument();
+      expect(screen.getByTestId("sk-settings-privacy")).toBeInTheDocument();
     });
 
     test("contains button labeled Quit Sidekick", () => {
-      expect(
-        screen.getByText("Quit Sidekick").closest("button")
-      ).toBeInTheDocument();
+      expect(screen.getByTestId("sk-settings-quit")).toBeInTheDocument();
     });
 
     test("clicking on Privacy Policy opens webpage for privacy policy", () => {
-      fireEvent.click(screen.getByText("Privacy Policy").closest("button")!);
+      fireEvent.click(screen.getByTestId("sk-settings-privacy")!);
       expect(window.electron.openDocumentLink).toHaveBeenCalledWith(
         PRIVACY_POLICY_URL
       );
     });
 
     test("clicking on Terms & Conditions opens web page", () => {
-      fireEvent.click(
-        screen.getByText("Terms and Conditions").closest("button")!
-      );
+      fireEvent.click(screen.getByTestId("sk-settings-terms")!);
       expect(window.electron.openDocumentLink).toHaveBeenCalledWith(
         TERMS_AND_CONDITIONS_URL
       );
     });
 
     test("clicking on Quit Sidekick quits the application", () => {
-      fireEvent.click(screen.getByText("Quit Sidekick").closest("button")!);
+      fireEvent.click(screen.getByTestId("sk-settings-quit")!);
       expect(window.electron.quitApp).toHaveBeenCalled();
     });
   });
