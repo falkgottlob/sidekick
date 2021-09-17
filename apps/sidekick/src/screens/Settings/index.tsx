@@ -1,5 +1,5 @@
-import React from "react";
-import { SettingsBlurb, LogOutCard } from "@app/components";
+import React, { useState } from "react";
+import { SettingsBlurb, LogOutCard, DeveloperProgram } from "@app/components";
 import { Button } from "@uikit/components";
 import {
   PRIVACY_POLICY_URL,
@@ -19,6 +19,7 @@ const LOG_IN_TEXT = "Log in";
 export const Settings: React.FC = () => {
   const store = useStore();
   const history = useHistory();
+  const [developerModal, setDeveloperModal] = useState(false);
 
   const openWindow = (url: string) => {
     window.electron.openDocumentLink(url);
@@ -42,8 +43,13 @@ export const Settings: React.FC = () => {
   };
 
   const onRoleSwitch = () => {
-    // TODO PLAT2-8228: once roles are implemented
+    // TODO Waiting for open channel bug to be fixed
+    setDeveloperModal(true);
   };
+
+  if (developerModal) {
+    return <DeveloperProgram closeModal={() => setDeveloperModal(false)} />;
+  }
 
   return (
     <div className={BASE_CLASS}>
@@ -59,7 +65,7 @@ export const Settings: React.FC = () => {
         <SettingsBlurb
           icon="TABLE"
           header={"Are you a developer?"}
-          subText={"[Coming Soon]"}
+          subText={"Join our developer program"}
           onClick={onRoleSwitch}
         />
       )}

@@ -1,0 +1,83 @@
+import React, { useState } from "react";
+import { SkIcon } from "@commure/sidekick-components-react";
+import { TERMS_AND_CONDITIONS_URL, PRIVACY_POLICY_URL } from "@app/static";
+
+const BASE_CLASS = "developer-program";
+
+interface ValueProp {
+  title: string;
+}
+
+const Value: React.FC<ValueProp> = ({ title }) => {
+  return (
+    <div className={`${BASE_CLASS}__value`}>
+      <SkIcon size={80} icon="CLOUD" color="primary-200" />
+      <div className={`${BASE_CLASS}__value-text`}>{title}</div>
+    </div>
+  );
+};
+
+interface DeveloperProgramProps {
+  closeModal: () => void;
+}
+export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
+  closeModal
+}) => {
+  const [areTermsAccepted, setTermsAccepted] = useState(false);
+
+  const getDeveloperButtonClass = () => {
+    const footerButtonClass = `${BASE_CLASS}__footer-button`;
+    return areTermsAccepted
+      ? `${footerButtonClass} ${footerButtonClass}--active`
+      : footerButtonClass;
+  };
+
+  const goBack = () => {
+    closeModal();
+  };
+  return (
+    <div className={BASE_CLASS}>
+      <div className={`${BASE_CLASS}__header`}>Join Our Developer Program</div>
+      <div className={`${BASE_CLASS}__values`}>
+        {["Item 1", "Item 2", "Item 3", "Item 4"].map(value => (
+          <Value title={value} key={value} />
+        ))}
+      </div>
+      <div className={`${BASE_CLASS}__footer`}>
+        <div className={`${BASE_CLASS}__footer-section`}>
+          <input
+            type="checkbox"
+            onChange={() => {
+              setTermsAccepted(!areTermsAccepted);
+            }}
+          />
+          <p className={`${BASE_CLASS}__footer-section--text`}>
+            I accept
+            <a
+              className={`${BASE_CLASS}__footer-section--link`}
+              href={TERMS_AND_CONDITIONS_URL}
+            >
+              Terms &amp; Conditions
+            </a>
+            &amp;
+            <a
+              className={`${BASE_CLASS}__footer-section--link`}
+              href={PRIVACY_POLICY_URL}
+            >
+              Privacy Policy
+            </a>
+          </p>
+        </div>
+        <button className={getDeveloperButtonClass()}>
+          Join as a Developer
+        </button>
+        <button
+          className={`${BASE_CLASS}__footer-button ${BASE_CLASS}__footer-button--active`}
+          onClick={goBack}
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+};
