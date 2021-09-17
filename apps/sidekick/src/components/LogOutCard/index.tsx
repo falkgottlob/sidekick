@@ -11,6 +11,9 @@ export const LogOutCard: React.FC<HtmlHTMLAttributes<HTMLDivElement>> = ({
 }): React.ReactElement => {
   const history = useHistory();
 
+  window.electron?.electronToReact("logOutComplete", () => {
+    history?.replace("/");
+  });
   return (
     <div className={`${BASE_CLASS} ${className ?? ""}`}>
       <UserDisplay />
@@ -19,7 +22,6 @@ export const LogOutCard: React.FC<HtmlHTMLAttributes<HTMLDivElement>> = ({
         className={`${BASE_CLASS}__logout`}
         onClick={() => {
           window.electron.logout();
-          history.replace("/");
         }}
       >
         <SkIcon icon="LOG_OUT" color="neutral-white" />

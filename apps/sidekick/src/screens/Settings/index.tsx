@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { SettingsBlurb, LogOutCard } from "@app/components";
 import { Button } from "@uikit/components";
 import {
@@ -19,13 +19,19 @@ const LOG_IN_TEXT = "Log in";
 export const Settings: React.FC = () => {
   const store = useStore();
   const history = useHistory();
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | undefined>();
+
+  useEffect(() => {
+    // using state for isAuthenticated prevents updating settings cards before logout redirect
+    setIsAuthenticated(store?.isAuthenticated);
+  }, []);
 
   const openWindow = (url: string) => {
     window.electron.openDocumentLink(url);
   };
 
   const signInOption = () => {
-    return store?.isAuthenticated ? (
+    return isAuthenticated ? (
       <LogOutCard className={`${BASE_CLASS}__logout-card`} />
     ) : (
       <SettingsBlurb
@@ -55,7 +61,7 @@ export const Settings: React.FC = () => {
         subText={SUPPORT_EMAIL_TEXT}
         onClick={onMailTo}
       />
-      {store?.isAuthenticated && (
+      {isAuthenticated && (
         <SettingsBlurb
           icon="TABLE"
           header={"Are you a developer?"}

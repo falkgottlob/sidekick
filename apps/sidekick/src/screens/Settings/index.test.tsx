@@ -12,7 +12,8 @@ describe("Setting page", () => {
     // due to missing methods/properties
     window.electron = {
       openDocumentLink: jest.fn(),
-      quitApp: jest.fn()
+      quitApp: jest.fn(),
+      electronToReact: jest.fn()
     };
   });
 

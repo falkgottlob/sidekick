@@ -150,6 +150,9 @@ class WindowManager {
 
   async logout() {
     await googleClientManager.clearAuthCredentials();
+    this.window?.webContents.send("logOutComplete");
+    // don't clear userInfo until after logout redirect
+    StoreManager.deleteFromReactStore(StoreKey.USER_INFO);
   }
 
   focusWindow = () => {
