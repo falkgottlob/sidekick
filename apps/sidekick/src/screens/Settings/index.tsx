@@ -14,7 +14,7 @@ import { useStore } from "@app/storeContext";
 import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";
-const LOG_IN_TEXT = "Log in";
+const LOG_IN_TEXT = "Log In";
 
 export const Settings: React.FC = () => {
   const store = useStore();
