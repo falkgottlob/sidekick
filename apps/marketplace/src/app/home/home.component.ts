@@ -74,9 +74,6 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   private destroy$: Subject<void> = new Subject();
 
-  private readonly DEFAULT_FILTER_ID = "collections";
-  private readonly DEFAULT_FILTER_VALUE_ID = "allApps";
-
   constructor(
     private http: HttpClient,
     private loadingBar: LoadingBarService,
@@ -200,26 +197,6 @@ export class HomeComponent implements OnInit, OnDestroy {
       }
     ];
     this.getAppsForFilters(list);
-  }
-
-  catchSearchText(searchText: string): void {
-    this.goToBrowsePage(
-      this.DEFAULT_FILTER_ID,
-      this.DEFAULT_FILTER_VALUE_ID,
-      searchText
-    );
-  }
-
-  goToBrowsePage(
-    filterId: string,
-    filterValueId: string,
-    searchText?: string
-  ): void {
-    this.router
-      .navigate(["browse", filterId, filterValueId], {
-        queryParams: searchText ? { search: searchText } : {}
-      })
-      .then(() => window.scrollTo(0, 0));
   }
 
   onCollapseChanged(status: boolean): void {

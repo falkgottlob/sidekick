@@ -32,6 +32,9 @@ interface CMSData {
 export class HeaderComponent implements OnInit, OnDestroy {
   isSSO: any;
   isSsoConfigExist = true;
+  searchText: string
+  private readonly DEFAULT_FILTER_ID = "collections";
+  private readonly DEFAULT_FILTER_VALUE_ID = "allApps";
 
   cmsData: CMSData = {
     headerItemsDFA: [] as HeaderItemDFA[],
@@ -110,6 +113,22 @@ export class HeaderComponent implements OnInit, OnDestroy {
   }
 
   enterAction(searchText: string): void {
-    console.log("searchText", searchText);
+    this.goToBrowsePage(
+      this.DEFAULT_FILTER_ID,
+      this.DEFAULT_FILTER_VALUE_ID,
+      searchText
+    );
+  }
+
+  goToBrowsePage(
+    filterId: string,
+    filterValueId: string,
+    searchText?: string
+  ): void {
+    this.router
+      .navigate(["browse", filterId, filterValueId], {
+        queryParams: searchText ? { search: searchText } : {}
+      })
+      .then(() => window.scrollTo(0, 0));
   }
 }

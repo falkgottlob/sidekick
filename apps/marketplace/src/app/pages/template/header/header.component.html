@@ -23,6 +23,7 @@
             placeholder="Search"
             type="text"
             name="search"
+            [(ngModel)]="searchText"(input)="enterAction(searchText)"
           />
         </div>
       </div>
