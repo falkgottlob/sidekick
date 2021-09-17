@@ -159,12 +159,12 @@ export class SkInput {
 
           {this.helperText && (
             <div
-              class="input__meta"
+              class="sk-input__meta"
               id={helperTextId}
               aria-live="polite"
               aria-relevant="additions removals"
             >
-              <div class="input__helper-text">{this.helperText}</div>
+              <div class="sk-input__helper-text">{this.helperText}</div>
             </div>
           )}
         </div>
