@@ -1,5 +1,5 @@
 import React from "react";
-import { IconAvatar } from "@app/components";
+import { SkAvatar } from "@commure/sidekick-components-react";
 import { useStore } from "@app/storeContext";
 
 export const UserDisplay: React.FC = () => {
@@ -9,7 +9,7 @@ export const UserDisplay: React.FC = () => {
     <div className="user-display-container">
       {userInfo && (
         <>
-          <IconAvatar className="user-avatar" />
+          <SkAvatar src={userInfo.userPhoto} />
           <div className="user-info">
             <div className="user-info_name">{userInfo.userName}</div>
             <div className="user-info_email">{userInfo.userEmail}</div>

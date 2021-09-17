@@ -1,31 +1,23 @@
-.sidekick-home-screen {
+.sk-home {
   padding: 16px;
   height: 100%;
-}
-.sidekick-home-title-section {
-  color: color(neutral, white);
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
-  @extend %title-h4-18-24;
 
-  button {
-    background: transparent;
-    color: color(neutral, white);
-    border: none;
-    cursor: pointer;
+  &__section {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
   }
-}
-.sidekick-home-local-apps-section {
-  padding-bottom: 16px;
-}
 
-.sidekick-home-section-button {
-  height: 40px;
-  width: 100%;
-  border-radius: 4px;
-  background: transparent;
-  border: 1px solid color(neutral, white);
-  color: color(neutral, white);
-  cursor: pointer;
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  &__title {
+    @extend %title-h4-18-24;
+    color: color(neutral, white);
+    margin: 0;
+  }
 }

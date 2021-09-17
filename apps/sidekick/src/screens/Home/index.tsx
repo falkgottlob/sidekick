@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useHistory } from "react-router-dom";
-import { SkIcon } from "@commure/sidekick-components-react";
+import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
 import { LocalApps } from "@app/components";
 import { useStore } from "@app/storeContext";
@@ -22,25 +22,22 @@ export const Home: React.FC = () => {
   }, [history, store]);
 
   return (
-    <div className="sidekick-home-screen">
-      <div>
-        <div className="sidekick-home-title-section">
-          <h4>Sidekick Apps</h4>
-          <button onClick={handleOpenAppStore}>
+    <div className="sk-home">
+      <div className="sk-home__section">
+        <div className="sk-home__header">
+          <h4 className="sk-home__title">Sidekick Apps</h4>
+          <SkButton onClick={handleOpenAppStore} isIconOnly isOnPrimary>
             <SkIcon icon="PLUS" color="neutral-white" />
-          </button>
+          </SkButton>
         </div>
 
-        <button
-          className="sidekick-home-section-button"
-          onClick={handleOpenAppStore}
-        >
+        <SkButton fit="loose" onClick={handleOpenAppStore} isOnPrimary>
           Explore Sidekick Apps
-        </button>
-        {userInfo?.customData?.sidekickRole === UserRole.DEVELOPER && (
-          <LocalApps />
-        )}
+        </SkButton>
       </div>
+      {userInfo?.customData?.sidekickRole === UserRole.DEVELOPER && (
+        <LocalApps />
+      )}
     </div>
   );
 };

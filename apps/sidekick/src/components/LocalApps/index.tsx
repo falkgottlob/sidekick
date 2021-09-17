@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useHistory } from "react-router-dom";
-import { SkIcon } from "@commure/sidekick-components-react";
+import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 import {
   AppStatus,
   EventType,
@@ -75,21 +75,21 @@ export const LocalApps: React.FC = () => {
   const handleCancel = () => setErrorMessage("");
 
   return (
-    <div>
+    <div className="sk-home__section">
       {errorMessage && (
         <ErrorBoundary
           errorMessage={errorMessage}
           handleCancel={handleCancel}
         />
       )}
-      <div className="sidekick-home-title-section">
-        <h4>Local Apps</h4>
-        <button onClick={handleUploadLocalApp}>
+      <div className="sk-home__header">
+        <h4 className="sk-home__title">Local Apps</h4>
+        <SkButton onClick={handleUploadLocalApp} isIconOnly isOnPrimary>
           <SkIcon icon="PLUS" color="neutral-white" />
-        </button>
+        </SkButton>
       </div>
 
-      <div className="sidekick-local-apps-section">
+      <div className="sk-home__apps">
         {localApps.map(localApp => (
           <AppCard
             key={localApp.id}
@@ -104,12 +104,9 @@ export const LocalApps: React.FC = () => {
         ))}
       </div>
 
-      <button
-        className="sidekick-home-section-button"
-        onClick={handleUploadLocalApp}
-      >
+      <SkButton fit="loose" onClick={handleUploadLocalApp} isOnPrimary>
         Choose an app to test
-      </button>
+      </SkButton>
     </div>
   );
 };

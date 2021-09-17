@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
-import { SkIcon } from "@commure/sidekick-components-react";
+import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 import { AppStatus } from "@commure/sidekick-utils";
-import { Button } from "@uikit/components";
 import { IconApp, AppStatusTag } from "@app/components";
 
 type AppCardProps = {
@@ -103,11 +102,9 @@ export const AppCard: React.FC<AppCardProps> = ({
             <p className={`${BASE_CLASS}__desc`}>{description}</p>
           </div>
           <div className={getToggleButtonClass()} ref={node}>
-            <Button
-              icon="KEBAB_MENU"
-              buttonType="icon"
-              onClick={handleMenuState}
-            />
+            <SkButton onClick={handleMenuState} isIconOnly>
+              <SkIcon icon="KEBAB_MENU" color="neutral-800" />
+            </SkButton>
             {menuState && (
               <ul className={`${BASE_CLASS}__menu`}>
                 <li

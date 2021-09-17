@@ -39,9 +39,3 @@ $palette: (
 
 // Flat list of all color palette where each value is => [color]-[variant]: value; e.g primary-100: #ffffff
 $color-list: get-color-map($palette);
-
-$sidecarGradient: linear-gradient(
-  173.17deg,
-  rgba(67, 106, 244, 0.95) 0%,
-  rgba(55, 70, 203, 0.95) 100%
-);
