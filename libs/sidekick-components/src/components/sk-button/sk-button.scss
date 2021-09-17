@@ -55,7 +55,7 @@
       background: color(neutral, 100);
     }
 
-    &.button--on-primary {
+    &.sk-button--on-primary {
       background: color(primary, 400);
       border-radius: 50%;
       line-height: 1;
@@ -72,28 +72,7 @@
 
   &--disabled {
     cursor: not-allowed;
-
-    &.sk-button--primary {
-      background: color(primary, 200);
-      color: color(neutral, white);
-    }
-
-    &.sk-button--secondary {
-      color: color(primary, 200);
-      border-color: color(primary, 200);
-      background: color(primary, 400);
-    }
-
-    &.sk-button--primary.sk-button--on-primary {
-      background: color(primary, 100);
-      color: color(neutral, white);
-    }
-
-    &.sk-button--secondary.sk-button--on-primary {
-      background: color(primary, 400);
-      color: color(neutral, white);
-      border-color: color(neutral, white);
-    }
+    opacity: 0.5;
   }
 
   &--primary {
@@ -109,16 +88,17 @@
     }
 
     &.sk-button--on-primary {
-      background: color(primary, 300);
+      background: color(primary, 400);
+      border: 1px solid color(neutral, white);
       color: color(neutral, white);
 
       &:not(.sk-button--disabled) {
         &:hover {
-          background: color(primary, 200);
+          background: color(primary, 300);
         }
 
         &:active {
-          background: color(primary, 700);
+          background: color(primary, 400);
         }
       }
     }
@@ -128,7 +108,7 @@
     background: color(neutral, white);
     text-align: center;
     border-radius: 4px;
-    border: 1.5px solid color(primary, 400);
+    border: 1px solid color(primary, 400);
     color: color(primary, 400);
 
     &:not(.sk-button--disabled) {
@@ -144,8 +124,8 @@
     }
 
     &.sk-button--on-primary {
-      border-color: color(primary, 300);
-      background: color(primary, 400);
+      border: 0;
+      background: color(primary, 700, 0.3);
       color: color(neutral, white);
 
       &:not(.sk-button--disabled) {

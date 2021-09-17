@@ -1,8 +1,11 @@
-import { TagProps } from "@uikit/types";
+import { ComponentProps } from "react";
+import { SkTag } from "@commure/sidekick-components-react";
 import { AppStatus } from "@commure/sidekick-utils";
 
-const getAppStatusTagProps = (status: AppStatus): TagProps => {
-  const AppStatusTagProps: { [status in AppStatus]: TagProps } = {
+type SkTagProps = ComponentProps<typeof SkTag>;
+
+const getAppStatusTagProps = (status: AppStatus): SkTagProps => {
+  const AppStatusTagProps: { [status in AppStatus]: SkTagProps } = {
     [AppStatus.DRAFT]: {
       text: AppStatus.DRAFT,
       backgroundColor: "neutral-50",

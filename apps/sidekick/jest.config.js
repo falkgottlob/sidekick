@@ -21,7 +21,6 @@ module.exports = {
     }
   },
   moduleNameMapper: {
-    "^@uikit/(.*)": "<rootDir>/src/uikit/$1",
     "@app/(.*)": "<rootDir>/src/$1"
   },
   setupFilesAfterEnv: ["<rootDir>/jest.setup.js"]

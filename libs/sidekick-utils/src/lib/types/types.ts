@@ -7,6 +7,7 @@ export type SvgProps = {
 export type DisplayUserInfo = {
   userName: string;
   userEmail: string;
+  userPhoto?: string;
 };
 
 export interface SidekickLocalApp {

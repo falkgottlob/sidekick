@@ -108,7 +108,7 @@ class GoogleClientManager {
     } catch (e) {
       console.error(e);
     }
-    if (tokensResponse.res?.status !== HTTP_OK) {
+    if (tokensResponse?.res?.status !== HTTP_OK) {
       throw new Error("error refreshing access tokens");
     }
     const tokens = tokensResponse.res.data;

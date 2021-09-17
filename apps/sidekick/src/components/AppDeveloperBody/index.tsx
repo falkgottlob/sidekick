@@ -1,5 +1,5 @@
 import React from "react";
-import { Loader } from "@uikit/components";
+import { SkLoader } from "@commure/sidekick-components-react";
 
 const BASE_CLASS = "app-developer-body";
 
@@ -8,5 +8,5 @@ interface Props {
 }
 
 export const AppDeveloperBody: React.FC<Props> = ({ isLoading }) => {
-  return <div className={BASE_CLASS}>{isLoading && <Loader />}</div>;
+  return <div className={BASE_CLASS}>{isLoading && <SkLoader />}</div>;
 };

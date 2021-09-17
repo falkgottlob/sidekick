@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { useHistory, useLocation } from "react-router-dom";
+import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 import { EventType, EventScreen } from "@commure/sidekick-utils";
-import { SkIcon } from "@commure/sidekick-components-react";
-import { IconCollapse, IconCommure, IconSettings } from "@app/components";
+import { IconCommure } from "@app/components";
 
-const BASE_CLASS = "sidekick-title-bar";
+const BASE_CLASS = "sk-title-bar";
 
 export const TitleBar: React.FC = () => {
   const [platform, setPlatform] = useState<string | undefined>();
@@ -52,30 +52,25 @@ export const TitleBar: React.FC = () => {
   };
 
   const isMacOS = platform === "darwin";
-
-  const getSettingsButtonClass = () => {
-    const settingsBaseClass = `${BASE_CLASS}_settings-button`;
-    return settingsActive
-      ? `${settingsBaseClass} ${settingsBaseClass}--active`
-      : settingsBaseClass;
-  };
+  const settingsActiveClass = settingsActive
+    ? `${BASE_CLASS}__settings--active`
+    : "";
 
   return (
     <div className={BASE_CLASS}>
-      <button
-        onClick={handleToggleView}
-        className={`${BASE_CLASS}_collapse-button`}
-      >
-        {isMacOS && <IconCollapse className={`${BASE_CLASS}_collapse-icon`} />}
+      <SkButton onClick={handleToggleView} isIconOnly isOnPrimary>
+        {isMacOS && <SkIcon icon="PUSH" color="neutral-white" />}
         {!isMacOS && <SkIcon icon="CLOSE" color="neutral-white" />}
-      </button>
-      <IconCommure className={`${BASE_CLASS}_commure-logo`} />
-      <button
-        className={getSettingsButtonClass()}
+      </SkButton>
+      <IconCommure className={`${BASE_CLASS}__logo`} />
+      <SkButton
+        className={settingsActiveClass}
         onClick={handleSettingsToggle}
+        isIconOnly
+        isOnPrimary
       >
-        <IconSettings className={`${BASE_CLASS}_settings-icon`} />
-      </button>
+        <SkIcon icon="SETTINGS" color="neutral-white" />
+      </SkButton>
     </div>
   );
 };
