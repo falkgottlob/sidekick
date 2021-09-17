@@ -62,3 +62,7 @@ export enum AppStatus {
   SUSPENDED = "Suspended",
   REJECTED = "Rejected"
 }
+
+export enum Actions {
+  APP_INSTALLED = "appInstalled"
+}

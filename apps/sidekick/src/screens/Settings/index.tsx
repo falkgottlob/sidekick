@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { SettingsBlurb, LogOutCard } from "@app/components";
+import { SettingsBlurb, LogOutCard, DeveloperProgram } from "@app/components";
 import { Button } from "@uikit/components";
 import {
   PRIVACY_POLICY_URL,
@@ -21,6 +21,7 @@ export const Settings: React.FC = () => {
   const history = useHistory();
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | undefined>();
   const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
+  const [developerModal, setDeveloperModal] = useState(false);
 
   useEffect(() => {
     setIsAuthenticated(store?.isAuthenticated);
@@ -57,8 +58,13 @@ export const Settings: React.FC = () => {
   };
 
   const onRoleSwitch = () => {
-    // TODO PLAT2-8228: once roles are implemented
+    // TODO Waiting for open channel bug to be fixed
+    setDeveloperModal(true);
   };
+
+  if (developerModal) {
+    return <DeveloperProgram closeModal={() => setDeveloperModal(false)} />;
+  }
 
   return (
     <div className={BASE_CLASS}>
@@ -74,7 +80,7 @@ export const Settings: React.FC = () => {
         <SettingsBlurb
           icon="TABLE"
           header={"Are you a developer?"}
-          subText={"[Coming Soon]"}
+          subText={"Join our developer program"}
           onClick={onRoleSwitch}
         />
       )}

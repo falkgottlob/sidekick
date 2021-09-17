@@ -16,7 +16,13 @@ import {
   StoreManager
 } from "../managers";
 
-import { EventMetadata, EventType, StoreKey } from "@commure/sidekick-utils";
+import {
+  EventMetadata,
+  EventScreen,
+  EventToApp,
+  EventType,
+  StoreKey
+} from "@commure/sidekick-utils";
 import { anAuthenticatedDeveloper } from "../utils/helpers/helpers";
 
 export class ElectronEvents {
@@ -98,6 +104,10 @@ ipcMain.on("sendEventToApps", (_, message) =>
   windowManager.sendMessageToApp(message)
 );
 
+ipcMain.on("sendEventToElectron", (_, action: EventToApp) =>
+  windowManager.handleActions(action)
+);
+
 ipcMain.on("openGoogleAuthWindow", () => {
   windowManager?.createGoogleAuthView();
 });
@@ -114,8 +124,12 @@ ipcMain.on("toggleSettingsInBrowserView", (_, view: string) =>
 
 ipcMain.on(
   "trackEvent",
-  (_, eventName: EventType, screenName: string, metadata?: EventMetadata) =>
-    EventManager.track(eventName, screenName, metadata)
+  (
+    _,
+    eventName: EventType,
+    screenName: EventScreen,
+    metadata?: EventMetadata
+  ) => EventManager.track(eventName, screenName, metadata)
 );
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars

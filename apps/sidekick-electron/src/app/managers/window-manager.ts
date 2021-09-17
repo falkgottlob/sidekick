@@ -1,7 +1,14 @@
 import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import { join, resolve } from "path";
 
-import { StoreKey, StoreValue, EventToApp } from "@commure/sidekick-utils";
+import {
+  StoreKey,
+  StoreValue,
+  EventToApp,
+  Actions,
+  EventType,
+  EventScreen
+} from "@commure/sidekick-utils";
 import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
@@ -22,6 +29,7 @@ import { googleClientManager } from "./googleClientManager";
 import { StoreManager } from "./store-manager";
 import { format } from "url";
 import { App } from "../app";
+import { EventManager } from "./event-manager";
 
 class WindowManager {
   private window?: BrowserWindow;
@@ -182,6 +190,13 @@ class WindowManager {
   sendMessageToApp(message: EventToApp) {
     // warning: third party apps depend on this event, modify carefully.
     this.appView?.webContents.send("mainEvent", message);
+  }
+
+  handleActions(message: EventToApp) {
+    if (message.type === Actions.APP_INSTALLED) {
+      this.window?.webContents.reload();
+      EventManager.track(EventType.INSTALL_APP, EventScreen.EXPLORE_APPS);
+    }
   }
 
   sendLocalServerData(data: string) {
