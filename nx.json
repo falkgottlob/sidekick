@@ -47,10 +47,12 @@
       "tags": []
     },
     "sidekick-components-angular": {
-      "tags": []
+      "tags": [],
+      "implicitDependencies": ["sidekick-components"]
     },
     "sidekick-components-react": {
-      "tags": []
+      "tags": [],
+      "implicitDependencies": ["sidekick-components"]
     },
     "sidekick-e2e": {
       "tags": [],
