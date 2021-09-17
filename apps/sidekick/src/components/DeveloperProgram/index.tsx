@@ -25,6 +25,10 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
 }) => {
   const [areTermsAccepted, setTermsAccepted] = useState(false);
 
+  const openWindow = (url: string) => {
+    window.electron.openDocumentLink(url);
+  };
+
   const getDeveloperButtonClass = () => {
     const footerButtonClass = `${BASE_CLASS}__footer-button`;
     return areTermsAccepted
@@ -53,26 +57,30 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
           />
           <p className={`${BASE_CLASS}__footer-section--text`}>
             I accept
-            <a
+            <button
               className={`${BASE_CLASS}__footer-section--link`}
-              href={TERMS_AND_CONDITIONS_URL}
+              onClick={() => {
+                openWindow(TERMS_AND_CONDITIONS_URL);
+              }}
             >
               Terms &amp; Conditions
-            </a>
+            </button>
             &amp;
-            <a
+            <button
               className={`${BASE_CLASS}__footer-section--link`}
-              href={PRIVACY_POLICY_URL}
+              onClick={() => {
+                openWindow(PRIVACY_POLICY_URL);
+              }}
             >
               Privacy Policy
-            </a>
+            </button>
           </p>
         </div>
         <button className={getDeveloperButtonClass()}>
           Join as a Developer
         </button>
         <button
-          className={`${BASE_CLASS}__footer-button ${BASE_CLASS}__footer-button--active`}
+          className={`${BASE_CLASS}__footer-button ${BASE_CLASS}__footer-button--cancel`}
           onClick={goBack}
         >
           Cancel

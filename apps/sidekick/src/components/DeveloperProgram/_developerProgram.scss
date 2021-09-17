@@ -48,6 +48,12 @@
         background: color(primary, 400);
         cursor: pointer;
       }
+
+      &--cancel {
+        background: white;
+        color: color(primary, 400);
+        border: 1px solid color(primary, 400);
+      }
     }
 
     &-section {
@@ -62,14 +68,16 @@
       &--link {
         cursor: pointer;
         font-weight: 600;
-        padding-left: 4px;
-        padding-right: 4px;
         text-decoration: none;
-        color: color(primary, 600);
+        color: color(primary, 400);
+        border: none;
+        background: transparent;
+        padding-left: 3px;
+        padding-right: 3px;
       }
 
       input {
-        margin-top: 17px;
+        margin-top: 18px;
       }
     }
   }
