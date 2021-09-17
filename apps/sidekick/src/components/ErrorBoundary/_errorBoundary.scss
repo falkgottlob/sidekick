@@ -1,38 +1,36 @@
-.error-boundary {
+.sk-error-boundary {
   background-color: white;
-  height: 100%;
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  align-items: center;
+  text-align: center;
+  padding: 16px;
   position: absolute;
-  top: 54px;
-  left: 10px;
+  top: 48px;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
   z-index: 1;
-  width: 334px;
-  height: 94%;
 
-  > .sk-uikit-button {
-    width: 300px;
-    margin: 5px;
+  &__title {
+    @extend %title-h4-18-24;
+    margin-bottom: 12px;
+    text-align: center;
   }
 
-  svg {
+  &__desc {
+    @extend %body-semibold-14-18;
+    font-weight: 400;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  sk-icon {
     margin-bottom: 25px;
   }
-}
 
-.error-boundary--title {
-  @extend %title-h4-18-24;
-  margin-bottom: 12px;
-}
-
-.error-boundary--description {
-  @extend %body-semibold-14-18;
-  font-weight: 400;
-  margin-bottom: 20px;
-  width: 280px;
-  word-wrap: break-word;
-  text-align: center;
+  sk-button {
+    margin-bottom: 20px;
+  }
 }
