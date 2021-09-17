@@ -33,7 +33,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isSSO: any;
   isSsoConfigExist = true;
 
-  cmsData = {
+  cmsData: CMSData = {
     headerItemsDFA: [] as HeaderItemDFA[],
     headerLogoURL: "",
     pageInfoTitle: "",

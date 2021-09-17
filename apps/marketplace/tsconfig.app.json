@@ -5,6 +5,9 @@
     "types": []
   },
   "files": ["src/main.ts", "src/polyfills.ts"],
-  "include": ["src/**/*.d.ts"],
+  "include": [
+    "src/**/*.d.ts",
+    "../../libs/sidekick-utils/src/lib/types/global.d.ts"
+  ],
   "exclude": ["src/test.ts", "src/**/*.spec.ts", "**/*.stories.*"]
 }

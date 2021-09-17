@@ -7,7 +7,8 @@ import {
   EventMetadata,
   EventType,
   UserRole,
-  StoreKey
+  StoreKey,
+  EventScreen
 } from "@commure/sidekick-utils";
 import { StoreManager } from "./store-manager";
 import { App } from "../app";
@@ -27,7 +28,7 @@ export class EventManager {
 
   static track(
     event: EventType,
-    screenName = "mainScreen",
+    screenName = EventScreen.MAIN,
     metadata?: EventMetadata
   ) {
     if (!App.isDevelopmentMode()) {

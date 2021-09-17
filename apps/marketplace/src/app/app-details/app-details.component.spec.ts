@@ -1,21 +1,21 @@
 import { ComponentFixture, TestBed, waitForAsync } from "@angular/core/testing";
 
-import { AppDetails } from "./app-details.component";
+import { AppDetailsComponent } from "./app-details.component";
 
 describe("AppDetails", () => {
-  let component: AppDetails;
-  let fixture: ComponentFixture<AppDetails>;
+  let component: AppDetailsComponent;
+  let fixture: ComponentFixture<AppDetailsComponent>;
 
   beforeEach(
     waitForAsync(() => {
       TestBed.configureTestingModule({
-        declarations: [AppDetails]
+        declarations: [AppDetailsComponent]
       }).compileComponents();
     })
   );
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(AppDetails);
+    fixture = TestBed.createComponent(AppDetailsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
