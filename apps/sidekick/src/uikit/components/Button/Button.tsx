@@ -6,7 +6,7 @@ import {
   ButtonIconPosition,
   ButtonTheme
 } from "@uikit/types";
-import { Icon } from "@uikit/components";
+import { SkIcon } from "@commure/sidekick-components-react";
 import { getClasses } from "./helpers";
 
 export interface ButtonProps
@@ -46,7 +46,7 @@ export const Button: React.FC<ButtonProps> = ({
       {...props}
       data-testid="sk-uikit-button"
     >
-      {icon && <Icon icon={icon} />}
+      {icon && <SkIcon icon={icon} />}
       {text && buttonType !== "icon" && (
         <span
           className={`${BASE_CLASS}__text`}
