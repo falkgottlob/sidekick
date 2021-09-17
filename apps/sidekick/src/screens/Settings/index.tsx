@@ -20,11 +20,14 @@ export const Settings: React.FC = () => {
   const store = useStore();
   const history = useHistory();
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | undefined>();
+  const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
 
   useEffect(() => {
-    // using state for isAuthenticated prevents updating settings cards before logout redirect
     setIsAuthenticated(store?.isAuthenticated);
-  }, []);
+    if (!store?.isAuthenticated && logOutAttempt) {
+      history?.replace("/");
+    }
+  }, [store, logOutAttempt]);
 
   const openWindow = (url: string) => {
     window.electron.openDocumentLink(url);
@@ -32,7 +35,13 @@ export const Settings: React.FC = () => {
 
   const signInOption = () => {
     return isAuthenticated ? (
-      <LogOutCard className={`${BASE_CLASS}__logout-card`} />
+      <LogOutCard
+        className={`${BASE_CLASS}__logout-card`}
+        onLogOutClick={() => {
+          window.electron.logout();
+          setLogOutAttempt(true);
+        }}
+      />
     ) : (
       <SettingsBlurb
         icon="LOG_IN"

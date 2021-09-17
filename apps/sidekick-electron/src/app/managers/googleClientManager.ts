@@ -137,6 +137,7 @@ class GoogleClientManager {
 
   clearAuthStoreValues() {
     StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
+    StoreManager.deleteFromReactStore(StoreKey.USER_INFO);
     StoreManager.deleteFromElectronStore(StoreKey.TOKEN_EXPIRY);
     StoreManager.deleteFromElectronStore(StoreKey.INACTIVE_TIME);
   }
