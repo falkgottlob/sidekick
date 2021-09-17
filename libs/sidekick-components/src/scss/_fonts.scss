@@ -1,13 +1,15 @@
+$inter-font-path: "./fonts" !default;
+
 @font-face {
   font-family: "Inter";
-  src: url("./fonts/Inter-Regular.ttf") format("truetype");
+  src: url("#{$inter-font-path}/Inter-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
 }
 
 @font-face {
   font-family: "Inter";
-  src: url("./fonts/Inter-SemiBold.ttf") format("truetype");
+  src: url("#{$inter-font-path}/Inter-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
 }

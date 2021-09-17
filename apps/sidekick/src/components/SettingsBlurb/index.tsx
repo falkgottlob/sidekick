@@ -1,13 +1,12 @@
 import React from "react";
 import { SkIcon } from "@commure/sidekick-components-react";
-import { IconName } from "@app/uikit/types";
 
 const BASE_CLASS = "settings-blurb-container";
 
 interface SettingsBlurbProps {
   header: string;
   subText?: string;
-  icon: IconName;
+  icon: React.ComponentProps<typeof SkIcon>["icon"];
   onClick: () => void;
 }
 
