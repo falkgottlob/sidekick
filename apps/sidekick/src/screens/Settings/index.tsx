@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useLayoutEffect, useState } from "react";
 import { SettingsBlurb, LogOutCard, DeveloperProgram } from "@app/components";
 import { Button } from "@uikit/components";
 import {
@@ -23,12 +23,12 @@ export const Settings: React.FC = () => {
   const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
   const [developerModal, setDeveloperModal] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setIsAuthenticated(store?.isAuthenticated);
     if (!store?.isAuthenticated && logOutAttempt) {
       history?.replace("/");
     }
-  }, [store, logOutAttempt]);
+  }, [store, history]);
 
   const openWindow = (url: string) => {
     window.electron.openDocumentLink(url);
