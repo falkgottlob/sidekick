@@ -1,6 +1,6 @@
 {
   "extends": "./tsconfig.json",
-  "include": ["**/*.ts"],
+  "include": ["**/*.ts", "../../libs/sidekick-utils/src/lib/types/global.d.ts"],
   "exclude": ["src/**/*.spec.ts", "src/**/*.d.ts"],
   "compilerOptions": {
     "types": ["jest", "node"]

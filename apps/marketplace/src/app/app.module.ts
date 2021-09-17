@@ -25,7 +25,7 @@ import {
 import { FileService } from "@core/services/file.service";
 import { OcAppsSearchService } from "@core/services/oc-apps-search.service";
 import { AppsSearchService } from "@openchannel/angular-common-components/src/lib/form-components";
-import { AppDetails } from "./app-details/app-details.component";
+import { AppDetailsComponent } from "./app-details/app-details.component";
 
 function getApiUrl(): string {
   if (environment.enableProxy) {
@@ -37,7 +37,12 @@ function getApiUrl(): string {
 export const OC_API_URL = getApiUrl();
 
 @NgModule({
-  declarations: [AppComponent, HomeComponent, NotFoundComponent, AppDetails],
+  declarations: [
+    AppComponent,
+    HomeComponent,
+    NotFoundComponent,
+    AppDetailsComponent
+  ],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [
     HttpClientModule,

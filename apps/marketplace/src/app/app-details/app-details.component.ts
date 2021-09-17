@@ -1,4 +1,6 @@
 import { Component, Input } from "@angular/core";
+import { EventService } from "@core/services/event.service";
+import { Actions } from "@commure/sidekick-utils";
 
 export interface AppDisplayDetails {
   id: string;
@@ -13,11 +15,14 @@ export interface AppDisplayDetails {
   templateUrl: "./app-details.component.html",
   styleUrls: ["./app-details.component.scss"]
 })
-export class AppDetails {
+export class AppDetailsComponent {
   @Input() apps: AppDisplayDetails[];
+
+  constructor(private eventTracker: EventService) {}
 
   install(): void {
     // TODO: add install functionality PLAT2-7853
+    this.eventTracker.dispatchAction(Actions.APP_INSTALLED);
     window.alert("We need to install!");
   }
 }
