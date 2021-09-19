@@ -22,37 +22,37 @@ describe("Setting page", () => {
       render(<Settings />);
     });
 
-    test("contains sidekick version text", () => {
+    it("contains sidekick version text", () => {
       expect(screen.getByTestId("sk-settings-version")).toBeInTheDocument();
     });
 
-    test("contains button for Terms and conditions", () => {
+    it("contains button for Terms and conditions", () => {
       expect(screen.getByTestId("sk-settings-terms")).toBeInTheDocument();
     });
 
-    test("contains button for Privacy Policy", () => {
+    it("contains button for Privacy Policy", () => {
       expect(screen.getByTestId("sk-settings-privacy")).toBeInTheDocument();
     });
 
-    test("contains button labeled Quit Sidekick", () => {
+    it("contains button labeled Quit Sidekick", () => {
       expect(screen.getByTestId("sk-settings-quit")).toBeInTheDocument();
     });
 
-    test("clicking on Privacy Policy opens webpage for privacy policy", () => {
+    it("clicking on Privacy Policy opens webpage for privacy policy", () => {
       fireEvent.click(screen.getByTestId("sk-settings-privacy")!);
       expect(window.electron.openDocumentLink).toHaveBeenCalledWith(
         PRIVACY_POLICY_URL
       );
     });
 
-    test("clicking on Terms & Conditions opens web page", () => {
+    it("clicking on Terms & Conditions opens web page", () => {
       fireEvent.click(screen.getByTestId("sk-settings-terms")!);
       expect(window.electron.openDocumentLink).toHaveBeenCalledWith(
         TERMS_AND_CONDITIONS_URL
       );
     });
 
-    test("clicking on Quit Sidekick quits the application", () => {
+    it("clicking on Quit Sidekick quits the application", () => {
       fireEvent.click(screen.getByTestId("sk-settings-quit")!);
       expect(window.electron.quitApp).toHaveBeenCalled();
     });

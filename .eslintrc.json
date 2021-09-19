@@ -63,7 +63,8 @@
               }
             ]
           }
-        ]
+        ],
+        "jest/consistent-test-it": ["error", { "fn": "it" }]
       }
     },
     {
