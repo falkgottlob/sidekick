@@ -99,7 +99,7 @@ export const Settings: React.FC = () => {
         {store?.isAuthenticated && role === UserRole.DEVELOPER && (
           <SettingsBlurb
             icon="TABLE"
-            header={"Are you a Clinician?"}
+            header={"Are you a clinician?"}
             subText={"Explore the Clinician Experience"}
             onClick={changeToClinicianRole}
           />
