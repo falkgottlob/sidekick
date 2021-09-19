@@ -72,6 +72,7 @@ export const Settings: React.FC = () => {
       "sendUserRoleToStore",
       UserRole.CLINICIAN
     );
+    setRole(UserRole.CLINICIAN);
   };
   if (developerModal) {
     return <DeveloperProgram closeModal={() => setDeveloperModal(false)} />;
