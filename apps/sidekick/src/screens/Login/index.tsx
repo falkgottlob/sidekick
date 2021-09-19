@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
-import { useHistory } from "react-router-dom";
+
 
 import { IconGoogleMultiColor } from "@app/components";
 import { useStore } from "@app/storeContext";
+import { useHistory } from "react-router-dom";
+
 import { Conditions } from "./Conditions";
 import { LoginButton } from "./LoginButton";
 

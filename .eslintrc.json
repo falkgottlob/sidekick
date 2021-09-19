@@ -31,6 +31,26 @@
         "import/first": "error",
         // Require a newline after imports
         "import/newline-after-import": "error",
+        // Order of the import matters
+        "import/order": [
+          "error",
+          {
+            "groups": ["builtin", "external", "internal"],
+            "pathGroups": [
+              {
+                "pattern": "react",
+                "group": "external",
+                "position": "before"
+              }
+            ],
+            "pathGroupsExcludedImportTypes": ["react"],
+            "newlines-between": "always",
+            "alphabetize": {
+              "order": "asc",
+              "caseInsensitive": true
+            }
+          }
+        ],
         "@nrwl/nx/enforce-module-boundaries": [
           "off",
           {
