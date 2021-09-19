@@ -6,7 +6,6 @@ import {
 } from "@commure/sidekick-components/loader";
 import * as ReactDOM from "react-dom";
 
-
 import { App } from "./App";
 
 ReactDOM.render(

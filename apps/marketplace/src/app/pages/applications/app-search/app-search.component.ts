@@ -22,7 +22,6 @@ import { map, takeUntil, tap } from "rxjs/operators";
 
 import { pageConfig } from "../../../../assets/data/configData";
 
-
 @Component({
   selector: "sidekick-app-search",
   templateUrl: "./app-search.component.html",

@@ -11,7 +11,6 @@ import {
 import fetch from "node-fetch";
 import { v4 as uuidv4 } from "uuid";
 
-
 import { environment } from "../../environments/environment";
 import { App } from "../app";
 import { StoreManager } from "./store-manager";

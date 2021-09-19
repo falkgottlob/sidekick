@@ -6,7 +6,6 @@ import { MyAppsComponent } from "./my-apps/my-apps.component";
 import { MyCompanyComponent } from "./my-company/my-company.component";
 import { MyProfileComponent } from "./my-profile/my-profile.component";
 
-
 const routes: Routes = [
   {
     path: "profile",

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 
-
 import { IconGoogleMultiColor } from "@app/components";
 import { useStore } from "@app/storeContext";
 import { useHistory } from "react-router-dom";

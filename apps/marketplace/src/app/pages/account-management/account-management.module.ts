@@ -16,7 +16,6 @@ import { MyCompanyComponent } from "./my-company/my-company.component";
 import { GeneralProfileComponent } from "./my-profile/general/general-profile.component";
 import { MyProfileComponent } from "./my-profile/my-profile.component";
 
-
 @NgModule({
   declarations: [
     MyProfileComponent,
