@@ -1,16 +1,17 @@
-import { BrowserWindow, screen, Size } from "electron";
 import path, { join } from "path";
+import { format } from "url";
 
 import { EventType } from "@commure/sidekick-utils";
-import { EventManager } from "./event-manager";
+import { BrowserWindow, screen, Size } from "electron";
+
+import { App } from "../app";
 import {
   APP_STORE_NAME,
   APP_STORE_URL,
   DEFAULT_WEB_PREFERENCES
 } from "../utils/constants";
 import { getAppStoreBounds } from "../utils/helpers/helpers";
-import { App } from "../app";
-import { format } from "url";
+import { EventManager } from "./event-manager";
 
 class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;

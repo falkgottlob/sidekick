@@ -1,4 +1,3 @@
-import { contextBridge, ipcRenderer } from "electron";
 import {
   EventMetadata,
   EventToApp,
@@ -6,6 +5,7 @@ import {
   OpenChannelCredentials,
   ReactStore
 } from "@commure/sidekick-utils";
+import { contextBridge, ipcRenderer } from "electron";
 
 const exposedMethods = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

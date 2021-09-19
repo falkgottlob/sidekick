@@ -1,5 +1,6 @@
-import { extractUserInfo } from "../utils/helpers/authHelpers";
 import { DisplayUserInfo, GooglePersonResponse } from "@commure/sidekick-utils";
+
+import { extractUserInfo } from "../utils/helpers/authHelpers";
 
 jest.mock("../../environments/environment", () => ({
   environment: {
@@ -56,16 +57,16 @@ describe("extractUserInfo", () => {
     userName: "",
     userEmail: ""
   };
-  test("returns expected format given google response", () => {
+  it("returns expected format given google response", () => {
     const result = extractUserInfo(googleResultData);
     expect(result).toEqual(formattedResult);
   });
-  test("does not error on undefined", () => {
+  it("does not error on undefined", () => {
     // @ts-ignore: passing in undefined
     const result = extractUserInfo(undefined);
     expect(result).toEqual(expectedUndefinedUser);
   });
-  test("handles empty name and email arrays", () => {
+  it("handles empty name and email arrays", () => {
     const emptyArrays = {
       resourceName: "people/1092someString830847",
       eTag: "%EgcBAgksometagDhYZkZ5NENzcz0=",

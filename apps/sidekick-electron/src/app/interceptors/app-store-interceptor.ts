@@ -1,5 +1,6 @@
-import { session } from "electron";
 import { OPEN_CHANNEL_API, OPEN_CHANNEL_ORIGIN } from "@commure/sidekick-utils";
+import { session } from "electron";
+
 import { APP_STORE_URL } from "../utils/constants";
 
 const urlsToIntercept = {

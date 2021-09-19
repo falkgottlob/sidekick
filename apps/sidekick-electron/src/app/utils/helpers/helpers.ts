@@ -1,12 +1,13 @@
-import { Size, Rectangle } from "electron";
 import { isDevBypassLoginFeatureFlag, StoreKey } from "@commure/sidekick-utils";
+import { Size, Rectangle } from "electron";
+
+import { App } from "../../app";
+import { StoreManager } from "../../managers";
 import {
   DEFAULT_INACTIVE_LOGOUT_SECONDS,
   SIDECAR_WIDTH,
   TITLE_BAR_HEIGHT
 } from "../constants";
-import { StoreManager } from "../../managers";
-import { App } from "../../app";
 
 export function shouldForceLogout(inactiveTime: string): boolean {
   const inactiveDateTime = new Date(inactiveTime).getTime();

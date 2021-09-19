@@ -1,11 +1,13 @@
-import { BrowserWindow, shell, app } from "electron";
 import os from "os";
+
+import { BrowserWindow, shell, app } from "electron";
+
 import { environment } from "../environments/environment";
 import { ElectronEvents } from "./events/electron.events";
+import { appStoreInterceptor } from "./interceptors";
 import { windowManager } from "./managers";
 import { initializeMenu } from "./utils/menu";
 import { destroyTray, registerTray } from "./utils/tray";
-import { appStoreInterceptor } from "./interceptors";
 
 export class App {
   // Keep a global reference of the window object, if you don't, the window will

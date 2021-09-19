@@ -1,5 +1,6 @@
 // @ts-expect-error
 import * as pty from "profoundjs-node-pty";
+
 import { App } from "../app";
 
 class TerminalManager {

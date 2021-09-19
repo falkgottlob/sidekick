@@ -3,9 +3,17 @@
  * between the frontend to the electron backend.
  */
 
-import { app, dialog, ipcMain, Notification, shell } from "electron";
 import fs from "fs";
 import path from "path";
+
+import {
+  EventMetadata,
+  EventScreen,
+  EventToApp,
+  EventType,
+  StoreKey
+} from "@commure/sidekick-utils";
+import { app, dialog, ipcMain, Notification, shell } from "electron";
 import { v4 as uuidv4 } from "uuid";
 
 import {
@@ -15,14 +23,6 @@ import {
   terminalManager,
   StoreManager
 } from "../managers";
-
-import {
-  EventMetadata,
-  EventScreen,
-  EventToApp,
-  EventType,
-  StoreKey
-} from "@commure/sidekick-utils";
 import { anAuthenticatedDeveloper } from "../utils/helpers/helpers";
 
 export class ElectronEvents {

@@ -1,4 +1,3 @@
-import fetch from "node-fetch";
 import {
   CSRF_TOKEN_ENDPOINT,
   EXTERNAL_AUTH_ENDPOINT,
@@ -9,8 +8,10 @@ import {
   UpdateOpenChannelUser,
   USER_ACCOUNT_ENDPOINT
 } from "@commure/sidekick-utils";
-import { StoreManager } from "./store-manager";
+import fetch from "node-fetch";
+
 import { HTTP_OK } from "../utils/constants";
+import { StoreManager } from "./store-manager";
 
 class OpenChannelManager {
   public openChannelAccessToken?: string;
