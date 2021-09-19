@@ -1,8 +1,11 @@
 import "source-map-support/register";
 
-import { SquirrelEvents } from "./app/events/squirrel.events";
-import { ElectronEvents } from "./app/events/electron.events";
 import { app, BrowserWindow } from "electron";
+
+import { ElectronEvents } from "./app/events/electron.events";
+import { SquirrelEvents } from "./app/events/squirrel.events";
+// App depends on ElectronEvents
+// eslint-disable-next-line import/order
 import { App } from "./app/app";
 // import { fibonacci } from "@commure/bluejay";
 
