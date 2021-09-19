@@ -143,6 +143,11 @@ ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
   StoreManager.setReactStoreValue(StoreKey.LOCAL_APPS, localAppDetail);
 });
 
+// sends userRole to the store
+ipcMain.handle("sendUserRoleToStore", (_, userRole) => {
+  StoreManager.setReactStoreValue(StoreKey.USER_ROLE, userRole);
+});
+
 ipcMain.handle("folderSelector", () =>
   ElectronEvents.folderSelector().then(paths => paths.filePaths)
 );

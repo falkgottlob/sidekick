@@ -3,13 +3,17 @@ import React, { useEffect, useState } from "react";
 import { LocalApps } from "@app/components";
 import { useStore } from "@app/storeContext";
 import { SkButton, SkIcon } from "@commure/sidekick-components-react";
-import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
+// TODO: PLAT2-8608 Open Channel Bug
+// import { OpenChannelUserObject } from "@commure/sidekick-utils";
+import { UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
 
 export const Home: React.FC = () => {
-  const [userInfo, setUserInfo] = useState<OpenChannelUserObject>({});
+  // TODO: PLAT2-8608 Open Channel Bug
+  // const [userInfo, setUserInfo] = useState<OpenChannelUserObject>({});
+  const [userRole, setUserRole] = useState<UserRole>();
   const store = useStore();
   const history = useHistory();
 
@@ -17,8 +21,12 @@ export const Home: React.FC = () => {
     if (!store?.isAuthenticated) {
       history?.replace("/");
     }
-    if (store?.openChannelUserInfo) {
-      setUserInfo(store.openChannelUserInfo as OpenChannelUserObject);
+    // TODO: PLAT2-8608 Open Channel Bug
+    // if (store?.openChannelUserInfo) {
+    //   setUserInfo(store.openChannelUserInfo as OpenChannelUserObject);
+    // }
+    if (store?.userRole) {
+      setUserRole(store?.userRole);
     }
   }, [history, store]);
 
@@ -36,9 +44,7 @@ export const Home: React.FC = () => {
           Explore Sidekick Apps
         </SkButton>
       </div>
-      {userInfo?.customData?.sidekickRole === UserRole.DEVELOPER && (
-        <LocalApps />
-      )}
+      {userRole === UserRole.DEVELOPER && <LocalApps />}
     </div>
   );
 };

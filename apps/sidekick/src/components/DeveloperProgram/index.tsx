@@ -2,6 +2,7 @@ import React, { useState } from "react";
 
 import { TERMS_AND_CONDITIONS_URL, PRIVACY_POLICY_URL } from "@app/static";
 import { SkIcon } from "@commure/sidekick-components-react";
+import { UserRole } from "@commure/sidekick-utils";
 
 const BASE_CLASS = "developer-program";
 
@@ -35,6 +36,18 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
     return areTermsAccepted
       ? `${footerButtonClass} ${footerButtonClass}--active`
       : footerButtonClass;
+  };
+
+  const changeToDeveloperRole = () => {
+    try {
+      window.electron?.ipcRendererInvoke(
+        "sendUserRoleToStore",
+        UserRole.DEVELOPER
+      );
+      closeModal();
+    } catch (e) {
+      console.error("Error occurred when switching roles");
+    }
   };
 
   const goBack = () => {
@@ -77,7 +90,10 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
             </button>
           </p>
         </div>
-        <button className={getDeveloperButtonClass()}>
+        <button
+          className={getDeveloperButtonClass()}
+          onClick={changeToDeveloperRole}
+        >
           Join as a Developer
         </button>
         <button
