@@ -1,25 +1,27 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
 import { Location } from "@angular/common";
-import {
-  AppsService,
-  FrontendService,
-  Page,
-  TitleService
-} from "@openchannel/angular-common-services";
-import { map, takeUntil, tap } from "rxjs/operators";
-import { Observable, Subject } from "rxjs";
+import { HttpParams } from "@angular/common/http";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
-import { pageConfig } from "../../../../assets/data/configData";
 import { LoadingBarService } from "@ngx-loading-bar/core";
 import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
-import { HttpParams } from "@angular/common/http";
-import { isString, forEach } from "lodash";
 import {
   Filter,
   FullAppData,
   OcSidebarSelectModel,
   SidebarValue
 } from "@openchannel/angular-common-components";
+import {
+  AppsService,
+  FrontendService,
+  Page,
+  TitleService
+} from "@openchannel/angular-common-services";
+import { isString, forEach } from "lodash";
+import { Observable, Subject } from "rxjs";
+import { map, takeUntil, tap } from "rxjs/operators";
+
+import { pageConfig } from "../../../../assets/data/configData";
+
 
 @Component({
   selector: "sidekick-app-search",

@@ -1,5 +1,6 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
+
 import { CommonLayoutComponent } from "./common-layout.component";
 
 const routes: Routes = [

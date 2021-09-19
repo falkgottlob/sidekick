@@ -1,6 +1,6 @@
 import { Component, Input } from "@angular/core";
-import { EventService } from "@core/services/event.service";
 import { Actions } from "@commure/sidekick-utils";
+import { EventService } from "@core/services/event.service";
 
 export interface AppDisplayDetails {
   id: string;

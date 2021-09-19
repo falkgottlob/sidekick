@@ -4,8 +4,6 @@ import { Injectable } from "@angular/core";
   providedIn: "root"
 })
 export class ElectronService {
-  constructor() {}
-
   getElectronConnection() {
     return (<any>window).electron;
   }

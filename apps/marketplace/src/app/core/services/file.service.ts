@@ -1,11 +1,11 @@
-import { Injectable } from "@angular/core";
-import { FileUploadDownloadService } from "@openchannel/angular-common-services";
-import { Observable } from "rxjs";
 import { HttpResponse, HttpUploadProgressEvent } from "@angular/common/http";
+import { Injectable } from "@angular/core";
 import {
   FileUploaderService,
   FileDetails
 } from "@openchannel/angular-common-components";
+import { FileUploadDownloadService } from "@openchannel/angular-common-services";
+import { Observable } from "rxjs";
 
 @Injectable()
 export class FileService extends FileUploaderService {

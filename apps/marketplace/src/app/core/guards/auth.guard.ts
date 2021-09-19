@@ -5,11 +5,11 @@ import {
   Router,
   RouterStateSnapshot
 } from "@angular/router";
+import { LoadingBarService } from "@ngx-loading-bar/core";
+import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
 import { AuthenticationService } from "@openchannel/angular-common-services";
 import { Observable } from "rxjs";
 import { tap } from "rxjs/operators";
-import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
-import { LoadingBarService } from "@ngx-loading-bar/core";
 
 @Injectable({ providedIn: "root" })
 export class AuthGuard implements CanActivate {

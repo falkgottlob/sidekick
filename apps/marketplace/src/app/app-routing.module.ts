@@ -1,8 +1,9 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
-import { CommonLayoutComponent } from "./pages/common-layout.component";
+
 import { HomeComponent } from "./home/home.component";
 import { NotFoundComponent } from "./not-found/not-found.component";
+import { CommonLayoutComponent } from "./pages/common-layout.component";
 
 const routes: Routes = [
   {
