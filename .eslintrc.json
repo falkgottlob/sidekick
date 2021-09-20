@@ -73,7 +73,7 @@
       // We set parserOptions.project for the project to allow TypeScript to create the type-checker behind the scenes when we run linting
       "parserOptions": {
         "project": [
-          "apps/**/tsconfig.*?.json",
+          "apps/**/(tsconfig.json|tsconfig.*?.json)",
           "libs/**/tsconfig.*?.json",
           "tools/**/tsconfig.*?.json"
         ]
