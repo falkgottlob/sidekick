@@ -1,5 +1,4 @@
-# sk-icon
-
+The Icon component provides a multitude of icons in various colors and sizes.
 <!-- Auto Generated Below -->
 
 

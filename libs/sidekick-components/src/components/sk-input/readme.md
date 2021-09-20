@@ -1,4 +1,4 @@
-Input is a wrapper for custom inputs providing the label, helperText and errors.
+The Input is a wrapper for custom inputs providing the label, helperText and errors.
 
 
 <!-- Auto Generated Below -->

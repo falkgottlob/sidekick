@@ -1,10 +1,10 @@
-import { Config } from "@stencil/core";
-import { sass } from "@stencil/sass";
-import { reactOutputTarget } from "@stencil/react-output-target";
 import {
   angularOutputTarget,
   ValueAccessorConfig
 } from "@stencil/angular-output-target";
+import { Config } from "@stencil/core";
+import { reactOutputTarget } from "@stencil/react-output-target";
+import { sass } from "@stencil/sass";
 
 const angularValueAccessorBindings: ValueAccessorConfig[] = [];
 

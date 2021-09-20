@@ -1,4 +1,4 @@
-The Avatar is use inside the navigations and form, and can display a photo of the current user.
+The Avatar is used inside the navigation and form, and can display a photo of the current user.
 
 <!-- Auto Generated Below -->
 
