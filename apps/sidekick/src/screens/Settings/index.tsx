@@ -89,7 +89,7 @@ export const Settings: React.FC = () => {
           subText={SUPPORT_EMAIL_TEXT}
           onClick={onMailTo}
         />
-        {store?.isAuthenticated && role === UserRole.CLINICIAN && (
+        {isAuthenticated && role === UserRole.CLINICIAN && (
           <SettingsBlurb
             icon="TABLE"
             header={"Are you a developer?"}
@@ -97,7 +97,7 @@ export const Settings: React.FC = () => {
             onClick={() => setDeveloperModal(true)}
           />
         )}
-        {store?.isAuthenticated && role === UserRole.DEVELOPER && (
+        {isAuthenticated && role === UserRole.DEVELOPER && (
           <SettingsBlurb
             icon="TABLE"
             header={"Are you a clinician?"}
