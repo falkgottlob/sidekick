@@ -1,5 +1,5 @@
 {
-  "$schema": "./maker.schema.json",
+  "$schema": "makerSchema.json",
   "productName": "Sidekick",
   "appId": "com.sidekick",
   "copyright": "Copyright © 2021 Commure",

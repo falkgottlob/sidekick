@@ -252,7 +252,7 @@ function mergePresetOptions(
     options["sourceRoot"],
     "app",
     "options",
-    "maker.options.json"
+    "makerOptions.json"
   );
 
   if (statSync(externalOptionsPath).isFile()) {
