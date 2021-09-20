@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { SkIcon } from "@commure/sidekick-components-react";
+
 import { TERMS_AND_CONDITIONS_URL, PRIVACY_POLICY_URL } from "@app/static";
+import { SkIcon } from "@commure/sidekick-components-react";
 
 const BASE_CLASS = "developer-program";
 

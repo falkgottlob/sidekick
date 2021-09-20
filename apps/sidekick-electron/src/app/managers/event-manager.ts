@@ -1,6 +1,4 @@
 import OS from "os";
-import { v4 as uuidv4 } from "uuid";
-import fetch from "node-fetch";
 
 import {
   AnalyticsEvent,
@@ -10,9 +8,12 @@ import {
   StoreKey,
   EventScreen
 } from "@commure/sidekick-utils";
-import { StoreManager } from "./store-manager";
-import { App } from "../app";
+import fetch from "node-fetch";
+import { v4 as uuidv4 } from "uuid";
+
 import { environment } from "../../environments/environment";
+import { App } from "../app";
+import { StoreManager } from "./store-manager";
 
 export class EventManager {
   static async sendSumoEvent(eventObject: AnalyticsEvent) {

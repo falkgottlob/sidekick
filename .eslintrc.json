@@ -31,6 +31,26 @@
         "import/first": "error",
         // Require a newline after imports
         "import/newline-after-import": "error",
+        // Order of the import matters
+        "import/order": [
+          "error",
+          {
+            "groups": ["builtin", "external", "internal"],
+            "pathGroups": [
+              {
+                "pattern": "react",
+                "group": "external",
+                "position": "before"
+              }
+            ],
+            "pathGroupsExcludedImportTypes": ["react"],
+            "newlines-between": "always",
+            "alphabetize": {
+              "order": "asc",
+              "caseInsensitive": true
+            }
+          }
+        ],
         "@nrwl/nx/enforce-module-boundaries": [
           "off",
           {
@@ -43,7 +63,8 @@
               }
             ]
           }
-        ]
+        ],
+        "jest/consistent-test-it": ["error", { "fn": "it" }]
       }
     },
     {
@@ -52,7 +73,7 @@
       // We set parserOptions.project for the project to allow TypeScript to create the type-checker behind the scenes when we run linting
       "parserOptions": {
         "project": [
-          "apps/**/tsconfig.*?.json",
+          "apps/**/(tsconfig.json|tsconfig.*?.json)",
           "libs/**/tsconfig.*?.json",
           "tools/**/tsconfig.*?.json"
         ]

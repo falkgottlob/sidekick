@@ -1,4 +1,5 @@
 import React, { ComponentProps } from "react";
+
 import { SkIcon } from "@commure/sidekick-components-react";
 
 const BASE_CLASS = "settings-blurb-container";

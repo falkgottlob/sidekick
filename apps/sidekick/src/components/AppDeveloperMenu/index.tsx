@@ -1,4 +1,5 @@
 import React from "react";
+
 import { SkIcon } from "@commure/sidekick-components-react";
 import { AppInfo } from "@commure/sidekick-utils";
 

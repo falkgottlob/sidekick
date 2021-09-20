@@ -1,7 +1,9 @@
-import { app, autoUpdater, dialog } from "electron";
 import { platform, arch } from "os";
-import { UPDATE_SERVER_URL } from "../utils/constants";
+
+import { app, autoUpdater, dialog } from "electron";
+
 import { App } from "../app";
+import { UPDATE_SERVER_URL } from "../utils/constants";
 
 export class UpdateEvents {
   // initialize auto update service - most be invoked only in production

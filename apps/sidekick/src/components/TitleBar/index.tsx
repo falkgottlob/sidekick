@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { useHistory, useLocation } from "react-router-dom";
+
+import { IconCommure } from "@app/components";
 import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 import { EventType, EventScreen } from "@commure/sidekick-utils";
-import { IconCommure } from "@app/components";
+import { useHistory, useLocation } from "react-router-dom";
 
 const BASE_CLASS = "sk-title-bar";
 

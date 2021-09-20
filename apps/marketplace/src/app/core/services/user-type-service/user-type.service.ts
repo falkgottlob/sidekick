@@ -1,5 +1,4 @@
 import { Injectable } from "@angular/core";
-import { Observable, of } from "rxjs";
 import { OcEditUserFormConfig } from "@openchannel/angular-common-components";
 import {
   Page,
@@ -9,9 +8,10 @@ import {
   UserAccountTypesService,
   UsersService
 } from "@openchannel/angular-common-services";
+import { cloneDeep, keyBy } from "lodash";
+import { Observable, of } from "rxjs";
 import { forkJoin } from "rxjs/internal/observable/forkJoin";
 import { map } from "rxjs/operators";
-import { cloneDeep, keyBy } from "lodash";
 
 @Injectable({
   providedIn: "root"
