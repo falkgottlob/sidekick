@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import { TERMS_AND_CONDITIONS_URL, PRIVACY_POLICY_URL } from "@app/static";
 import { SkIcon } from "@commure/sidekick-components-react";
-import { UserRole } from "@commure/sidekick-utils";
+import { StoreKey, UserRole } from "@commure/sidekick-utils";
 
 const BASE_CLASS = "developer-program";
 
@@ -39,8 +39,8 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
   };
 
   const changeToDeveloperRole = () => {
-    window.electron?.ipcRendererInvoke(
-      "sendUserRoleToStore",
+    window.electron?.updateReactStoreValue(
+      StoreKey.USER_ROLE,
       UserRole.DEVELOPER
     );
     closeModal();

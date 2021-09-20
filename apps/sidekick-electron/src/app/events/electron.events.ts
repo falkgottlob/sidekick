@@ -143,9 +143,9 @@ ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
   StoreManager.setReactStoreValue(StoreKey.LOCAL_APPS, localAppDetail);
 });
 
-// sends userRole to the store
-ipcMain.handle("sendUserRoleToStore", (_, userRole) => {
-  StoreManager.setReactStoreValue(StoreKey.USER_ROLE, userRole);
+// updates react store based give a key/value
+ipcMain.handle("updateReactStoreValue", (_, key, value) => {
+  StoreManager.setReactStoreValue(key, value);
 });
 
 ipcMain.handle("folderSelector", () =>

@@ -12,7 +12,7 @@ import {
 } from "@app/static";
 import { useStore } from "@app/storeContext";
 import { SkButton } from "@commure/sidekick-components-react";
-import { UserRole } from "@commure/sidekick-utils";
+import { StoreKey, UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";
@@ -68,8 +68,8 @@ export const Settings: React.FC = () => {
   };
 
   const changeToClinicianRole = () => {
-    window.electron?.ipcRendererInvoke(
-      "sendUserRoleToStore",
+    window.electron?.updateReactStoreValue(
+      StoreKey.USER_ROLE,
       UserRole.CLINICIAN
     );
     setRole(UserRole.CLINICIAN);
