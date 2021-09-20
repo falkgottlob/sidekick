@@ -13,7 +13,6 @@ const handleOpenAppStore = () => window.electron.openAppStore();
 export const Home: React.FC = () => {
   // TODO: PLAT2-8608 Open Channel Bug
   // const [userInfo, setUserInfo] = useState<OpenChannelUserObject>({});
-  const [userRole, setUserRole] = useState<UserRole>();
   const store = useStore();
   const history = useHistory();
 
@@ -25,9 +24,6 @@ export const Home: React.FC = () => {
     // if (store?.openChannelUserInfo) {
     //   setUserInfo(store.openChannelUserInfo as OpenChannelUserObject);
     // }
-    if (store?.userRole) {
-      setUserRole(store?.userRole);
-    }
   }, [history, store]);
 
   return (
@@ -44,7 +40,7 @@ export const Home: React.FC = () => {
           Explore Sidekick Apps
         </SkButton>
       </div>
-      {userRole === UserRole.DEVELOPER && <LocalApps />}
+      {store?.userRole === UserRole.DEVELOPER && <LocalApps />}
     </div>
   );
 };
