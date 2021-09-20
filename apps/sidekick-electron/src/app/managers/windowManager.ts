@@ -83,7 +83,7 @@ class WindowManager {
         ...initialBounds,
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
-          preload: resolve(join(__dirname, "preload-window.js"))
+          preload: resolve(join(__dirname, "preloadWindow.js"))
           // TODO: Remove commented out section for when
           // we're ready to be in production
           // devTools: App.isDevelopmentMode()
@@ -216,7 +216,7 @@ class WindowManager {
       this.appView = new BrowserView({
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
-          preload: resolve(join(__dirname, "preload-view.js")),
+          preload: resolve(join(__dirname, "preloadView.js")),
           devTools: enableDevTools
         }
       });

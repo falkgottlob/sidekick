@@ -42,7 +42,7 @@ class AppStoreWindowManager {
         ...getAppStoreBounds(this.screenSize),
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
-          preload: path.resolve(path.join(__dirname, "preload-window.js")),
+          preload: path.resolve(path.join(__dirname, "preloadWindow.js")),
           devTools: App.isDevelopmentMode(),
           webSecurity: true
         },
