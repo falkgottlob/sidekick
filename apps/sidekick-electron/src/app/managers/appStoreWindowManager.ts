@@ -8,9 +8,9 @@ import { App } from "../app";
 import {
   APP_STORE_NAME,
   APP_STORE_URL,
-  DEFAULT_WEB_PREFERENCES
-} from "../utils/constants";
-import { getAppStoreBounds } from "../utils/helpers/helpers";
+  DEFAULT_WEB_PREFERENCES,
+  getAppStoreBounds
+} from "../utils";
 import { EventManager } from "./eventManager";
 
 class AppStoreWindowManager {

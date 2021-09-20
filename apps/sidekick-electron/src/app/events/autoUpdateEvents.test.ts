@@ -29,10 +29,7 @@ jest.mock("electron", () => ({
 }));
 
 describe("SidekickApplicationUpdater", () => {
-  const sidekickUpdater = new AutoUpdateEvents(
-    "http://test",
-    autoUpdater
-  );
+  const sidekickUpdater = new AutoUpdateEvents("http://test", autoUpdater);
 
   describe("constructor", () => {
     it('set the url property of SidekickApplicationUpdater with "http://test"', () => {

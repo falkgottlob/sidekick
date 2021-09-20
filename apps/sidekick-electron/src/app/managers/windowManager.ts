@@ -17,9 +17,7 @@ import {
   DEFAULT_WEB_PREFERENCES,
   RENDERER_APP_NAME,
   SIDECAR_BACKGROUND_COLOR,
-  SIDECAR_LOCAL_URL
-} from "../utils/constants";
-import {
+  SIDECAR_LOCAL_URL,
   getAppViewBounds,
   getClosedSidecarBounds,
   getSidecarBounds,
@@ -27,7 +25,7 @@ import {
   shouldForceLogout,
   shouldRefreshTokens,
   anAuthenticatedDeveloper
-} from "../utils/helpers/helpers";
+} from "../utils";
 import { EventManager } from "./eventManager";
 import { googleClientManager } from "./googleClientManager";
 import { StoreManager } from "./storeManager";
