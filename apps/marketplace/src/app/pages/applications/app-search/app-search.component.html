@@ -6,11 +6,11 @@
   <div class="filter-container row" *ngIf="loadFilters$ | async">
     <div class="col-md-9">
       <div class="text-search-wrapper" autofocus>
-      <oc-text-search
-        [(searchText)]="searchText"
-        (enterSearch)="onTextChange($event)"
-      ></oc-text-search>
-    </div>
+        <oc-text-search
+          [(searchText)]="searchText"
+          (enterSearch)="onTextChange($event)"
+        ></oc-text-search>
+      </div>
       <oc-app-list-grid
         [appList]="appPage?.list"
         baseLinkForOneApp="/details"

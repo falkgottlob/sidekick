@@ -2,19 +2,20 @@
 @import "./libs/sidekick-components/src/styles";
 
 @import "../app";
+
 // Screens
-@import "../screens/Login/Login";
-@import "../screens/Settings/Settings";
-@import "../screens/Home/Home";
+@import "../screens/Home/home";
+@import "../screens/Login/login";
+@import "../screens/Settings/settings";
 
 // Components
 @import "../components/AppCard/appCard";
+@import "../components/AppDeveloperMenu/appDeveloperMenu";
+@import "../components/AppDeveloperBody/appDeveloperBody";
+@import "../components/DeveloperProgram/developerProgram";
+@import "../components/ErrorBoundary/errorBoundary";
 @import "../components/SettingsBlurb/settingsBlurb";
+@import "../components/LocalApps/localApps";
+@import "../components/LogOutCard/logOutCard";
 @import "../components/TitleBar/titleBar";
 @import "../components/UserDisplay/userDisplay";
-@import "../components/AppDeveloperMenu/AppDeveloperMenu";
-@import "../components/AppDeveloperBody/AppDeveloperBody";
-@import "../components/LogOutCard/logOutCard";
-@import "../components/LocalApps/localApps";
-@import "../components/ErrorBoundary/errorBoundary";
-@import "../components/DeveloperProgram/developerProgram";

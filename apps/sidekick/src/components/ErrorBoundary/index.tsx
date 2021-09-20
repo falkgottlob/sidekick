@@ -1,4 +1,5 @@
 import React from "react";
+
 import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 
 const BASE_CLASS = "sk-error-boundary";

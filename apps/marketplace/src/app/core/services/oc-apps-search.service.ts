@@ -1,12 +1,12 @@
 import { Injectable } from "@angular/core";
+import { FullAppData } from "@openchannel/angular-common-components/src/lib/common-components";
+import { AppsSearchService } from "@openchannel/angular-common-components/src/lib/form-components";
 import {
   AppsService,
   AppResponse,
   Page
 } from "@openchannel/angular-common-services";
 import { Observable } from "rxjs";
-import { FullAppData } from "@openchannel/angular-common-components/src/lib/common-components";
-import { AppsSearchService } from "@openchannel/angular-common-components/src/lib/form-components";
 import { map } from "rxjs/operators";
 
 @Injectable()

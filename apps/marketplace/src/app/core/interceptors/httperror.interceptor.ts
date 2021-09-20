@@ -1,5 +1,3 @@
-import { HttpConfigInterceptor } from "@core/interceptors/httpconfig.interceptor";
-import { Injectable } from "@angular/core";
 import {
   HttpErrorResponse,
   HttpEvent,
@@ -7,17 +5,18 @@ import {
   HttpInterceptor,
   HttpRequest
 } from "@angular/common/http";
-
-import { catchError, switchMap, take } from "rxjs/operators";
-import { ToastrService } from "ngx-toastr";
+import { Injectable } from "@angular/core";
+import { Router } from "@angular/router";
+import { HttpConfigInterceptor } from "@core/interceptors/httpconfig.interceptor";
+import { OcErrorService } from "@openchannel/angular-common-components";
 import {
   AuthHolderService,
   AuthenticationService,
   LoginResponse
 } from "@openchannel/angular-common-services";
-import { OcErrorService } from "@openchannel/angular-common-components";
-import { Router } from "@angular/router";
+import { ToastrService } from "ngx-toastr";
 import { Observable, Subject, throwError } from "rxjs";
+import { catchError, switchMap, take } from "rxjs/operators";
 
 @Injectable()
 export class HttpErrorInterceptor implements HttpInterceptor {

@@ -1,18 +1,19 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import {
-  AppsService,
-  FrontendService
-} from "@openchannel/angular-common-services";
-import { takeUntil } from "rxjs/operators";
-import { Subject } from "rxjs";
-import { pageConfig } from "../../../../assets/data/configData";
-import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
-import { LoadingBarService } from "@ngx-loading-bar/core";
 import { Router } from "@angular/router";
+import { LoadingBarService } from "@ngx-loading-bar/core";
+import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
 import {
   FullAppData,
   DropdownModel
 } from "@openchannel/angular-common-components";
+import {
+  AppsService,
+  FrontendService
+} from "@openchannel/angular-common-services";
+import { Subject } from "rxjs";
+import { takeUntil } from "rxjs/operators";
+
+import { pageConfig } from "../../../../assets/data/configData";
 
 @Component({
   selector: "sidekick-my-apps",

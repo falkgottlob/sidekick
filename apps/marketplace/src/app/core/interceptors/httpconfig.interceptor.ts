@@ -1,4 +1,3 @@
-import { Observable } from "rxjs";
 import {
   HttpInterceptor,
   HttpRequest,
@@ -7,6 +6,8 @@ import {
 } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { AuthHolderService } from "@openchannel/angular-common-services";
+import { Observable } from "rxjs";
+
 import { OC_API_URL } from "../../app.module";
 
 @Injectable()

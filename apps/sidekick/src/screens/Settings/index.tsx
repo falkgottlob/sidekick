@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { SkButton } from "@commure/sidekick-components-react";
+import React, { useLayoutEffect, useState } from "react";
+
 import { SettingsBlurb, LogOutCard, DeveloperProgram } from "@app/components";
 import {
   PRIVACY_POLICY_URL,
@@ -11,6 +11,7 @@ import {
   HELP_AND_SUPPORT_TEXT
 } from "@app/static";
 import { useStore } from "@app/storeContext";
+import { SkButton } from "@commure/sidekick-components-react";
 import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";
@@ -19,15 +20,30 @@ const LOG_IN_TEXT = "Log In";
 export const Settings: React.FC = () => {
   const store = useStore();
   const history = useHistory();
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | undefined>();
+  const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
   const [developerModal, setDeveloperModal] = useState(false);
+
+  useLayoutEffect(() => {
+    setIsAuthenticated(store?.isAuthenticated);
+    if (!store?.isAuthenticated && logOutAttempt) {
+      history?.replace("/");
+    }
+  }, [store, history, logOutAttempt]);
 
   const openWindow = (url: string) => {
     window.electron.openDocumentLink(url);
   };
 
   const signInOption = () => {
-    return store?.isAuthenticated ? (
-      <LogOutCard className={`${BASE_CLASS}__logout-card`} />
+    return isAuthenticated ? (
+      <LogOutCard
+        className={`${BASE_CLASS}__logout-card`}
+        onLogOutClick={() => {
+          window.electron.logout();
+          setLogOutAttempt(true);
+        }}
+      />
     ) : (
       <SettingsBlurb
         icon="LOG_IN"

@@ -1,4 +1,7 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { FormGroup } from "@angular/forms";
+import { LoadingBarService } from "@ngx-loading-bar/core";
+import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
 import {
   AccessLevel,
   AuthHolderService,
@@ -11,12 +14,9 @@ import {
   UserCompanyModel,
   UsersService
 } from "@openchannel/angular-common-services";
+import { ToastrService } from "ngx-toastr";
 import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
-import { ToastrService } from "ngx-toastr";
-import { LoadingBarService } from "@ngx-loading-bar/core";
-import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
-import { FormGroup } from "@angular/forms";
 
 @Component({
   selector: "sidekick-company-details",

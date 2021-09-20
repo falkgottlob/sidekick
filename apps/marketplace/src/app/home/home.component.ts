@@ -1,22 +1,23 @@
-import { Component, OnDestroy, OnInit } from "@angular/core";
-import {
-  SiteConfigService,
-  TitleService
-} from "@openchannel/angular-common-services";
-import { Observable, of, Subject } from "rxjs";
-import { Router } from "@angular/router";
 import { HttpClient } from "@angular/common/http";
+import { Component, OnDestroy, OnInit } from "@angular/core";
+import { Router } from "@angular/router";
+import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
+import { environment } from "@env";
 import { LoadingBarService } from "@ngx-loading-bar/core";
 import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
-import { catchError, takeUntil, tap } from "rxjs/operators";
-import { forkJoin } from "rxjs/internal/observable/forkJoin";
-import { forIn } from "lodash";
 import {
   AppCategoryDetail,
   Filter
 } from "@openchannel/angular-common-components";
-import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
-import { environment } from "@env";
+import {
+  SiteConfigService,
+  TitleService
+} from "@openchannel/angular-common-services";
+import { forIn } from "lodash";
+import { Observable, of, Subject } from "rxjs";
+import { forkJoin } from "rxjs/internal/observable/forkJoin";
+import { catchError, takeUntil, tap } from "rxjs/operators";
+
 import { pageConfig } from "../../assets/data/configData";
 import { AppDisplayDetails } from "../app-details/app-details.component";
 

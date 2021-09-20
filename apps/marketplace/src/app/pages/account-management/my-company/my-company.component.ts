@@ -1,7 +1,10 @@
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
-import { ToastrService } from "ngx-toastr";
+import {
+  ModalInviteUserModel,
+  OcInviteModalComponent
+} from "@openchannel/angular-common-components";
 import {
   AccessLevel,
   AuthHolderService,
@@ -10,10 +13,8 @@ import {
   PermissionType,
   UserRoleService
 } from "@openchannel/angular-common-services";
-import {
-  ModalInviteUserModel,
-  OcInviteModalComponent
-} from "@openchannel/angular-common-components";
+import { ToastrService } from "ngx-toastr";
+
 import { ManagementComponent } from "./management/management.component";
 
 export interface Page {

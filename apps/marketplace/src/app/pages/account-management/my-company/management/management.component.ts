@@ -1,4 +1,12 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
+import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
+import { LoadingBarService } from "@ngx-loading-bar/core";
+import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
+import {
+  OcConfirmationModalComponent,
+  OcInviteModalComponent,
+  ModalUpdateUserModel
+} from "@openchannel/angular-common-components";
 import {
   InviteUserModel,
   InviteUserService,
@@ -11,18 +19,10 @@ import {
   UsersGridParametersModel,
   UsersService
 } from "@openchannel/angular-common-services";
-import { Observable, of, Subject } from "rxjs";
-import { NgbModal } from "@ng-bootstrap/ng-bootstrap";
-import { ToastrService } from "ngx-toastr";
-import {
-  OcConfirmationModalComponent,
-  OcInviteModalComponent,
-  ModalUpdateUserModel
-} from "@openchannel/angular-common-components";
-import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
-import { LoadingBarService } from "@ngx-loading-bar/core";
-import { flatMap, map, takeUntil, tap } from "rxjs/operators";
 import { cloneDeep } from "lodash";
+import { ToastrService } from "ngx-toastr";
+import { Observable, of, Subject } from "rxjs";
+import { flatMap, map, takeUntil, tap } from "rxjs/operators";
 
 @Component({
   selector: "sidekick-management",

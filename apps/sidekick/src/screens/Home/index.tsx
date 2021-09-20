@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
-import { SkButton, SkIcon } from "@commure/sidekick-components-react";
-import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
+
 import { LocalApps } from "@app/components";
 import { useStore } from "@app/storeContext";
+import { SkButton, SkIcon } from "@commure/sidekick-components-react";
+import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
+import { useHistory } from "react-router-dom";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
 

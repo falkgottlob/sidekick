@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
+import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
 import {
   AccessLevel,
   AuthenticationService,
@@ -7,9 +8,8 @@ import {
   Permission,
   PermissionType
 } from "@openchannel/angular-common-services";
-import { map, takeUntil } from "rxjs/operators";
 import { Subject } from "rxjs";
-import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
+import { map, takeUntil } from "rxjs/operators";
 
 interface HeaderItemDFA {
   label: string;
@@ -109,7 +109,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     };
   }
 
-  // // TODO: implement search bar functionality 
+  // // TODO: implement search bar functionality
   // searchText: string
   // private readonly DEFAULT_FILTER_ID = "collections";
   // private readonly DEFAULT_FILTER_VALUE_ID = "allApps";
