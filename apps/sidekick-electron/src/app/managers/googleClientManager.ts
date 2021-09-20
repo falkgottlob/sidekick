@@ -11,7 +11,7 @@ import {
 } from "google-auth-library";
 
 import { environment } from "../../environments/environment";
-import { ElectronEvents } from "../events/electron.events";
+import { ElectronEvents } from "../events";
 import {
   GOOGLE_PEOPLE_API_URL,
   HTTP_OK,

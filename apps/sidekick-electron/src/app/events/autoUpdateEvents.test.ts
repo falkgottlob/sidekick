@@ -1,6 +1,6 @@
 import { autoUpdater, dialog, MessageBoxReturnValue } from "electron";
 
-import { SidekickApplicationUpdater } from "./autoupdate";
+import { AutoUpdateEvents } from "./autoUpdateEvents";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const events: Record<string, (...args: any[]) => void> = {};
@@ -29,7 +29,7 @@ jest.mock("electron", () => ({
 }));
 
 describe("SidekickApplicationUpdater", () => {
-  const sidekickUpdater = new SidekickApplicationUpdater(
+  const sidekickUpdater = new AutoUpdateEvents(
     "http://test",
     autoUpdater
   );
