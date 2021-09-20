@@ -73,6 +73,28 @@ export namespace Components {
          */
         "variant": "primary" | "secondary";
     }
+    interface SkCheckbox {
+        /**
+          * If `true`, the checkbox is selected.
+         */
+        "isChecked": boolean;
+        /**
+          * If `true`, the user cannot interact with the checkbox.
+         */
+        "isDisabled": boolean;
+        /**
+          * If `true`, the checkbox will visually appear as indeterminate.
+         */
+        "isIndeterminate": boolean;
+        /**
+          * (optional) Checkbox label
+         */
+        "label"?: string;
+        /**
+          * The name of the control, which is submitted with the form data.
+         */
+        "name": string;
+    }
     interface SkIcon {
         /**
           * Color of the icon
@@ -202,6 +224,12 @@ declare global {
         prototype: HTMLSkButtonElement;
         new (): HTMLSkButtonElement;
     };
+    interface HTMLSkCheckboxElement extends Components.SkCheckbox, HTMLStencilElement {
+    }
+    var HTMLSkCheckboxElement: {
+        prototype: HTMLSkCheckboxElement;
+        new (): HTMLSkCheckboxElement;
+    };
     interface HTMLSkIconElement extends Components.SkIcon, HTMLStencilElement {
     }
     var HTMLSkIconElement: {
@@ -229,6 +257,7 @@ declare global {
     interface HTMLElementTagNameMap {
         "sk-avatar": HTMLSkAvatarElement;
         "sk-button": HTMLSkButtonElement;
+        "sk-checkbox": HTMLSkCheckboxElement;
         "sk-icon": HTMLSkIconElement;
         "sk-input": HTMLSkInputElement;
         "sk-loader": HTMLSkLoaderElement;
@@ -299,6 +328,28 @@ declare namespace LocalJSX {
           * (optional) Button variant
          */
         "variant"?: "primary" | "secondary";
+    }
+    interface SkCheckbox {
+        /**
+          * If `true`, the checkbox is selected.
+         */
+        "isChecked"?: boolean;
+        /**
+          * If `true`, the user cannot interact with the checkbox.
+         */
+        "isDisabled"?: boolean;
+        /**
+          * If `true`, the checkbox will visually appear as indeterminate.
+         */
+        "isIndeterminate"?: boolean;
+        /**
+          * (optional) Checkbox label
+         */
+        "label"?: string;
+        /**
+          * The name of the control, which is submitted with the form data.
+         */
+        "name"?: string;
     }
     interface SkIcon {
         /**
@@ -438,6 +489,7 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "sk-avatar": SkAvatar;
         "sk-button": SkButton;
+        "sk-checkbox": SkCheckbox;
         "sk-icon": SkIcon;
         "sk-input": SkInput;
         "sk-loader": SkLoader;
@@ -450,6 +502,7 @@ declare module "@stencil/core" {
         interface IntrinsicElements {
             "sk-avatar": LocalJSX.SkAvatar & JSXBase.HTMLAttributes<HTMLSkAvatarElement>;
             "sk-button": LocalJSX.SkButton & JSXBase.HTMLAttributes<HTMLSkButtonElement>;
+            "sk-checkbox": LocalJSX.SkCheckbox & JSXBase.HTMLAttributes<HTMLSkCheckboxElement>;
             "sk-icon": LocalJSX.SkIcon & JSXBase.HTMLAttributes<HTMLSkIconElement>;
             "sk-input": LocalJSX.SkInput & JSXBase.HTMLAttributes<HTMLSkInputElement>;
             "sk-loader": LocalJSX.SkLoader & JSXBase.HTMLAttributes<HTMLSkLoaderElement>;
