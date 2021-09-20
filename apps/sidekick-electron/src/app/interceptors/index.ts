@@ -1,1 +1,1 @@
-export * from "./app-store-interceptor";
+export * from "./appStoreInterceptor";
