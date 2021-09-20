@@ -1,25 +1,25 @@
 import {
-  CodeChallengeMethod,
-  CodeVerifierResults,
-  OAuth2Client
-} from "google-auth-library";
-
-import {
-  GOOGLE_PEOPLE_API_URL,
-  HTTP_OK,
-  SIDECAR_LOCAL_URL
-} from "../utils/constants";
-import { ElectronEvents } from "../events/electron.events";
-import { extractUserInfo } from "../utils/helpers/authHelpers";
-import { sendAuthEvent } from "../utils/helpers/eventHelpers";
-import {
   DisplayUserInfo,
   GooglePersonResponse,
   StoreKey,
   UserRole
 } from "@commure/sidekick-utils";
-import { openChannelManager, StoreManager } from "./";
+import {
+  CodeChallengeMethod,
+  CodeVerifierResults,
+  OAuth2Client
+} from "google-auth-library";
+
 import { environment } from "../../environments/environment";
+import { ElectronEvents } from "../events/electron.events";
+import {
+  GOOGLE_PEOPLE_API_URL,
+  HTTP_OK,
+  SIDECAR_LOCAL_URL
+} from "../utils/constants";
+import { extractUserInfo } from "../utils/helpers/authHelpers";
+import { sendAuthEvent } from "../utils/helpers/eventHelpers";
+import { openChannelManager, StoreManager } from "./";
 
 class GoogleClientManager {
   private OAuthClient = new OAuth2Client({

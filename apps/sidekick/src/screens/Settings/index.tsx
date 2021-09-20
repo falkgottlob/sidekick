@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useState } from "react";
-import { SkButton } from "@commure/sidekick-components-react";
+
 import { SettingsBlurb, LogOutCard, DeveloperProgram } from "@app/components";
 import {
   PRIVACY_POLICY_URL,
@@ -11,6 +11,7 @@ import {
   HELP_AND_SUPPORT_TEXT
 } from "@app/static";
 import { useStore } from "@app/storeContext";
+import { SkButton } from "@commure/sidekick-components-react";
 import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";

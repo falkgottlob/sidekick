@@ -2,9 +2,11 @@
  * This module is responsible on handling all the setup events that is submitted by squirrel.
  */
 
-import { app } from "electron";
 import { spawn } from "child_process";
 import { resolve, join, basename } from "path";
+
+import { app } from "electron";
+
 import { environment } from "../../environments/environment";
 
 export class SquirrelEvents {

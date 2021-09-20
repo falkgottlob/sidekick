@@ -1,5 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { useHistory } from "react-router-dom";
+
+import { AppCard, ErrorBoundary } from "@app/components";
+import { readSidekickInfo } from "@app/screens/helpers";
+import { useStore } from "@app/storeContext";
 import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 import {
   AppStatus,
@@ -7,9 +10,7 @@ import {
   EventScreen,
   SidekickLocalApp
 } from "@commure/sidekick-utils";
-import { AppCard, ErrorBoundary } from "@app/components";
-import { useStore } from "@app/storeContext";
-import { readSidekickInfo } from "@app/screens/helpers";
+import { useHistory } from "react-router-dom";
 
 const MISSING_SIDEKICK_FILE_ERROR =
   "Please check that the sidekick.json file exists in the project.";

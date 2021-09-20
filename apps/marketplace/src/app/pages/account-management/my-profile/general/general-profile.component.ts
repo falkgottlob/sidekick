@@ -1,22 +1,22 @@
 import { Component, OnDestroy, OnInit } from "@angular/core";
-import {
-  AuthenticationService,
-  UserAccountService,
-  UserAccountTypesService
-} from "@openchannel/angular-common-services";
-import { Subject } from "rxjs";
-import { takeUntil, tap } from "rxjs/operators";
-import { ToastrService } from "ngx-toastr";
-import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
-import { LoadingBarService } from "@ngx-loading-bar/core";
 import { FormGroup } from "@angular/forms";
+import { OcEditUserTypeService } from "@core/services/user-type-service/user-type.service";
+import { LoadingBarService } from "@ngx-loading-bar/core";
+import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
 import {
   OCOrganization,
   OcEditUserFormConfig,
   OcEditUserResult
 } from "@openchannel/angular-common-components";
+import {
+  AuthenticationService,
+  UserAccountService,
+  UserAccountTypesService
+} from "@openchannel/angular-common-services";
+import { ToastrService } from "ngx-toastr";
+import { Subject } from "rxjs";
 import { forkJoin } from "rxjs/internal/observable/forkJoin";
-import { OcEditUserTypeService } from "@core/services/user-type-service/user-type.service";
+import { takeUntil, tap } from "rxjs/operators";
 
 @Component({
   selector: "sidekick-general-profile",

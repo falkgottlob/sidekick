@@ -1,5 +1,6 @@
-import { Tray } from "electron";
 import path from "path";
+
+import { Tray } from "electron";
 
 // We need to store tray in a scope that won't be dropped
 // This is related to garbage collection

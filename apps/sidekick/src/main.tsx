@@ -1,10 +1,10 @@
 import { StrictMode } from "react";
-import * as ReactDOM from "react-dom";
 
 import {
   applyPolyfills,
   defineCustomElements
 } from "@commure/sidekick-components/loader";
+import * as ReactDOM from "react-dom";
 
 import { App } from "./App";
 

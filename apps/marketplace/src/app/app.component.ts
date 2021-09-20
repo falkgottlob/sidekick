@@ -1,14 +1,15 @@
-import { first, takeUntil } from "rxjs/operators";
+import { Component, OnInit } from "@angular/core";
+import { Router } from "@angular/router";
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
+import { LoadingBarService } from "@ngx-loading-bar/core";
+import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
 import {
   AuthenticationService,
   SiteConfigService
 } from "@openchannel/angular-common-services";
-import { Router } from "@angular/router";
-import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
-import { LoadingBarService } from "@ngx-loading-bar/core";
-import { Component, OnInit } from "@angular/core";
 import { Subject } from "rxjs";
+import { first, takeUntil } from "rxjs/operators";
+
 import { siteConfig } from "../assets/data/siteConfig";
 
 @Component({

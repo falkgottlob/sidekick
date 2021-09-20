@@ -1,7 +1,9 @@
 import React from "react";
+
 import { SkTag } from "@commure/sidekick-components-react";
-import { getAppStatusTagProps } from "./helpers";
 import { AppStatus } from "@commure/sidekick-utils";
+
+import { getAppStatusTagProps } from "./helpers";
 
 interface AppStatusTagProps {
   status: AppStatus;

@@ -1,5 +1,5 @@
-import { BrowserView, BrowserWindow, screen, Size } from "electron";
 import { join, resolve } from "path";
+import { format } from "url";
 
 import {
   StoreKey,
@@ -9,6 +9,9 @@ import {
   EventType,
   EventScreen
 } from "@commure/sidekick-utils";
+import { BrowserView, BrowserWindow, screen, Size } from "electron";
+
+import { App } from "../app";
 import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
@@ -25,11 +28,9 @@ import {
   shouldRefreshTokens,
   anAuthenticatedDeveloper
 } from "../utils/helpers/helpers";
+import { EventManager } from "./event-manager";
 import { googleClientManager } from "./googleClientManager";
 import { StoreManager } from "./store-manager";
-import { format } from "url";
-import { App } from "../app";
-import { EventManager } from "./event-manager";
 
 class WindowManager {
   private window?: BrowserWindow;

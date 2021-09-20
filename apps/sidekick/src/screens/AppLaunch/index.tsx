@@ -1,11 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { useHistory, useLocation } from "react-router-dom";
-import { ANSI_CODES_REGEX } from "@app/static";
-import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
-import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
+
 import { ErrorBoundary } from "@app/components";
-import { useStore } from "@app/storeContext";
-import { AppInfo } from "@commure/sidekick-utils";
+import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
+import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
 import {
   BROWSER_VIEW_AUTO_RESIZE,
   BROWSER_VIEW_DEV_BOUNDARIES,
@@ -16,6 +13,11 @@ import {
   PROJECT_ERROR,
   SIDEKICK_FILE_PARSE_ERROR
 } from "@app/screens/AppLaunch/constants";
+import { ANSI_CODES_REGEX } from "@app/static";
+import { useStore } from "@app/storeContext";
+import { AppInfo } from "@commure/sidekick-utils";
+import { useHistory, useLocation } from "react-router-dom";
+
 import { readSidekickInfo } from "../helpers";
 
 export const AppLaunch: React.FC = () => {

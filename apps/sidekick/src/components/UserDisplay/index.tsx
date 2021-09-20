@@ -1,6 +1,7 @@
 import React from "react";
-import { SkAvatar } from "@commure/sidekick-components-react";
+
 import { useStore } from "@app/storeContext";
+import { SkAvatar } from "@commure/sidekick-components-react";
 
 export const UserDisplay: React.FC = () => {
   const store = useStore();
