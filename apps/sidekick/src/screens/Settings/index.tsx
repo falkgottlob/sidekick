@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useState } from "react";
+import React, { useLayoutEffect, useState, useEffect } from "react";
 
 import { SettingsBlurb, LogOutCard, DeveloperProgram } from "@app/components";
 import {
@@ -12,6 +12,7 @@ import {
 } from "@app/static";
 import { useStore } from "@app/storeContext";
 import { SkButton } from "@commure/sidekick-components-react";
+import { StoreKey, UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";
@@ -23,6 +24,14 @@ export const Settings: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | undefined>();
   const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
   const [developerModal, setDeveloperModal] = useState(false);
+  const [role, setRole] = useState<UserRole>();
+
+  useEffect(() => {
+    const userRole = store?.userRole;
+    if (userRole !== undefined) {
+      setRole(store?.userRole);
+    }
+  }, [store]);
 
   useLayoutEffect(() => {
     setIsAuthenticated(store?.isAuthenticated);
@@ -58,11 +67,13 @@ export const Settings: React.FC = () => {
     window.location.href = `mailto:${SUPPORT_EMAIL_TEXT}`;
   };
 
-  const onRoleSwitch = () => {
-    // TODO Waiting for open channel bug to be fixed
-    setDeveloperModal(true);
+  const changeToClinicianRole = () => {
+    window.electron?.updateReactStoreValue(
+      StoreKey.USER_ROLE,
+      UserRole.CLINICIAN
+    );
+    setRole(UserRole.CLINICIAN);
   };
-
   if (developerModal) {
     return <DeveloperProgram closeModal={() => setDeveloperModal(false)} />;
   }
@@ -78,12 +89,20 @@ export const Settings: React.FC = () => {
           subText={SUPPORT_EMAIL_TEXT}
           onClick={onMailTo}
         />
-        {store?.isAuthenticated && (
+        {isAuthenticated && role === UserRole.CLINICIAN && (
           <SettingsBlurb
             icon="TABLE"
             header={"Are you a developer?"}
-            subText={"Join our developer program"}
-            onClick={onRoleSwitch}
+            subText={"Build your first Sidekick App"}
+            onClick={() => setDeveloperModal(true)}
+          />
+        )}
+        {isAuthenticated && role === UserRole.DEVELOPER && (
+          <SettingsBlurb
+            icon="TABLE"
+            header={"Are you a clinician?"}
+            subText={"Explore the Clinician Experience"}
+            onClick={changeToClinicianRole}
           />
         )}
         <SkButton
