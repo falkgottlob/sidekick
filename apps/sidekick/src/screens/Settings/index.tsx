@@ -28,7 +28,7 @@ export const Settings: React.FC = () => {
     if (!store?.isAuthenticated && logOutAttempt) {
       history?.replace("/");
     }
-  }, [store, history]);
+  }, [store, history, logOutAttempt]);
 
   const openWindow = (url: string) => {
     window.electron.openDocumentLink(url);
