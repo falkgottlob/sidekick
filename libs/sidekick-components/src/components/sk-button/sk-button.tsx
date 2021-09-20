@@ -20,6 +20,8 @@ export class SkButton {
   @Prop() variant: "primary" | "secondary" = "primary";
   /** (optional) whether the button is on a primary color surface */
   @Prop() isOnPrimary?: boolean = false;
+  /**(optional) if `true`, cursor will be set to `default` rather than `pointer`*/
+  @Prop() isCursorDefault?: boolean = false;
   /** (optional) If `true`, the button is disabled */
   @Prop() isDisabled?: boolean = false;
   /** (optional) Button type */
@@ -143,6 +145,9 @@ export class SkButton {
       this.variant && !this.isIconOnly && `${BASE_CLASS}--${this.variant}`,
       this.isOnPrimary && `${BASE_CLASS}--on-primary`,
       this.isIconOnly && `${BASE_CLASS}--icon-only`,
+      this.isCursorDefault
+        ? `${BASE_CLASS}--cursor-default`
+        : `${BASE_CLASS}--cursor-pointer`,
       !this.isIconOnly &&
         this.iconPosition &&
         `${BASE_CLASS}--icon-${this.iconPosition}`,

@@ -37,6 +37,10 @@ export namespace Components {
          */
         "iconPosition": "before" | "after";
         /**
+          * (optional) if `true`, cursor will be set to `default` rather than `pointer`
+         */
+        "isCursorDefault"?: boolean;
+        /**
           * (optional) If `true`, the button is disabled
          */
         "isDisabled"?: boolean;
@@ -292,6 +296,10 @@ declare namespace LocalJSX {
           * (optional) Icon position related to the label
          */
         "iconPosition"?: "before" | "after";
+        /**
+          * (optional) if `true`, cursor will be set to `default` rather than `pointer`
+         */
+        "isCursorDefault"?: boolean;
         /**
           * (optional) If `true`, the button is disabled
          */
