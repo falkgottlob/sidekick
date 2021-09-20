@@ -39,15 +39,11 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
   };
 
   const changeToDeveloperRole = () => {
-    try {
-      window.electron?.ipcRendererInvoke(
-        "sendUserRoleToStore",
-        UserRole.DEVELOPER
-      );
-      closeModal();
-    } catch (e) {
-      console.error("Error occurred when switching roles");
-    }
+    window.electron?.ipcRendererInvoke(
+      "sendUserRoleToStore",
+      UserRole.DEVELOPER
+    );
+    closeModal();
   };
 
   const goBack = () => {
