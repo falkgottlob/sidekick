@@ -38,13 +38,15 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
       : footerButtonClass;
   };
 
-  const changeToDeveloperRole = () => {
-    window.electron?.updateReactStoreValue(
-      StoreKey.USER_ROLE,
-      UserRole.DEVELOPER
-    );
-    closeModal();
-  };
+  const changeToDeveloperRole = () =>
+    window.electron
+      ?.updateReactStoreValue(StoreKey.USER_ROLE, UserRole.DEVELOPER)
+      .then(() => {
+        closeModal();
+      })
+      .catch(e => {
+        console.error(e);
+      });
 
   const goBack = () => {
     closeModal();
