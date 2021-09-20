@@ -11,7 +11,7 @@ import {
 import fetch from "node-fetch";
 
 import { HTTP_OK } from "../utils/constants";
-import { StoreManager } from "./store-manager";
+import { StoreManager } from "./storeManager";
 
 class OpenChannelManager {
   public openChannelAccessToken?: string;

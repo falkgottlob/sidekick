@@ -11,7 +11,7 @@ import {
   DEFAULT_WEB_PREFERENCES
 } from "../utils/constants";
 import { getAppStoreBounds } from "../utils/helpers/helpers";
-import { EventManager } from "./event-manager";
+import { EventManager } from "./eventManager";
 
 class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;

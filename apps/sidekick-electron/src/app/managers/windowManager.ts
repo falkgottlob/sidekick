@@ -28,9 +28,9 @@ import {
   shouldRefreshTokens,
   anAuthenticatedDeveloper
 } from "../utils/helpers/helpers";
-import { EventManager } from "./event-manager";
+import { EventManager } from "./eventManager";
 import { googleClientManager } from "./googleClientManager";
-import { StoreManager } from "./store-manager";
+import { StoreManager } from "./storeManager";
 
 class WindowManager {
   private window?: BrowserWindow;
