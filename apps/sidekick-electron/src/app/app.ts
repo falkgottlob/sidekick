@@ -6,8 +6,8 @@ import { environment } from "../environments/environment";
 import { ElectronEvents } from "./events";
 import { appStoreInterceptor } from "./interceptors";
 import { windowManager } from "./managers";
-import { initializeMenu } from "./utils/menu";
-import { destroyTray, registerTray } from "./utils/tray";
+import { initializeMenu } from "./utils";
+import { destroyTray, registerTray } from "./utils";
 
 export class App {
   // Keep a global reference of the window object, if you don't, the window will
