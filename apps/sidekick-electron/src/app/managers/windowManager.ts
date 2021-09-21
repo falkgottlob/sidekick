@@ -90,7 +90,8 @@ class WindowManager {
         resizable: false,
         frame: false,
         closable: false,
-        movable: false
+        movable: false,
+        acceptFirstMouse: true
       });
       this.window.once("ready-to-show", () => {
         const notifyReact = (newValue: StoreValue) => {
