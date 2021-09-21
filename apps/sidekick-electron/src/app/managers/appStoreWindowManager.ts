@@ -49,7 +49,8 @@ class AppStoreWindowManager {
         resizable: false,
         minimizable: false,
         maximizable: false,
-        autoHideMenuBar: true
+        autoHideMenuBar: true,
+        acceptFirstMouse: true
       });
 
       this.isFocused = this.appStoreWindow.isFocused();
