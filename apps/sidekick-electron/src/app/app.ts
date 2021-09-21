@@ -71,6 +71,11 @@ export class App {
       App.application.focus({
         steal: true
       });
+      for (const browserWindow of BrowserWindow.getAllWindows()) {
+        if (!browserWindow.isFocused()) {
+          browserWindow.showInactive();
+        }
+      }
       ElectronEvents.toggleWindowVisibility();
     });
     appStoreInterceptor();
