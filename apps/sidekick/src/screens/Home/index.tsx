@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 
 import { LocalApps } from "@app/components";
-import { useStore } from "@app/storeContext";
+import { useStore } from "@app/StoreContext";
 import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 // TODO: PLAT2-8608 Open Channel Bug
 // import { OpenChannelUserObject } from "@commure/sidekick-utils";

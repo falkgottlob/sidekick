@@ -18,7 +18,7 @@ import { Observable, of, Subject } from "rxjs";
 import { forkJoin } from "rxjs/internal/observable/forkJoin";
 import { catchError, takeUntil, tap } from "rxjs/operators";
 
-import { pageConfig } from "../../assets/data/configData";
+import { pageConfig } from "../../assets/data/config-data";
 import { AppDisplayDetails } from "../app-details/app-details.component";
 
 interface ExpectedAppFetch {

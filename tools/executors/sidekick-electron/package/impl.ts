@@ -189,7 +189,7 @@ function _createBaseConfig(
       {
         from: resolve(options.sourcePath, options.name),
         to: options.name,
-        filter: ["main.js", "preload-window.js", "preload-view.js", "assets"]
+        filter: ["main.js", "preloadWindow.js", "preloadView.js", "assets"]
       },
       {
         from: resolve(options.sourcePath, options.name),
@@ -252,7 +252,7 @@ function mergePresetOptions(
     options["sourceRoot"],
     "app",
     "options",
-    "maker.options.json"
+    "makerOptions.json"
   );
 
   if (statSync(externalOptionsPath).isFile()) {

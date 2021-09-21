@@ -1,7 +1,7 @@
 {
   "root": true,
   "ignorePatterns": ["**/*"],
-  "plugins": ["@nrwl/nx", "jest", "import"],
+  "plugins": ["@nrwl/nx", "jest", "import", "unicorn"],
   "overrides": [
     {
       "extends": ["plugin:jest/recommended", "prettier"],
@@ -113,6 +113,35 @@
       "files": ["*.js", "*.jsx"],
       "extends": ["plugin:@nrwl/nx/javascript"],
       "rules": {}
+    },
+    {
+      "files": ["*.jsx", "*.tsx"],
+      "extends": ["plugin:@nrwl/nx/javascript"],
+      "rules": {
+        "unicorn/filename-case": [
+          "error",
+          {
+            "case": "pascalCase",
+            "ignore": [
+              "index.*.(tsx|jsx)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["*.js", "*.ts"],
+      "rules": {
+        "unicorn/filename-case": [
+          "error",
+          {
+            "case": "camelCase",
+            "ignore": [
+              "index.*.(ts|js)"
+            ]
+          }
+        ]
+      }
     },
     {
       "files": ["*.test.ts*", "*.spec.ts*"],
