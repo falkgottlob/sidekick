@@ -2,7 +2,7 @@ import path, { join } from "path";
 import { format } from "url";
 
 import { EventType } from "@commure/sidekick-utils";
-import { BrowserWindow, screen, Size } from "electron";
+import { BrowserWindow, screen, Size, app } from "electron";
 
 import { App } from "../app";
 import {
@@ -66,6 +66,15 @@ class AppStoreWindowManager {
       this.appStoreWindow.on("focus", focus);
 
       this.appStoreWindow.on("blur", blur);
+
+      this.appStoreWindow.webContents.on(
+        "before-input-event",
+        (event, input) => {
+          if (input.meta && input.key.toLowerCase() === "h") {
+            app.hide();
+          }
+        }
+      );
 
       EventManager.track(EventType.OPEN_APP_STORE);
       this.appStoreWindow.removeMenu();

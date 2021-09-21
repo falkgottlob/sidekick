@@ -9,7 +9,7 @@ import {
   EventType,
   EventScreen
 } from "@commure/sidekick-utils";
-import { BrowserView, BrowserWindow, screen, Size } from "electron";
+import { BrowserView, BrowserWindow, screen, Size, app } from "electron";
 
 import { App } from "../app";
 import {
@@ -105,6 +105,12 @@ class WindowManager {
         );
       });
       this.isFocused = this.window.isFocused();
+
+      this.window.webContents.on("before-input-event", (event, input) => {
+        if (input.meta && input.key.toLowerCase() === "h") {
+          app.hide();
+        }
+      });
 
       this.window.on("focus", () => {
         this.isFocused = true;
