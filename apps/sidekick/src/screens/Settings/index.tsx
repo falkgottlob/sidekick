@@ -10,7 +10,7 @@ import {
   SUPPORT_EMAIL_TEXT,
   HELP_AND_SUPPORT_TEXT
 } from "@app/static";
-import { useStore } from "@app/storeContext";
+import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
 import { StoreKey, UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router";

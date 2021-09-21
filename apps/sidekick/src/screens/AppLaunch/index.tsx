@@ -14,7 +14,7 @@ import {
   SIDEKICK_FILE_PARSE_ERROR
 } from "@app/screens/AppLaunch/constants";
 import { ANSI_CODES_REGEX } from "@app/static";
-import { useStore } from "@app/storeContext";
+import { useStore } from "@app/StoreContext";
 import { AppInfo } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
