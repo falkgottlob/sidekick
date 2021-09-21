@@ -11,7 +11,7 @@ beforeAll(() => {
 });
 
 describe("Home", (): void => {
-  it("clicking Explore Sidekick Apps button opens app store", () => {
+  it("should click Explore Sidekick Apps button opens app store", () => {
     const { getByText } = render(<Home />);
     fireEvent.click(getByText("Explore Sidekick Apps"));
     expect(window.electron.openAppStore).toHaveBeenCalled();

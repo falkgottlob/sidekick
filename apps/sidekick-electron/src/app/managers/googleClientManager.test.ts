@@ -57,16 +57,16 @@ describe("extractUserInfo", () => {
     userName: "",
     userEmail: ""
   };
-  it("returns expected format given google response", () => {
+  it("should return an expected format given google response", () => {
     const result = extractUserInfo(googleResultData);
     expect(result).toEqual(formattedResult);
   });
-  it("does not error on undefined", () => {
+  it("should not error on undefined", () => {
     // @ts-ignore: passing in undefined
     const result = extractUserInfo(undefined);
     expect(result).toEqual(expectedUndefinedUser);
   });
-  it("handles empty name and email arrays", () => {
+  it("should handle empty name and email arrays", () => {
     const emptyArrays = {
       resourceName: "people/1092someString830847",
       eTag: "%EgcBAgksometagDhYZkZ5NENzcz0=",
