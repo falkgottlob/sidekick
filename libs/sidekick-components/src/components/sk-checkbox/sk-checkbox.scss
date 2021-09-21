@@ -1,0 +1,116 @@
+@import "../../scss";
+
+.sk-checkbox {
+  $checkbox-width: 16px;
+  $checkbox-height: 16px;
+  $svg-check: url("data:image/svg+xml,%0A%3Csvg width='10' height='8' viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M0.853553 3.68211C0.658291 3.48685 0.341709 3.48685 0.146447 3.68211C-0.0488155 3.87737 -0.0488155 4.19395 0.146447 4.38922L2.97487 7.21764C3.17014 7.4129 3.48672 7.4129 3.68198 7.21764L9.69239 1.20711C9.88765 1.01184 9.88765 0.695262 9.69239 0.5C9.49713 0.304738 9.18054 0.304738 8.98528 0.5L3.32843 6.15698L0.853553 3.68211Z' fill='white'/%3E%3C/svg%3E%0A");
+  $svg-indeterminate: url("data:image/svg+xml,%0A%3Csvg width='10' height='1' viewBox='0 0 10 1' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='10' height='1' rx='0.5' fill='white'/%3E%3C/svg%3E%0A");
+
+  display: flex;
+  position: relative;
+  align-items: center;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+  }
+
+  &__label {
+    padding-left: 5px;
+  }
+
+  &__checkmark {
+    box-sizing: border-box;
+    height: $checkbox-height;
+    width: $checkbox-width;
+    border: 1px solid color(neutral, 100);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  /* On mouse-over */
+  &:hover input ~ &__checkmark {
+    border-color: color(primary, 300);
+  }
+
+  /* When the checkbox is checked */
+  input:checked ~ &__checkmark {
+    border: none;
+    background-color: color(primary, 700);
+    &:hover {
+      background-color: color(primary, 300);
+    }
+  }
+
+  /* When the checkbox is indeterminate */
+  input:indeterminate ~ &__checkmark {
+    border: none;
+    background-color: color(primary, 400);
+    &:hover {
+      background-color: color(primary, 300);
+    }
+  }
+
+  /* When the checkbox is disabled */
+  input:disabled ~ &__checkmark {
+    border: none;
+    background-color: color(neutral, 100);
+    &:hover {
+      background-color: color(neutral, 100);
+      cursor: initial;
+    }
+  }
+
+  /* When the checkbox is disabled and checked */
+  input:disabled:checked ~ &__checkmark {
+    border: none;
+    background-color: color(neutral, 300);
+    &:hover {
+      background-color: color(neutral, 300);
+      cursor: initial;
+    }
+  }
+
+  /* When the checkbox is disabled and indeterminate */
+  input:disabled:indeterminate ~ &__checkmark {
+    border: none;
+    background-color: color(neutral, 300);
+    &:hover {
+      background-color: color(neutral, 300);
+      cursor: initial;
+    }
+  }
+
+  /* Create the checkmark (hidden when not checked) */
+  &__checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+  }
+
+  /* Show the checkmark when checked */
+  input:checked ~ &__checkmark:after {
+    display: block;
+  }
+
+  /* The checkmark */
+  &__checkmark:after {
+    content: $svg-check;
+    left: 3px;
+    top: -1px;
+  }
+
+  /* Show the indeterminate mark */
+  input:indeterminate ~ &__checkmark:after {
+    display: block;
+  }
+  /* The indeterminate mark */
+  input:indeterminate ~ &__checkmark:after {
+    content: $svg-indeterminate;
+    left: 3px;
+    top: -5px;
+  }
+}

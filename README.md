@@ -217,7 +217,7 @@ TBD
 
 ### | Feature flags
 
-`libs/sidekick-utils/src/lib/feature-flags.ts`
+`libs/sidekick-utils/src/lib/featureFlags.ts`
 We do not have a current feature flag system for this electron app, however we do want to implement one. This ticket item is in the Bugs / Tech Debt Epic: [PLAT2-8272](https://commure.atlassian.net/browse/PLAT2-8272?atlOrigin=eyJpIjoiZGRkMmYzMDQ2MjEzNGM3NTg3NTUwZWYwNTkzODY5MDkiLCJwIjoiaiJ9)
 
 For lack of a better phrase, the following are mock feature flags:
