@@ -60,7 +60,9 @@ export class SkCheckbox {
           indeterminate={this.isIndeterminate}
         />
         <span class={`${this.BASE_CLASS}__checkmark`} />
-        <span class={`${this.BASE_CLASS}__label`}>{this.label}</span>
+        {this.label && (
+          <span class={`${this.BASE_CLASS}__label`}>{this.label}</span>
+        )}
       </label>
     );
   }
