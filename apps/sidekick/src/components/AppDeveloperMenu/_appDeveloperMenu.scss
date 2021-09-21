@@ -55,27 +55,4 @@
     border-radius: 16px;
     color: color(neutral, 800);
   }
-
-  &__devtools-icon,
-  &__reload-icon,
-  &__close-icon {
-    background: none;
-    color: inherit;
-    border: none;
-    padding: 0;
-    cursor: pointer;
-    outline: inherit;
-  }
-
-  &__devtools-icon {
-    margin-right: 22px;
-  }
-
-  &__reload-icon {
-    margin-right: 19px;
-  }
-
-  &__close-icon {
-    margin: 0;
-  }
 }
