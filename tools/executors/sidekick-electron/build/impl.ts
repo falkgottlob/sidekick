@@ -86,13 +86,13 @@ function run(
           configuration: context.target.configuration
         });
       }
-      config.entry["preload-window"] = join(
+      config.entry["preloadWindow"] = join(
         options.sourceRoot,
-        "app/api/preload-window.ts"
+        "app/api/preloadWindow.ts"
       );
-      config.entry["preload-view"] = join(
+      config.entry["preloadView"] = join(
         options.sourceRoot,
-        "app/api/preload-view.ts"
+        "app/api/preloadView.ts"
       );
       return config;
     }),

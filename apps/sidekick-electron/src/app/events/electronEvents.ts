@@ -23,7 +23,7 @@ import {
   terminalManager,
   StoreManager
 } from "../managers";
-import { anAuthenticatedDeveloper } from "../utils/helpers/helpers";
+import { anAuthenticatedDeveloper } from "../utils";
 
 export class ElectronEvents {
   static toggleWindowVisibility = () => {

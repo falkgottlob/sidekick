@@ -4,7 +4,7 @@ import { TitleBar } from "@app/components";
 import { Home, Login, Settings, AppLaunch } from "@app/screens";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
 
-import { StoreProvider } from "./storeContext";
+import { StoreProvider } from "./StoreContext";
 
 import "./styles/all.scss";
 

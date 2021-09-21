@@ -11,14 +11,14 @@ import {
 } from "google-auth-library";
 
 import { environment } from "../../environments/environment";
-import { ElectronEvents } from "../events/electron.events";
+import { ElectronEvents } from "../events";
 import {
   GOOGLE_PEOPLE_API_URL,
   HTTP_OK,
-  SIDECAR_LOCAL_URL
-} from "../utils/constants";
-import { extractUserInfo } from "../utils/helpers/authHelpers";
-import { sendAuthEvent } from "../utils/helpers/eventHelpers";
+  SIDECAR_LOCAL_URL,
+  extractUserInfo,
+  sendAuthEvent
+} from "../utils";
 import { openChannelManager, StoreManager } from "./";
 
 class GoogleClientManager {
