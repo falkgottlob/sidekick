@@ -38,6 +38,8 @@ export class SkButton {
   @Prop() styles?: string;
   /** (optional) If `true`, a download is triggered */
   @Prop() isDownload?: boolean = false;
+  /**(optional) Set the type of button cursor */
+  @Prop() cursor?: string | "default" | "pointer" = "pointer";
 
   /**
    * Prevent clicks from being emitted from the host
@@ -143,6 +145,7 @@ export class SkButton {
       this.variant && !this.isIconOnly && `${BASE_CLASS}--${this.variant}`,
       this.isOnPrimary && `${BASE_CLASS}--on-primary`,
       this.isIconOnly && `${BASE_CLASS}--icon-only`,
+      this.cursor && `${BASE_CLASS}--cursor-${this.cursor}`,
       !this.isIconOnly &&
         this.iconPosition &&
         `${BASE_CLASS}--icon-${this.iconPosition}`,

@@ -55,7 +55,7 @@ jobs:
           node-version: 14
           cache: "yarn"
       - name: Add certs
-        run: chmod +x apps/sidekick-electron/src/scripts/add-osx-cert.sh && ./apps/sidekick-electron/src/scripts/add-osx-cert.sh
+        run: chmod +x apps/sidekick-electron/src/scripts/addOsxCert.sh && ./apps/sidekick-electron/src/scripts/addOsxCert.sh
         env:
           CERT_OSX: ${{ secrets.CERT_OSX}}
           CERT_PWD: ${{ secrets.CERT_PWD}}

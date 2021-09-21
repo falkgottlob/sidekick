@@ -3,11 +3,10 @@ import os from "os";
 import { BrowserWindow, shell, app } from "electron";
 
 import { environment } from "../environments/environment";
-import { ElectronEvents } from "./events/electron.events";
+import { ElectronEvents } from "./events";
 import { appStoreInterceptor } from "./interceptors";
 import { windowManager } from "./managers";
-import { initializeMenu } from "./utils/menu";
-import { destroyTray, registerTray } from "./utils/tray";
+import { initializeMenu, destroyTray, registerTray } from "./utils";
 
 export class App {
   // Keep a global reference of the window object, if you don't, the window will
@@ -66,12 +65,17 @@ export class App {
     // If you get a code sign error on startup then autoUpdater is running and it is highly
     // advised that it does not run in development mode
     if (app.isPackaged) {
-      // new SidekickApplicationUpdater(SIDEKICK_UPDATE_URL, autoUpdater);
+      // new AutoUpdateEvents(SIDEKICK_UPDATE_URL, autoUpdater);
     }
     registerTray(() => {
       App.application.focus({
         steal: true
       });
+      for (const browserWindow of BrowserWindow.getAllWindows()) {
+        if (!browserWindow.isFocused()) {
+          browserWindow.showInactive();
+        }
+      }
       ElectronEvents.toggleWindowVisibility();
     });
     appStoreInterceptor();

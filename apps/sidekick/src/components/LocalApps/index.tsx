@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 
 import { AppCard, ErrorBoundary } from "@app/components";
 import { readSidekickInfo } from "@app/screens/helpers";
-import { useStore } from "@app/storeContext";
+import { useStore } from "@app/StoreContext";
 import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 import {
   AppStatus,

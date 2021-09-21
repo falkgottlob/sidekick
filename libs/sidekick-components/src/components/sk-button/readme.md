@@ -1,4 +1,4 @@
-Buttons express what action will occur when the user clicks or touches it. Buttons are used to initialize an action, either in the background or foreground of an experience.
+The Button component expresses what actions will occur when the user clicks or hovers above it. Buttons are used to initialize an action, either in the background or foreground of an experience.
 
 <!-- Auto Generated Below -->
 
@@ -8,6 +8,7 @@ Buttons express what action will occur when the user clicks or touches it. Butto
 | Property       | Attribute       | Description                                                    | Type                              | Default     |
 | -------------- | --------------- | -------------------------------------------------------------- | --------------------------------- | ----------- |
 | `ariaLabel`    | `aria-label`    | (optional) aria-label attribute needed for icon-only buttons   | `string`                          | `undefined` |
+| `cursor`       | `cursor`        | (optional) Set the type of button cursor                       | `string`                          | `"pointer"` |
 | `fit`          | `fit`           | (optional) The size adjustment of the button                   | `"loose" \| "tight"`              | `"tight"`   |
 | `href`         | `href`          | (optional) When present, an <a> tag will be used               | `string`                          | `undefined` |
 | `iconPosition` | `icon-position` | (optional) Icon position related to the label                  | `"after" \| "before"`             | `"before"`  |

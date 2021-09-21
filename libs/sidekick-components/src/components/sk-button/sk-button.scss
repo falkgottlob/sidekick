@@ -14,12 +14,18 @@
   justify-content: center;
   text-decoration: none;
   outline: none;
-  cursor: pointer;
   user-select: none;
   font-family: inherit;
   word-spacing: inherit;
   letter-spacing: inherit;
   padding: 11px 16px;
+
+  &.sk-button--cursor-pointer {
+    cursor: pointer;
+  }
+  &.sk-button--cursor-default {
+    cursor: default;
+  }
 
   &.sk-button--icon-before {
     &::slotted(*) {

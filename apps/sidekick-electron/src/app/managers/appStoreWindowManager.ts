@@ -8,10 +8,10 @@ import { App } from "../app";
 import {
   APP_STORE_NAME,
   APP_STORE_URL,
-  DEFAULT_WEB_PREFERENCES
-} from "../utils/constants";
-import { getAppStoreBounds } from "../utils/helpers/helpers";
-import { EventManager } from "./event-manager";
+  DEFAULT_WEB_PREFERENCES,
+  getAppStoreBounds
+} from "../utils";
+import { EventManager } from "./eventManager";
 
 class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
@@ -42,14 +42,15 @@ class AppStoreWindowManager {
         ...getAppStoreBounds(this.screenSize),
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
-          preload: path.resolve(path.join(__dirname, "preload-window.js")),
+          preload: path.resolve(path.join(__dirname, "preloadWindow.js")),
           devTools: App.isDevelopmentMode(),
           webSecurity: true
         },
         resizable: false,
         minimizable: false,
         maximizable: false,
-        autoHideMenuBar: true
+        autoHideMenuBar: true,
+        acceptFirstMouse: true
       });
 
       this.isFocused = this.appStoreWindow.isFocused();

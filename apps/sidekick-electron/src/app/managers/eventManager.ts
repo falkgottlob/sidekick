@@ -13,7 +13,7 @@ import { v4 as uuidv4 } from "uuid";
 
 import { environment } from "../../environments/environment";
 import { App } from "../app";
-import { StoreManager } from "./store-manager";
+import { StoreManager } from "./storeManager";
 
 export class EventManager {
   static async sendSumoEvent(eventObject: AnalyticsEvent) {

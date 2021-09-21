@@ -2,8 +2,7 @@ import "source-map-support/register";
 
 import { app, BrowserWindow } from "electron";
 
-import { ElectronEvents } from "./app/events/electron.events";
-import { SquirrelEvents } from "./app/events/squirrel.events";
+import { ElectronEvents, SquirrelEvents } from "./app/events";
 // App depends on ElectronEvents
 // eslint-disable-next-line import/order
 import { App } from "./app/app";

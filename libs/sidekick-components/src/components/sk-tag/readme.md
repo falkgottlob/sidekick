@@ -1,4 +1,4 @@
-This component will allow you to create text tags with or without icons
+The Tag component allows you to create text tags with or without icons.
 
 <!-- Auto Generated Below -->
 

@@ -10,7 +10,7 @@ import {
 import { Subject } from "rxjs";
 import { first, takeUntil } from "rxjs/operators";
 
-import { siteConfig } from "../assets/data/siteConfig";
+import { siteConfig } from "../assets/data/site-config";
 
 @Component({
   selector: "sidekick-root",

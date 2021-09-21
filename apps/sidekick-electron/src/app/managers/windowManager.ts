@@ -17,9 +17,7 @@ import {
   DEFAULT_WEB_PREFERENCES,
   RENDERER_APP_NAME,
   SIDECAR_BACKGROUND_COLOR,
-  SIDECAR_LOCAL_URL
-} from "../utils/constants";
-import {
+  SIDECAR_LOCAL_URL,
   getAppViewBounds,
   getClosedSidecarBounds,
   getSidecarBounds,
@@ -27,10 +25,10 @@ import {
   shouldForceLogout,
   shouldRefreshTokens,
   anAuthenticatedDeveloper
-} from "../utils/helpers/helpers";
-import { EventManager } from "./event-manager";
+} from "../utils";
+import { EventManager } from "./eventManager";
 import { googleClientManager } from "./googleClientManager";
-import { StoreManager } from "./store-manager";
+import { StoreManager } from "./storeManager";
 
 class WindowManager {
   private window?: BrowserWindow;
@@ -83,7 +81,7 @@ class WindowManager {
         ...initialBounds,
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
-          preload: resolve(join(__dirname, "preload-window.js"))
+          preload: resolve(join(__dirname, "preloadWindow.js"))
           // TODO: Remove commented out section for when
           // we're ready to be in production
           // devTools: App.isDevelopmentMode()
@@ -92,7 +90,8 @@ class WindowManager {
         resizable: false,
         frame: false,
         closable: false,
-        movable: false
+        movable: false,
+        acceptFirstMouse: true
       });
       this.window.once("ready-to-show", () => {
         const notifyReact = (newValue: StoreValue) => {
@@ -222,7 +221,7 @@ class WindowManager {
       this.appView = new BrowserView({
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
-          preload: resolve(join(__dirname, "preload-view.js")),
+          preload: resolve(join(__dirname, "preloadView.js")),
           devTools: enableDevTools
         }
       });

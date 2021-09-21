@@ -13,7 +13,7 @@ import {
 import { Subject } from "rxjs";
 import { takeUntil } from "rxjs/operators";
 
-import { pageConfig } from "../../../../assets/data/configData";
+import { pageConfig } from "../../../../assets/data/config-data";
 
 @Component({
   selector: "sidekick-my-apps",

@@ -18,7 +18,7 @@ import { Observable, of, Subject } from "rxjs";
 import { forkJoin } from "rxjs/internal/observable/forkJoin";
 import { catchError, takeUntil, tap } from "rxjs/operators";
 
-import { pageConfig } from "../../assets/data/configData";
+import { pageConfig } from "../../assets/data/config-data";
 import { AppDisplayDetails } from "../app-details/app-details.component";
 
 interface ExpectedAppFetch {
@@ -74,9 +74,6 @@ export class HomeComponent implements OnInit, OnDestroy {
   generatedDisplay: AppDisplayDetails[] = [];
 
   private destroy$: Subject<void> = new Subject();
-
-  private readonly DEFAULT_FILTER_ID = "collections";
-  private readonly DEFAULT_FILTER_VALUE_ID = "allApps";
 
   constructor(
     private http: HttpClient,
@@ -201,26 +198,6 @@ export class HomeComponent implements OnInit, OnDestroy {
       }
     ];
     this.getAppsForFilters(list);
-  }
-
-  catchSearchText(searchText: string): void {
-    this.goToBrowsePage(
-      this.DEFAULT_FILTER_ID,
-      this.DEFAULT_FILTER_VALUE_ID,
-      searchText
-    );
-  }
-
-  goToBrowsePage(
-    filterId: string,
-    filterValueId: string,
-    searchText?: string
-  ): void {
-    this.router
-      .navigate(["browse", filterId, filterValueId], {
-        queryParams: searchText ? { search: searchText } : {}
-      })
-      .then(() => window.scrollTo(0, 0));
   }
 
   onCollapseChanged(status: boolean): void {
