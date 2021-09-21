@@ -14,5 +14,8 @@
 
   &__settings--active::part(base) {
     background: color(primary, 300);
+    &:active {
+      background: color(primary, 700);
+    }
   }
 }
