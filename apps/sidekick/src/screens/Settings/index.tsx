@@ -24,13 +24,11 @@ export const Settings: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | undefined>();
   const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
   const [developerModal, setDeveloperModal] = useState(false);
-  const [role, setRole] = useState<UserRole>();
+  const [role, setRole] = useState<UserRole>(UserRole.CLINICIAN);
 
   useEffect(() => {
-    const userRole = store?.userRole;
-    if (userRole !== undefined) {
-      setRole(store?.userRole);
-    }
+    const userRole = store?.userRole || UserRole.CLINICIAN;
+    setRole(userRole);
   }, [store]);
 
   useLayoutEffect(() => {
