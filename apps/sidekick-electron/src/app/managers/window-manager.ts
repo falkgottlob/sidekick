@@ -107,6 +107,12 @@ class WindowManager {
       });
       this.isFocused = this.window.isFocused();
 
+      this.window.webContents.on("before-input-event", (event, input) => {
+        if (input.meta && input.key.toLowerCase() === "h") {
+          this.toggleWindowVisibility();
+        }
+      });
+
       this.window.on("focus", () => {
         this.isFocused = true;
         const inactiveTime = StoreManager.getElectronStoreValue(

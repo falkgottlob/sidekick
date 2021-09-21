@@ -66,6 +66,15 @@ class AppStoreWindowManager {
 
       this.appStoreWindow.on("blur", blur);
 
+      this.appStoreWindow.webContents.on(
+        "before-input-event",
+        (event, input) => {
+          if (input.meta && input.key.toLowerCase() === "h") {
+            this.appStoreWindow.minimize();
+          }
+        }
+      );
+
       EventManager.track(EventType.OPEN_APP_STORE);
       this.appStoreWindow.removeMenu();
 
