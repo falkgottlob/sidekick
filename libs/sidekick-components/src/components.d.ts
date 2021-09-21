@@ -25,6 +25,10 @@ export namespace Components {
          */
         "ariaLabel": string;
         /**
+          * (optional) Set the type of button cursor
+         */
+        "cursor"?: string | "default" | "pointer";
+        /**
           * (optional) The size adjustment of the button
          */
         "fit": "tight" | "loose";
@@ -36,10 +40,6 @@ export namespace Components {
           * (optional) Icon position related to the label
          */
         "iconPosition": "before" | "after";
-        /**
-          * (optional) if `true`, cursor will be set to `default` rather than `pointer`
-         */
-        "isCursorDefault"?: boolean;
         /**
           * (optional) If `true`, the button is disabled
          */
@@ -285,6 +285,10 @@ declare namespace LocalJSX {
          */
         "ariaLabel"?: string;
         /**
+          * (optional) Set the type of button cursor
+         */
+        "cursor"?: string | "default" | "pointer";
+        /**
           * (optional) The size adjustment of the button
          */
         "fit"?: "tight" | "loose";
@@ -296,10 +300,6 @@ declare namespace LocalJSX {
           * (optional) Icon position related to the label
          */
         "iconPosition"?: "before" | "after";
-        /**
-          * (optional) if `true`, cursor will be set to `default` rather than `pointer`
-         */
-        "isCursorDefault"?: boolean;
         /**
           * (optional) If `true`, the button is disabled
          */

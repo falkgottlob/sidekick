@@ -61,7 +61,7 @@ export const TitleBar: React.FC = () => {
     <div className={BASE_CLASS}>
       <SkButton
         onClick={handleToggleView}
-        isCursorDefault
+        cursor="default"
         isIconOnly
         isOnPrimary
       >
@@ -72,7 +72,7 @@ export const TitleBar: React.FC = () => {
       <SkButton
         className={settingsActiveClass}
         onClick={handleSettingsToggle}
-        isCursorDefault
+        cursor="default"
         isIconOnly
         isOnPrimary
       >
