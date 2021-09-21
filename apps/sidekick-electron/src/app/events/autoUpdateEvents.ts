@@ -1,6 +1,6 @@
 import { AutoUpdater, dialog, Event } from "electron";
 
-export class SidekickApplicationUpdater {
+export class AutoUpdateEvents {
   readonly autoUpdater: AutoUpdater;
   readonly url: string;
 

@@ -13,7 +13,7 @@ jest.mock("../../environments/environment", () => ({
     sumoLogUrl: process.env.SUMO_LOG_ENDPOINT
   }
 }));
-jest.mock("../events/electron.events", () => ({
+jest.mock("../events", () => ({
   ElectronEvents: {
     // eslint-disable-next-line @typescript-eslint/no-empty-function
     clearAuthWindow: () => {},

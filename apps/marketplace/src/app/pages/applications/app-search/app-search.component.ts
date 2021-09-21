@@ -20,7 +20,7 @@ import { isString, forEach } from "lodash";
 import { Observable, Subject } from "rxjs";
 import { map, takeUntil, tap } from "rxjs/operators";
 
-import { pageConfig } from "../../../../assets/data/configData";
+import { pageConfig } from "../../../../assets/data/config-data";
 
 @Component({
   selector: "sidekick-app-search",

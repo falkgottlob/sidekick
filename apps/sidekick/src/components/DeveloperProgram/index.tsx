@@ -2,6 +2,7 @@ import React, { useState } from "react";
 
 import { TERMS_AND_CONDITIONS_URL, PRIVACY_POLICY_URL } from "@app/static";
 import { SkIcon } from "@commure/sidekick-components-react";
+import { StoreKey, UserRole } from "@commure/sidekick-utils";
 
 const BASE_CLASS = "developer-program";
 
@@ -36,6 +37,16 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
       ? `${footerButtonClass} ${footerButtonClass}--active`
       : footerButtonClass;
   };
+
+  const changeToDeveloperRole = () =>
+    window.electron
+      ?.updateReactStoreValue(StoreKey.USER_ROLE, UserRole.DEVELOPER)
+      .then(() => {
+        closeModal();
+      })
+      .catch(e => {
+        console.error(e);
+      });
 
   const goBack = () => {
     closeModal();
@@ -77,7 +88,10 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
             </button>
           </p>
         </div>
-        <button className={getDeveloperButtonClass()}>
+        <button
+          className={getDeveloperButtonClass()}
+          onClick={changeToDeveloperRole}
+        >
           Join as a Developer
         </button>
         <button

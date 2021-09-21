@@ -10,8 +10,8 @@ import {
 } from "@commure/sidekick-utils";
 import fetch from "node-fetch";
 
-import { HTTP_OK } from "../utils/constants";
-import { StoreManager } from "./store-manager";
+import { HTTP_OK } from "../utils";
+import { StoreManager } from "./storeManager";
 
 class OpenChannelManager {
   public openChannelAccessToken?: string;

@@ -1,6 +1,4 @@
-# sk-checkbox
-
-Custom checkbox component, you can define the state, provide a label, and set a name to use it in a form
+The Checkbox component allows the user to toggle a selection. A developer can define the state, provide a label, and set a name to use it in a form.
 
 <!-- Auto Generated Below -->
 

@@ -1,5 +1,5 @@
 import { PRIVACY_POLICY_URL, TERMS_AND_CONDITIONS_URL } from "@app/static";
-import { StoreContext } from "@app/storeContext";
+import { StoreContext } from "@app/StoreContext";
 import { SIDEKICK_DEV_USER_INFO } from "@commure/sidekick-utils";
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
@@ -8,6 +8,7 @@ import { Settings } from ".";
 
 describe("Setting page", () => {
   beforeAll(() => {
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore Property is not complete for mocking
     // Got this from the Home test. I don't really know why this works or what the error means besides Type incomptability
     // due to missing methods/properties

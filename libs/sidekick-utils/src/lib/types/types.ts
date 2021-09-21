@@ -1,4 +1,4 @@
-import { OpenChannelUserObject } from "./openChannelTypes";
+import { OpenChannelUserObject, UserRole } from "./openChannelTypes";
 
 export type SvgProps = {
   fill?: string;
@@ -29,6 +29,7 @@ export type ReactStore = {
   isAuthenticated: boolean;
   localApps: SidekickLocalApp[];
   openChannelUserInfo?: OpenChannelUserObject;
+  userRole?: UserRole;
 };
 
 export type StoreValue =
@@ -38,6 +39,7 @@ export type StoreValue =
   | string
   | SidekickLocalApp[]
   | OpenChannelUserObject
+  | UserRole
   | undefined;
 
 export interface SidekickJSONFile {

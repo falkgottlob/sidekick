@@ -1,7 +1,16 @@
+import readme from "./readme.md";
+
 const labelText = "Checkbox Label";
 
 export default {
   title: "Components/SkCheckbox",
+  parameters: {
+    docs: {
+      description: {
+        component: readme
+      }
+    }
+  },
   args: {
     label: labelText,
     "is-indeterminate": false,

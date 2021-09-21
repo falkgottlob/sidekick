@@ -23,7 +23,7 @@ import {
   terminalManager,
   StoreManager
 } from "../managers";
-import { anAuthenticatedDeveloper } from "../utils/helpers/helpers";
+import { anAuthenticatedDeveloper } from "../utils";
 
 export class ElectronEvents {
   static toggleWindowVisibility = () => {
@@ -141,6 +141,11 @@ ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
 // sends app detail to the store
 ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
   StoreManager.setReactStoreValue(StoreKey.LOCAL_APPS, localAppDetail);
+});
+
+// updates react store based give a key/value
+ipcMain.handle("updateReactStoreValue", (_, key, value) => {
+  StoreManager.setReactStoreValue(key, value);
 });
 
 ipcMain.handle("folderSelector", () =>
