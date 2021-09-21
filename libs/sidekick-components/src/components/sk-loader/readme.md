@@ -1,4 +1,4 @@
-Loading spinners are used when retrieving data or performing slow computations, and help to notify users that loading is underway.
+The Loading component is used when retrieving data or performing slow computations, and help to notify users that loading is underway.
 
 <!-- Auto Generated Below -->
 

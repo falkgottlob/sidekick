@@ -1,4 +1,5 @@
 import { FunctionalComponent } from "@stencil/core";
+
 import { IconName, IconSVGProps } from "../../types/icon.types";
 import { availableIcons } from "./constants";
 

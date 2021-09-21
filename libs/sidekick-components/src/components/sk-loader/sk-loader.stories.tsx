@@ -1,4 +1,3 @@
-import React from "react";
 import readme from "./readme.md";
 
 // eslint-disable-next-line import/no-default-export

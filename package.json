@@ -28,6 +28,7 @@
     "type-check": "nx run-many --target=type-check --all --parallel",
     "scan": "electronegativity --electron-version 13.1.4 --input dist/",
     "update": "nx migrate latest",
+    "storybook": "nx storybook sidekick-components",
     "workspace-generator": "nx workspace-generator",
     "dep-graph": "nx dep-graph",
     "help": "nx help",
