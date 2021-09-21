@@ -109,7 +109,28 @@ export class HeaderComponent implements OnInit, OnDestroy {
     };
   }
 
-  enterAction(searchText: string): void {
-    console.log("searchText", searchText);
-  }
+  // // TODO: implement search bar functionality
+  // searchText: string
+  // private readonly DEFAULT_FILTER_ID = "collections";
+  // private readonly DEFAULT_FILTER_VALUE_ID = "allApps";
+  // enterAction(searchText: string): void {
+  //   this.searchText = searchText;
+  //   this.goToBrowsePage(
+  //     this.DEFAULT_FILTER_ID,
+  //     this.DEFAULT_FILTER_VALUE_ID,
+  //     searchText
+  //   );
+  // }
+
+  // goToBrowsePage(
+  //   filterId: string,
+  //   filterValueId: string,
+  //   searchText?: string
+  // ): void {
+  //   this.router
+  //     .navigate(["browse", filterId, filterValueId], {
+  //       queryParams: searchText ? { search: searchText } : {}
+  //     })
+  //     .then(() => window.scrollTo(0, 0));
+  // }
 }
