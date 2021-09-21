@@ -8,6 +8,8 @@ import {
 } from "@commure/sidekick-components-react";
 import { StoreKey, UserRole } from "@commure/sidekick-utils";
 
+import { DEVELOPER_PROGRAM_VALUES } from "./constants";
+
 const BASE_CLASS = "developer-program";
 
 interface ValueProp {
@@ -45,16 +47,6 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
         console.error(e);
       });
 
-  const goBack = () => {
-    closeModal();
-  };
-
-  const values = [
-    "Get your healthcare technology in front of those who need it most",
-    "Unlock powerful integrations using Commure's APIs",
-    "Build quickly and intelligently using a best-in-class component library and Developer Kit",
-    "Test with ease, speed, and simplicity using Sidekick"
-  ];
   return (
     <div className={BASE_CLASS}>
       <div className={`${BASE_CLASS}__values`}>
@@ -64,7 +56,7 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
         <div className={`${BASE_CLASS}__subtext`}>
           To continue, please review and accept the terms and conditions below.
         </div>
-        {values.map(value => (
+        {DEVELOPER_PROGRAM_VALUES.map(value => (
           <Value title={value} key={value} />
         ))}
       </div>
@@ -104,7 +96,7 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
         >
           Join as a Developer
         </SkButton>
-        <SkButton variant="secondary" fit="loose" onClick={goBack}>
+        <SkButton variant="secondary" fit="loose" onClick={() => closeModal()}>
           Cancel
         </SkButton>
       </div>
