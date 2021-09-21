@@ -1,6 +1,13 @@
-import { Component, h, Prop /*Watch*/ } from "@stencil/core";
+import { Component, Event, EventEmitter, h, Prop } from "@stencil/core";
 import clsx from "clsx";
 import { randomId } from "../../utils";
+
+export interface CheckboxChangeEventDetail {
+  isChecked: boolean;
+  isIndeterminate: boolean;
+  isDisabled: boolean;
+  value: string;
+}
 
 @Component({
   tag: "sk-checkbox",
@@ -23,6 +30,9 @@ export class SkCheckbox {
    */
   @Prop({ mutable: true }) isChecked = true;
 
+  /** (optional) Input value */
+  @Prop() value?: string = "";
+
   /**
    * If `true`, the checkbox will visually appear as indeterminate.
    */
@@ -33,11 +43,24 @@ export class SkCheckbox {
    */
   @Prop() isDisabled = false;
 
-  private BASE_CLASS = "sk-checkbox";
+  /** Emitted when the value has changed. */
+  @Event() skChange: EventEmitter<CheckboxChangeEventDetail>;
 
-  onClick() {
-    this.isIndeterminate = false;
-  }
+  handleChange = ev => {
+    if (this.isIndeterminate) {
+      this.isIndeterminate = false;
+      this.isChecked = true;
+      ev.target.checked = true;
+    } else {
+      this.isChecked = ev.target.checked;
+    }
+
+    const { isChecked, isIndeterminate, value, isDisabled } = this;
+
+    this.skChange.emit({ isChecked, isIndeterminate, value, isDisabled });
+  };
+
+  private BASE_CLASS = "sk-checkbox";
 
   componentWillLoad() {
     if (this.name == null) {
@@ -47,17 +70,16 @@ export class SkCheckbox {
 
   render() {
     return (
-      <label
-        class={this.getCssClassMap()}
-        htmlFor={this.name}
-        onClick={this.onClick}
-      >
+      <label class={this.getCssClassMap()} htmlFor={this.name}>
         <input
           type="checkbox"
+          part="input"
           id={this.name}
+          value={this.value}
           disabled={this.isDisabled}
           checked={this.isChecked}
           indeterminate={this.isIndeterminate}
+          onChange={this.handleChange}
         />
         <span class={`${this.BASE_CLASS}__checkmark`} />
         {this.label && (

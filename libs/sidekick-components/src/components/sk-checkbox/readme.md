@@ -12,6 +12,21 @@ The Checkbox component allows the user to toggle a selection. A developer can de
 | `isIndeterminate` | `is-indeterminate` | If `true`, the checkbox will visually appear as indeterminate.  | `boolean` | `false`     |
 | `label`           | `label`            | (optional) Checkbox label                                       | `string`  | `undefined` |
 | `name`            | `name`             | The name of the control, which is submitted with the form data. | `string`  | `this.id`   |
+| `value`           | `value`            | (optional) Input value                                          | `string`  | `""`        |
+
+
+## Events
+
+| Event      | Description                         | Type                                     |
+| ---------- | ----------------------------------- | ---------------------------------------- |
+| `skChange` | Emitted when the value has changed. | `CustomEvent<CheckboxChangeEventDetail>` |
+
+
+## Shadow Parts
+
+| Part      | Description |
+| --------- | ----------- |
+| `"input"` |             |
 
 
 ----------------------------------------------

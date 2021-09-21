@@ -1,5 +1,6 @@
 .sk-title-bar {
-  flex: 0 0 48px;
+  flex: 0 0 $title-bar-height;
+  height: $title-bar-height;
   background-color: inherit;
   display: flex;
   flex-direction: row;

@@ -5,6 +5,7 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { CheckboxChangeEventDetail } from "./components/sk-checkbox/sk-checkbox";
 import { IconName, IconPosition } from "./types/icon.types";
 import { Color } from "./types/color.types";
 import { InputChangeEventDetail } from "./components/sk-input/sk-input";
@@ -98,6 +99,10 @@ export namespace Components {
           * The name of the control, which is submitted with the form data.
          */
         "name": string;
+        /**
+          * (optional) Input value
+         */
+        "value"?: string;
     }
     interface SkIcon {
         /**
@@ -358,6 +363,14 @@ declare namespace LocalJSX {
           * The name of the control, which is submitted with the form data.
          */
         "name"?: string;
+        /**
+          * Emitted when the value has changed.
+         */
+        "onSkChange"?: (event: CustomEvent<CheckboxChangeEventDetail>) => void;
+        /**
+          * (optional) Input value
+         */
+        "value"?: string;
     }
     interface SkIcon {
         /**
