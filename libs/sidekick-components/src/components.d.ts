@@ -25,6 +25,10 @@ export namespace Components {
          */
         "ariaLabel": string;
         /**
+          * (optional) Set the type of button cursor
+         */
+        "cursor"?: string | "default" | "pointer";
+        /**
           * (optional) The size adjustment of the button
          */
         "fit": "tight" | "loose";
@@ -280,6 +284,10 @@ declare namespace LocalJSX {
           * (optional) aria-label attribute needed for icon-only buttons
          */
         "ariaLabel"?: string;
+        /**
+          * (optional) Set the type of button cursor
+         */
+        "cursor"?: string | "default" | "pointer";
         /**
           * (optional) The size adjustment of the button
          */

@@ -8,6 +8,7 @@ The Button component expresses what actions will occur when the user clicks or h
 | Property       | Attribute       | Description                                                    | Type                              | Default     |
 | -------------- | --------------- | -------------------------------------------------------------- | --------------------------------- | ----------- |
 | `ariaLabel`    | `aria-label`    | (optional) aria-label attribute needed for icon-only buttons   | `string`                          | `undefined` |
+| `cursor`       | `cursor`        | (optional) Set the type of button cursor                       | `string`                          | `"pointer"` |
 | `fit`          | `fit`           | (optional) The size adjustment of the button                   | `"loose" \| "tight"`              | `"tight"`   |
 | `href`         | `href`          | (optional) When present, an <a> tag will be used               | `string`                          | `undefined` |
 | `iconPosition` | `icon-position` | (optional) Icon position related to the label                  | `"after" \| "before"`             | `"before"`  |
