@@ -16,7 +16,7 @@ describe("sk-button", () => {
     expect(root).toEqualHtml(`
       <sk-button icon-position="before">
         <mock:shadow-root>
-          <button class="sk-button sk-button--fit-tight sk-button--icon-before sk-button--primary sk-button--size-large" part="base primary before">
+          <button class="sk-button sk-button--cursor-pointer sk-button--fit-tight sk-button--icon-before sk-button--primary sk-button--size-large" part="base primary before">
             <slot></slot>
           </button>
         </mock:shadow-root>
