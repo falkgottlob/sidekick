@@ -48,11 +48,23 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
   const goBack = () => {
     closeModal();
   };
+
+  const values = [
+    "Get your healthcare technology in front of those who need it most",
+    "Unlock powerful integrations using Commure's APIs",
+    "Build quickly and intelligently using a best-in-class component library and Developer Kit",
+    "Test with ease, speed, and simplicity using Sidekick"
+  ];
   return (
     <div className={BASE_CLASS}>
-      <div className={`${BASE_CLASS}__header`}>Join Our Developer Program</div>
       <div className={`${BASE_CLASS}__values`}>
-        {["Item 1", "Item 2", "Item 3", "Item 4"].map(value => (
+        <div className={`${BASE_CLASS}__header`}>
+          Join the Developer Program
+        </div>
+        <div className={`${BASE_CLASS}__subtext`}>
+          To continue, please review and accept the terms and conditions below.
+        </div>
+        {values.map(value => (
           <Value title={value} key={value} />
         ))}
       </div>
