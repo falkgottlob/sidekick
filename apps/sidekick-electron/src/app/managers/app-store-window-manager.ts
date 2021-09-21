@@ -2,7 +2,7 @@ import path, { join } from "path";
 import { format } from "url";
 
 import { EventType } from "@commure/sidekick-utils";
-import { BrowserWindow, screen, Size } from "electron";
+import { BrowserWindow, screen, Size, app } from "electron";
 
 import { App } from "../app";
 import {
@@ -70,7 +70,7 @@ class AppStoreWindowManager {
         "before-input-event",
         (event, input) => {
           if (input.meta && input.key.toLowerCase() === "h") {
-            this.appStoreWindow.minimize();
+            app.hide();
           }
         }
       );
