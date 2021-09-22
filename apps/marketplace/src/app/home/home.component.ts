@@ -35,7 +35,7 @@ export interface GalleryItem {
   data: AppDisplayDetails[];
 }
 
-interface CMSData {
+interface CmsData {
   pageInfoTitle: string;
   pageInfoSubtext: string;
   bottomCalloutHeader: string;
@@ -62,7 +62,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   gallery: GalleryItem[];
   loader: LoadingBarState;
 
-  cmsData: CMSData = {
+  cmsData: CmsData = {
     pageInfoTitle: "",
     pageInfoSubtext: "",
     bottomCalloutHeader: "",

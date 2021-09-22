@@ -11,14 +11,14 @@ import {
 import { Subject } from "rxjs";
 import { map, takeUntil } from "rxjs/operators";
 
-interface HeaderItemDFA {
+interface HeaderItemDfa {
   label: string;
   location: string;
   authorized: boolean;
 }
 
-interface CMSData {
-  headerItemsDFA: HeaderItemDFA[];
+interface CmsData {
+  headerItemsDFA: HeaderItemDfa[];
   headerLogoURL: string;
   pageInfoTitle: string;
   pageInfoSubtext: string;
@@ -33,8 +33,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isSso: any;
   isSsoConfigExist = true;
 
-  cmsData: CMSData = {
-    headerItemsDFA: [] as HeaderItemDFA[],
+  cmsData: CmsData = {
+    headerItemsDFA: [] as HeaderItemDfa[],
     headerLogoURL: "",
     pageInfoTitle: "",
     pageInfoSubtext: ""

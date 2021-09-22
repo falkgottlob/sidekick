@@ -67,8 +67,27 @@
         "@typescript-eslint/naming-convention": [
           "error",
           {
-            "selector": "variable",
+            "selector": [
+              "variable",
+              "function",
+              "parameter",
+              "classProperty",
+              "parameterProperty",
+              "method"
+            ],
             "format": ["strictCamelCase"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": [
+              "class",
+              "interface",
+              "typeAlias",
+              "enum",
+              "typeParameter"
+            ],
+            "format": ["StrictPascalCase"],
             "leadingUnderscore": "forbid",
             "trailingUnderscore": "forbid"
           },
@@ -80,28 +99,10 @@
             "trailingUnderscore": "forbid"
           },
           {
-            "selector": "function",
-            "format": ["strictCamelCase"],
-            "leadingUnderscore": "forbid",
-            "trailingUnderscore": "forbid"
-          },
-          {
-            "selector": "parameter",
-            "format": ["strictCamelCase"],
-            "leadingUnderscore": "forbid",
-            "trailingUnderscore": "forbid"
-          },
-          {
             "selector": "parameter",
             "format": ["strictCamelCase"],
             "modifiers": ["unused"],
             "leadingUnderscore": "require",
-            "trailingUnderscore": "forbid"
-          },
-          {
-            "selector": "classProperty",
-            "format": ["strictCamelCase"],
-            "leadingUnderscore": "forbid",
             "trailingUnderscore": "forbid"
           },
           {
@@ -119,26 +120,8 @@
             "trailingUnderscore": "forbid"
           },
           {
-            "selector": "parameterProperty",
-            "format": ["strictCamelCase"],
-            "leadingUnderscore": "forbid",
-            "trailingUnderscore": "forbid"
-          },
-          {
-            "selector": "method",
-            "format": ["strictCamelCase"],
-            "leadingUnderscore": "forbid",
-            "trailingUnderscore": "forbid"
-          },
-          {
             "selector": "enumMember",
             "format": ["UPPER_CASE"],
-            "leadingUnderscore": "forbid",
-            "trailingUnderscore": "forbid"
-          },
-          {
-            "selector": "class",
-            "format": ["StrictPascalCase"],
             "leadingUnderscore": "forbid",
             "trailingUnderscore": "forbid"
           }
