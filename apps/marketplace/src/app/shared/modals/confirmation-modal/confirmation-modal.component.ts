@@ -30,10 +30,10 @@ export class ConfirmationModalComponent {
   /**
    * Confirm button type.
    */
-  _buttonType = "btn-primary";
+  currentButtonType = "btn-primary";
   @Input() set buttonType(type: "danger" | "primary") {
     if (type) {
-      this._buttonType = `btn-${type}`;
+      this.currentButtonType = `btn-${type}`;
     }
   }
 

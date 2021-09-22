@@ -13,7 +13,7 @@ export class App {
   // be closed automatically when the JavaScript object is garbage collected.
   static mainWindow: Electron.BrowserWindow;
   static application: Electron.App;
-  static BrowserWindow;
+  static browserWindow;
 
   public static isDevelopmentMode() {
     const isEnvironmentSet: boolean = "ELECTRON_IS_DEV" in process.env;
@@ -89,7 +89,7 @@ export class App {
     // so this class has no dependencies. This
     // makes the code easier to write tests for
 
-    App.BrowserWindow = browserWindow;
+    App.browserWindow = browserWindow;
     App.application = app;
 
     const gotTheLock = App.application.requestSingleInstanceLock();

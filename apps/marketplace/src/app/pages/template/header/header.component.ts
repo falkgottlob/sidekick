@@ -30,7 +30,7 @@ interface CMSData {
   styleUrls: ["./header.component.scss"]
 })
 export class HeaderComponent implements OnInit, OnDestroy {
-  isSSO: any;
+  isSso: any;
   isSsoConfigExist = true;
 
   cmsData: CMSData = {
@@ -62,7 +62,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.isSSO = this.authHolderService?.userDetails?.isSSO;
+    this.isSso = this.authHolderService?.userDetails?.isSSO;
 
     this.openIdAuthService
       .getAuthConfig()

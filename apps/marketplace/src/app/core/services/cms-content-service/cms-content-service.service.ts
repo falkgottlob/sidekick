@@ -15,7 +15,7 @@ import defaultCMSData from "../../../../../_defaultContent.json";
   providedIn: "root"
 })
 export class CmsContentService extends CMSSiteContentService {
-  readonly defaultCMSType = "site";
+  readonly defaultCmsType = "site";
   constructor(private siteContentService: SiteContentService) {
     super();
     super.initContent();
@@ -27,7 +27,7 @@ export class CmsContentService extends CMSSiteContentService {
   getContentFromAPI(): Observable<any> {
     if (environment.enableCMS) {
       return this.siteContentService
-        .getAllContent(1, 1, null, `{'type':'${this.defaultCMSType}'}`)
+        .getAllContent(1, 1, null, `{'type':'${this.defaultCmsType}'}`)
         .pipe(map(r => r.list[0]?.customData));
     } else {
       return of();
