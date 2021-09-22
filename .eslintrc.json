@@ -123,6 +123,12 @@
             "format": ["strictCamelCase"],
             "leadingUnderscore": "forbid",
             "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "method",
+            "format": ["strictCamelCase"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
           }
         ],
         "jest/consistent-test-it": ["error", { "fn": "it" }]

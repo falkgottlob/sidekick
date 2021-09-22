@@ -326,18 +326,18 @@ export class AppSearchComponent implements OnDestroy, OnInit {
     });
 
     if (isMonoFilterId && isMonoValueId) {
-      this.replaceCurrentURL(
+      this.replaceCurrentUrl(
         urlFilterDataKeys[0],
         urlFilterData[urlFilterDataKeys[0]],
         this.searchText,
         {}
       );
     } else {
-      this.replaceCurrentURL(null, null, this.searchText, urlFilterData);
+      this.replaceCurrentUrl(null, null, this.searchText, urlFilterData);
     }
   }
 
-  private replaceCurrentURL(
+  private replaceCurrentUrl(
     filterId: string,
     filterValueId: string,
     searchText: string,

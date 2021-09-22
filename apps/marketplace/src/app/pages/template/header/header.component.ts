@@ -74,7 +74,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
         authConfigExistence => (this.isSsoConfigExist = authConfigExistence)
       );
 
-    this.initCMSData();
+    this.initCmsData();
   }
 
   ngOnDestroy(): void {
@@ -96,7 +96,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return routerPath;
   }
 
-  initCMSData(): void {
+  initCmsData(): void {
     const headerData = {
       ...this.cmsService.getContentDefault()["default-header"]
     };

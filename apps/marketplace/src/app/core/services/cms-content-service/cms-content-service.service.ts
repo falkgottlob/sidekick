@@ -24,6 +24,7 @@ export class CmsContentService extends CMSSiteContentService {
   /**
    * Getting content from openchannel API.
    */
+  // eslint-disable-next-line @typescript-eslint/naming-convention
   getContentFromAPI(): Observable<any> {
     if (environment.enableCMS) {
       return this.siteContentService

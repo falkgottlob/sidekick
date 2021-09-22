@@ -88,7 +88,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.loader = this.loadingBar.useRef();
     this.setTagLineToPageTitleService();
     this.getPageConfig();
-    this.initCMSData();
+    this.initCmsData();
   }
 
   ngOnDestroy(): void {
@@ -204,7 +204,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.filterCollapsed = status;
   }
 
-  initCMSData(): void {
+  initCmsData(): void {
     const contentCallout = {
       ...this.cmsService.getContentDefault()["content-callout"]
     };
