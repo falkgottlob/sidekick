@@ -23,37 +23,37 @@ describe("Setting page", () => {
       render(<Settings />);
     });
 
-    it("contains sidekick version text", () => {
+    it("should contain sidekick version text", () => {
       expect(screen.getByTestId("sk-settings-version")).toBeInTheDocument();
     });
 
-    it("contains button for Terms and conditions", () => {
+    it("should contain button for Terms and conditions", () => {
       expect(screen.getByTestId("sk-settings-terms")).toBeInTheDocument();
     });
 
-    it("contains button for Privacy Policy", () => {
+    it("should contain button for Privacy Policy", () => {
       expect(screen.getByTestId("sk-settings-privacy")).toBeInTheDocument();
     });
 
-    it("contains button labeled Quit Sidekick", () => {
+    it("should contain button labeled Quit Sidekick", () => {
       expect(screen.getByTestId("sk-settings-quit")).toBeInTheDocument();
     });
 
-    it("clicking on Privacy Policy opens webpage for privacy policy", () => {
+    it("should click on Privacy Policy opens webpage for privacy policy", () => {
       fireEvent.click(screen.getByTestId("sk-settings-privacy")!);
       expect(window.electron.openDocumentLink).toHaveBeenCalledWith(
         PRIVACY_POLICY_URL
       );
     });
 
-    it("clicking on Terms & Conditions opens web page", () => {
+    it("should click on Terms & Conditions opens web page", () => {
       fireEvent.click(screen.getByTestId("sk-settings-terms")!);
       expect(window.electron.openDocumentLink).toHaveBeenCalledWith(
         TERMS_AND_CONDITIONS_URL
       );
     });
 
-    it("clicking on Quit Sidekick quits the application", () => {
+    it("should click on Quit Sidekick quits the application", () => {
       fireEvent.click(screen.getByTestId("sk-settings-quit")!);
       expect(window.electron.quitApp).toHaveBeenCalled();
     });
@@ -74,7 +74,7 @@ describe("Setting page", () => {
       );
     });
 
-    it("renders the LogOutCard", () => {
+    it("should render the LogOutCard", () => {
       expect(
         screen.getByText(/log out/i).closest("button")
       ).toBeInTheDocument();
@@ -90,10 +90,10 @@ describe("Setting page", () => {
       );
     });
 
-    it("doesnt renders the LogOutCard", () => {
+    it("should not render the LogOutCard", () => {
       expect(screen.queryByText(/log out/i)).toBeNull();
     });
-    it("render the LogIn button", () => {
+    it("should render the LogIn button", () => {
       expect(
         screen.queryByText(/log in/i)?.closest("button")
       ).toBeInTheDocument();

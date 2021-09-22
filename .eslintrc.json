@@ -4,7 +4,7 @@
   "plugins": ["@nrwl/nx", "jest", "import", "unicorn"],
   "overrides": [
     {
-      "extends": ["plugin:jest/recommended", "prettier"],
+      "extends": ["prettier"],
       "files": ["*.ts", "*.tsx", "*.js", "*.jsx"],
       "rules": {
         // `===` instead of `==`
@@ -63,8 +63,7 @@
               }
             ]
           }
-        ],
-        "jest/consistent-test-it": ["error", { "fn": "it" }]
+        ]
       }
     },
     {
@@ -122,9 +121,7 @@
           "error",
           {
             "case": "pascalCase",
-            "ignore": [
-              "index.*.(tsx|jsx)"
-            ]
+            "ignore": ["index.*.(tsx|jsx)"]
           }
         ]
       }
@@ -136,19 +133,25 @@
           "error",
           {
             "case": "camelCase",
-            "ignore": [
-              "index.*.(ts|js)"
-            ]
+            "ignore": ["index.*.(ts|js)"]
           }
         ]
       }
     },
     {
+      "extends": ["plugin:jest/recommended"],
       "files": ["*.test.ts*", "*.spec.ts*"],
       "rules": {
         // you should turn the original rule off *only* for test files
         "@typescript-eslint/unbound-method": "off",
-        "jest/unbound-method": "error"
+        "jest/consistent-test-it": ["error", { "fn": "it" }],
+        "jest/unbound-method": "error",
+        "jest/valid-title": [
+          "error",
+          {
+            "mustMatch": { "it": "^should" }
+          }
+        ]
       }
     }
   ]

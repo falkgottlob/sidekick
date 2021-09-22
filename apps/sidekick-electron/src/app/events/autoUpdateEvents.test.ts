@@ -32,34 +32,34 @@ describe("SidekickApplicationUpdater", () => {
   const sidekickUpdater = new AutoUpdateEvents("http://test", autoUpdater);
 
   describe("constructor", () => {
-    it('set the url property of SidekickApplicationUpdater with "http://test"', () => {
+    it('should set the url property of SidekickApplicationUpdater with "http://test"', () => {
       expect(sidekickUpdater.url).toBe("http://test");
     });
-    it("add onError as listener for errors event", () => {
+    it("should add onError as listener for errors event", () => {
       expect(autoUpdater.on).toBeCalledWith(
         "error",
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (sidekickUpdater as any).onError
       );
     });
-    it("add onUpdateToBeDownloaded as listener for update-downloaded event", () => {
+    it("should add onUpdateToBeDownloaded as listener for update-downloaded event", () => {
       expect(autoUpdater.on).toBeCalledWith(
         "update-downloaded",
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (sidekickUpdater as any).onUpdateDownloaded
       );
     });
-    it("add 2 events to the event queue", () => {
+    it("should add 2 events to the event queue", () => {
       expect(Object.keys(events).length).toBe(2);
     });
-    it('call setFeedUrl with "http://test" as the url', () => {
+    it('should call setFeedUrl with "http://test" as the url', () => {
       expect(autoUpdater.setFeedURL).toBeCalledWith({
         url: "http://test",
         headers: { "Content-Type": "application/json" },
         serverType: "json"
       });
     });
-    it("check for updates using the autoLoader instance calling checkForUpdates()", () => {
+    it("should check for updates using the autoLoader instance calling checkForUpdates()", () => {
       expect(autoUpdater.checkForUpdates).toBeCalled();
     });
   });
@@ -68,17 +68,17 @@ describe("SidekickApplicationUpdater", () => {
     const errorMessage = new Error("DANGER WILL ROBINSON");
     console.error = jest.fn();
     autoUpdater.emit("error", errorMessage);
-    it("call console error twice", () => {
+    it("should call console error twice", () => {
       expect(console.error).toBeCalledTimes(2);
     });
-    it('expect one of the error messages to be called with "DANGER WILL ROBINSON"', () => {
+    it('should expect one of the error messages to be called with "DANGER WILL ROBINSON"', () => {
       expect(console.error).toBeCalledWith(errorMessage);
     });
   });
 
   describe("onUpdateDownloaded handler(listener)", () => {
     sidekickUpdater.autoUpdater.emit("update-downloaded", null, "win32", "mac");
-    it("call showMessageBox with expected parameter", () => {
+    it("should call showMessageBox with expected parameter", () => {
       expect(dialog.showMessageBox).toBeCalledWith({
         type: "info",
         buttons: ["Restart", "Later"],
