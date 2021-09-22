@@ -135,6 +135,12 @@
             "format": ["UPPER_CASE"],
             "leadingUnderscore": "forbid",
             "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "class",
+            "format": ["StrictPascalCase"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
           }
         ],
         "jest/consistent-test-it": ["error", { "fn": "it" }]
