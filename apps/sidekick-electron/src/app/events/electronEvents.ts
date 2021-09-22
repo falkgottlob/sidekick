@@ -60,8 +60,8 @@ export class ElectronEvents {
     // If it's the first time opening the app, a new device id is assigned
     // and the INSTALLATION event is triggered
     if (!StoreManager.getElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID)) {
-      const uniqueID = `${uuidv4()}-${Date.now()}`;
-      StoreManager.setElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID, uniqueID);
+      const uniqueId = `${uuidv4()}-${Date.now()}`;
+      StoreManager.setElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID, uniqueId);
       EventManager.track(EventType.INSTALL_SIDEKICK);
     }
   }
@@ -88,11 +88,11 @@ ipcMain.handle("getOpenChannelCreds", () =>
   StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
 );
 
-ipcMain.on("ping", (_, appName, message) =>
+ipcMain.on("ping", (_event, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );
 
-ipcMain.on("showNotification", (_, appName: string, message) => {
+ipcMain.on("showNotification", (_event, appName: string, message) => {
   const notification = {
     title: `${appName} Notification`,
     body: message
@@ -100,11 +100,11 @@ ipcMain.on("showNotification", (_, appName: string, message) => {
   new Notification(notification).show();
 });
 
-ipcMain.on("sendEventToApps", (_, message) =>
+ipcMain.on("sendEventToApps", (_event, message) =>
   windowManager.sendMessageToApp(message)
 );
 
-ipcMain.on("sendEventToElectron", (_, action: EventToApp) =>
+ipcMain.on("sendEventToElectron", (_event, action: EventToApp) =>
   windowManager.handleActions(action)
 );
 
@@ -112,13 +112,13 @@ ipcMain.on("openGoogleAuthWindow", () => {
   windowManager?.createGoogleAuthView();
 });
 
-ipcMain.on("openDocumentLink", (_, documentLink) =>
+ipcMain.on("openDocumentLink", (_event, documentLink) =>
   shell.openExternal(documentLink)
 );
 
 ipcMain.on("toggleView", ElectronEvents.toggleWindowVisibility);
 
-ipcMain.on("toggleSettingsInBrowserView", (_, view: string) =>
+ipcMain.on("toggleSettingsInBrowserView", (_event, view: string) =>
   windowManager.toggleBrowserView(view)
 );
 
@@ -133,18 +133,18 @@ ipcMain.on(
 );
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-ipcMain.on("closeBrowserView", (_, _browserViewId: string) => {
+ipcMain.on("closeBrowserView", (_event, _browserViewId: string) => {
   // use the _browserViewId once we support more views
   windowManager.closeBrowserView();
 });
 
 // sends app detail to the store
-ipcMain.handle("sendLocalAppToStore", (_, localAppDetail) => {
+ipcMain.handle("sendLocalAppToStore", (_event, localAppDetail) => {
   StoreManager.setReactStoreValue(StoreKey.LOCAL_APPS, localAppDetail);
 });
 
 // updates react store based give a key/value
-ipcMain.handle("updateReactStoreValue", (_, key, value) => {
+ipcMain.handle("updateReactStoreValue", (_event, key, value) => {
   StoreManager.setReactStoreValue(key, value);
 });
 
@@ -152,16 +152,18 @@ ipcMain.handle("folderSelector", () =>
   ElectronEvents.folderSelector().then(paths => paths.filePaths)
 );
 
-ipcMain.handle("readDirectoryContents", (event, path: string) =>
+ipcMain.handle("readDirectoryContents", (_event, path: string) =>
   fs.readdirSync(path)
 );
 
-ipcMain.handle("readDirectoryStat", (event, path: string) => fs.statSync(path));
+ipcMain.handle("readDirectoryStat", (_event, path: string) =>
+  fs.statSync(path)
+);
 
 ipcMain.handle(
   "readFile",
   (
-    event,
+    _,
     fileName: string,
     filePath = __dirname,
     options = { encoding: "utf-8" }
@@ -172,7 +174,7 @@ ipcMain.handle("reloadBrowserView", () => windowManager.reloadBrowserView());
 
 ipcMain.handle(
   "startLocalServer",
-  (event, args?: string[], options?: Record<string, unknown>) => {
+  (_event, args?: string[], options?: Record<string, unknown>) => {
     const process = terminalManager.startNewPtyProcess(args, options);
     terminalManager.onData(
       windowManager.sendLocalServerData.bind(windowManager)
@@ -181,7 +183,7 @@ ipcMain.handle(
   }
 );
 
-ipcMain.handle("openBrowserView", (event, url, options) =>
+ipcMain.handle("openBrowserView", (_event, url, options) =>
   windowManager.openBrowserView(url, options)
 );
 

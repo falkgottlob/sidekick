@@ -2,7 +2,7 @@ import {
   CSRF_TOKEN_ENDPOINT,
   EXTERNAL_AUTH_ENDPOINT,
   OPEN_CHANNEL_SITE,
-  OpenChannelCSRFItems,
+  OpenChannelCsrfItems,
   OpenChannelUserObject,
   StoreKey,
   UpdateOpenChannelUser,
@@ -15,7 +15,7 @@ import { StoreManager } from "./storeManager";
 
 class OpenChannelManager {
   public openChannelAccessToken?: string;
-  private openChannelCsrfToken?: OpenChannelCSRFItems;
+  private openChannelCsrfToken?: OpenChannelCsrfItems;
   static readonly primaryData = [
     "name",
     "email",
@@ -162,7 +162,7 @@ class OpenChannelManager {
     StoreManager.setReactStoreValue(StoreKey.OPEN_CHANNEL_USER_INFO, user);
   }
 
-  private async getOpenChannelCsrf(): Promise<OpenChannelCSRFItems> {
+  private async getOpenChannelCsrf(): Promise<OpenChannelCsrfItems> {
     if (this.openChannelCsrfToken) {
       return Promise.resolve(this.openChannelCsrfToken);
     }

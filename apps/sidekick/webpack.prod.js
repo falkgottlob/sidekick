@@ -1,6 +1,6 @@
 const nrwlConfig = require("@nrwl/react/plugins/webpack.js");
 
-module.exports = (config, context) => {
+module.exports = (config, _context) => {
   nrwlConfig(config);
 
   const scssConfigIndex = config.module.rules.findIndex(config =>

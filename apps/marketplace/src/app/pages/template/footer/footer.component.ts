@@ -40,10 +40,10 @@ export class FooterComponent implements OnInit {
   constructor(private cmsService: CmsContentService) {}
 
   ngOnInit(): void {
-    this.initCMSData();
+    this.initCmsData();
   }
 
-  initCMSData(): void {
+  initCmsData(): void {
     const defaultFooter = {
       ...this.cmsService.getContentDefault()["default-footer"]
     };

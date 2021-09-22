@@ -35,11 +35,11 @@ export class EventManager {
     if (!App.isDevelopmentMode()) {
       const platform = OS.platform();
       const timestamp = Date.now();
-      const eventID = `${uuidv4()}-${Date.now()}`;
-      const deviceID = StoreManager.getElectronStoreValue(
+      const eventId = `${uuidv4()}-${Date.now()}`;
+      const deviceId = StoreManager.getElectronStoreValue(
         StoreKey.UNIQUE_DEVICE_ID
       ) as string;
-      const userID = StoreManager.getElectronStoreValue(
+      const userId = StoreManager.getElectronStoreValue(
         `${StoreKey.OPEN_CHANNEL_CREDENTIALS}.${StoreKey.USER_ID}` as StoreKey
       ) as string;
       // TODO: Hardcoded until we implement user roles inside the app
@@ -47,13 +47,13 @@ export class EventManager {
 
       const eventObject = buildEventObject(
         event,
-        eventID,
+        eventId,
         platform,
         screenName,
-        deviceID,
+        deviceId,
         timestamp,
         userRole,
-        userID,
+        userId,
         metadata
       );
 
@@ -64,27 +64,27 @@ export class EventManager {
 
 const buildEventObject = (
   event: EventType,
-  eventID: string,
+  eventId: string,
   platform: string,
   screenName: string,
-  deviceID: string,
+  deviceId: string,
   timestamp: number,
   userRole: UserRole,
-  userID: string,
+  userId: string,
   metadata?: EventMetadata
 ): AnalyticsEvent => {
   return {
-    event_id: eventID,
+    event_id: eventId,
     platform,
     application: "Sidekick",
     app_version: process.env.npm_package_version ?? "1.0.0",
     user_role: userRole,
-    user_id: userID,
+    user_id: userId,
     screen_name: screenName,
     event_name: event,
     timestamp,
     properties: {
-      device_id: deviceID,
+      device_id: deviceId,
       ...metadata
     }
   };

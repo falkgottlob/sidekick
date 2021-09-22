@@ -52,7 +52,7 @@ export const TitleBar: React.FC = () => {
     }
   };
 
-  const isMacOS = platform === "darwin";
+  const isMacOs = platform === "darwin";
   const settingsActiveClass = settingsActive
     ? `${BASE_CLASS}__settings--active`
     : "";
@@ -65,8 +65,8 @@ export const TitleBar: React.FC = () => {
         isIconOnly
         isOnPrimary
       >
-        {isMacOS && <SkIcon icon="PUSH" color="neutral-white" />}
-        {!isMacOS && <SkIcon icon="CLOSE" color="neutral-white" />}
+        {isMacOs && <SkIcon icon="PUSH" color="neutral-white" />}
+        {!isMacOs && <SkIcon icon="CLOSE" color="neutral-white" />}
       </SkButton>
       <IconCommure className={`${BASE_CLASS}__logo`} />
       <SkButton

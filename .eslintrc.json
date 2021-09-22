@@ -63,7 +63,70 @@
               }
             ]
           }
-        ]
+        ],
+        "@typescript-eslint/naming-convention": [
+          "error",
+          {
+            "selector": [
+              "variable",
+              "function",
+              "parameter",
+              "classProperty",
+              "parameterProperty",
+              "method"
+            ],
+            "format": ["strictCamelCase"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": [
+              "class",
+              "interface",
+              "typeAlias",
+              "enum",
+              "typeParameter"
+            ],
+            "format": ["StrictPascalCase"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "variable",
+            "format": ["StrictPascalCase", "strictCamelCase", "UPPER_CASE"],
+            "modifiers": ["const"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "parameter",
+            "format": ["strictCamelCase"],
+            "modifiers": ["unused"],
+            "leadingUnderscore": "require",
+            "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "classProperty",
+            "format": ["strictCamelCase", "UPPER_CASE"],
+            "modifiers": ["readonly"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "objectLiteralProperty",
+            // this is set to null because third parties objects may require specific case formats (e.g. object requests)
+            "format": null,
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "enumMember",
+            "format": ["UPPER_CASE"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          }
+        ],
+        "jest/consistent-test-it": ["error", { "fn": "it" }]
       }
     },
     {
@@ -78,7 +141,10 @@
         ]
       },
       "rules": {
-        "@typescript-eslint/no-unused-vars": "error",
+        "@typescript-eslint/no-unused-vars": [
+          "error",
+          { "vars": "all", "args": "none" }
+        ],
         // Let us explicitly override using `@ts-ignore` when we need to
         "@typescript-eslint/ban-ts-comment": "off",
         // TS already requires us to type functions

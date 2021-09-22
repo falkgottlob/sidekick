@@ -20,7 +20,7 @@
       </button>
       <button
         class="btn confirm-modal-button m-1"
-        [ngClass]="_buttonType"
+        [ngClass]="currentButtonType"
         (click)="closeAction(true)"
       >
         {{ buttonText }}

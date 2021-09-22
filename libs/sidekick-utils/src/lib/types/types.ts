@@ -42,14 +42,14 @@ export type StoreValue =
   | UserRole
   | undefined;
 
-export interface SidekickJSONFile {
+export interface SidekickJsonFile {
   name: string;
   author: string;
   version: string;
   icon?: string;
 }
 
-export interface AppInfo extends SidekickJSONFile {
+export interface AppInfo extends SidekickJsonFile {
   createdOn?: string;
 }
 

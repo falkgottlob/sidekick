@@ -15,20 +15,20 @@ import { EventManager } from "./eventManager";
 
 class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
-  private _isFocused = false;
-  _screenSize: Size | undefined;
+  private isWindowFocused = false;
+  private windowScreenSize: Size | undefined;
 
   get isFocused() {
-    return this._isFocused;
+    return this.isWindowFocused;
   }
 
   private set isFocused(newVal) {
-    this._isFocused = newVal;
+    this.isWindowFocused = newVal;
   }
 
   get screenSize() {
-    this._screenSize ??= screen.getPrimaryDisplay().workAreaSize;
-    return this._screenSize;
+    this.windowScreenSize ??= screen.getPrimaryDisplay().workAreaSize;
+    return this.windowScreenSize;
   }
 
   openWindow() {
@@ -69,7 +69,7 @@ class AppStoreWindowManager {
 
       this.appStoreWindow.webContents.on(
         "before-input-event",
-        (event, input) => {
+        (_event, input) => {
           if (input.meta && input.key.toLowerCase() === "h") {
             app.hide();
           }

@@ -34,24 +34,24 @@ class WindowManager {
   private window?: BrowserWindow;
   private appView?: BrowserView;
   private googleAuthWindow?: BrowserView;
-  private _isWindowHidden = true;
-  private _isFocused = false;
-  _screenSize?: Size;
+  private isCurrentWindowHidden = true;
+  private isWindowsFocused = false;
+  private windowScreenSize?: Size;
 
   get isWindowHidden() {
-    return this._isWindowHidden;
+    return this.isCurrentWindowHidden;
   }
 
   private set isWindowHidden(newVal) {
-    this._isWindowHidden = newVal;
+    this.isCurrentWindowHidden = newVal;
   }
 
   get isFocused() {
-    return this._isFocused;
+    return this.isWindowsFocused;
   }
 
   private set isFocused(newVal) {
-    this._isFocused = newVal;
+    this.isWindowsFocused = newVal;
   }
 
   constructor() {
@@ -62,8 +62,8 @@ class WindowManager {
   }
 
   get screenSize() {
-    this._screenSize ??= screen.getPrimaryDisplay().workAreaSize;
-    return this._screenSize;
+    this.windowScreenSize ??= screen.getPrimaryDisplay().workAreaSize;
+    return this.windowScreenSize;
   }
 
   initMainWindow() {
@@ -106,7 +106,7 @@ class WindowManager {
       });
       this.isFocused = this.window.isFocused();
 
-      this.window.webContents.on("before-input-event", (event, input) => {
+      this.window.webContents.on("before-input-event", (_event, input) => {
         if (input.meta && input.key.toLowerCase() === "h") {
           app.hide();
         }

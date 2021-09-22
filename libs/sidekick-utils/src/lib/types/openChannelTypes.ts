@@ -3,7 +3,7 @@ export enum UserRole {
   DEVELOPER = "developer"
 }
 
-export type OpenChannelCSRFItems = {
+export type OpenChannelCsrfItems = {
   token: string;
   cookie: string;
 };

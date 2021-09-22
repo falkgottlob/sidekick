@@ -11,14 +11,14 @@ import {
 import { Subject } from "rxjs";
 import { map, takeUntil } from "rxjs/operators";
 
-interface HeaderItemDFA {
+interface HeaderItemDfa {
   label: string;
   location: string;
   authorized: boolean;
 }
 
-interface CMSData {
-  headerItemsDFA: HeaderItemDFA[];
+interface CmsData {
+  headerItemsDFA: HeaderItemDfa[];
   headerLogoURL: string;
   pageInfoTitle: string;
   pageInfoSubtext: string;
@@ -30,11 +30,11 @@ interface CMSData {
   styleUrls: ["./header.component.scss"]
 })
 export class HeaderComponent implements OnInit, OnDestroy {
-  isSSO: any;
+  isSso: any;
   isSsoConfigExist = true;
 
-  cmsData: CMSData = {
-    headerItemsDFA: [] as HeaderItemDFA[],
+  cmsData: CmsData = {
+    headerItemsDFA: [] as HeaderItemDfa[],
     headerLogoURL: "",
     pageInfoTitle: "",
     pageInfoSubtext: ""
@@ -62,7 +62,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.isSSO = this.authHolderService?.userDetails?.isSSO;
+    this.isSso = this.authHolderService?.userDetails?.isSSO;
 
     this.openIdAuthService
       .getAuthConfig()
@@ -74,7 +74,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
         authConfigExistence => (this.isSsoConfigExist = authConfigExistence)
       );
 
-    this.initCMSData();
+    this.initCmsData();
   }
 
   ngOnDestroy(): void {
@@ -96,7 +96,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     return routerPath;
   }
 
-  initCMSData(): void {
+  initCmsData(): void {
     const headerData = {
       ...this.cmsService.getContentDefault()["default-header"]
     };

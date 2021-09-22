@@ -35,7 +35,7 @@ export interface GalleryItem {
   data: AppDisplayDetails[];
 }
 
-interface CMSData {
+interface CmsData {
   pageInfoTitle: string;
   pageInfoSubtext: string;
   bottomCalloutHeader: string;
@@ -62,7 +62,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   gallery: GalleryItem[];
   loader: LoadingBarState;
 
-  cmsData: CMSData = {
+  cmsData: CmsData = {
     pageInfoTitle: "",
     pageInfoSubtext: "",
     bottomCalloutHeader: "",
@@ -88,7 +88,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.loader = this.loadingBar.useRef();
     this.setTagLineToPageTitleService();
     this.getPageConfig();
-    this.initCMSData();
+    this.initCmsData();
   }
 
   ngOnDestroy(): void {
@@ -204,7 +204,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.filterCollapsed = status;
   }
 
-  initCMSData(): void {
+  initCmsData(): void {
     const contentCallout = {
       ...this.cmsService.getContentDefault()["content-callout"]
     };

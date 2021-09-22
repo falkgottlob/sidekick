@@ -27,7 +27,7 @@ const exposedMethods = {
     ipcRenderer.invoke(channel, ...args),
 
   receiveMessage: (channel: string, func: (args: unknown[]) => void) => {
-    ipcRenderer.on(channel, (event, ...args) => func(args));
+    ipcRenderer.on(channel, (_event, ...args) => func(args));
   },
 
   getOpenChannelCreds: () => {

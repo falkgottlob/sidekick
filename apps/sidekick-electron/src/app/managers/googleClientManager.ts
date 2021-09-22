@@ -22,7 +22,7 @@ import {
 import { openChannelManager, StoreManager } from "./";
 
 class GoogleClientManager {
-  private OAuthClient = new OAuth2Client({
+  private oAuthClient = new OAuth2Client({
     clientId: environment.googleClientId,
     clientSecret: environment.googleClientSecret,
     redirectUri: SIDECAR_LOCAL_URL
@@ -30,16 +30,16 @@ class GoogleClientManager {
   private codeChallengeObject?: CodeVerifierResults;
 
   async getAuthUrl() {
-    if (!this.OAuthClient) {
-      throw new Error("An error occured initializing the OAuthClient");
+    if (!this.oAuthClient) {
+      throw new Error("An error occured initializing the oAuthClient");
     }
     if (!this.codeChallengeObject) {
       this.codeChallengeObject =
-        await this.OAuthClient.generateCodeVerifierAsync();
+        await this.oAuthClient.generateCodeVerifierAsync();
     }
-    let authURL = null;
+    let authUrl = null;
     if (this.codeChallengeObject) {
-      authURL = this.OAuthClient.generateAuthUrl({
+      authUrl = this.oAuthClient.generateAuthUrl({
         access_type: "offline",
         scope: ["email", "profile"],
         // @ts-ignore: Property 'codeChallenge' does not exist on type 'CodeChallengeMethod'.
@@ -47,7 +47,7 @@ class GoogleClientManager {
         code_challenge_method: CodeChallengeMethod.S256
       });
     }
-    return authURL;
+    return authUrl;
   }
 
   async fetchPersonData() {
@@ -55,10 +55,10 @@ class GoogleClientManager {
     const url = GOOGLE_PEOPLE_API_URL;
     try {
       if (
-        this.OAuthClient &&
-        Object.keys(this.OAuthClient.credentials).length !== 0
+        this.oAuthClient &&
+        Object.keys(this.oAuthClient.credentials).length !== 0
       ) {
-        const result = await this.OAuthClient.request<GooglePersonResponse>({
+        const result = await this.oAuthClient.request<GooglePersonResponse>({
           url
         });
         if (result?.status === HTTP_OK && result?.data) {
@@ -89,22 +89,22 @@ class GoogleClientManager {
     }
   }
 
-  private setTokenExpiry(expiry_date: number | null | undefined) {
-    if (expiry_date) {
+  private setTokenExpiry(expiryDate: number | null | undefined) {
+    if (expiryDate) {
       StoreManager.setElectronStoreValue(
         StoreKey.TOKEN_EXPIRY,
-        new Date(expiry_date).toUTCString()
+        new Date(expiryDate).toUTCString()
       );
     }
   }
 
   async refreshTokens() {
-    if (!this.OAuthClient) {
+    if (!this.oAuthClient) {
       throw new Error("Trying to refresh tokens, missing oAuthClient");
     }
     let tokensResponse;
     try {
-      tokensResponse = await this.OAuthClient.refreshAccessToken();
+      tokensResponse = await this.oAuthClient.refreshAccessToken();
     } catch (e) {
       console.error(e);
     }
@@ -112,7 +112,7 @@ class GoogleClientManager {
       throw new Error("error refreshing access tokens");
     }
     const tokens = tokensResponse.res.data;
-    this.OAuthClient.setCredentials(tokens);
+    this.oAuthClient.setCredentials(tokens);
     this.setTokenExpiry(tokens.expiry_date);
     await openChannelManager.authenticateOpenChannel(
       tokens.id_token,
@@ -121,9 +121,9 @@ class GoogleClientManager {
   }
 
   async clearAuthCredentials(): Promise<boolean> {
-    if (this.OAuthClient?.credentials.access_token) {
+    if (this.oAuthClient?.credentials.access_token) {
       try {
-        await this.OAuthClient?.revokeCredentials();
+        await this.oAuthClient?.revokeCredentials();
         this.codeChallengeObject = undefined;
         this.clearAuthStoreValues();
         openChannelManager.clearAuthTokens();
@@ -145,17 +145,17 @@ class GoogleClientManager {
   async getTokens(authRedirectUri: string) {
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
-    if (code && this.OAuthClient && this.codeChallengeObject) {
+    if (code && this.oAuthClient && this.codeChallengeObject) {
       StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
       ElectronEvents.removeSetBrowserView();
       try {
-        const tokenObject = await this.OAuthClient.getToken({
+        const tokenObject = await this.oAuthClient.getToken({
           code,
           codeVerifier: this.codeChallengeObject.codeVerifier
         });
         const tokens = tokenObject.tokens;
         this.setTokenExpiry(tokens.expiry_date);
-        this.OAuthClient.setCredentials(tokens);
+        this.oAuthClient.setCredentials(tokens);
         await openChannelManager.authenticateOpenChannel(
           tokens.id_token,
           tokens.access_token
