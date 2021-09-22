@@ -13,6 +13,6 @@ export const registerTray = (onClick: () => void) => {
 };
 
 export const destroyTray = () => {
-  tray.destroy();
+  tray?.destroy();
   tray = undefined;
 };
