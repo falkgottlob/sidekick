@@ -203,8 +203,8 @@ export class AppSearchComponent implements OnDestroy, OnInit {
   }
 
   updateFilterValues(
-    isMultiFilter: boolean,
-    currentFilter: Filter,
+    _isMultiFilter: boolean,
+    _currentFilter: Filter,
     selectModel: OcSidebarSelectModel,
     cleanAnotherFilters: boolean,
     cleanValuesFromCurrentFilter: boolean

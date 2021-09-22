@@ -372,7 +372,7 @@ export class ManagementComponent implements OnInit, OnDestroy {
     modalData.successButtonText = "Save";
     modalData.requestFindUserRoles = () =>
       this.userRolesService.getUserRoles(1, 100);
-    modalData.requestUpdateAccount = (accountId: string, accountData: any) =>
+    modalData.requestUpdateAccount = (_accountId: string, accountData: any) =>
       this.inviteUserService.editUserInvite(accountData.inviteId, accountData);
     modalRef.componentInstance.modalData = modalData;
     modalRef.result.then(

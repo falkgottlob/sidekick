@@ -89,11 +89,11 @@ class GoogleClientManager {
     }
   }
 
-  private setTokenExpiry(expiry_date: number | null | undefined) {
-    if (expiry_date) {
+  private setTokenExpiry(expiryDate: number | null | undefined) {
+    if (expiryDate) {
       StoreManager.setElectronStoreValue(
         StoreKey.TOKEN_EXPIRY,
-        new Date(expiry_date).toUTCString()
+        new Date(expiryDate).toUTCString()
       );
     }
   }

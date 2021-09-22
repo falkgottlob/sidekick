@@ -26,7 +26,7 @@ export class AutoUpdateEvents {
   }
 
   protected onUpdateDownloaded = async (
-    event: Event,
+    _: Event,
     releaseNotes: string,
     releaseName: string
   ) => {

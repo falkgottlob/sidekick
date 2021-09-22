@@ -29,8 +29,8 @@ export class OcAppsSearchService extends AppsSearchService {
       .pipe(map(this.mapToFullAppData));
   }
 
-  loadDefaultApps(existsAppIDs: string[]): Observable<FullAppData[]> {
-    const searchAppQuery = `{'appId':{'$in': ['${existsAppIDs.join("','")}']}}`;
+  loadDefaultApps(existsAppIds: string[]): Observable<FullAppData[]> {
+    const searchAppQuery = `{'appId':{'$in': ['${existsAppIds.join("','")}']}}`;
     return this.appsService
       .getApps(1, 100, null, searchAppQuery)
       .pipe(map(this.mapToFullAppData));

@@ -78,6 +78,25 @@
             "modifiers": ["const"],
             "leadingUnderscore": "forbid",
             "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "function",
+            "format": ["strictCamelCase"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "parameter",
+            "format": ["strictCamelCase"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "parameter",
+            "format": ["strictCamelCase"],
+            "modifiers": ["unused"],
+            "leadingUnderscore": "require",
+            "trailingUnderscore": "forbid"
           }
         ],
         "jest/consistent-test-it": ["error", { "fn": "it" }]
@@ -95,7 +114,7 @@
         ]
       },
       "rules": {
-        "@typescript-eslint/no-unused-vars": "error",
+        "@typescript-eslint/no-unused-vars": ["error", { "vars": "all", "args": "none" }],
         // Let us explicitly override using `@ts-ignore` when we need to
         "@typescript-eslint/ban-ts-comment": "off",
         // TS already requires us to type functions

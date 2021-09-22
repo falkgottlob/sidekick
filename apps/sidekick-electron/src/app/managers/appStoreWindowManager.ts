@@ -69,7 +69,7 @@ class AppStoreWindowManager {
 
       this.appStoreWindow.webContents.on(
         "before-input-event",
-        (event, input) => {
+        (_, input) => {
           if (input.meta && input.key.toLowerCase() === "h") {
             app.hide();
           }

@@ -106,7 +106,7 @@ class WindowManager {
       });
       this.isFocused = this.window.isFocused();
 
-      this.window.webContents.on("before-input-event", (event, input) => {
+      this.window.webContents.on("before-input-event", (_, input) => {
         if (input.meta && input.key.toLowerCase() === "h") {
           app.hide();
         }

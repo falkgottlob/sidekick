@@ -108,7 +108,7 @@ ipcMain.on("sendEventToElectron", (_, action: EventToApp) =>
   windowManager.handleActions(action)
 );
 
-ipcMain.on("openGoogleAuthWindow", () => {
+ipcMain.on("openGoogleAuthWindow", _ => {
   windowManager?.createGoogleAuthView();
 });
 
@@ -152,16 +152,16 @@ ipcMain.handle("folderSelector", () =>
   ElectronEvents.folderSelector().then(paths => paths.filePaths)
 );
 
-ipcMain.handle("readDirectoryContents", (event, path: string) =>
+ipcMain.handle("readDirectoryContents", (_, path: string) =>
   fs.readdirSync(path)
 );
 
-ipcMain.handle("readDirectoryStat", (event, path: string) => fs.statSync(path));
+ipcMain.handle("readDirectoryStat", (_, path: string) => fs.statSync(path));
 
 ipcMain.handle(
   "readFile",
   (
-    event,
+    _,
     fileName: string,
     filePath = __dirname,
     options = { encoding: "utf-8" }
@@ -172,7 +172,7 @@ ipcMain.handle("reloadBrowserView", () => windowManager.reloadBrowserView());
 
 ipcMain.handle(
   "startLocalServer",
-  (event, args?: string[], options?: Record<string, unknown>) => {
+  (_, args?: string[], options?: Record<string, unknown>) => {
     const process = terminalManager.startNewPtyProcess(args, options);
     terminalManager.onData(
       windowManager.sendLocalServerData.bind(windowManager)
@@ -181,7 +181,7 @@ ipcMain.handle(
   }
 );
 
-ipcMain.handle("openBrowserView", (event, url, options) =>
+ipcMain.handle("openBrowserView", (_, url, options) =>
   windowManager.openBrowserView(url, options)
 );
 
