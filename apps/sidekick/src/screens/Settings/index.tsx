@@ -25,10 +25,11 @@ export const Settings: React.FC = () => {
   const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
   const [developerModal, setDeveloperModal] = useState(false);
   const [role, setRole] = useState<UserRole>(UserRole.CLINICIAN);
+  const [termsFirstTime, setTermsFirstTime] = useState<boolean>(false);
 
   useEffect(() => {
-    const userRole = store?.userRole || UserRole.CLINICIAN;
-    setRole(userRole);
+    setRole(store?.userRole || UserRole.CLINICIAN);
+    setTermsFirstTime(store?.acceptTermsFirstTime || false);
   }, [store]);
 
   useLayoutEffect(() => {
@@ -61,17 +62,23 @@ export const Settings: React.FC = () => {
       />
     );
   };
-  const onMailTo = () => {
+
+  const handleMailTo = () => {
     window.location.href = `mailto:${SUPPORT_EMAIL_TEXT}`;
   };
 
-  const changeToClinicianRole = () => {
-    window.electron?.updateReactStoreValue(
-      StoreKey.USER_ROLE,
-      UserRole.CLINICIAN
-    );
-    setRole(UserRole.CLINICIAN);
+  const changeUserRole = (userRole: UserRole) => {
+    window.electron?.updateReactStoreValue(StoreKey.USER_ROLE, userRole);
+    setRole(userRole);
   };
+
+  const handleClinicianRole = () => changeUserRole(UserRole.CLINICIAN);
+
+  const handleDeveloperRole = () =>
+    termsFirstTime
+      ? changeUserRole(UserRole.DEVELOPER)
+      : setDeveloperModal(true);
+
   if (developerModal) {
     return <DeveloperProgram closeModal={() => setDeveloperModal(false)} />;
   }
@@ -85,14 +92,14 @@ export const Settings: React.FC = () => {
           icon="INFO"
           header={HELP_AND_SUPPORT_TEXT}
           subText={SUPPORT_EMAIL_TEXT}
-          onClick={onMailTo}
+          onClick={handleMailTo}
         />
         {isAuthenticated && role === UserRole.CLINICIAN && (
           <SettingsBlurb
             icon="TABLE"
             header={"Are you a developer?"}
             subText={"Build your first Sidekick App"}
-            onClick={() => setDeveloperModal(true)}
+            onClick={handleDeveloperRole}
           />
         )}
         {isAuthenticated && role === UserRole.DEVELOPER && (
@@ -100,7 +107,7 @@ export const Settings: React.FC = () => {
             icon="TABLE"
             header={"Are you a clinician?"}
             subText={"Explore the Clinician Experience"}
-            onClick={changeToClinicianRole}
+            onClick={handleClinicianRole}
           />
         )}
         <SkButton
