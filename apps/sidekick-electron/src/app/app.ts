@@ -31,14 +31,6 @@ export class App {
     return os.platform() === "darwin";
   }
 
-  private static onWindowAllClosed(event: Event) {
-    if (process.platform === "darwin") {
-      event.preventDefault();
-    } else {
-      App.application.quit();
-    }
-  }
-
   private static onClose() {
     // Dereference the window object, usually you would store windows
     // in an array if your app supports multi windows, this is the time
@@ -111,7 +103,6 @@ export class App {
       // If someone tried to run a second instance, the already opened window should gain focus.
       App.application.on("second-instance", windowManager.focusWindow);
 
-      App.application.on("window-all-closed", App.onWindowAllClosed); // Quit when all windows are closed.
       App.application.on("activate", App.onActivate); // App is activated
 
       App.application.on("before-quit", () => {

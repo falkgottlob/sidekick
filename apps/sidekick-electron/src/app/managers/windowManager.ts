@@ -135,6 +135,8 @@ class WindowManager {
         this.isFocused = false;
         StoreManager.setElectronStoreValue(StoreKey.INACTIVE_TIME, new Date());
       });
+
+      this.window.on("closed", () => App.application.quit());
     }
 
     // Enables smooth window expansion from the right of the screen on Mac
