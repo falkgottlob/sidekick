@@ -34,7 +34,7 @@ export class UpdateEvents {
 autoUpdater.on(
   "update-downloaded",
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  (_, releaseNotes, releaseName, _releaseDate) => {
+  (_event, releaseNotes, releaseName, _releaseDate) => {
     const dialogOpts = {
       type: "info",
       buttons: ["Restart", "Later"],
