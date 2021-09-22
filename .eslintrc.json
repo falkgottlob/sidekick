@@ -110,6 +110,13 @@
             "modifiers": ["readonly"],
             "leadingUnderscore": "forbid",
             "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "objectLiteralProperty",
+            // this is set to null because third parties objects may require specific case formats (e.g. object requests)
+            "format": null,
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
           }
         ],
         "jest/consistent-test-it": ["error", { "fn": "it" }]
