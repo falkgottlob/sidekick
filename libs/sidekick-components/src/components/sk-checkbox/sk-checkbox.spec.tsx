@@ -11,9 +11,8 @@ describe("sk-checkbox", () => {
     <sk-checkbox name='sk-checkbox-1'>
       <mock:shadow-root>
         <label class=\"sk-checkbox\" htmlfor=\"sk-checkbox-1\">
-          <input checked=\"\" id=\"sk-checkbox-1\" type=\"checkbox\">
+          <input checked=\"\" id=\"sk-checkbox-1\" part=\"input\"  type=\"checkbox\" value=\"\">
           <span class=\"sk-checkbox__checkmark\"></span>
-          <span class=\"sk-checkbox__label\"></span>
         </label>
       </mock:shadow-root>
     </sk-checkbox>

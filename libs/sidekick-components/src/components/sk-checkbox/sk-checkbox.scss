@@ -1,5 +1,9 @@
 @import "../../scss";
 
+:host {
+  display: inline-flex;
+}
+
 .sk-checkbox {
   $checkbox-width: 16px;
   $checkbox-height: 16px;
@@ -7,7 +11,6 @@
   $svg-indeterminate: url("data:image/svg+xml,%0A%3Csvg width='10' height='1' viewBox='0 0 10 1' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='10' height='1' rx='0.5' fill='white'/%3E%3C/svg%3E%0A");
 
   display: flex;
-  position: relative;
   align-items: center;
 
   input {
@@ -27,8 +30,12 @@
     height: $checkbox-height;
     width: $checkbox-width;
     border: 1px solid color(neutral, 100);
+    background-color: color(neutral, white);
     border-radius: 4px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   /* On mouse-over */
@@ -87,7 +94,6 @@
   /* Create the checkmark (hidden when not checked) */
   &__checkmark:after {
     content: "";
-    position: absolute;
     display: none;
   }
 
@@ -99,8 +105,6 @@
   /* The checkmark */
   &__checkmark:after {
     content: $svg-check;
-    left: 3px;
-    top: -1px;
   }
 
   /* Show the indeterminate mark */
@@ -110,7 +114,5 @@
   /* The indeterminate mark */
   input:indeterminate ~ &__checkmark:after {
     content: $svg-indeterminate;
-    left: 3px;
-    top: -5px;
   }
 }

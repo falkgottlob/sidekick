@@ -1,7 +1,11 @@
 import React, { useState } from "react";
 
 import { TERMS_AND_CONDITIONS_URL, PRIVACY_POLICY_URL } from "@app/static";
-import { SkIcon } from "@commure/sidekick-components-react";
+import {
+  SkButton,
+  SkCheckbox,
+  SkIcon
+} from "@commure/sidekick-components-react";
 import { StoreKey, UserRole } from "@commure/sidekick-utils";
 
 const BASE_CLASS = "developer-program";
@@ -31,13 +35,6 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
     window.electron.openDocumentLink(url);
   };
 
-  const getDeveloperButtonClass = () => {
-    const footerButtonClass = `${BASE_CLASS}__footer-button`;
-    return areTermsAccepted
-      ? `${footerButtonClass} ${footerButtonClass}--active`
-      : footerButtonClass;
-  };
-
   const changeToDeveloperRole = () =>
     window.electron
       ?.updateReactStoreValue(StoreKey.USER_ROLE, UserRole.DEVELOPER)
@@ -61,9 +58,9 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
       </div>
       <div className={`${BASE_CLASS}__footer`}>
         <div className={`${BASE_CLASS}__footer-section`}>
-          <input
-            type="checkbox"
-            onChange={() => {
+          <SkCheckbox
+            isChecked={areTermsAccepted}
+            onSkChange={() => {
               setTermsAccepted(!areTermsAccepted);
             }}
           />
@@ -88,18 +85,16 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
             </button>
           </p>
         </div>
-        <button
-          className={getDeveloperButtonClass()}
+        <SkButton
+          fit="loose"
+          isDisabled={!areTermsAccepted}
           onClick={changeToDeveloperRole}
         >
           Join as a Developer
-        </button>
-        <button
-          className={`${BASE_CLASS}__footer-button ${BASE_CLASS}__footer-button--cancel`}
-          onClick={goBack}
-        >
+        </SkButton>
+        <SkButton variant="secondary" fit="loose" onClick={goBack}>
           Cancel
-        </button>
+        </SkButton>
       </div>
     </div>
   );

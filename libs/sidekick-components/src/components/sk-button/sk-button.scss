@@ -20,13 +20,6 @@
   letter-spacing: inherit;
   padding: 11px 16px;
 
-  &.sk-button--cursor-pointer {
-    cursor: pointer;
-  }
-  &.sk-button--cursor-default {
-    cursor: default;
-  }
-
   &.sk-button--icon-before {
     &::slotted(*) {
       margin-right: 0;
@@ -37,6 +30,14 @@
     &::slotted(*) {
       margin-left: 0;
     }
+  }
+
+  &--cursor-pointer {
+    cursor: pointer;
+  }
+
+  &--cursor-default {
+    cursor: default;
   }
 
   &--size-small {
