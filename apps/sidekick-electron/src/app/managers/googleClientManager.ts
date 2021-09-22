@@ -37,9 +37,9 @@ class GoogleClientManager {
       this.codeChallengeObject =
         await this.OAuthClient.generateCodeVerifierAsync();
     }
-    let authURL = null;
+    let authUrl = null;
     if (this.codeChallengeObject) {
-      authURL = this.OAuthClient.generateAuthUrl({
+      authUrl = this.OAuthClient.generateAuthUrl({
         access_type: "offline",
         scope: ["email", "profile"],
         // @ts-ignore: Property 'codeChallenge' does not exist on type 'CodeChallengeMethod'.
@@ -47,7 +47,7 @@ class GoogleClientManager {
         code_challenge_method: CodeChallengeMethod.S256
       });
     }
-    return authURL;
+    return authUrl;
   }
 
   async fetchPersonData() {

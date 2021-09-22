@@ -60,8 +60,8 @@ export class ElectronEvents {
     // If it's the first time opening the app, a new device id is assigned
     // and the INSTALLATION event is triggered
     if (!StoreManager.getElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID)) {
-      const uniqueID = `${uuidv4()}-${Date.now()}`;
-      StoreManager.setElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID, uniqueID);
+      const uniqueId = `${uuidv4()}-${Date.now()}`;
+      StoreManager.setElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID, uniqueId);
       EventManager.track(EventType.INSTALL_SIDEKICK);
     }
   }

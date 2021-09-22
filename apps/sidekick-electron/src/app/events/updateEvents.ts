@@ -8,11 +8,11 @@ import { UPDATE_SERVER_URL } from "../utils";
 export class UpdateEvents {
   // initialize auto update service - most be invoked only in production
   static initAutoUpdateService() {
-    const platform_arch =
+    const platformArch =
       platform() === "win32" ? platform() : platform() + "_" + arch();
     const version = app.getVersion();
     const feed: Electron.FeedURLOptions = {
-      url: `${UPDATE_SERVER_URL}/update/${platform_arch}/${version}`
+      url: `${UPDATE_SERVER_URL}/update/${platformArch}/${version}`
     };
 
     if (!App.isDevelopmentMode()) {

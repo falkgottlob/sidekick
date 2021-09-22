@@ -95,12 +95,12 @@ export class OcEditUserTypeService {
     configs: OcEditUserFormConfig[]
   ): Observable<Page<TypeModel<TypeFieldModel>>> {
     if (injectOrganizationType) {
-      const orgTypesIDs = configs
+      const orgTypesIds = configs
         .map(config => config?.organization?.type)
         .filter(type => type);
       const searchQuery =
-        orgTypesIDs?.length > 0
-          ? `{'userTypeId':{'$in': ['${orgTypesIDs.join("','")}']}}`
+        orgTypesIds?.length > 0
+          ? `{'userTypeId':{'$in': ['${orgTypesIds.join("','")}']}}`
           : "";
       if (searchQuery) {
         return this.organizationService.getUserTypes(
@@ -119,12 +119,12 @@ export class OcEditUserTypeService {
     configs: OcEditUserFormConfig[]
   ): Observable<Page<TypeModel<TypeFieldModel>>> {
     if (injectAccountType) {
-      const accTypesIDs = configs
+      const accTypesIds = configs
         .map(config => config?.account?.type)
         .filter(type => type);
       const searchQuery =
-        accTypesIDs?.length > 0
-          ? `{'userAccountTypeId':{'$in': ['${accTypesIDs.join("','")}']}}`
+        accTypesIds?.length > 0
+          ? `{'userAccountTypeId':{'$in': ['${accTypesIds.join("','")}']}}`
           : "";
       if (searchQuery) {
         return this.accountTypeService.getUserAccountTypes(1, 100, searchQuery);

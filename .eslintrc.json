@@ -63,7 +63,24 @@
               }
             ]
           }
-        ]
+        ],
+        "@typescript-eslint/naming-convention": [
+          "error",
+          {
+            "selector": "variable",
+            "format": ["strictCamelCase"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "variable",
+            "format": ["StrictPascalCase", "strictCamelCase", "UPPER_CASE"],
+            "modifiers": ["const"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
+          }
+        ],
+        "jest/consistent-test-it": ["error", { "fn": "it" }]
       }
     },
     {
