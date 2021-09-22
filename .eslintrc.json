@@ -117,6 +117,12 @@
             "format": null,
             "leadingUnderscore": "forbid",
             "trailingUnderscore": "forbid"
+          },
+          {
+            "selector": "parameterProperty",
+            "format": ["strictCamelCase"],
+            "leadingUnderscore": "forbid",
+            "trailingUnderscore": "forbid"
           }
         ],
         "jest/consistent-test-it": ["error", { "fn": "it" }]
