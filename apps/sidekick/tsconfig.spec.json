@@ -10,7 +10,8 @@
     "**/*.test.tsx",
     "**/*.test.js",
     "**/*.test.jsx",
-    "**/*.d.ts"
+    "**/*.d.ts",
+    "../../libs/sidekick-utils/src/lib/types/global.d.ts"
   ],
   "files": [
     "../../node_modules/@nrwl/react/typings/cssmodule.d.ts",

@@ -8,11 +8,8 @@ import { Settings } from ".";
 
 describe("Setting page", () => {
   beforeAll(() => {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore Property is not complete for mocking
-    // Got this from the Home test. I don't really know why this works or what the error means besides Type incomptability
-    // due to missing methods/properties
     window.electron = {
+      ...window.electron,
       openDocumentLink: jest.fn(),
       quitApp: jest.fn()
     };
