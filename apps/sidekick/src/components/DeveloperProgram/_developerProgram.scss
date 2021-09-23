@@ -8,13 +8,16 @@ $dev-program-margin: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  overflow: scroll;
 
   &__header {
+    margin-top: 36px;
+    margin-bottom: 9px;
+    text-align: center;
     @extend %title-h4-18-24;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 10px;
   }
 
   &__subtext {
@@ -30,7 +33,6 @@ $dev-program-margin: 16px;
     justify-content: center;
     align-items: center;
     padding: 20px 16px 0;
-    overflow-y: auto;
   }
 
   &__value {

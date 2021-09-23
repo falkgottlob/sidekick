@@ -19,7 +19,7 @@ interface ValueProp {
 const Value: React.FC<ValueProp> = ({ title }) => {
   return (
     <div className={`${BASE_CLASS}__value`}>
-      <SkIcon size={80} icon="CLOUD" color="primary-200" />
+      <SkIcon size={64} icon="CLOUD" color="primary-200" />
       <div className={`${BASE_CLASS}__value-text`}>{title}</div>
     </div>
   );
