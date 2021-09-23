@@ -1,0 +1,132 @@
+/* eslint-disable import/first */
+const mockStore = {
+  get: jest.fn(),
+  set: jest.fn(),
+  delete: jest.fn(),
+  store: { wholeStore: true }
+};
+
+import { StoreKey } from "@commure/sidekick-utils";
+
+import { StoreManager } from "./storeManager";
+
+jest.mock("electron-store", () => jest.fn(() => mockStore));
+
+beforeEach(() => jest.clearAllMocks());
+
+describe("StoreManager", () => {
+  describe("getElectronStoreValue", () => {
+    beforeEach(() => {
+      mockStore.get.mockReturnValue({ hello: true });
+    });
+
+    it("should return a value from the store", () => {
+      const returnValue = StoreManager.getElectronStoreValue(
+        StoreKey.LOCAL_APPS
+      );
+
+      expect(returnValue).toEqual({
+        hello: true
+      });
+    });
+
+    it("should retrive the right key from the store", () => {
+      StoreManager.getElectronStoreValue(StoreKey.LOCAL_APPS);
+
+      expect(mockStore.get).toBeCalledWith(StoreKey.LOCAL_APPS);
+    });
+  });
+
+  describe("getReactStoreValue", () => {
+    beforeEach(() => {
+      mockStore.get.mockReturnValue({ hello: true });
+    });
+
+    it("should return a value from the store", () => {
+      const returnValue = StoreManager.getReactStoreValue(StoreKey.USER_INFO);
+
+      expect(returnValue).toEqual({
+        hello: true
+      });
+    });
+
+    it("should retrive the right key from the store", () => {
+      StoreManager.getReactStoreValue(StoreKey.USER_INFO);
+
+      expect(mockStore.get).toBeCalledWith(
+        `${StoreKey.REACT_STORE}.${StoreKey.USER_INFO}`
+      );
+    });
+  });
+
+  describe("setElectronStoreValue", () => {
+    it("should set the given key and value in the store", () => {
+      StoreManager.setElectronStoreValue(StoreKey.LOCAL_APPS, "test");
+
+      expect(mockStore.set).toBeCalledWith(StoreKey.LOCAL_APPS, "test");
+    });
+  });
+
+  describe("setReactStoreValue", () => {
+    it("should set the right key and value in the store", () => {
+      StoreManager.setReactStoreValue(StoreKey.USER_ID, "bob");
+
+      expect(mockStore.set).toBeCalledWith(
+        `${StoreKey.REACT_STORE}.${StoreKey.USER_ID}`,
+        "bob"
+      );
+    });
+  });
+
+  describe("deleteFromReactStore", () => {
+    it("should the delete the right key from the store", () => {
+      StoreManager.deleteFromReactStore(StoreKey.USER_ID);
+
+      expect(mockStore.delete).toBeCalledWith(
+        `${StoreKey.REACT_STORE}.${StoreKey.USER_ID}`
+      );
+    });
+  });
+
+  describe("deleteFromElectronStore", () => {
+    it("should delete the given key from the store", () => {
+      StoreManager.deleteFromElectronStore(StoreKey.LOCAL_APPS);
+
+      expect(mockStore.delete).toBeCalledWith(StoreKey.LOCAL_APPS);
+    });
+  });
+
+  describe("getReactStore", () => {
+    beforeEach(() => {
+      mockStore.get.mockReturnValue({ hello: true });
+    });
+
+    it("should return a value from the store", () => {
+      const returnValue = StoreManager.getReactStore();
+
+      expect(returnValue).toEqual({ hello: true });
+    });
+
+    it("should retrieve the right value from the store", () => {
+      StoreManager.getReactStore();
+
+      expect(mockStore.get).toBeCalledWith(StoreKey.REACT_STORE);
+    });
+  });
+
+  describe("getElectronStore", () => {
+    it("should return the entire store", () => {
+      const returnValue = StoreManager.getElectronStore();
+
+      expect(returnValue).toBe(mockStore.store);
+    });
+  });
+
+  describe("getStoreObject", () => {
+    it("should return the underlying store instance", () => {
+      const returnValue = StoreManager.getStoreObject();
+
+      expect(returnValue).toBe(mockStore);
+    });
+  });
+});
