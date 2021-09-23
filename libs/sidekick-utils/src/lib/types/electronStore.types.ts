@@ -11,5 +11,5 @@ export enum StoreKey {
   USER_ROLE = "userRole",
   OPEN_CHANNEL_USER_INFO = "openChannelUserInfo",
   UNIQUE_DEVICE_ID = "uniqueDeviceID",
-  ACCEPT_TERMS_FIRST_TIME = "acceptTermsFirstTime"
+  ACCEPTED_DEV_TOC = "acceptedDevToc"
 }

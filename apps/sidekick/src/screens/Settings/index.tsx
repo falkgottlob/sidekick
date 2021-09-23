@@ -24,12 +24,12 @@ export const Settings: React.FC = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | undefined>();
   const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
   const [developerModal, setDeveloperModal] = useState(false);
-  const [role, setRole] = useState<UserRole>(UserRole.CLINICIAN);
-  const [termsFirstTime, setTermsFirstTime] = useState<boolean>(false);
+  const [userRole, setUserRole] = useState<UserRole>(UserRole.CLINICIAN);
+  const [acceptedDevToc, setAcceptedDevToc] = useState<boolean>(false);
 
   useEffect(() => {
-    setRole(store?.userRole || UserRole.CLINICIAN);
-    setTermsFirstTime(store?.acceptTermsFirstTime || false);
+    setUserRole(store?.userRole || UserRole.CLINICIAN);
+    setAcceptedDevToc(store?.acceptedDevToc || false);
   }, [store]);
 
   useLayoutEffect(() => {
@@ -69,13 +69,13 @@ export const Settings: React.FC = () => {
 
   const changeUserRole = (userRole: UserRole) => {
     window.electron?.updateReactStoreValue(StoreKey.USER_ROLE, userRole);
-    setRole(userRole);
+    setUserRole(userRole);
   };
 
   const handleClinicianRole = () => changeUserRole(UserRole.CLINICIAN);
 
   const handleDeveloperRole = () =>
-    termsFirstTime
+    acceptedDevToc
       ? changeUserRole(UserRole.DEVELOPER)
       : setDeveloperModal(true);
 
@@ -94,7 +94,7 @@ export const Settings: React.FC = () => {
           subText={SUPPORT_EMAIL_TEXT}
           onClick={handleMailTo}
         />
-        {isAuthenticated && role === UserRole.CLINICIAN && (
+        {isAuthenticated && userRole === UserRole.CLINICIAN && (
           <SettingsBlurb
             icon="TABLE"
             header={"Are you a developer?"}
@@ -102,7 +102,7 @@ export const Settings: React.FC = () => {
             onClick={handleDeveloperRole}
           />
         )}
-        {isAuthenticated && role === UserRole.DEVELOPER && (
+        {isAuthenticated && userRole === UserRole.DEVELOPER && (
           <SettingsBlurb
             icon="TABLE"
             header={"Are you a clinician?"}

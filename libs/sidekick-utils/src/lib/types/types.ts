@@ -30,7 +30,7 @@ export type ReactStore = {
   localApps: SidekickLocalApp[];
   openChannelUserInfo?: OpenChannelUserObject;
   userRole?: UserRole;
-  acceptTermsFirstTime?: boolean;
+  acceptedDevToc?: boolean;
 };
 
 export type StoreValue =

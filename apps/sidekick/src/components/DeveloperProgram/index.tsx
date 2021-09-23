@@ -45,7 +45,7 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
         UserRole.DEVELOPER
       );
       await window.electron?.updateReactStoreValue(
-        StoreKey.ACCEPT_TERMS_FIRST_TIME,
+        StoreKey.ACCEPTED_DEV_TOC,
         true
       );
       closeModal();
