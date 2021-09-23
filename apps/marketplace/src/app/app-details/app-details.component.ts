@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from "@angular/common/http";
+import { HttpHeaders } from "@angular/common/http";
 import { Component, Input } from "@angular/core";
 import { Actions, OpenChannelCredentials } from "@commure/sidekick-utils";
 import { ElectronService } from "@core/services/electron-ipc-service/electron-ipc-service";
@@ -29,7 +29,7 @@ export interface AppDisplayDetails {
 export class AppDetailsComponent {
   @Input() apps: AppDisplayDetails[];
 
-  openChannelCredentials: undefined | OpenChannelCredentials;
+  openChannelCredentials?: OpenChannelCredentials;
 
   constructor(
     electronService: ElectronService,
@@ -43,7 +43,7 @@ export class AppDetailsComponent {
 
   private handleInstallError<T>(result?: T) {
     return (error: any): Observable<T> => {
-      // TODO: We need to handle other install errors and find a way to roll back the install (more info: https://support.openchannel.io/guides/order-based-app-install-flow/#order-based-vs-ownership-based-flows)
+      // TODO: We need to handle other install errors and find a way to roll back the install (PLAT2-8781)
       if (error.status === 409) {
         console.error(
           `Install failed: This app is already installed for the current user, ${error.message}`
@@ -61,6 +61,9 @@ export class AppDetailsComponent {
       appId: app.id,
       modelId: app.model.modelId
     };
+    if (!this.openChannelCredentials) {
+      throw new Error("missing openChannel credentials");
+    }
     return this.ownershipService
       .installOwnership(
         body,
@@ -74,8 +77,8 @@ export class AppDetailsComponent {
 
   install(app: AppDisplayDetails) {
     this.sendInstallRequest(app).subscribe((res: OwnershipModelResponse) => {
-      //TODO: Will need to grab res.ownershipId in order to uninstall apps
-      if (res instanceof Object) {
+      // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
+      if (Object.keys(res).length !== 0) {
         window.alert(`You installed the app with appId: ${res.appId}`);
         app.installed = true;
         this.eventService.dispatchAction(Actions.APP_INSTALLED);

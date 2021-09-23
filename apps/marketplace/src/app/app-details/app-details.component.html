@@ -10,7 +10,7 @@
         </p>
         <p *ngIf="app.summary" class="app-summary">{{ app.summary }}</p>
         <button
-          *ngIf="app.installed != true"
+          *ngIf="app.installed !== true"
           (click)="install(app)"
           class="app-install-button"
           name="install app"
