@@ -3,7 +3,11 @@ import { Component, Input } from "@angular/core";
 import { Actions, OpenChannelCredentials } from "@commure/sidekick-utils";
 import { ElectronService } from "@core/services/electron-ipc-service/electron-ipc-service";
 import { EventService } from "@core/services/event.service";
-import { OwnershipService } from "@openchannel/angular-common-services";
+import {
+  OwnershipService,
+  OwnershipModelResponse,
+  AppModelResponse
+} from "@openchannel/angular-common-services";
 import { Observable, of } from "rxjs";
 import { catchError } from "rxjs/operators";
 
@@ -13,6 +17,8 @@ export interface AppDisplayDetails {
   summary: string;
   categories?: string[];
   icon?: string;
+  model: AppModelResponse;
+  installed?: boolean;
 }
 
 @Component({
@@ -23,54 +29,57 @@ export interface AppDisplayDetails {
 export class AppDetailsComponent {
   @Input() apps: AppDisplayDetails[];
 
-  electronCreds: undefined | OpenChannelCredentials;
+  openChannelCredentials: undefined | OpenChannelCredentials;
 
   constructor(
-    private electronService: ElectronService,
+    electronService: ElectronService,
     private eventService: EventService,
-    private http: HttpClient,
     private ownershipService: OwnershipService
   ) {
     electronService.getOpenChannelCredentials().then(res => {
-      this.electronCreds = res;
+      this.openChannelCredentials = res;
     });
   }
 
-  private handleError<T>(operation = "operation", result?: T) {
+  private handleInstallError<T>(result?: T) {
     return (error: any): Observable<T> => {
-      // TODO: send the error to remote logging infrastructure
-      console.error(`${operation} failed: ${error.message}`);
+      // TODO: We need to handle other install errors and find a way to roll back the install (more info: https://support.openchannel.io/guides/order-based-app-install-flow/#order-based-vs-ownership-based-flows)
+      if (error.status === 409) {
+        console.error(
+          `Install failed: This app is already installed for the current user, ${error.message}`
+        );
+      } else {
+        console.error(`Install failed: ${error.message}`);
+      }
       // Let the app keep running by returning an empty result.
       return of(result as T);
     };
   }
 
-  sendInstallRequest() {
-    console.log(
-      "AppDetailsComponent -> sendInstallRequest -> electron",
-      this.electronCreds
-    );
+  sendInstallRequest(app: AppDisplayDetails) {
     const body = {
-      appId: "609347923adf1b1416b2cf11",
-      modelId: "609347923adf1b1416b2cf0f"
+      appId: app.id,
+      modelId: app.model.modelId
     };
     return this.ownershipService
       .installOwnership(
         body,
         new HttpHeaders({
           "x-handle-error": "403, 500",
-          Authorization: `Bearer ${this.electronCreds.accessToken}`
+          Authorization: `Bearer ${this.openChannelCredentials.accessToken}`
         })
       )
-      .pipe(catchError(this.handleError("sendInstallRequest", [])));
+      .pipe(catchError(this.handleInstallError([])));
   }
 
-  install() {
-    this.sendInstallRequest().subscribe(res => {
-      console.log("INSTALL REQUEST", res);
+  install(app: AppDisplayDetails) {
+    this.sendInstallRequest(app).subscribe((res: OwnershipModelResponse) => {
+      //TODO: Will need to grab res.ownershipId in order to uninstall apps
+      if (res instanceof Object) {
+        window.alert(`You installed the app with appId: ${res.appId}`);
+        app.installed = true;
+        this.eventService.dispatchAction(Actions.APP_INSTALLED);
+      }
     });
-    // TODO: add install functionality PLAT2-7853
-    this.eventService.dispatchAction(Actions.APP_INSTALLED);
-    window.alert("We need to install!");
   }
 }

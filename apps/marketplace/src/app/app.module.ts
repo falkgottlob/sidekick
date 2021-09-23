@@ -54,6 +54,10 @@ export const OC_API_URL = getApiUrl();
     DragDropModule,
     ToastrModule.forRoot(),
     OAuthModule.forRoot(),
+    CustomHttpClientXsrfModule.withOptions({
+      headerName: "X-CSRF-TOKEN",
+      apiUrl: OC_API_URL
+    }),
     SharedModule,
     OcAppCategoriesModule,
     LoadingBarModule

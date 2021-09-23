@@ -10,12 +10,21 @@
         </p>
         <p *ngIf="app.summary" class="app-summary">{{ app.summary }}</p>
         <button
-          (click)="install()"
+          *ngIf="app.installed != true"
+          (click)="install(app)"
           class="app-install-button"
           name="install app"
         >
           <img src="assets/img/arrow-down.svg" />
           Install
+        </button>
+        <button
+          *ngIf="app.installed"
+          class="app-install-button--installed"
+          name="installed app"
+        >
+          <img src="assets/img/install-checkmark.svg" />
+          Installed
         </button>
       </div>
     </div>
