@@ -1,11 +1,11 @@
+import { HttpClient, HttpHeaders } from "@angular/common/http";
 import { Component, Input } from "@angular/core";
-import { HttpClient } from "@angular/common/http";
-import { catchError, takeUntil, tap } from "rxjs/operators";
-import { Observable, of, Subject } from "rxjs";
-import { Actions } from "@commure/sidekick-utils";
-import { EventService } from "@core/services/event.service";
-import { environment } from "@env";
+import { Actions, OpenChannelCredentials } from "@commure/sidekick-utils";
 import { ElectronService } from "@core/services/electron-ipc-service/electron-ipc-service";
+import { EventService } from "@core/services/event.service";
+import { OwnershipService } from "@openchannel/angular-common-services";
+import { Observable, of } from "rxjs";
+import { catchError } from "rxjs/operators";
 
 export interface AppDisplayDetails {
   id: string;
@@ -14,14 +14,7 @@ export interface AppDisplayDetails {
   categories?: string[];
   icon?: string;
 }
-interface openChannelCreds {
-  accessToken: string, 
-  userID: string,
-  csrfToken: {
-    token: string,
-    cookie: string
-  }
-}
+
 @Component({
   selector: "sidekick-app-details",
   templateUrl: "./app-details.component.html",
@@ -30,16 +23,17 @@ interface openChannelCreds {
 export class AppDetailsComponent {
   @Input() apps: AppDisplayDetails[];
 
-  electronCreds: undefined | openChannelCreds
+  electronCreds: undefined | OpenChannelCredentials;
 
   constructor(
     private electronService: ElectronService,
     private eventService: EventService,
     private http: HttpClient,
+    private ownershipService: OwnershipService
   ) {
-   electronService.getOpenChannelCredentials().then(res =>{
-     this.electronCreds = res
-   })
+    electronService.getOpenChannelCredentials().then(res => {
+      this.electronCreds = res;
+    });
   }
 
   private handleError<T>(operation = "operation", result?: T) {
@@ -50,30 +44,31 @@ export class AppDetailsComponent {
       return of(result as T);
     };
   }
-  
-  sendInstallRequest(){
 
-    console.log("AppDetailsComponent -> sendInstallRequest -> electron", this.electronCreds)
-    const body = JSON.stringify({
-      "appId": "614a35c697c09f19d3ceb8d1",
-      "modelId": "614a35c697c09f19d3ceb8d0"
-    })
-    return this.http
-    .post(`${environment.apiUrl}v2/ownership/install`, 
-    { headers: {
-      Authorization: `Bearer ${this.electronCreds.accessToken}`,
-      "X-CSRF-TOKEN": this.electronCreds.csrfToken.token
-      },
-      body
-    },
-    )
-    .pipe(catchError(this.handleError("sendInstallRequest", [])));
+  sendInstallRequest() {
+    console.log(
+      "AppDetailsComponent -> sendInstallRequest -> electron",
+      this.electronCreds
+    );
+    const body = {
+      appId: "609347923adf1b1416b2cf11",
+      modelId: "609347923adf1b1416b2cf0f"
+    };
+    return this.ownershipService
+      .installOwnership(
+        body,
+        new HttpHeaders({
+          "x-handle-error": "403, 500",
+          Authorization: `Bearer ${this.electronCreds.accessToken}`
+        })
+      )
+      .pipe(catchError(this.handleError("sendInstallRequest", [])));
   }
 
   install() {
-    this.sendInstallRequest().subscribe((res) =>{
-      console.log("INSTALL REQUEST", res)
-    })
+    this.sendInstallRequest().subscribe(res => {
+      console.log("INSTALL REQUEST", res);
+    });
     // TODO: add install functionality PLAT2-7853
     this.eventService.dispatchAction(Actions.APP_INSTALLED);
     window.alert("We need to install!");

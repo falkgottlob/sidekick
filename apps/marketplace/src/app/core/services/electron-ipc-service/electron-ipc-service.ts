@@ -5,10 +5,10 @@ import { Injectable } from "@angular/core";
 })
 export class ElectronService {
   getElectronConnection() {
-    return (<any>window).electron;
+    return window.electron;
   }
 
   async getOpenChannelCredentials() {
-    return await (<any>window).electron.getOpenChannelCreds();
+    return await window.electron.getOpenChannelCreds();
   }
 }

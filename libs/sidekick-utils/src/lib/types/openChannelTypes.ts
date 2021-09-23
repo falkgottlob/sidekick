@@ -3,14 +3,14 @@ export enum UserRole {
   DEVELOPER = "developer"
 }
 
-export type OpenChannelCsrfItems = {
+export interface OpenChannelCsrfItems {
   token: string;
   cookie: string;
-};
-export type OpenChannelCredentials = {
+}
+export interface OpenChannelCredentials {
   accessToken: string;
-  csrfToken: string;
-};
+  csrfToken: OpenChannelCsrfItems;
+}
 
 export interface UpdateOpenChannelUser
   extends Omit<OpenChannelUserObject, "customData" | "created"> {

@@ -215,8 +215,8 @@ export class HomeComponent implements OnInit, OnDestroy {
       bottomCalloutHeader: contentCallout.title,
       bottomCalloutImageURL: contentCallout.image,
       bottomCalloutDescription: contentCallout.body,
-      bottomCalloutButtonText: contentCallout.button.text,
-      bottomCalloutButtonLocation: contentCallout.button.location
+      bottomCalloutButtonText: contentCallout?.button?.text || "",
+      bottomCalloutButtonLocation: contentCallout?.button?.location || ""
     };
   }
 }
