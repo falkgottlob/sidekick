@@ -10,5 +10,6 @@ export enum StoreKey {
   USER_INFO = "userInfo",
   USER_ROLE = "userRole",
   OPEN_CHANNEL_USER_INFO = "openChannelUserInfo",
-  UNIQUE_DEVICE_ID = "uniqueDeviceID"
+  UNIQUE_DEVICE_ID = "uniqueDeviceID",
+  ACCEPTED_DEV_TOC = "acceptedDevToc"
 }

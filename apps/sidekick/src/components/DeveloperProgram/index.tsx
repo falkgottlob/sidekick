@@ -28,6 +28,7 @@ const Value: React.FC<ValueProp> = ({ title }) => {
 interface DeveloperProgramProps {
   closeModal: () => void;
 }
+
 export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
   closeModal
 }) => {
@@ -37,15 +38,21 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
     window.electron.openDocumentLink(url);
   };
 
-  const changeToDeveloperRole = () =>
-    window.electron
-      ?.updateReactStoreValue(StoreKey.USER_ROLE, UserRole.DEVELOPER)
-      .then(() => {
-        closeModal();
-      })
-      .catch(e => {
-        console.error(e);
-      });
+  const changeToDeveloperRole = async () => {
+    try {
+      await window.electron?.updateReactStoreValue(
+        StoreKey.USER_ROLE,
+        UserRole.DEVELOPER
+      );
+      await window.electron?.updateReactStoreValue(
+        StoreKey.ACCEPTED_DEV_TOC,
+        true
+      );
+      closeModal();
+    } catch (e) {
+      console.error(e);
+    }
+  };
 
   return (
     <div className={BASE_CLASS}>
