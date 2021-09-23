@@ -6,8 +6,7 @@ import { getIcon } from "./helpers";
 
 @Component({
   tag: "sk-icon",
-  styleUrl: "sk-icon.scss",
-  shadow: true
+  styleUrl: "sk-icon.scss"
 })
 export class SkIcon {
   /**
@@ -33,11 +32,13 @@ export class SkIcon {
         this.icon
       );
       return (
-        <IconComponent
-          baseClass={this.BASE_CLASS}
-          size={this.size}
-          color={this.color}
-        />
+        <Host class={this.BASE_CLASS}>
+          <IconComponent
+            baseClass={this.BASE_CLASS}
+            size={this.size}
+            color={this.color}
+          />
+        </Host>
       );
     } catch (e) {
       if (e instanceof Error) {

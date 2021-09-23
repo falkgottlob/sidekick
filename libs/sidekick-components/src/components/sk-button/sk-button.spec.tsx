@@ -17,6 +17,7 @@ describe("sk-button", () => {
       <sk-button icon-position="before">
         <mock:shadow-root>
           <button class="sk-button sk-button--cursor-pointer sk-button--fit-tight sk-button--icon-before sk-button--primary sk-button--size-large" part="base primary before">
+            <sk-icon></sk-icon>
             <slot></slot>
           </button>
         </mock:shadow-root>
