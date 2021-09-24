@@ -7,10 +7,14 @@ export interface OpenChannelCsrfItems {
   token: string;
   cookie: string;
 }
-export interface OpenChannelCredentials {
+export type OpenChannelCredentials = {
+  userId: string;
   accessToken: string;
-  csrfToken: OpenChannelCsrfItems;
-}
+  csrfToken: {
+    token: string;
+    cookie: string;
+  };
+};
 
 export interface UpdateOpenChannelUser
   extends Omit<OpenChannelUserObject, "customData" | "created"> {

@@ -38,10 +38,10 @@ export class EventManager {
       const eventId = `${uuidv4()}-${Date.now()}`;
       const deviceId = StoreManager.getElectronStoreValue(
         StoreKey.UNIQUE_DEVICE_ID
-      ) as string;
-      const userId = StoreManager.getElectronStoreValue(
-        `${StoreKey.OPEN_CHANNEL_CREDENTIALS}.${StoreKey.USER_ID}` as StoreKey
-      ) as string;
+      );
+      const { userId } = StoreManager.getElectronStoreValue(
+        StoreKey.OPEN_CHANNEL_CREDENTIALS
+      );
       // TODO: Hardcoded until we implement user roles inside the app
       const userRole = UserRole.CLINICIAN;
 

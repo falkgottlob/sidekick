@@ -94,7 +94,7 @@ class OpenChannelManager {
       if (this.openChannelAccessToken) {
         StoreManager.setElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS, {
           accessToken: this.openChannelAccessToken,
-          userID: this.getUserFromStore()?.userId,
+          userId: this.getUserFromStore()?.userId,
           csrfToken: await this.getOpenChannelCsrf()
         });
       }
@@ -156,9 +156,7 @@ class OpenChannelManager {
   }
 
   private getUserFromStore(): OpenChannelUserObject {
-    return StoreManager.getReactStoreValue(
-      StoreKey.OPEN_CHANNEL_USER_INFO
-    ) as OpenChannelUserObject;
+    return StoreManager.getReactStoreValue(StoreKey.OPEN_CHANNEL_USER_INFO);
   }
 
   private saveUserToStore(user: OpenChannelUserObject) {

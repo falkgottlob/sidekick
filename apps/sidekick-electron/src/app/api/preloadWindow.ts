@@ -4,9 +4,7 @@ import {
   EventType,
   OpenChannelCredentials,
   OpenChannelApps,
-  ReactStore,
-  StoreKey,
-  StoreValue
+  ReactStore
 } from "@commure/sidekick-utils";
 import { contextBridge, ipcRenderer } from "electron";
 
@@ -24,7 +22,10 @@ const exposedMethods = {
     return ipcRenderer.invoke("getInstalledApps") as Promise<OpenChannelApps[]>;
   },
 
-  updateReactStoreValue: (key: StoreKey, value: StoreValue) => {
+  updateReactStoreValue: <Key extends keyof ReactStore>(
+    key: Key,
+    value: ReactStore[Key]
+  ) => {
     return ipcRenderer.invoke("updateReactStoreValue", key, value);
   },
 

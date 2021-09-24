@@ -18,7 +18,7 @@ export interface AppDisplayDetails {
   categories?: string[];
   icon?: string;
   model: AppModelResponse;
-  installed?: boolean;
+  isInstalled: boolean;
 }
 
 @Component({
@@ -78,9 +78,8 @@ export class AppDetailsComponent {
   install(app: AppDisplayDetails) {
     this.sendInstallRequest(app).subscribe((res: OwnershipModelResponse) => {
       // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
-      if (Object.keys(res).length !== 0) {
-        window.alert(`You installed the app with appId: ${res.appId}`);
-        app.installed = true;
+      if (!Array.isArray(res)) {
+        app.isInstalled = true;
         this.eventService.dispatchAction(Actions.APP_INSTALLED);
       }
     });
