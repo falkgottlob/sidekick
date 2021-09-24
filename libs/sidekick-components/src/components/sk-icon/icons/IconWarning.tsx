@@ -1,12 +1,13 @@
 import { FunctionalComponent, h } from "@stencil/core";
 import { IconSVGProps } from "../../../types/icon.types";
+import { getIconAttrs } from "../helpers";
 
 export const IconWarning: FunctionalComponent<IconSVGProps> = ({
   baseClass,
   size,
   color
 }) => {
-  const FILL_CLASS = `${baseClass}--fill-${color}`;
+  const iconAttrs = getIconAttrs(baseClass, color, "fill");
   return (
     <svg
       width={size}
@@ -21,7 +22,7 @@ export const IconWarning: FunctionalComponent<IconSVGProps> = ({
         d="M48.3292 14.1786C49.1193 12.9775 50.8807 12.9776 51.6708 14.1786L94.2512 78.9008C95.1262 80.2306 94.1723 82 92.5804 82H7.41961C5.82773 82 4.87386 80.2306 5.74877 78.9008L48.3292 14.1786Z"
         stroke="#D4DCFC"
         stroke-width="4"
-        class={FILL_CLASS}
+        {...iconAttrs}
       />
       <path
         fill-rule="evenodd"
@@ -30,7 +31,7 @@ export const IconWarning: FunctionalComponent<IconSVGProps> = ({
         stroke="#D4DCFC"
         stroke-width="4"
         stroke-linecap="round"
-        class={FILL_CLASS}
+        {...iconAttrs}
       />
       <path
         fill-rule="evenodd"
@@ -39,7 +40,7 @@ export const IconWarning: FunctionalComponent<IconSVGProps> = ({
         stroke="#D4DCFC"
         stroke-width="4"
         stroke-linecap="round"
-        class={FILL_CLASS}
+        {...iconAttrs}
       />
     </svg>
   );

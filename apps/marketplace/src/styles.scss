@@ -4,6 +4,7 @@
 @import "./assets/styles/mixins";
 @import "~@openchannel/angular-common-components/assets/styles/styles";
 @import "~@openchannel/angular-common-components/assets/styles/general-styles";
+@import "../../../libs/sidekick-components/src/styles";
 
 .bg-container {
   width: 100%;

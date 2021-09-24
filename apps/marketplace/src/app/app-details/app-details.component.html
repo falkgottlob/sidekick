@@ -9,14 +9,16 @@
           {{ app.categories }}
         </p>
         <p *ngIf="app.summary" class="app-summary">{{ app.summary }}</p>
-        <button
+        <sk-button
+          icon="ARROW_DOWN"
           (click)="install()"
+          variant="secondary"
+          icon-position="after"
           class="app-install-button"
           name="install app"
         >
-          <img src="assets/img/arrow-down.svg" />
           Install
-        </button>
+        </sk-button>
       </div>
     </div>
   </div>

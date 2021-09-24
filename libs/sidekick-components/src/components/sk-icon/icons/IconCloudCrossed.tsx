@@ -1,12 +1,13 @@
 import { FunctionalComponent, h } from "@stencil/core";
 import { IconSVGProps } from "../../../types/icon.types";
+import { getIconAttrs } from "../helpers";
 
 export const IconCloudCrossed: FunctionalComponent<IconSVGProps> = ({
   baseClass,
   size,
   color
 }) => {
-  const FILL_CLASS = `${baseClass}--fill-${color}`;
+  const iconAttrs = getIconAttrs(baseClass, color, "fill");
   return (
     <svg
       width={size}
@@ -19,13 +20,13 @@ export const IconCloudCrossed: FunctionalComponent<IconSVGProps> = ({
         fill-rule="evenodd"
         clip-rule="evenodd"
         d="M4.34506 4.90572C3.90789 5.37534 3.5599 5.9293 3.32812 6.54063C1.98906 6.89219 1 8.11094 1 9.5625C1 11.2891 2.39844 12.6875 4.12344 12.6875H11.8766C11.9577 12.6875 12.0381 12.6844 12.1177 12.6783L10.6268 11.1875H4.12344C3.22735 11.1875 2.5 10.4611 2.5 9.5625C2.5 8.80975 3.01268 8.17428 3.70903 7.99146L4.45667 7.79517L4.7307 7.0724C4.88668 6.66101 5.11756 6.28713 5.40649 5.96715L4.34506 4.90572ZM12.5855 11.0249C13.1267 10.7616 13.5 10.2063 13.5 9.5625C13.5 8.81103 12.9883 8.1757 12.2948 7.99238L11.549 7.79525L11.2755 7.07396C10.7732 5.74892 9.49431 4.8125 8.00313 4.8125C7.52239 4.8125 7.06383 4.90964 6.64627 5.08561L5.52829 3.96763C6.258 3.55069 7.1028 3.3125 8.00313 3.3125C10.1391 3.3125 11.9625 4.65469 12.6781 6.54219C14.0141 6.89531 15 8.11406 15 9.5625C15 10.6179 14.4774 11.5508 13.6771 12.1165L12.5855 11.0249Z"
-        class={FILL_CLASS}
+        {...iconAttrs}
       />
       <path
         fill-rule="evenodd"
         clip-rule="evenodd"
         d="M1.96967 3.46967C2.26256 3.17678 2.73744 3.17678 3.03033 3.46967L13.0303 13.4697C13.3232 13.7626 13.3232 14.2374 13.0303 14.5303C12.7374 14.8232 12.2626 14.8232 11.9697 14.5303L1.96967 4.53033C1.67678 4.23744 1.67678 3.76256 1.96967 3.46967Z"
-        class={FILL_CLASS}
+        {...iconAttrs}
       />
     </svg>
   );

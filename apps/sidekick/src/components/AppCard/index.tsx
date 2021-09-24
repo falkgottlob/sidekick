@@ -103,9 +103,7 @@ export const AppCard: React.FC<AppCardProps> = ({
             <p className={`${BASE_CLASS}__desc`}>{description}</p>
           </div>
           <div className={getToggleButtonClass()} ref={node}>
-            <SkButton onClick={handleMenuState} isIconOnly>
-              <SkIcon icon="KEBAB_MENU" color="neutral-800" />
-            </SkButton>
+            <SkButton onClick={handleMenuState} isIconOnly icon="KEBAB_MENU" />
             {menuState && (
               <ul className={`${BASE_CLASS}__menu`}>
                 <li

@@ -5,8 +5,8 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { CheckboxChangeEventDetail } from "./components/sk-checkbox/sk-checkbox";
 import { IconName, IconPosition } from "./types/icon.types";
+import { CheckboxChangeEventDetail } from "./components/sk-checkbox/sk-checkbox";
 import { Color } from "./types/color.types";
 import { InputChangeEventDetail } from "./components/sk-input/sk-input";
 export namespace Components {
@@ -37,6 +37,10 @@ export namespace Components {
           * (optional) When present, an <a> tag will be used
          */
         "href"?: string;
+        /**
+          * (optional) icon name
+         */
+        "icon"?: IconName;
         /**
           * (optional) Icon position related to the label
          */
@@ -301,6 +305,10 @@ declare namespace LocalJSX {
           * (optional) When present, an <a> tag will be used
          */
         "href"?: string;
+        /**
+          * (optional) icon name
+         */
+        "icon"?: IconName;
         /**
           * (optional) Icon position related to the label
          */

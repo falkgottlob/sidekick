@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 
 import { LocalApps } from "@app/components";
 import { useStore } from "@app/StoreContext";
-import { SkButton, SkIcon } from "@commure/sidekick-components-react";
+import { SkButton } from "@commure/sidekick-components-react";
 // TODO: PLAT2-8608 Open Channel Bug
 // import { OpenChannelUserObject } from "@commure/sidekick-utils";
 import { UserRole } from "@commure/sidekick-utils";
@@ -31,9 +31,12 @@ export const Home: React.FC = () => {
       <div className="sk-home__section">
         <div className="sk-home__header">
           <h4 className="sk-home__title">Sidekick Apps</h4>
-          <SkButton onClick={handleOpenAppStore} isIconOnly isOnPrimary>
-            <SkIcon icon="PLUS" color="neutral-white" />
-          </SkButton>
+          <SkButton
+            onClick={handleOpenAppStore}
+            isIconOnly
+            isOnPrimary
+            icon="PLUS"
+          />
         </div>
 
         <SkButton fit="loose" onClick={handleOpenAppStore} isOnPrimary>

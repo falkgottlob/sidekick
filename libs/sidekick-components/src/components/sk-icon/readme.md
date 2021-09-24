@@ -15,11 +15,13 @@ The Icon component provides a multitude of icons in various colors and sizes.
 
 ### Used by
 
+ - [sk-button](../sk-button)
  - [sk-tag](../sk-tag)
 
 ### Graph
 ```mermaid
 graph TD;
+  sk-button --> sk-icon
   sk-tag --> sk-icon
   style sk-icon fill:#f9f,stroke:#333,stroke-width:4px
 ```

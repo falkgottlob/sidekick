@@ -25,6 +25,24 @@ describe("sk-button", () => {
     `);
   });
 
+  it("renders with icon", async () => {
+    const { root } = await newSpecPage({
+      components: [SkButton],
+      html: "<sk-button icon='SETTINGS'>Label</sk-button>"
+    });
+    expect(root).toEqualHtml(`
+      <sk-button icon=\"SETTINGS\" icon-position=\"before\">
+        <mock:shadow-root>
+          <button class=\"sk-button sk-button--cursor-pointer sk-button--fit-tight sk-button--icon-before sk-button--primary sk-button--size-large\" part=\"base primary before\">
+            <sk-icon icon=\"SETTINGS\"></sk-icon>
+            <slot></slot>
+          </button>
+        </mock:shadow-root>
+        Label
+      </sk-button>
+    `);
+  });
+
   it("should handle css classes", () => {
     element.size = "small";
     expect(element.getCssClassMap()).toContain("sk-button--size-small");
