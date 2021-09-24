@@ -1,7 +1,6 @@
 import React from "react";
 
-import { TitleBar } from "@app/components";
-import { PrivateRoute } from "@app/components/PrivateRoute";
+import { PrivateRoute, TitleBar } from "@app/components";
 import { Home, Login, Settings, AppLaunch } from "@app/screens";
 import { UserRole } from "@commure/sidekick-utils";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
