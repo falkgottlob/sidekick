@@ -131,7 +131,10 @@ class WindowManager {
 
       this.window.on("blur", () => {
         this.isFocused = false;
-        StoreManager.setElectronStoreValue(StoreKey.INACTIVE_TIME, new Date());
+        StoreManager.setElectronStoreValue(
+          StoreKey.INACTIVE_TIME,
+          new Date().toUTCString()
+        );
       });
 
       this.window.on("closed", () => App.application.quit());

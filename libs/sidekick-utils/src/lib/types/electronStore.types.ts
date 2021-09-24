@@ -22,7 +22,7 @@ export type ElectronStore = {
   [StoreKey.UNIQUE_DEVICE_ID]: string;
   [StoreKey.TOKEN_EXPIRY]: string;
   [StoreKey.OPEN_CHANNEL_CREDENTIALS]: OpenChannelCredentials;
-  [StoreKey.INACTIVE_TIME]: Date;
+  [StoreKey.INACTIVE_TIME]: string;
 };
 
 export type ReactStore = {
