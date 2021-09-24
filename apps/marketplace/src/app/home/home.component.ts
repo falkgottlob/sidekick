@@ -162,7 +162,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   getApps(): Observable<AppDisplayDetails[]> {
     let filteredApps = [];
     this.fetchOpenChannelApps().subscribe((fetchedApps: ExpectedAppFetch) => {
-      // TODO: find a way to integrate isOwned = true to set app.installed boolean (PLAT2-8813)
+      // TODO: find a way to integrate isOwned = true to set app.isInstalled boolean (PLAT2-8813)
       const mappedApps: AppDisplayDetails[] = fetchedApps.list.map(
         (app: AppResponse) => {
           return {
@@ -171,7 +171,8 @@ export class HomeComponent implements OnInit, OnDestroy {
             summary: app.customData.summary,
             categories: app.customData.categories,
             icon: `https:${app.customData.icon}`,
-            model: app.model[0]
+            model: app.model[0],
+            isInstalled: false
           };
         }
       );

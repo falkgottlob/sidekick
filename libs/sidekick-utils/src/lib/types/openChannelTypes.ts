@@ -6,7 +6,7 @@ export enum UserRole {
 export interface OpenChannelCsrfItems {
   token: string;
   cookie: string;
-};
+}
 export type OpenChannelCredentials = {
   userId: string;
   accessToken: string;
