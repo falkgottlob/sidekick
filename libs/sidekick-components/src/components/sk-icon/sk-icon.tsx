@@ -6,7 +6,8 @@ import { getIcon } from "./helpers";
 
 @Component({
   tag: "sk-icon",
-  styleUrl: "sk-icon.scss"
+  styleUrl: "sk-icon.scss",
+  shadow: true
 })
 export class SkIcon {
   /**

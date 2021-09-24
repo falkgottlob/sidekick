@@ -2,16 +2,10 @@
  * this is useful when you want to change the color of the icon from scss
  */
 @mixin setSkIconColor($color) {
-  sk-icon {
-    svg {
-      path {
-        &[class^="sk-icon--fill-"] {
-          fill: $color;
-        }
-        &[class^="sk-icon--stroke-"] {
-          stroke: $color;
-        }
-      }
-    }
+  ::part(stroke){
+    stroke: $color;
+  }
+  ::part(fill){
+    fill: $color;
   }
 }

@@ -1,15 +1,16 @@
 import { FunctionalComponent, h } from "@stencil/core";
 import { IconSVGProps } from "../../../types/icon.types";
+import { getIconAttrs } from "../helpers";
 
 export const IconErrorPositive: FunctionalComponent<IconSVGProps> = ({
   baseClass,
   size = 128,
   color
 }) => {
-  const FILL_CLASS = `${baseClass}--fill-${color}`;
+  const iconAttrs = getIconAttrs(baseClass, color, "fill");
   return (
     <svg width={size} height={size} viewBox="0 0 128 128" fill="none">
-      <g opacity="0.2" class={FILL_CLASS}>
+      <g opacity="0.2" {...iconAttrs}>
         <path
           fill-rule="evenodd"
           clip-rule="evenodd"
