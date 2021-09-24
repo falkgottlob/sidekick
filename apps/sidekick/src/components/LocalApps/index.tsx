@@ -85,7 +85,12 @@ export const LocalApps: React.FC = () => {
       )}
       <div className="sk-home__header">
         <h4 className="sk-home__title">Local Apps</h4>
-        <SkButton onClick={handleUploadLocalApp} isIconOnly isOnPrimary icon="PLUS" />
+        <SkButton
+          onClick={handleUploadLocalApp}
+          isIconOnly
+          isOnPrimary
+          icon="PLUS"
+        />
       </div>
 
       <div className="sk-home__apps">

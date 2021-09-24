@@ -31,7 +31,12 @@ export const Home: React.FC = () => {
       <div className="sk-home__section">
         <div className="sk-home__header">
           <h4 className="sk-home__title">Sidekick Apps</h4>
-          <SkButton onClick={handleOpenAppStore} isIconOnly isOnPrimary icon="PLUS" />
+          <SkButton
+            onClick={handleOpenAppStore}
+            isIconOnly
+            isOnPrimary
+            icon="PLUS"
+          />
         </div>
 
         <SkButton fit="loose" onClick={handleOpenAppStore} isOnPrimary>

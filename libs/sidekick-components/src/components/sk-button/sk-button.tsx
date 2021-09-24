@@ -101,7 +101,7 @@ export class SkButton {
             aria-label={this.ariaLabel}
             part={basePart}
           >
-            <sk-icon icon={this.icon} />
+            {this.icon && <sk-icon icon={this.icon} />}
             <slot />
           </a>
         ) : (
@@ -113,7 +113,7 @@ export class SkButton {
             aria-label={this.ariaLabel}
             part={basePart}
           >
-            <sk-icon icon={this.icon} />
+            {this.icon && <sk-icon icon={this.icon} />}
             <slot />
           </button>
         )}
