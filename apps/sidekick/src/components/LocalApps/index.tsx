@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { AppCard, ErrorBoundary } from "@app/components";
 import { readSidekickInfo } from "@app/screens/helpers";
 import { useStore } from "@app/StoreContext";
-import { SkButton, SkIcon } from "@commure/sidekick-components-react";
+import { SkButton } from "@commure/sidekick-components-react";
 import {
   AppStatus,
   EventType,
@@ -85,9 +85,7 @@ export const LocalApps: React.FC = () => {
       )}
       <div className="sk-home__header">
         <h4 className="sk-home__title">Local Apps</h4>
-        <SkButton onClick={handleUploadLocalApp} isIconOnly isOnPrimary>
-          <SkIcon icon="PLUS" color="neutral-white" />
-        </SkButton>
+        <SkButton onClick={handleUploadLocalApp} isIconOnly isOnPrimary icon="PLUS" />
       </div>
 
       <div className="sk-home__apps">
