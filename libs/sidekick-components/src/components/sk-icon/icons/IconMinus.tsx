@@ -1,12 +1,13 @@
 import { FunctionalComponent, h } from "@stencil/core";
 import { IconSVGProps } from "../../../types/icon.types";
+import { getIconAttrs } from "../helpers";
 
 export const IconMinus: FunctionalComponent<IconSVGProps> = ({
   baseClass,
   size,
   color
 }) => {
-  const FILL_CLASS = `${baseClass}--fill-${color}`;
+  const iconAttrs = getIconAttrs(baseClass, color, "fill");
   return (
     <svg
       width={size}
@@ -21,7 +22,7 @@ export const IconMinus: FunctionalComponent<IconSVGProps> = ({
         width="12"
         height="1.5"
         rx="0.75"
-        class={FILL_CLASS}
+        {...iconAttrs}
       />
     </svg>
   );

@@ -33,11 +33,13 @@ export class SkIcon {
         this.icon
       );
       return (
-        <IconComponent
-          baseClass={this.BASE_CLASS}
-          size={this.size}
-          color={this.color}
-        />
+        <Host class={this.BASE_CLASS}>
+          <IconComponent
+            baseClass={this.BASE_CLASS}
+            size={this.size}
+            color={this.color}
+          />
+        </Host>
       );
     } catch (e) {
       if (e instanceof Error) {

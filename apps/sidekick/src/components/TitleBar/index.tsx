@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import { IconCommure } from "@app/components";
-import { SkButton, SkIcon } from "@commure/sidekick-components-react";
+import { SkButton } from "@commure/sidekick-components-react";
 import { EventType, EventScreen } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
@@ -64,10 +64,8 @@ export const TitleBar: React.FC = () => {
         cursor="default"
         isIconOnly
         isOnPrimary
-      >
-        {isMacOs && <SkIcon icon="PUSH" color="neutral-white" />}
-        {!isMacOs && <SkIcon icon="CLOSE" color="neutral-white" />}
-      </SkButton>
+        icon={isMacOs ? "PUSH" : "CLOSE"}
+      />
       <IconCommure className={`${BASE_CLASS}__logo`} />
       <SkButton
         className={settingsActiveClass}
@@ -75,9 +73,8 @@ export const TitleBar: React.FC = () => {
         cursor="default"
         isIconOnly
         isOnPrimary
-      >
-        <SkIcon icon="SETTINGS" color="neutral-white" />
-      </SkButton>
+        icon="SETTINGS"
+      />
     </div>
   );
 };

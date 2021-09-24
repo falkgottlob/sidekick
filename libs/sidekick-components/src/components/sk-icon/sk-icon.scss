@@ -1,5 +1,9 @@
 @import "../../scss";
 
+.sk-icon {
+  display: flex;
+}
+
 @each $colorName, $color in $color-list {
   .sk-icon {
     &--fill-#{$colorName} {

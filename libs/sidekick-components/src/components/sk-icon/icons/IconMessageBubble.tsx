@@ -1,12 +1,13 @@
 import { FunctionalComponent, h } from "@stencil/core";
 import { IconSVGProps } from "../../../types/icon.types";
+import { getIconAttrs } from "../helpers";
 
 export const IconMessageBubble: FunctionalComponent<IconSVGProps> = ({
   baseClass,
   size,
   color
 }) => {
-  const FILL_CLASS = `${baseClass}--stroke-${color}`;
+  const iconAttrs = getIconAttrs(baseClass, color, "stroke");
   return (
     <svg
       width={size}
@@ -21,7 +22,7 @@ export const IconMessageBubble: FunctionalComponent<IconSVGProps> = ({
         stroke-width="1.8"
         stroke-linecap="round"
         stroke-linejoin="round"
-        class={FILL_CLASS}
+        {...iconAttrs}
       />
     </svg>
   );

@@ -1,6 +1,6 @@
 import React from "react";
 
-import { SkButton, SkIcon } from "@commure/sidekick-components-react";
+import { SkButton } from "@commure/sidekick-components-react";
 import { AppInfo } from "@commure/sidekick-utils";
 
 const BASE_CLASS = "app-developer-menu";
@@ -36,26 +36,23 @@ export const AppDeveloperMenu: React.FC<Props> = ({
               className={`${BASE_CLASS}__devtools-icon`}
               onClick={onOpenDevTools}
               isIconOnly
-            >
-              <SkIcon icon="CODE" size={14} />
-            </SkButton>
+              icon="CODE"
+            />
           )}
           {!hideRuntimeActions && (
             <SkButton
               className={`${BASE_CLASS}__reload-icon`}
               onClick={onReload}
               isIconOnly
-            >
-              <SkIcon icon="REFRESH" size={14} />
-            </SkButton>
+              icon="REFRESH"
+            />
           )}
           <SkButton
             className={`${BASE_CLASS}__close-icon`}
             onClick={onClose}
             isIconOnly
-          >
-            <SkIcon icon="CLOSE" size={14} />
-          </SkButton>
+            icon="CLOSE"
+          />
         </div>
       </div>
       <div className={`${BASE_CLASS}__body`}>

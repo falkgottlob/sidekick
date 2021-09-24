@@ -1,7 +1,8 @@
 import React from "react";
 
-import { TitleBar } from "@app/components";
+import { PrivateRoute, TitleBar } from "@app/components";
 import { Home, Login, Settings, AppLaunch } from "@app/screens";
+import { UserRole } from "@commure/sidekick-utils";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
 
 import { StoreProvider } from "./StoreContext";
@@ -17,7 +18,11 @@ export const App: React.FC = () => {
           <Switch>
             <Route path="/app-view" component={Home} />
             <Route path="/settings" component={Settings} />
-            <Route path="/app-launch" component={AppLaunch} />
+            <PrivateRoute
+              path="/app-launch"
+              roles={[UserRole.DEVELOPER]}
+              component={AppLaunch}
+            />
             <Route path="/" component={Login} />
           </Switch>
         </Router>
