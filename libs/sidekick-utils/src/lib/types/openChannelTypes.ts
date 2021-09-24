@@ -3,10 +3,10 @@ export enum UserRole {
   DEVELOPER = "developer"
 }
 
-export type OpenChannelCsrfItems = {
+export interface OpenChannelCsrfItems {
   token: string;
   cookie: string;
-};
+}
 export type OpenChannelCredentials = {
   userId: string;
   accessToken: string;

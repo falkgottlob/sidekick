@@ -11,7 +11,8 @@ import {
 } from "@openchannel/angular-common-components";
 import {
   SiteConfigService,
-  TitleService
+  TitleService,
+  AppResponse
 } from "@openchannel/angular-common-services";
 import { forIn } from "lodash";
 import { Observable, of, Subject } from "rxjs";
@@ -161,14 +162,17 @@ export class HomeComponent implements OnInit, OnDestroy {
   getApps(): Observable<AppDisplayDetails[]> {
     let filteredApps = [];
     this.fetchOpenChannelApps().subscribe((fetchedApps: ExpectedAppFetch) => {
+      // TODO: find a way to integrate isOwned = true to set app.isInstalled boolean (PLAT2-8813)
       const mappedApps: AppDisplayDetails[] = fetchedApps.list.map(
-        (app: any) => {
+        (app: AppResponse) => {
           return {
             id: app.appId,
             name: app.name,
             summary: app.customData.summary,
             categories: app.customData.categories,
-            icon: `https:${app.customData.icon}`
+            icon: `https:${app.customData.icon}`,
+            model: app.model[0],
+            isInstalled: false
           };
         }
       );
@@ -215,8 +219,8 @@ export class HomeComponent implements OnInit, OnDestroy {
       bottomCalloutHeader: contentCallout.title,
       bottomCalloutImageURL: contentCallout.image,
       bottomCalloutDescription: contentCallout.body,
-      bottomCalloutButtonText: contentCallout.button.text,
-      bottomCalloutButtonLocation: contentCallout.button.location
+      bottomCalloutButtonText: contentCallout?.button?.text || "",
+      bottomCalloutButtonLocation: contentCallout?.button?.location || ""
     };
   }
 }

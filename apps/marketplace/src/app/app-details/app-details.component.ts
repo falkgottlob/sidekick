@@ -1,6 +1,15 @@
+import { HttpHeaders } from "@angular/common/http";
 import { Component, Input } from "@angular/core";
-import { Actions } from "@commure/sidekick-utils";
+import { Actions, OpenChannelCredentials } from "@commure/sidekick-utils";
+import { ElectronService } from "@core/services/electron-ipc-service/electron-ipc-service";
 import { EventService } from "@core/services/event.service";
+import {
+  OwnershipService,
+  OwnershipModelResponse,
+  AppModelResponse
+} from "@openchannel/angular-common-services";
+import { Observable, of } from "rxjs";
+import { catchError } from "rxjs/operators";
 
 export interface AppDisplayDetails {
   id: string;
@@ -8,6 +17,8 @@ export interface AppDisplayDetails {
   summary: string;
   categories?: string[];
   icon?: string;
+  model: AppModelResponse;
+  isInstalled: boolean;
 }
 
 @Component({
@@ -18,11 +29,59 @@ export interface AppDisplayDetails {
 export class AppDetailsComponent {
   @Input() apps: AppDisplayDetails[];
 
-  constructor(private eventService: EventService) {}
+  openChannelCredentials?: OpenChannelCredentials;
 
-  install(): void {
-    // TODO: add install functionality PLAT2-7853
-    this.eventService.dispatchAction(Actions.APP_INSTALLED);
-    window.alert("We need to install!");
+  constructor(
+    electronService: ElectronService,
+    private eventService: EventService,
+    private ownershipService: OwnershipService
+  ) {
+    electronService.getOpenChannelCredentials().then(res => {
+      this.openChannelCredentials = res;
+    });
+  }
+
+  private handleInstallError<T>(result?: T) {
+    return (error: any): Observable<T> => {
+      // TODO: We need to handle other install errors and find a way to roll back the install (PLAT2-8781)
+      if (error.status === 409) {
+        console.error(
+          `Install failed: This app is already installed for the current user, ${error.message}`
+        );
+      } else {
+        console.error(`Install failed: ${error.message}`);
+      }
+      // Let the app keep running by returning an empty result.
+      return of(result as T);
+    };
+  }
+
+  sendInstallRequest(app: AppDisplayDetails) {
+    const body = {
+      appId: app.id,
+      modelId: app.model.modelId
+    };
+    if (!this.openChannelCredentials) {
+      throw new Error("missing openChannel credentials");
+    }
+    return this.ownershipService
+      .installOwnership(
+        body,
+        new HttpHeaders({
+          "x-handle-error": "403, 500",
+          Authorization: `Bearer ${this.openChannelCredentials.accessToken}`
+        })
+      )
+      .pipe(catchError(this.handleInstallError([])));
+  }
+
+  install(app: AppDisplayDetails) {
+    this.sendInstallRequest(app).subscribe((res: OwnershipModelResponse) => {
+      // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
+      if (!Array.isArray(res)) {
+        app.isInstalled = true;
+        this.eventService.dispatchAction(Actions.APP_INSTALLED);
+      }
+    });
   }
 }

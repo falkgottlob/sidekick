@@ -10,8 +10,9 @@
         </p>
         <p *ngIf="app.summary" class="app-summary">{{ app.summary }}</p>
         <sk-button
+          *ngIf="app.isInstalled !== true"
           icon="ARROW_DOWN"
-          (click)="install()"
+          (click)="install(app)"
           variant="secondary"
           icon-position="after"
           class="app-install-button"
@@ -19,6 +20,15 @@
         >
           Install
         </sk-button>
+        <button
+          *ngIf="app.isInstalled"
+          class="app-install-button--installed"
+          name="installed app"
+          disabled="true"
+        >
+          <img src="assets/img/install-checkmark.svg" />
+          Installed
+        </button>
       </div>
     </div>
   </div>

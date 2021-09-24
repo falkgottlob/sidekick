@@ -54,5 +54,21 @@
   }
   &-install-button {
     height: 28px;
+    &--installed {
+      font-size: 14px;
+      font-weight: 500;
+      padding-top: 2px;
+      width: 90px;
+      height: 28px;
+      color: #8890af;
+      border: transparent;
+      background-color: #ffffff;
+      cursor: default;
+
+      img {
+        margin-bottom: 2px;
+        margin-right: 4px;
+      }
+    }
   }
 }
