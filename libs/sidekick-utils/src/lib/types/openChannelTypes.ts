@@ -8,8 +8,12 @@ export type OpenChannelCsrfItems = {
   cookie: string;
 };
 export type OpenChannelCredentials = {
+  userId: string;
   accessToken: string;
-  csrfToken: string;
+  csrfToken: {
+    token: string;
+    cookie: string;
+  };
 };
 
 export interface UpdateOpenChannelUser

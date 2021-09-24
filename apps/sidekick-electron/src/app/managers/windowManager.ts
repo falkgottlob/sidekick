@@ -3,11 +3,11 @@ import { format } from "url";
 
 import {
   StoreKey,
-  StoreValue,
   EventToApp,
   Actions,
   EventType,
-  EventScreen
+  EventScreen,
+  ReactStore
 } from "@commure/sidekick-utils";
 import { BrowserView, BrowserWindow, screen, Size, app } from "electron";
 
@@ -94,14 +94,12 @@ class WindowManager {
         acceptFirstMouse: true
       });
       this.window.once("ready-to-show", () => {
-        const notifyReact = (newValue: StoreValue) => {
+        const notifyReact = (newValue: ReactStore) => {
           this.window?.webContents.send("updateStore", newValue);
         };
         StoreManager.getStoreObject().onDidChange(
           StoreKey.REACT_STORE,
-          newValue => {
-            notifyReact(newValue as StoreValue);
-          }
+          newValue => notifyReact(newValue)
         );
       });
       this.isFocused = this.window.isFocused();
@@ -116,15 +114,15 @@ class WindowManager {
         this.isFocused = true;
         const inactiveTime = StoreManager.getElectronStoreValue(
           StoreKey.INACTIVE_TIME
-        ) as string;
+        );
         const tokenExpiry = StoreManager.getElectronStoreValue(
           StoreKey.TOKEN_EXPIRY
-        ) as string;
+        );
         if (shouldForceLogout(inactiveTime)) {
           this.logout().catch(e => console.error(e));
         }
         if (
-          StoreManager.getElectronStoreValue(StoreKey.IS_AUTHENTICATED) &&
+          StoreManager.getReactStoreValue(StoreKey.IS_AUTHENTICATED) &&
           shouldRefreshTokens(tokenExpiry)
         ) {
           googleClientManager.refreshTokens();

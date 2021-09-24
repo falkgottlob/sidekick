@@ -22,7 +22,7 @@ describe("StoreManager", () => {
 
     it("should return a value from the store", () => {
       const returnValue = StoreManager.getElectronStoreValue(
-        StoreKey.LOCAL_APPS
+        StoreKey.UNIQUE_DEVICE_ID
       );
 
       expect(returnValue).toEqual({
@@ -31,9 +31,9 @@ describe("StoreManager", () => {
     });
 
     it("should retrive the right key from the store", () => {
-      StoreManager.getElectronStoreValue(StoreKey.LOCAL_APPS);
+      StoreManager.getElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID);
 
-      expect(mockStore.get).toBeCalledWith(StoreKey.LOCAL_APPS);
+      expect(mockStore.get).toBeCalledWith(StoreKey.UNIQUE_DEVICE_ID);
     });
   });
 
@@ -61,38 +61,38 @@ describe("StoreManager", () => {
 
   describe("setElectronStoreValue", () => {
     it("should set the given key and value in the store", () => {
-      StoreManager.setElectronStoreValue(StoreKey.LOCAL_APPS, "test");
+      StoreManager.setElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID, "test");
 
-      expect(mockStore.set).toBeCalledWith(StoreKey.LOCAL_APPS, "test");
+      expect(mockStore.set).toBeCalledWith(StoreKey.UNIQUE_DEVICE_ID, "test");
     });
   });
 
   describe("setReactStoreValue", () => {
     it("should set the right key and value in the store", () => {
-      StoreManager.setReactStoreValue(StoreKey.USER_ID, "bob");
+      StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
 
       expect(mockStore.set).toBeCalledWith(
-        `${StoreKey.REACT_STORE}.${StoreKey.USER_ID}`,
-        "bob"
+        `${StoreKey.REACT_STORE}.${StoreKey.IS_AUTHENTICATED}`,
+        true
       );
     });
   });
 
   describe("deleteFromReactStore", () => {
     it("should the delete the right key from the store", () => {
-      StoreManager.deleteFromReactStore(StoreKey.USER_ID);
+      StoreManager.deleteFromReactStore(StoreKey.IS_AUTHENTICATED);
 
       expect(mockStore.delete).toBeCalledWith(
-        `${StoreKey.REACT_STORE}.${StoreKey.USER_ID}`
+        `${StoreKey.REACT_STORE}.${StoreKey.IS_AUTHENTICATED}`
       );
     });
   });
 
   describe("deleteFromElectronStore", () => {
     it("should delete the given key from the store", () => {
-      StoreManager.deleteFromElectronStore(StoreKey.LOCAL_APPS);
+      StoreManager.deleteFromElectronStore(StoreKey.UNIQUE_DEVICE_ID);
 
-      expect(mockStore.delete).toBeCalledWith(StoreKey.LOCAL_APPS);
+      expect(mockStore.delete).toBeCalledWith(StoreKey.UNIQUE_DEVICE_ID);
     });
   });
 

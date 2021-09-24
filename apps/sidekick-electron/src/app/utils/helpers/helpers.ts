@@ -9,8 +9,8 @@ import {
   TITLE_BAR_HEIGHT
 } from "../constants";
 
-export function shouldForceLogout(inactiveTime: string): boolean {
-  const inactiveDateTime = new Date(inactiveTime).getTime();
+export function shouldForceLogout(inactiveTime: Date): boolean {
+  const inactiveDateTime = inactiveTime.getTime();
   const currentDateTime = new Date().getTime();
   const timeElapsedSinceLastMovement = currentDateTime - inactiveDateTime;
   return timeElapsedSinceLastMovement >= 1000 * DEFAULT_INACTIVE_LOGOUT_SECONDS;

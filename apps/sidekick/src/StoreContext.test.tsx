@@ -12,15 +12,11 @@ const StoreConsumer: React.FC = () => {
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore Mock data!
-const INITIAL_STORE: ReactStore = {
-  step: "initial store"
-};
+const INITIAL_STORE: ReactStore = { step: "initial store" };
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore Mock data!
-const UPDATED_STORE: ReactStore = {
-  step: "updated store"
-};
+const UPDATED_STORE: ReactStore = { step: "updated store" };
 
 describe("StoreProvider", () => {
   let updateStoreCallback: (store: [ReactStore]) => void;
