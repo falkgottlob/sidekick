@@ -4,9 +4,12 @@ import {
   OPEN_CHANNEL_SITE,
   OpenChannelCsrfItems,
   OpenChannelUserObject,
+  OpenChannelAppResponse,
+  OpenChannelApps,
   StoreKey,
   UpdateOpenChannelUser,
-  USER_ACCOUNT_ENDPOINT
+  USER_ACCOUNT_ENDPOINT,
+  GET_APPS_ENDPOINT
 } from "@commure/sidekick-utils";
 import fetch from "node-fetch";
 
@@ -246,6 +249,25 @@ class OpenChannelManager {
     });
     newUser.customData = customData;
     return newUser;
+  }
+
+  async getInstalledApps(): OpenChannelApps[] {
+    if (!this.openChannelAccessToken || !this.openChannelCsrfToken) {
+      return [];
+    }
+    const response = await fetch(GET_APPS_ENDPOINT, {
+      method: "GET",
+      headers: {
+        Origin: OPEN_CHANNEL_SITE,
+        "Content-Type": "application/json",
+        "X-CSRF-TOKEN": this.openChannelCsrfToken.token,
+        Authorization: `Bearer ${this.openChannelAccessToken}`,
+        Cookie: this.openChannelCsrfToken.cookie,
+        isOwner: true
+      }
+    });
+    const ownedApps: OpenChannelAppResponse = await response.json();
+    return ownedApps?.list || [];
   }
 }
 

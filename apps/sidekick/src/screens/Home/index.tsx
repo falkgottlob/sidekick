@@ -35,7 +35,7 @@ export const Home: React.FC = () => {
             <SkIcon icon="PLUS" color="neutral-white" />
           </SkButton>
         </div>
-        <InstalledApps/>
+        <InstalledApps />
         <SkButton fit="loose" onClick={handleOpenAppStore} isOnPrimary>
           Explore Sidekick Apps
         </SkButton>

@@ -3,6 +3,7 @@ import {
   EventToApp,
   EventType,
   OpenChannelCredentials,
+  OpenChannelApps,
   ReactStore,
   StoreKey,
   StoreValue
@@ -17,6 +18,10 @@ const exposedMethods = {
 
   fetchReactStore: () => {
     return ipcRenderer.invoke("getReactStoreValues") as Promise<ReactStore>;
+  },
+
+  fetchInstalledApps: () => {
+    return ipcRenderer.invoke("getInstalledApps") as Promise<OpenChannelApps[]>;
   },
 
   updateReactStoreValue: (key: StoreKey, value: StoreValue) => {

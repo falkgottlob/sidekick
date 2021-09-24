@@ -18,6 +18,13 @@ export interface SidekickLocalApp {
   version: string;
 }
 
+export interface SidekickInstalledApp {
+  id: string;
+  name: string;
+  category: string;
+  icons?: string;
+}
+
 export type ElectronStore = {
   [key: string]: StoreValue;
   reactStore: ReactStore;

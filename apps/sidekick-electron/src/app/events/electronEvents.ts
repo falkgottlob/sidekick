@@ -21,7 +21,8 @@ import {
   windowManager,
   appStoreWindowManager,
   terminalManager,
-  StoreManager
+  StoreManager,
+  openChannelManager
 } from "../managers";
 import { anAuthenticatedDeveloper } from "../utils";
 
@@ -83,6 +84,10 @@ export class ElectronEvents {
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
 ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
+
+ipcMain.handle("getInstalledApps", () =>
+  openChannelManager?.getInstalledApps()
+);
 
 ipcMain.handle("getOpenChannelCreds", () =>
   StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
