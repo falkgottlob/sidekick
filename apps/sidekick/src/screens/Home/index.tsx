@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 
-import { LocalApps } from "@app/components";
+import { InstalledApps, LocalApps } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 // TODO: PLAT2-8608 Open Channel Bug
@@ -35,7 +35,7 @@ export const Home: React.FC = () => {
             <SkIcon icon="PLUS" color="neutral-white" />
           </SkButton>
         </div>
-
+        <InstalledApps/>
         <SkButton fit="loose" onClick={handleOpenAppStore} isOnPrimary>
           Explore Sidekick Apps
         </SkButton>
