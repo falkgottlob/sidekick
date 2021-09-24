@@ -3,6 +3,7 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
+import { SidekickComponentsAngularModule } from "@commure/sidekick-components-angular";
 import { HttpConfigInterceptor } from "@core/interceptors/httpconfig.interceptor";
 import { HttpErrorInterceptor } from "@core/interceptors/httperror.interceptor";
 import { FileService } from "@core/services/file.service";
@@ -27,7 +28,6 @@ import { AppRoutingModule } from "./app-routing.module";
 import { AppComponent } from "./app.component";
 import { HomeComponent } from "./home/home.component";
 import { NotFoundComponent } from "./not-found/not-found.component";
-import { SidekickComponentsAngularModule } from "@commure/sidekick-components-angular";
 
 function getApiUrl(): string {
   if (environment.enableProxy) {
