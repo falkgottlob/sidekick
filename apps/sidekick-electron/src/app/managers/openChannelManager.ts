@@ -249,19 +249,18 @@ class OpenChannelManager {
     return newUser;
   }
 
-  async getInstalledApps(): OpenChannelApps[] {
+  async getInstalledApps(): Promise<OpenChannelApps[]> {
     if (!this.openChannelAccessToken || !this.openChannelCsrfToken) {
       return [];
     }
-    const response = await fetch(GET_APPS_ENDPOINT, {
+    const response = await fetch(`${GET_APPS_ENDPOINT}?isOwner=true`, {
       method: "GET",
       headers: {
         Origin: OPEN_CHANNEL_SITE,
         "Content-Type": "application/json",
         "X-CSRF-TOKEN": this.openChannelCsrfToken.token,
         Authorization: `Bearer ${this.openChannelAccessToken}`,
-        Cookie: this.openChannelCsrfToken.cookie,
-        isOwner: true
+        Cookie: this.openChannelCsrfToken.cookie
       }
     });
     const ownedApps: OpenChannelAppResponse = await response.json();

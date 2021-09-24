@@ -32,6 +32,7 @@ export const InstalledApps: React.FC = () => {
       });
     }
   }, [store]);
+  // TODO: PLAT2-7962 implement uninstall functionality
   return (
     <div className="sk-home__apps">
       {installedApps.map(installedApp => (
@@ -40,12 +41,6 @@ export const InstalledApps: React.FC = () => {
           id={installedApp.id}
           category={installedApp.category}
           name={installedApp.name}
-          onSelect={() => {
-            console.log("Installed apps, I am selecting");
-          }}
-          onDelete={() => {
-            console.log("Installed apps, I am deleting");
-          }}
         />
       ))}
     </div>
