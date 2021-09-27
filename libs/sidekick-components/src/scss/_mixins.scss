@@ -1,5 +1,11 @@
-@mixin svgPathColor($color) {
-  svg > path {
+/* setSkIconColor overide the fill and stroke modifier classes in order to change the icon color 
+ * this is useful when you want to change the color of the icon from scss
+ */
+@mixin setSkIconColor($color) {
+  ::part(stroke){
+    stroke: $color;
+  }
+  ::part(fill){
     fill: $color;
   }
 }

@@ -21,14 +21,15 @@
   padding: 11px 16px;
 
   &.sk-button--icon-before {
-    &::slotted(*) {
-      margin-right: 0;
+    sk-icon {
+      margin-right: 5px;
     }
   }
 
   &.sk-button--icon-after {
-    &::slotted(*) {
-      margin-left: 0;
+    flex-direction: row-reverse;
+    sk-icon {
+      margin-left: 5px;
     }
   }
 
@@ -53,6 +54,7 @@
     padding: 10px;
     border-radius: 50%;
     line-height: 1;
+    @include setSkIconColor(color(neutral, 800));
 
     &:hover {
       background: color(neutral, 50);
@@ -66,6 +68,7 @@
       background: color(primary, 400);
       border-radius: 50%;
       line-height: 1;
+      @include setSkIconColor(color(neutral, white));
 
       &:hover {
         background: color(primary, 300);
@@ -87,6 +90,7 @@
     border-radius: 4px;
     background: color(primary, 400);
     color: color(neutral, white);
+    @include setSkIconColor(color(neutral, white));
 
     &:not(.sk-button--disabled) {
       &:hover {
@@ -117,16 +121,19 @@
     border-radius: 4px;
     border: 1px solid color(primary, 400);
     color: color(primary, 400);
+    @include setSkIconColor(color(primary, 400));
 
     &:not(.sk-button--disabled) {
       &:hover {
         color: color(primary, 300);
         border-color: color(primary, 300);
+        @include setSkIconColor(color(primary, 300));
       }
 
       &:active {
         color: color(primary, 600);
         border-color: color(primary, 600);
+        @include setSkIconColor(color(primary, 600));
       }
     }
 
@@ -134,6 +141,7 @@
       border: 0;
       background: color(primary, 700, 0.3);
       color: color(neutral, white);
+      @include setSkIconColor(color(neutral, white));
 
       &:not(.sk-button--disabled) {
         &:hover {

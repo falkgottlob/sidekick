@@ -12,8 +12,8 @@ export const InstalledApps: React.FC = () => {
 
   useEffect(() => {
     window.electron
-      .fetchInstalledApps()
-      .then((installedApps: OpenChannelApps[]) => {
+      ?.fetchInstalledApps()
+      ?.then((installedApps: OpenChannelApps[]) => {
         const formattedApps: SidekickInstalledApp[] = installedApps.map(
           appData => {
             return {

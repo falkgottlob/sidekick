@@ -9,3 +9,4 @@ export * from "./LogOutCard";
 export * from "./LocalApps";
 export * from "./AppStatusTag";
 export * from "./DeveloperProgram";
+export * from "./PrivateRoute";

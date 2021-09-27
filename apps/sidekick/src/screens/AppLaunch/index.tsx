@@ -108,6 +108,17 @@ export const AppLaunch: React.FC = () => {
         if (logMessage) preloadPage(logMessage);
       });
     }
+
+    // This is the component cleanup.
+    return () => {
+      if (isServerUp.current) {
+        window.electron?.ipcRendererInvoke("closeDevToolsDevApp");
+        window.electron?.closeBrowserView("developerView");
+      }
+      window.electron
+        ?.ipcRendererInvoke("killDevServer")
+        .then(() => (isServerUp.current = false));
+    };
   }, [onFolderSelected, paths, preloadPage]);
 
   const addError = (error: string) => {
@@ -135,15 +146,7 @@ export const AppLaunch: React.FC = () => {
   };
 
   const handleClose = async () => {
-    if (isServerUp.current) {
-      window.electron?.ipcRendererInvoke("closeDevToolsDevApp");
-      window.electron?.closeBrowserView("developerView");
-    }
-    if (await window.electron?.ipcRendererInvoke("killDevServer")) {
-      isServerUp.current = false;
-      history.push("/app-view");
-      return;
-    }
+    history.push("/app-view");
   };
 
   const handleOpenDevTools = () => {

@@ -3,6 +3,7 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from "@angular/common/http";
 import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
+import { SidekickComponentsAngularModule } from "@commure/sidekick-components-angular";
 import { HttpConfigInterceptor } from "@core/interceptors/httpconfig.interceptor";
 import { HttpErrorInterceptor } from "@core/interceptors/httperror.interceptor";
 import { FileService } from "@core/services/file.service";
@@ -60,7 +61,8 @@ export const OC_API_URL = getApiUrl();
     }),
     SharedModule,
     OcAppCategoriesModule,
-    LoadingBarModule
+    LoadingBarModule,
+    SidekickComponentsAngularModule
   ],
   providers: [
     {

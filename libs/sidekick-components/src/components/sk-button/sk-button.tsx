@@ -1,6 +1,7 @@
 import { Component, h, Host, Prop, Listen, Element } from "@stencil/core";
 import { hasShadowDom } from "../../utils";
 import clsx from "clsx";
+import { IconName } from "../../types/icon.types";
 
 const BASE_CLASS = "sk-button";
 
@@ -40,6 +41,8 @@ export class SkButton {
   @Prop() isDownload?: boolean = false;
   /**(optional) Set the type of button cursor */
   @Prop() cursor?: string | "default" | "pointer" = "pointer";
+  /** (optional) icon name */
+  @Prop() icon?: IconName;
 
   /**
    * Prevent clicks from being emitted from the host
@@ -75,27 +78,6 @@ export class SkButton {
     }
   };
 
-  connectedCallback() {
-    this.setIconPositionProp();
-  }
-
-  /**
-   * Detect whether the last node is an element (not text).
-   * If so, it's probably an icon, so we set `iconPosition` to `after`.
-   */
-  private setIconPositionProp() {
-    const nodes = Array.from(this.hostElement.childNodes).filter(node => {
-      // ignore empty text nodes, which are probably due to formatting
-      return !(node.nodeType === 3 && node.nodeValue.trim() === "");
-    });
-    if (
-      !this.isIconOnly &&
-      nodes[nodes.length - 1].nodeName.substr(0, 10) === "SK-ICON"
-    ) {
-      this.iconPosition = "after";
-    }
-  }
-
   render() {
     const basePart = clsx(
       "base",
@@ -119,6 +101,7 @@ export class SkButton {
             aria-label={this.ariaLabel}
             part={basePart}
           >
+            {this.icon && <sk-icon icon={this.icon} />}
             <slot />
           </a>
         ) : (
@@ -130,6 +113,7 @@ export class SkButton {
             aria-label={this.ariaLabel}
             part={basePart}
           >
+            {this.icon && <sk-icon icon={this.icon} />}
             <slot />
           </button>
         )}
