@@ -21,8 +21,7 @@ import {
   windowManager,
   appStoreWindowManager,
   terminalManager,
-  StoreManager,
-  openChannelManager
+  StoreManager
 } from "../managers";
 import { anAuthenticatedDeveloper } from "../utils";
 
@@ -86,7 +85,7 @@ ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
 
 ipcMain.handle("getInstalledApps", () =>
-  openChannelManager?.getInstalledApps()
+  StoreManager.getReactStoreValue(StoreKey.INSTALLED_APPS)
 );
 
 ipcMain.handle("getOpenChannelCreds", () =>

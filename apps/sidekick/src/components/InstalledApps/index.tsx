@@ -11,11 +11,9 @@ export const InstalledApps: React.FC = () => {
   const store = useStore();
 
   useEffect(() => {
-    async function fetchInstalledApps(): Promise<OpenChannelApps[]> {
-      return await window.electron.fetchInstalledApps();
-    }
-    if (store?.isAuthenticated) {
-      fetchInstalledApps().then((installedApps: OpenChannelApps[]) => {
+    window.electron
+      .fetchInstalledApps()
+      .then((installedApps: OpenChannelApps[]) => {
         const formattedApps: SidekickInstalledApp[] = installedApps.map(
           appData => {
             return {
@@ -30,7 +28,6 @@ export const InstalledApps: React.FC = () => {
         );
         setInstalledApps(formattedApps);
       });
-    }
   }, [store]);
   // TODO: PLAT2-7962 implement uninstall functionality
   return (

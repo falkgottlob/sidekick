@@ -1,10 +1,15 @@
 import { OpenChannelCredentials } from "@commure/sidekick-utils";
 
-import { OpenChannelUserObject, UserRole } from "./openChannelTypes";
+import {
+  OpenChannelApps,
+  OpenChannelUserObject,
+  UserRole
+} from "./openChannelTypes";
 import { DisplayUserInfo, SidekickLocalApp } from "./types";
 
 export enum StoreKey {
   INACTIVE_TIME = "inactiveTime",
+  INSTALLED_APPS = "installedApps",
   IS_AUTHENTICATED = "isAuthenticated",
   LOCAL_APPS = "localApps",
   OPEN_CHANNEL_CREDENTIALS = "openChannelCredentials",
@@ -26,10 +31,11 @@ export type ElectronStore = {
 };
 
 export type ReactStore = {
-  [StoreKey.USER_INFO]: DisplayUserInfo;
+  [StoreKey.ACCEPTED_DEV_TOC]?: boolean;
+  [StoreKey.INSTALLED_APPS]: OpenChannelApps[];
   [StoreKey.IS_AUTHENTICATED]: boolean;
   [StoreKey.LOCAL_APPS]: SidekickLocalApp[];
   [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
+  [StoreKey.USER_INFO]: DisplayUserInfo;
   [StoreKey.USER_ROLE]?: UserRole;
-  [StoreKey.ACCEPTED_DEV_TOC]?: boolean;
 };
