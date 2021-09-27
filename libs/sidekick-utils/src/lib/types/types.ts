@@ -16,12 +16,6 @@ export interface SidekickLocalApp {
   version: string;
 }
 
-export interface SidekickInstalledApp {
-  id: string;
-  name: string;
-  category: string;
-  icons?: string;
-}
 export interface SidekickJsonFile {
   name: string;
   author: string;
