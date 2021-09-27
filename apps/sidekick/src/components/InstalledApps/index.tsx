@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 
 import { AppCard } from "@app/components";
 import { useStore } from "@app/StoreContext";
-import { OpenChannelApps, SidekickInstalledApp } from "@commure/sidekick-utils";
+import { SidekickInstalledApp } from "@commure/sidekick-utils";
 
 export const InstalledApps: React.FC = () => {
   const [installedApps, setInstalledApps] = useState<SidekickInstalledApp[]>(
@@ -11,23 +11,21 @@ export const InstalledApps: React.FC = () => {
   const store = useStore();
 
   useEffect(() => {
-    window.electron
-      ?.fetchInstalledApps()
-      ?.then((installedApps: OpenChannelApps[]) => {
-        const formattedApps: SidekickInstalledApp[] = installedApps.map(
-          appData => {
-            return {
-              id: appData.appId,
-              name: appData.name,
-              category: appData.customData?.categories?.join(", ") || "",
-              icon: appData.customData?.icon
-                ? `https:${appData.customData?.icon}`
-                : undefined
-            };
-          }
-        );
-        setInstalledApps(formattedApps);
-      });
+    if (store?.installedApps) {
+      const formattedApps: SidekickInstalledApp[] = store.installedApps.map(
+        appData => {
+          return {
+            id: appData.appId,
+            name: appData.name,
+            category: appData.customData?.categories?.join(", ") || "",
+            icon: appData.customData?.icon
+              ? `https:${appData.customData?.icon}`
+              : undefined
+          };
+        }
+      );
+      setInstalledApps(formattedApps);
+    }
   }, [store]);
   // TODO: PLAT2-7962 implement uninstall functionality
   return (

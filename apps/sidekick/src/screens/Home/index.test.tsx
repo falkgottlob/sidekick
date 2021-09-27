@@ -5,8 +5,7 @@ import { Home } from ".";
 beforeAll(() => {
   window.electron = {
     ...window.electron,
-    openAppStore: jest.fn(),
-    fetchInstalledApps: jest.fn()
+    openAppStore: jest.fn()
   };
 });
 

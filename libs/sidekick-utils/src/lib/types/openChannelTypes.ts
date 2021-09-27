@@ -112,11 +112,3 @@ export interface OpenChannelAppResponse {
   pageNumber: number;
   list: OpenChannelApps[];
 }
-
-export interface ExpectedOpenChannelHeaders {
-  Origin: string;
-  "Content-Type": string;
-  "X-CSRF-TOKEN": string;
-  Authorization: string;
-  Cookie: string;
-}

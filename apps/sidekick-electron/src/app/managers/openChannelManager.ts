@@ -1,6 +1,5 @@
 import {
   CSRF_TOKEN_ENDPOINT,
-  ExpectedOpenChannelHeaders,
   EXTERNAL_AUTH_ENDPOINT,
   OPEN_CHANNEL_SITE,
   OpenChannelCsrfItems,
@@ -11,7 +10,7 @@ import {
   USER_ACCOUNT_ENDPOINT,
   GET_APPS_ENDPOINT
 } from "@commure/sidekick-utils";
-import fetch from "node-fetch";
+import fetch, { Headers, HeadersInit } from "node-fetch";
 
 import { HTTP_OK } from "../utils";
 import { StoreManager } from "./storeManager";
@@ -36,17 +35,17 @@ class OpenChannelManager {
     return this.getUser();
   }
 
-  generateHeaders(): ExpectedOpenChannelHeaders {
+  generateHeaders(): HeadersInit {
     if (!this.openChannelAccessToken || !this.openChannelCsrfToken) {
       throw new Error("Missing accessToken or CSRF token to generate headers");
     }
-    return {
+    return new Headers({
       Origin: OPEN_CHANNEL_SITE,
       "Content-Type": "application/json",
       "X-CSRF-TOKEN": this.openChannelCsrfToken.token,
       Authorization: `Bearer ${this.openChannelAccessToken}`,
       Cookie: this.openChannelCsrfToken.cookie
-    };
+    });
   }
 
   /**

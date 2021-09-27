@@ -84,10 +84,6 @@ ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
 ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
 
-ipcMain.handle("getInstalledApps", () =>
-  StoreManager.getReactStoreValue(StoreKey.INSTALLED_APPS)
-);
-
 ipcMain.handle("getOpenChannelCreds", () =>
   StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
 );
