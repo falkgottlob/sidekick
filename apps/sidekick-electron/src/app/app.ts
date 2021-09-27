@@ -98,7 +98,7 @@ export class App {
     if (!gotTheLock) {
       App.application.quit();
     } else {
-      initializeMenu();
+      initializeMenu(App.isDevelopmentMode());
 
       // If someone tried to run a second instance, the already opened window should gain focus.
       App.application.on("second-instance", windowManager.focusWindow);

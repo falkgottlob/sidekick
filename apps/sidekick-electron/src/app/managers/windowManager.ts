@@ -82,10 +82,8 @@ class WindowManager {
         ...initialBounds,
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
-          preload: resolve(join(__dirname, "preloadWindow.js"))
-          // TODO: Remove commented out section for when
-          // we're ready to be in production
-          // devTools: App.isDevelopmentMode()
+          preload: resolve(join(__dirname, "preloadWindow.js")),
+          devTools: App.isDevelopmentMode()
         },
         backgroundColor: SIDECAR_BACKGROUND_COLOR,
         resizable: false,
