@@ -1,7 +1,7 @@
 import { FC } from "react";
 
 import {
-  ElearningShare,
+  LearningShare,
   CheckDouble,
   ModuleTree,
   UiColumns
@@ -10,7 +10,7 @@ import {
 export const DEVELOPER_PROGRAM_VALUES: Array<{ title: string; icon: FC }> = [
   {
     title: "Get your healthcare technology in front of those who need it most",
-    icon: ElearningShare
+    icon: LearningShare
   },
   {
     title: "Unlock powerful integrations using Commure's APIs",

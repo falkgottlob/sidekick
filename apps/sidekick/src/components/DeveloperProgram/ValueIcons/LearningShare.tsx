@@ -1,4 +1,4 @@
-export const ElearningShare: React.FC = () => {
+export const LearningShare: React.FC = () => {
   return (
     <svg
       width="64"

@@ -1,4 +1,4 @@
-export * from "./ElearningShare";
+export * from "./LearningShare";
 export * from "./ModuleTree";
 export * from "./UiColumns";
 export * from "./CheckDouble";
