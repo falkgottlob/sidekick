@@ -43,3 +43,72 @@ interface DeveloperTosAgreements {
   deviceId: string;
   timestamp: number;
 }
+
+interface OpenChannelAppModel {
+  type: string;
+  price: number;
+  trial: number;
+  license: string;
+  modelId: string;
+  currency: string;
+  commission?: number;
+  feePayer?: string;
+  billingPeriod?: string | "daily" | "weekly" | "monthly" | "annually";
+}
+
+interface OpenChannelRestrictResponse {
+  own: {
+    country: string[];
+  };
+  view: {
+    country: string[];
+  };
+}
+type OpenChannelAppStatus =
+  | "pending"
+  | "inReview"
+  | "inDevelopment"
+  | "approved"
+  | "suspended"
+  | "rejected";
+interface OpenChannelAppStatusResponse {
+  value: OpenChannelAppStatus;
+  lastUpdated: number;
+  modifiedBy: string;
+  reason: string;
+}
+
+interface OpenChannelAppCustomData {
+  summary?: string;
+  icon?: string;
+  description?: string;
+  categories?: string[];
+  bundle: string;
+}
+export interface OpenChannelApps {
+  appId: string;
+  customData?: OpenChannelAppCustomData;
+  lastUpdated: Date | number;
+  version: number;
+  name: string;
+  safeName: string[];
+  developerId: string;
+  model: OpenChannelAppModel[];
+  access?: string[];
+  restrict?: OpenChannelRestrictResponse;
+  allow?: OpenChannelRestrictResponse;
+  submittedDate: Date | number;
+  created: Date | number;
+  rating: number;
+  reviewCount: number;
+  status: OpenChannelAppStatusResponse;
+  isLive: boolean;
+  type?: string;
+}
+
+export interface OpenChannelAppResponse {
+  count: number;
+  pages: number;
+  pageNumber: number;
+  list: OpenChannelApps[];
+}

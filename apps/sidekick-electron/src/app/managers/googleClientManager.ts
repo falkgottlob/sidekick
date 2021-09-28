@@ -140,6 +140,7 @@ class GoogleClientManager {
     StoreManager.deleteFromReactStore(StoreKey.USER_INFO);
     StoreManager.deleteFromElectronStore(StoreKey.TOKEN_EXPIRY);
     StoreManager.deleteFromElectronStore(StoreKey.INACTIVE_TIME);
+    StoreManager.deleteFromReactStore(StoreKey.INSTALLED_APPS);
   }
 
   async getTokens(authRedirectUri: string) {

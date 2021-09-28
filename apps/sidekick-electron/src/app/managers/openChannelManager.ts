@@ -4,11 +4,13 @@ import {
   OPEN_CHANNEL_SITE,
   OpenChannelCsrfItems,
   OpenChannelUserObject,
+  OpenChannelAppResponse,
   StoreKey,
   UpdateOpenChannelUser,
-  USER_ACCOUNT_ENDPOINT
+  USER_ACCOUNT_ENDPOINT,
+  GET_APPS_ENDPOINT
 } from "@commure/sidekick-utils";
-import fetch from "node-fetch";
+import fetch, { Headers, HeadersInit } from "node-fetch";
 
 import { HTTP_OK } from "../utils";
 import { StoreManager } from "./storeManager";
@@ -33,7 +35,19 @@ class OpenChannelManager {
     return this.getUser();
   }
 
-  // TODO: correspond with OpenChannel to avoid needing this function
+  generateHeaders(): HeadersInit {
+    if (!this.openChannelAccessToken || !this.openChannelCsrfToken) {
+      throw new Error("Missing accessToken or CSRF token to generate headers");
+    }
+    return new Headers({
+      Origin: OPEN_CHANNEL_SITE,
+      "Content-Type": "application/json",
+      "X-CSRF-TOKEN": this.openChannelCsrfToken.token,
+      Authorization: `Bearer ${this.openChannelAccessToken}`,
+      Cookie: this.openChannelCsrfToken.cookie
+    });
+  }
+
   /**
    * example: response.headers.get("set-cookie") === "AWSALB=uypXcrPFlwTedcwmqXZ4p2kbPFH22YPv5hDGSSFrIS5jzNncW27uv6yNB7NFWsJQ3l2ASlLOv08YstOT/cLkSC9VuWqNHfdoleCQNtmEoayWm7lDW4YLK5Lkzg+w; Expires=Fri, 20 Aug 2021 04:37:19 GMT; Path=/, AWSALBCORS=uypXcrPFlwTedcwmqXZ4p2kbPFH22YPv5hDGSSFrIS5jzNncW27uv6yNB7NFWsJQ3l2ASlLOv08YstOT/cLkSC9VuWqNHfdoleCQNtmEoayWm7lDW4YLK5Lkzg+w; Expires=Fri, 20 Aug 2021 04:37:19 GMT; Path=/; SameSite=None; Secure, CSRF-TOKEN-dev.local.commure.com=d877d195-2746-4efd-9a46-36cf3d05f683; Path=/; Secure; HttpOnly; SameSite=None"
    * In order to get a successful POST/PATCH/PUT request we need to submit a header named 'Cookie' with values for:
@@ -86,13 +100,14 @@ class OpenChannelManager {
       const responseData = await response.json();
 
       this.openChannelAccessToken = responseData.accessToken;
+      this.updateInstalledApps();
       this.saveUserToStore(await this.getUser());
 
       if (this.openChannelAccessToken) {
         StoreManager.setElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS, {
           accessToken: this.openChannelAccessToken,
           userId: this.getUserFromStore()?.userId,
-          csrfToken: await this.getOpenChannelCsrf()
+          csrfToken
         });
       }
     } catch (error) {
@@ -102,29 +117,16 @@ class OpenChannelManager {
 
   async updateOpenChannelUser(updateData: UpdateOpenChannelUser) {
     let userToUpdate: OpenChannelUserObject = this.getUserFromStore();
-    const csrfToken = await this.getOpenChannelCsrf();
-    if (csrfToken && (!csrfToken.token || !csrfToken.cookie)) {
-      throw new Error("Trying to update user without a csrfToken object");
-    }
-    if (!this.openChannelAccessToken) {
-      throw new Error("Missing Access token from OpenChannel");
-    }
-
     userToUpdate = this.updatePrimaryData(userToUpdate, updateData);
     userToUpdate = this.updateCustomData(userToUpdate, updateData);
     userToUpdate = this.updateDeviceId(userToUpdate, updateData.deviceId);
 
     try {
+      const headers = this.generateHeaders();
       const response = await fetch(USER_ACCOUNT_ENDPOINT, {
         method: "PATCH",
         body: JSON.stringify(userToUpdate),
-        headers: {
-          Origin: OPEN_CHANNEL_SITE,
-          "Content-Type": "application/json",
-          "X-CSRF-TOKEN": csrfToken.token,
-          Authorization: `Bearer ${this.openChannelAccessToken}`,
-          Cookie: csrfToken.cookie
-        }
+        headers
       });
       this.saveUserToStore(await response.json());
     } catch (error) {
@@ -133,19 +135,10 @@ class OpenChannelManager {
   }
 
   private async getUser(): Promise<OpenChannelUserObject> {
-    if (!this.openChannelAccessToken) {
-      throw new Error("Missing Access token from OpenChannel");
-    }
-    const csrfToken = await this.getOpenChannelCsrf();
+    const headers = this.generateHeaders();
     const response = await fetch(USER_ACCOUNT_ENDPOINT, {
       method: "GET",
-      headers: {
-        Origin: OPEN_CHANNEL_SITE,
-        "Content-Type": "application/json",
-        "X-CSRF-TOKEN": csrfToken.token,
-        Authorization: `Bearer ${this.openChannelAccessToken}`,
-        Cookie: csrfToken.cookie
-      }
+      headers
     });
     const user = await response.json();
     this.saveUserToStore(user);
@@ -244,6 +237,17 @@ class OpenChannelManager {
     });
     newUser.customData = customData;
     return newUser;
+  }
+
+  async updateInstalledApps() {
+    const headers = this.generateHeaders();
+    const response = await fetch(`${GET_APPS_ENDPOINT}?isOwner=true`, {
+      method: "GET",
+      headers
+    });
+    const ownedApps: OpenChannelAppResponse = await response.json();
+    const installedApps = ownedApps?.list || [];
+    StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, installedApps);
   }
 }
 

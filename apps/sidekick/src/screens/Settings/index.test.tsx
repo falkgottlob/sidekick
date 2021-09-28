@@ -63,7 +63,8 @@ describe("Setting page", () => {
           value={{
             isAuthenticated: true,
             localApps: [],
-            userInfo: SIDEKICK_DEV_USER_INFO
+            userInfo: SIDEKICK_DEV_USER_INFO,
+            installedApps: []
           }}
         >
           <Settings />

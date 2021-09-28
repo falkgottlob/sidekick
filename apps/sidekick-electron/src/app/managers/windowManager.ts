@@ -28,6 +28,7 @@ import {
 } from "../utils";
 import { EventManager } from "./eventManager";
 import { googleClientManager } from "./googleClientManager";
+import { openChannelManager } from "./openChannelManager";
 import { StoreManager } from "./storeManager";
 
 class WindowManager {
@@ -205,6 +206,7 @@ class WindowManager {
     if (message.type === Actions.APP_INSTALLED) {
       this.window?.webContents.reload();
       EventManager.track(EventType.INSTALL_APP, EventScreen.EXPLORE_APPS);
+      openChannelManager.updateInstalledApps();
     }
   }
 

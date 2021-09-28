@@ -1,6 +1,7 @@
 export * from "./AppCard";
 export * from "./SettingsBlurb";
 export * from "./ErrorBoundary";
+export * from "./InstalledApps";
 export * from "./Icons";
 export * from "./TitleBar";
 export * from "./UserDisplay";

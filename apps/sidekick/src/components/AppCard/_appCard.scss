@@ -93,7 +93,11 @@
     @extend %body-semibold-12-16;
     margin: 0 0 2px;
   }
-
+  &__category,
+  &__desc {
+    color: #545d7d;
+  }
+  &__category,
   &__desc,
   &__version {
     @extend %body-regular-12-16;

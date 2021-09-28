@@ -7,7 +7,8 @@ import { AppStatus } from "@commure/sidekick-utils";
 interface AppCardProps {
   id: string;
   name: string;
-  description: string;
+  category?: string;
+  description?: string;
   icon?: string;
   iconNotify?: boolean;
   version?: string;
@@ -21,6 +22,7 @@ const BASE_CLASS = "app-card";
 export const AppCard: React.FC<AppCardProps> = ({
   id,
   name,
+  category,
   description,
   icon = "default",
   iconNotify,
@@ -100,6 +102,7 @@ export const AppCard: React.FC<AppCardProps> = ({
         <div className={`${BASE_CLASS}__content-main`}>
           <div className={`${BASE_CLASS}__info`}>
             <h1 className={`${BASE_CLASS}__name`}>{name}</h1>
+            <p className={`${BASE_CLASS}__category`}>{category}</p>
             <p className={`${BASE_CLASS}__desc`}>{description}</p>
           </div>
           <div className={getToggleButtonClass()} ref={node}>
