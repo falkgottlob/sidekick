@@ -12,11 +12,11 @@ interface ValueProp {
   title: string;
   icon: React.FC;
 }
-
-const Value: React.FC<ValueProp> = ({ title, icon }) => {
+// eslint-disable-next-line @typescript-eslint/naming-convention
+const Value: React.FC<ValueProp> = ({ title, icon: Icon }) => {
   return (
     <div className={`${BASE_CLASS}__value`}>
-      {React.createElement(icon, {})}
+      <Icon />
       <div className={`${BASE_CLASS}__value-text`}>{title}</div>
     </div>
   );
