@@ -1,11 +1,7 @@
 import React, { useState } from "react";
 
 import { TERMS_AND_CONDITIONS_URL, PRIVACY_POLICY_URL } from "@app/static";
-import {
-  SkButton,
-  SkCheckbox,
-  SkIcon
-} from "@commure/sidekick-components-react";
+import { SkButton, SkCheckbox } from "@commure/sidekick-components-react";
 import { StoreKey, UserRole } from "@commure/sidekick-utils";
 
 import { DEVELOPER_PROGRAM_VALUES } from "./constants";
@@ -14,12 +10,13 @@ const BASE_CLASS = "developer-program";
 
 interface ValueProp {
   title: string;
+  icon: React.FC;
 }
-
-const Value: React.FC<ValueProp> = ({ title }) => {
+// eslint-disable-next-line @typescript-eslint/naming-convention
+const Value: React.FC<ValueProp> = ({ title, icon: Icon }) => {
   return (
     <div className={`${BASE_CLASS}__value`}>
-      <SkIcon size={64} icon="CLOUD" color="primary-200" />
+      <Icon />
       <div className={`${BASE_CLASS}__value-text`}>{title}</div>
     </div>
   );
@@ -64,7 +61,7 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
           To continue, please review and accept the terms and conditions below.
         </div>
         {DEVELOPER_PROGRAM_VALUES.map(value => (
-          <Value title={value} key={value} />
+          <Value title={value.title} icon={value.icon} key={value.title} />
         ))}
       </div>
       <div className={`${BASE_CLASS}__footer`}>
