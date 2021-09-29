@@ -65,8 +65,8 @@
     font-weight: 600;
   }
 
-  &--transparent .sk-input__control {
-    background-color: transparent;
+  &--fit-loose {
+    min-width: 100%;
   }
 
   &--readonly .sk-input__control {
