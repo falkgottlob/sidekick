@@ -53,6 +53,7 @@
     "@openchannel/angular-common-services": "2.13.0",
     "@stencil/core": "2.6.0",
     "@tinymce/tinymce-angular": "^4.2.1",
+    "adm-zip": "^0.5.6",
     "angular-oauth2-oidc": "^10.0.3",
     "bootstrap": "^4.4.1",
     "broadcast-channel": "^3.5.3",
