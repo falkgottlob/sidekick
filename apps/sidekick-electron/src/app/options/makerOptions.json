@@ -31,6 +31,7 @@
     "icon": "dist/apps/sidekick-electron/assets/installer-assets/commure-icon.ico"
   },
   "nsis": {
+    "artifactName": "${productName}-setup-${version}.${ext}",
     "oneClick": false,
     "perMachine": true,
     "installerIcon": "dist/apps/sidekick-electron/assets/installer-assets/icon.ico",
