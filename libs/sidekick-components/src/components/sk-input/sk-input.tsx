@@ -39,6 +39,8 @@ export class SkInput {
   @Prop() label: string = "";
   /** (optional) Input size */
   @Prop() size?: "normal" | "medium" | "small" = "normal";
+  /** (optional) The size adjustment of the input */
+  @Prop() fit: "tight" | "loose" = "tight";
   /** (optional) Input helper text */
   @Prop() helperText?: string = "";
   /** (optional) Input error status */
@@ -181,6 +183,7 @@ export class SkInput {
       this.isDisabled && `${BASE_CLASS}--disabled`,
       this.hasError && `${BASE_CLASS}--error`,
       this.size && `${BASE_CLASS}--size-${this.size}`,
+      this.fit && `${BASE_CLASS}--fit-${this.fit}`,
       this.isReadonly && `${BASE_CLASS}--readonly`
     );
   }

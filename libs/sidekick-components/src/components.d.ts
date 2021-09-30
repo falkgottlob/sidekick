@@ -124,6 +124,10 @@ export namespace Components {
     }
     interface SkInput {
         /**
+          * (optional) The size adjustment of the button
+         */
+        "fit": "tight" | "loose";
+        /**
           * (optional) Input error status
          */
         "hasError"?: boolean;
@@ -395,6 +399,10 @@ declare namespace LocalJSX {
         "size"?: number;
     }
     interface SkInput {
+        /**
+          * (optional) The size adjustment of the button
+         */
+        "fit"?: "tight" | "loose";
         /**
           * (optional) Input error status
          */

@@ -3049,10 +3049,10 @@
   resolved "https://registry.yarnpkg.com/@stencil/angular-output-target/-/angular-output-target-0.0.6.tgz#7fde6a5e967e87122979207193aff061d68ef3d8"
   integrity sha512-e1Asucp/m0EZki9dYEF327ggIQ2T4K5RWXXC78iisQQboj4uU29BvBuAxYXGeF/OGC51azvClgIrrpf5Z6kxvA==
 
-"@stencil/core@2.6.0":
-  version "2.6.0"
-  resolved "https://registry.yarnpkg.com/@stencil/core/-/core-2.6.0.tgz#29da96d8b6fc83e689b9f297ef3e8b59b90a676a"
-  integrity sha512-QsxWayZyusnqSZrlCl81R71rA3KqFjVVQSH4E0rGN15F1GdQaFonKlHLyCOLKLig1zzC+DQkLLiUuocexuvdeQ==
+"@stencil/core@npm:@johnjenkins/stencil-community@2.5.8":
+  version "2.5.8"
+  resolved "https://registry.yarnpkg.com/@johnjenkins/stencil-community/-/stencil-community-2.5.8.tgz#11e1f898de4338bb54a45ec0ddfd1273405ddf1f"
+  integrity sha512-CwU/VJrXmtnm6aSzDxHYEx/xM2V1iqI1liVQyA5agry8jy/Vw3X598pEQWma3A552pv6OzSQs1OiZ/Y//BLuWg==
 
 "@stencil/react-output-target@^0.0.9":
   version "0.0.9"
