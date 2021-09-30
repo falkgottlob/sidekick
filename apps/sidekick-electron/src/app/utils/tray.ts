@@ -7,8 +7,14 @@ import { Tray } from "electron";
 // See: https://www.electronjs.org/docs/faq#my-apps-tray-disappeared-after-a-few-minutes
 let tray: Tray;
 
+const trayImagePath = path.resolve(
+  __dirname,
+  "assets",
+  process.platform === "win32" ? "icon.ico" : "tray.png"
+);
+
 export const registerTray = (onClick: () => void) => {
-  tray ??= new Tray(path.resolve(__dirname, "assets/tray.png"));
+  tray ??= new Tray(trayImagePath);
   tray.on("click", onClick);
 };
 
