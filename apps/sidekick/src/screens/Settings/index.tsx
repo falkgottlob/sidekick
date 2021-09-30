@@ -70,7 +70,6 @@ export const Settings: React.FC = () => {
   const changeUserRole = (userRole: UserRole) => {
     window.electron?.updateReactStoreValue(StoreKey.USER_ROLE, userRole);
     setUserRole(userRole);
-    history.replace("/");
   };
 
   const handleClinicianRole = () => changeUserRole(UserRole.CLINICIAN);
@@ -80,13 +79,8 @@ export const Settings: React.FC = () => {
       ? changeUserRole(UserRole.DEVELOPER)
       : setDeveloperModal(true);
 
-  const onCloseDeveloperModal = () => {
-    setDeveloperModal(false);
-    history.replace("/");
-  };
-
   if (developerModal) {
-    return <DeveloperProgram closeModal={onCloseDeveloperModal} />;
+    return <DeveloperProgram closeModal={() => setDeveloperModal(false)} />;
   }
 
   return (
