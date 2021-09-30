@@ -3,10 +3,22 @@ import React from "react";
 import { AppCard } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { OpenChannelApps } from "@commure/sidekick-utils";
+import { useHistory } from "react-router-dom";
 
 export const InstalledApps: React.FC = () => {
   const store = useStore();
+  const history = useHistory();
   // TODO: PLAT2-7962 implement uninstall functionality
+
+  const onSelect = (appId: string) =>{
+    const pathToInstalledApp = store.sidekickApps[appId]
+    if(!pathToInstalledApp){
+      alert("there was an issue launching this app. Please try to refresh this page")
+      return
+    }
+    history.push({ pathname: "sidekick-app", state: { path:  pathToInstalledApp} });
+  }
+
   return (
     <div className="sk-home__apps">
       {store?.installedApps &&
@@ -21,6 +33,7 @@ export const InstalledApps: React.FC = () => {
                 ? `https:${installedApp.customData?.icon}`
                 : undefined
             }
+            onSelect={() => onSelect(installedApp.appId)}
           />
         ))}
     </div>
