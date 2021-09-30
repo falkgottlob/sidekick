@@ -88,7 +88,9 @@ ipcMain.handle("getOpenChannelCreds", () =>
   StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
 );
 
-ipcMain.handle("downloadAppZip", (_event, zip: string) => downloadZip(zip));
+ipcMain.handle("downloadAppZip", (_event, zip: string, appId: string) =>
+  downloadZip(zip, appId)
+);
 
 ipcMain.on("ping", (_event, appName, message) =>
   console.log("Ping From: ", appName, " - ", message)

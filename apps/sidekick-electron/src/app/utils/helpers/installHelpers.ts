@@ -1,10 +1,21 @@
-import fetch from "node-fetch";
-import admZip from "adm-zip";
-import { format } from "url";
 import { join } from "path";
-import { app } from "electron";
+import { format } from "url";
 
-export const downloadZip = (zip: string): Promise<string> => {
+import { StoreKey, OpenChannelApps } from "@commure/sidekick-utils";
+import admZip from "adm-zip";
+import { app } from "electron";
+import fetch from "node-fetch";
+
+import { StoreManager } from "../../managers/storeManager";
+
+const saveInstallLocation = (url: string, appId: string) => {
+  const installLocation =
+    StoreManager.getReactStoreValue(StoreKey.INSTALL_LOCATIONS) || {};
+  installLocation[appId] = url;
+  StoreManager.setReactStoreValue(StoreKey.INSTALL_LOCATIONS, installLocation);
+};
+
+export const downloadZip = (zip: string, appId: string): Promise<string> => {
   const pathToUserData = app.getPath("userData");
   return new Promise((resolve, reject) => {
     fetch(`https:${zip}`, {
@@ -14,21 +25,30 @@ export const downloadZip = (zip: string): Promise<string> => {
         res
           .buffer()
           .then(blobFile => {
-            console.log("finished dowloading");
-            var zip = new admZip(blobFile);
-            console.log("zip", zip);
-            console.log("start unzip");
+            const zip = new admZip(blobFile);
             zip.extractAllTo(pathToUserData, true);
-            console.log("finished unzip");
             const url = format({
               pathname: join(pathToUserData, "dist/index.html"), // need to find out how this dist is generated, how will we tell between different apps
               protocol: "file:",
               slashes: true
             });
-            resolve(url);
+            saveInstallLocation(url, appId);
+            resolve("installed");
           })
           .catch(reject);
       })
       .catch(reject);
   });
+};
+
+export const checkInstallLoaction = (app: OpenChannelApps) => {
+  const installedApps =
+    StoreManager.getReactStoreValue(StoreKey.INSTALL_LOCATIONS) || {};
+  if (installedApps[app.appId]) return;
+  if (!app.customData?.bundle) {
+    throw new Error(
+      `${app.name} (id: ${app.appId}) is not installed and is missing a bundle.`
+    );
+  }
+  downloadZip(app.customData.bundle, app.appId);
 };

@@ -37,8 +37,8 @@ const exposedMethods = {
     ) as Promise<OpenChannelCredentials>;
   },
 
-  downloadAppZip: (zip: string) => {
-    return ipcRenderer.invoke("downloadAppZip", zip);
+  downloadAppZip: (zip: string, appId: string) => {
+    return ipcRenderer.invoke("downloadAppZip", zip, appId);
   },
 
   getPlatform: (): Promise<string> => {

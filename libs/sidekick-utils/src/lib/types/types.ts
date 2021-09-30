@@ -43,3 +43,7 @@ export enum AppStatus {
 export enum Actions {
   APP_INSTALLED = "appInstalled"
 }
+
+export interface StoredAppObject {
+  [appId: string]: string;
+}

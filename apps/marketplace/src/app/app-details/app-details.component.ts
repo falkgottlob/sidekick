@@ -81,7 +81,7 @@ export class AppDetailsComponent {
       "//us1-cdn.openchannel.io/609347493adf1b1416b2ce85/public/614a352597c09f19d3ceb8bc.zip";
     /** TO TEST DOWNLOAD RESPONSE UNCOMMENT THIS
      * this.electronService
-      .downloadAppZip(testZip)
+      .downloadAppZip(testZip, app.id)
       .then(res => {
         console.log("WoopWoop, back in app store", res);
       })
@@ -91,7 +91,7 @@ export class AppDetailsComponent {
       // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
       if (!Array.isArray(res)) {
         this.electronService
-          .downloadAppZip(testZip)
+          .downloadAppZip(testZip, app.id)
           .then(res => {
             if (res === "installed") {
               app.isInstalled = true;

@@ -12,7 +12,7 @@ export class ElectronService {
     return await window.electron.getOpenChannelCreds();
   }
 
-  async downloadAppZip(zip: string) {
-    return await window.electron.downloadAppZip(zip);
+  async downloadAppZip(zip: string, appId: string) {
+    return await window.electron.downloadAppZip(zip, appId);
   }
 }
