@@ -15,6 +15,8 @@ jobs:
         run: yarn
       - name: Build Library
         run: yarn build:libraries
+      - name: Package Library
+        run: yarn pack:libraries
       - name: "Upload @commure/sidekick-components"
         uses: actions/upload-artifact@v2
         with:
@@ -42,6 +44,6 @@ jobs:
           format: "raw"
           owner: "commure"
           repo: "sidekick-testbed-internal"
-          file: "package.json"
+          file: "*.tgz"
           name: "sidekick-components"
           version: ${{ github.sha }}

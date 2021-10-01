@@ -22,8 +22,6 @@ try {
 switch (process.platform) {
   case "darwin":
   case "linux": {
-    console.log("hi");
-    // child_process.execSync(`npm pack ${distZip} ${distDir}`);
     child_process.execSync("npm pack", { cwd: absoluteDistDir });
     break;
   }
