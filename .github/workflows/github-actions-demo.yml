@@ -18,20 +18,9 @@ jobs:
       - name: "Upload @commure/sidekick-components"
         uses: actions/upload-artifact@v2
         with:
-          path: dist/libs/sidekick-components/package.json
+          path: dist/libs/sidekick-components
           name: dist-sidekick-components
           retention-days: 1
-      - name: "Upload @commure/sidekick-components-react"
-        uses: actions/upload-artifact@v2
-        with:
-          path: dist/libs/sidekick-components-react/package.json
-          name: dist-sidekick-components-react
-          retentions-days: 1
-      - name: "Upload @commure/sidekick-components-react"
-        uses: actions/upload-artifact@v2
-        with:
-          path: dist/libs/sidekick-components-angular/package.json
-          name: dist-sidekick-components-angular
 
   cloudsmith-libraries-upload:
     runs-on: ubuntu-latest
@@ -53,6 +42,6 @@ jobs:
           format: "raw"
           owner: "commure"
           repo: "sidekick-testbed-internal"
-          file: "*.json"
+          file: "package.json"
           name: "sidekick-components"
           version: ${{ github.sha }}
