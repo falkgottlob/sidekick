@@ -23,7 +23,7 @@ export const App: React.FC = () => {
               roles={[UserRole.DEVELOPER]}
               component={AppLaunch}
             />
-            <Route path="/sidekick-app" component={SidekickApp}/>
+            <Route path="/sidekick-app" component={SidekickApp} />
             <Route path="/" component={Login} />
           </Switch>
         </Router>

@@ -10,19 +10,26 @@ export const InstalledApps: React.FC = () => {
   const history = useHistory();
   // TODO: PLAT2-7962 implement uninstall functionality
 
-  const onSelect = (appId: string) =>{
-    const savedInstalled = store?.installLocations || {}
-    const pathToInstalledApp = savedInstalled[appId]
-    if(!pathToInstalledApp){
-      alert("there was an issue launching this app. Please try to refresh this page")
-      return
+  const onSelect = (appId: string) => {
+    const savedInstalled = store?.installLocations || {};
+    // const pathToInstalledApp = savedInstalled[appId]
+    const pathToInstalledApp =
+      "file:///Users/reynadiaz/Library/ApplicationSupport/Electron/dist/index.html";
+    if (!pathToInstalledApp) {
+      alert(
+        "there was an issue launching this app. Please try to refresh this page"
+      );
+      return;
     }
-    history.push({ pathname: "sidekick-app", state: { path:  pathToInstalledApp} });
-  }
+    history.push({
+      pathname: "sidekick-app",
+      state: { thing: pathToInstalledApp }
+    });
+  };
 
   return (
     <div className="sk-home__apps">
-      {store?.installedApps &&
+      {/* {store?.installedApps &&
         store.installedApps.map((installedApp: OpenChannelApps) => (
           <AppCard
             key={installedApp.appId}
@@ -36,7 +43,14 @@ export const InstalledApps: React.FC = () => {
             }
             onSelect={() => onSelect(installedApp.appId)}
           />
-        ))}
+        ))} */}
+      <AppCard
+        key={"ouh1834083092e23"}
+        id={"ouh1834083092e23"}
+        category={"Product"}
+        name={"A testing app"}
+        onSelect={() => onSelect("ouh1834083092e23")}
+      />
     </div>
   );
 };
