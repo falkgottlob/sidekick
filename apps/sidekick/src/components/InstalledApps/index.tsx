@@ -11,7 +11,8 @@ export const InstalledApps: React.FC = () => {
   // TODO: PLAT2-7962 implement uninstall functionality
 
   const onSelect = (appId: string) =>{
-    const pathToInstalledApp = store.sidekickApps[appId]
+    const savedInstalled = store?.installLocations || {}
+    const pathToInstalledApp = savedInstalled[appId]
     if(!pathToInstalledApp){
       alert("there was an issue launching this app. Please try to refresh this page")
       return
