@@ -26,9 +26,9 @@ export const downloadZip = (zip: string, appId: string): Promise<string> => {
           .buffer()
           .then(blobFile => {
             const zip = new admZip(blobFile);
-            zip.extractAllTo(pathToUserData, true);
+            zip.extractAllTo(`${pathToUserData}/${appId}`, true);
             const url = format({
-              pathname: join(pathToUserData, "dist/index.html"), // need to find out how this dist is generated, how will we tell between different apps
+              pathname: join(pathToUserData, `${appId}/dist/index.html`), // need to find out how this dist is generated, how will we tell between different apps
               protocol: "file:",
               slashes: true
             });
@@ -47,7 +47,7 @@ export const checkInstallLoaction = (app: OpenChannelApps) => {
   if (installedApps[app.appId]) return;
   if (!app.customData?.bundle) {
     throw new Error(
-      `${app.name} (id: ${app.appId}) is not installed and is missing a bundle.`
+      `${app.name} (id: ${app.appId}) is not installed and is missing a bundled file`
     );
   }
   downloadZip(app.customData.bundle, app.appId);

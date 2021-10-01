@@ -62,36 +62,32 @@ export class AppDetailsComponent {
       appId: app.id,
       modelId: app.model.modelId
     };
-    // if (!this.openChannelCredentials) {
-    //   throw new Error("missing openChannel credentials");
-    // }
+    if (!this.openChannelCredentials) {
+      throw new Error("missing openChannel credentials");
+    }
     return this.ownershipService
       .installOwnership(
         body,
         new HttpHeaders({
-          "x-handle-error": "403, 500"
-          // Authorization: `Bearer ${this.openChannelCredentials.accessToken}`
+          "x-handle-error": "403, 500",
+          Authorization: `Bearer ${this.openChannelCredentials.accessToken}`
         })
       )
       .pipe(catchError(this.handleInstallError([])));
   }
 
   install(app: AppDisplayDetails) {
-    const testZip =
-      "//us1-cdn.openchannel.io/609347493adf1b1416b2ce85/public/614a352597c09f19d3ceb8bc.zip";
-    /** TO TEST DOWNLOAD RESPONSE UNCOMMENT THIS
-     * this.electronService
-      .downloadAppZip(testZip, app.id)
-      .then(res => {
-        console.log("WoopWoop, back in app store", res);
-      })
-      .catch(e => console.error(e));
-     * * */
+    if (!app.zipFile) {
+      window.alert(
+        `${app.name} cannot be installed because it is missing a bundled file`
+      );
+      throw new Error(`${app.name} (id: ${app.id}) is missing a zipfile`);
+    }
     this.sendInstallRequest(app).subscribe((res: OwnershipModelResponse) => {
       // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
       if (!Array.isArray(res)) {
         this.electronService
-          .downloadAppZip(testZip, app.id)
+          .downloadAppZip(app.zipFile, app.id)
           .then(res => {
             if (res === "installed") {
               app.isInstalled = true;
