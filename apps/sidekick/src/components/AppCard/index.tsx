@@ -61,6 +61,20 @@ export const AppCard: React.FC<AppCardProps> = ({
     }
   };
 
+  const Menu: React.FC = () => (
+    <div className={getToggleButtonClass()} ref={node}>
+      <SkButton onClick={handleMenuState} isIconOnly icon="KEBAB_MENU" />
+      {menuState && (
+        <ul className={`${BASE_CLASS}__menu`}>
+          <li className={`${BASE_CLASS}__menu-item`} onClick={handleDelete}>
+            <SkIcon icon="MINUS_CIRCLE" color="neutral-800" />
+            <span className={`${BASE_CLASS}__menu-item-text`}>Delete</span>
+          </li>
+        </ul>
+      )}
+    </div>
+  );
+
   useEffect(() => {
     document.addEventListener("mousedown", handleOutsideClick);
 
@@ -105,22 +119,7 @@ export const AppCard: React.FC<AppCardProps> = ({
             <p className={`${BASE_CLASS}__category`}>{category}</p>
             <p className={`${BASE_CLASS}__desc`}>{description}</p>
           </div>
-          <div className={getToggleButtonClass()} ref={node}>
-            <SkButton onClick={handleMenuState} isIconOnly icon="KEBAB_MENU" />
-            {menuState && (
-              <ul className={`${BASE_CLASS}__menu`}>
-                <li
-                  className={`${BASE_CLASS}__menu-item`}
-                  onClick={handleDelete}
-                >
-                  <SkIcon icon="MINUS_CIRCLE" color="neutral-800" />
-                  <span className={`${BASE_CLASS}__menu-item-text`}>
-                    Delete
-                  </span>
-                </li>
-              </ul>
-            )}
-          </div>
+          {onDelete && <Menu />}
         </div>
 
         {(version || status) && (

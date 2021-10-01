@@ -39,3 +39,10 @@ $palette: (
 
 // Flat list of all color palette where each value is => [color]-[variant]: value; e.g primary-100: #ffffff
 $color-list: get-color-map($palette);
+
+// Expose CSS custom properties for vanilla usage
+:root {
+  @each $colorName, $color in $color-list {
+    --sk-color-#{$colorName}: #{$color};
+  }
+}

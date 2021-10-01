@@ -37,9 +37,12 @@ export class AppDetailsComponent {
     private eventService: EventService,
     private ownershipService: OwnershipService
   ) {
-    electronService.getOpenChannelCredentials().then(res => {
-      this.openChannelCredentials = res;
-    });
+    electronService
+      .getOpenChannelCredentials()
+      .then(res => {
+        this.openChannelCredentials = res;
+      })
+      .catch(e => console.error(e));
   }
 
   private handleInstallError<T>(result?: T) {

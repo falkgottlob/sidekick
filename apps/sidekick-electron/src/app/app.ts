@@ -60,14 +60,19 @@ export class App {
       // new AutoUpdateEvents(SIDEKICK_UPDATE_URL, autoUpdater);
     }
     registerTray(() => {
-      App.application.focus({
-        steal: true
-      });
-      for (const browserWindow of BrowserWindow.getAllWindows()) {
-        if (!browserWindow.isFocused()) {
-          browserWindow.showInactive();
+      // macOS has special semantics regarding active app vs focused window
+      // that we need to account for here
+      if (process.platform === "darwin") {
+        App.application.focus({
+          steal: true
+        });
+        for (const browserWindow of BrowserWindow.getAllWindows()) {
+          if (!browserWindow.isFocused()) {
+            browserWindow.showInactive();
+          }
         }
       }
+
       ElectronEvents.toggleWindowVisibility();
     });
     appStoreInterceptor();

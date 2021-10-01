@@ -8,7 +8,7 @@ $dev-program-margin: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: scroll;
+  overflow-y: auto;
 
   &__header {
     margin-top: 36px;

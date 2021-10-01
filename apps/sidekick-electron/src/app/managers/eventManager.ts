@@ -39,9 +39,9 @@ export class EventManager {
       const deviceId = StoreManager.getElectronStoreValue(
         StoreKey.UNIQUE_DEVICE_ID
       );
-      const { userId } = StoreManager.getElectronStoreValue(
-        StoreKey.OPEN_CHANNEL_CREDENTIALS
-      );
+      const { userId } =
+        StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS) ||
+        {};
       // TODO: Hardcoded until we implement user roles inside the app
       const userRole = UserRole.CLINICIAN;
 
