@@ -1,17 +1,58 @@
-name: GitHub Actions Demo
+name: Component Library Builds
 on: [push]
+
 jobs:
-  Explore-GitHub-Actions:
-    runs-on: ubuntu-latest
+  libraries-build:
+    runs-on: macos-latest
+    timeout-minutes: 30
     steps:
-      - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
-      - run: echo "🐧 This job is now running on a ${{ runner.os }} server hosted by GitHub!"
-      - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
-      - name: Check out repository code
-        uses: actions/checkout@v2
-      - run: echo "💡 The ${{ github.repository }} repository has been cloned to the runner."
-      - run: echo "🖥️ The workflow is now ready to test your code on the runner."
-      - name: List files in the repository
-        run: |
-          ls ${{ github.workspace }}
-      - run: echo "🍏 This job's status is ${{ job.status }}."
+      - uses: actions/checkout@v2
+      - uses: actions/setup-mode@master
+        with:
+          node-version: 14
+          cache: "yarn"
+      - name: Install dependencies
+        run: yarn
+      - name: Build Library
+        run: yarn build:libraries
+      - name: "Upload @commure/sidekick-components"
+        uses: actions/upload-artifact@v2
+        with:
+          path: dist/libs/sidekick-components/package.json
+          name: dist-sidekick-components
+          retention-days: 1
+      - name: "Upload @commure/sidekick-components-react"
+        uses: actions/upload-artifact@v2
+        with:
+          path: dist/libs/sidekick-components-react/package.json
+          name: dist-sidekick-components-react
+          retentions-days: 1
+      - name: "Upload @commure/sidekick-components-react"
+        uses: actions/upload-artifact@v2
+        with:
+          path: dist/libs/sidekick-components-angular/package.json
+          name: dist-sidekick-components-angular
+
+  cloudsmith-libraries-upload:
+    runs-on: ubuntu-latest
+    needs: [libraries-build]
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-node@v1
+        with:
+          node-version: 14
+      - name: "Get sidekick-components artifact"
+        uses: actions/download-artifact@v2
+        with:
+          name: dist-sidekick-components
+      - name: "Upload sidekick-components artifact"
+        uses: cloudsmith-io/action@master
+        with:
+          api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
+          command: "push"
+          format: "raw"
+          owner: "commure"
+          repo: "sidekick-testbed-internal"
+          file: "*.json"
+          name: "sidekick-components"
+          version: ${{ github.sha }}
