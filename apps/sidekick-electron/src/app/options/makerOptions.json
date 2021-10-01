@@ -34,7 +34,7 @@
     "artifactName": "${productName}-setup-${version}.${ext}",
     "oneClick": false,
     "perMachine": true,
-    "installerIcon": "dist/apps/sidekick-electron/assets/installer-assets/icon.ico",
+    "installerIcon": "dist/apps/sidekick-electron/assets/icon.ico",
     "installerSidebar": "dist/apps/sidekick-electron/assets/installer-assets/sidePanel.bmp",
     "uninstallerSidebar": "dist/apps/sidekick-electron/assets/installer-assets/sidePanel.bmp"
   }

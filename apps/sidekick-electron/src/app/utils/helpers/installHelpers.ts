@@ -15,30 +15,28 @@ const saveInstallLocation = (url: string, appId: string) => {
   StoreManager.setReactStoreValue(StoreKey.INSTALL_LOCATIONS, installLocation);
 };
 
-export const downloadZip = (zip: string, appId: string): Promise<string> => {
+export const downloadZip = async (
+  zipFile: string,
+  appId: string
+): Promise<string> => {
   const pathToUserData = app.getPath("userData");
-  return new Promise((resolve, reject) => {
-    fetch(`https:${zip}`, {
+  try {
+    const response = await fetch(`https:${zipFile}`, {
       method: "GET"
-    })
-      .then(res => {
-        res
-          .buffer()
-          .then(blobFile => {
-            const zip = new admZip(blobFile);
-            zip.extractAllTo(pathToUserData, true);
-            const url = format({
-              pathname: join(pathToUserData, "dist/index.html"), // need to find out how this dist is generated, how will we tell between different apps
-              protocol: "file:",
-              slashes: true
-            });
-            saveInstallLocation(url, appId);
-            resolve("installed");
-          })
-          .catch(reject);
-      })
-      .catch(reject);
-  });
+    });
+    const blobFile = await response.buffer();
+    const zip = new admZip(blobFile);
+    zip.extractAllTo(`${pathToUserData}/${appId}`, true);
+    const url = format({
+      pathname: join(pathToUserData, `${appId}/dist/index.html`),
+      protocol: "file:",
+      slashes: true
+    });
+    saveInstallLocation(url, appId);
+    return "installed";
+  } catch (error) {
+    console.error(error);
+  }
 };
 
 export const checkInstallLoaction = (app: OpenChannelApps) => {
@@ -46,9 +44,10 @@ export const checkInstallLoaction = (app: OpenChannelApps) => {
     StoreManager.getReactStoreValue(StoreKey.INSTALL_LOCATIONS) || {};
   if (installedApps[app.appId]) return;
   if (!app.customData?.bundle) {
-    throw new Error(
-      `${app.name} (id: ${app.appId}) is not installed and is missing a bundle.`
+    console.error(
+      `${app.name} (id: ${app.appId}) is not installed and is missing a bundled file`
     );
+    return;
   }
   downloadZip(app.customData.bundle, app.appId);
 };
