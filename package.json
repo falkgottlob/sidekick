@@ -8,6 +8,7 @@
     "build": "yarn build:sk-executor && nx run-many --target=build --projects=sidekick,sidekick-electron,marketplace --parallel --prod",
     "build:electron": "yarn build:sk-executor && nx run sidekick-electron:build --prod",
     "build:libraries": "nx run-many --target=build --projects=sidekick-components,sidekick-components-react,sidekick-components-angular",
+    "pack:libraries": "node ./scripts/pack-libraries.js",
     "package": "yarn build && nx run sidekick-electron:package",
     "make": "yarn build && nx run sidekick-electron:make",
     "test": "nx test",
