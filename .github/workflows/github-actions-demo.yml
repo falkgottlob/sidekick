@@ -41,9 +41,9 @@ jobs:
         with:
           api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
           command: "push"
-          format: "raw"
+          format: "npm"
           owner: "commure"
           repo: "sidekick-testbed-internal"
           file: "*.tgz"
-          name: "sidekick-components"
+          name: "@commure/sidekick-components"
           version: ${{ github.sha }}
