@@ -1,32 +1,26 @@
-//node ./dist/libs/sidekick-components && npm pack
-
 import child_process from "child_process";
 import path from "path";
-import fs from "fs";
 
-const distZip = `./dist/libs/sidekick-components/commure-sidekick-components-0.0.1.tgz`;
-const distDir = `./dist/libs/sidekick-components/`;
 const rootDir = path.resolve(".");
-const absoluteDistZip = path.resolve(rootDir, distZip);
-const absoluteDistDir = path.resolve(rootDir, distDir);
 
-try {
-  // remove the zip if it exists
-  fs.rmSync(absoluteDistZip);
-} catch (e) {
-  if (e.code !== "ENOENT") {
-    throw e;
-  }
-}
+// current libraries
+const currentLibraries = [
+  "sidekick-components",
+  "sidekick-components-react",
+  "sidekick-components-angular"
+];
 
-switch (process.platform) {
-  case "darwin":
-  case "linux": {
-    child_process.execSync("npm pack", { cwd: absoluteDistDir });
-    break;
-  }
-  default: {
-    console.error(`bundle is not supported on ${process.platform}`);
-    break;
+const distDirectory = "./dist/libs";
+
+for (let i = 0; i < currentLibraries.length; i++) {
+  const lib = currentLibraries[i];
+  const absoluteDistDirectory = path.resolve(
+    rootDir,
+    `${distDirectory}/${lib}/`
+  );
+  try {
+    child_process.execSync("npm pack", { cwd: absoluteDistDirectory });
+  } catch (e) {
+    console.error("Could not pack library: ", e.message());
   }
 }
