@@ -1,5 +1,8 @@
 name: Component Library Builds
-on: [push]
+on:
+  push:
+    paths:
+      - "libs/sidekick-components/**"
 
 jobs:
   libraries-build:
