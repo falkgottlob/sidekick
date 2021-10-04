@@ -28,7 +28,7 @@ export const downloadZip = async (
     const zip = new admZip(blobFile);
     zip.extractAllTo(`${pathToUserData}/${appId}`, true);
     const url = format({
-      pathname: join(pathToUserData, `${appId}/dist/index.html`),
+      pathname: join(pathToUserData, `${appId}/dist`),
       protocol: "file:",
       slashes: true
     });
@@ -39,7 +39,7 @@ export const downloadZip = async (
   }
 };
 
-export const checkInstallLoaction = (app: OpenChannelApps) => {
+export const checkInstallLocaiton = (app: OpenChannelApps) => {
   const installedApps =
     StoreManager.getReactStoreValue(StoreKey.INSTALL_LOCATIONS) || {};
   if (installedApps[app.appId]) return;

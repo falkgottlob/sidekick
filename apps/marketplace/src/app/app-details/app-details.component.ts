@@ -19,7 +19,7 @@ export interface AppDisplayDetails {
   icon?: string;
   model: AppModelResponse;
   isInstalled: boolean;
-  zipFile?: string;
+  bundle?: string;
 }
 
 @Component({
@@ -80,17 +80,17 @@ export class AppDetailsComponent {
   }
 
   install(app: AppDisplayDetails) {
-    if (!app.zipFile) {
+    if (!app.bundle) {
       window.alert(
         `${app.name} cannot be installed because it is missing a bundled file`
       );
-      throw new Error(`${app.name} (id: ${app.id}) is missing a zipfile`);
+      throw new Error(`${app.name} (id: ${app.id}) is missing a bundle`);
     }
     this.sendInstallRequest(app).subscribe((res: OwnershipModelResponse) => {
       // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
       if (!Array.isArray(res)) {
         this.electronService
-          .downloadAppZip(app.zipFile, app.id)
+          .downloadAppZip(app.bundle, app.id)
           .then(res => {
             if (res === "installed") {
               app.isInstalled = true;
