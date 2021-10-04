@@ -1,4 +1,4 @@
-The Avatar component is used inside the navigation and form, and can display a photo of the current user.
+The Avatar component is used inside the navigation and form, and can display a photo of the current user. Testing
 
 <!-- Auto Generated Below -->
 

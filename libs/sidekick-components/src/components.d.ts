@@ -124,7 +124,7 @@ export namespace Components {
     }
     interface SkInput {
         /**
-          * (optional) The size adjustment of the button
+          * (optional) The size adjustment of the input
          */
         "fit": "tight" | "loose";
         /**
@@ -400,7 +400,7 @@ declare namespace LocalJSX {
     }
     interface SkInput {
         /**
-          * (optional) The size adjustment of the button
+          * (optional) The size adjustment of the input
          */
         "fit"?: "tight" | "loose";
         /**
