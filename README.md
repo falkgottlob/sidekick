@@ -31,7 +31,7 @@ These capabilities include generating applications, libraries, etc as well as th
 
 2. Install rust following the [onboarding documentation](https://onboarding.commure.com/setup/setup.html) section under **Rust**. Needed to install BlueJay.
 
-3. In Windows you might need to install phython as well.
+3. In Windows you might need to install python as well.
 
 4. Install dependencies by running `yarn`.
 
