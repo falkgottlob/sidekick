@@ -1,44 +1,60 @@
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
-import { SidekickAppHeader } from "@app/components";
+import { ErrorBoundary, SidekickAppHeader } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import {
   BROWSER_VIEW_DEV_BOUNDARIES,
   BROWSER_VIEW_AUTO_RESIZE
 } from "@app/screens/AppLaunch/constants";
-import { useHistory, useLocation } from "react-router-dom";
 import { AppInfo } from "@commure/sidekick-utils";
+import { useHistory, useLocation } from "react-router-dom";
 
-interface ExpectedLocationObject {
-  state: {
-    path: string;
-    appInfo: AppInfo;
-  };
+interface ExpectedLocationState {
+  path: string;
+  appInfo: AppInfo;
 }
-export const SidekickApp = () => {
+const E = window.electron;
+export const SidekickApp: React.FC = () => {
   const history = useHistory();
-  const location = useLocation<ExpectedLocationObject>();
-  // @ts-ignore: path does not exist on ExpectedLocationObject
+  const location = useLocation<ExpectedLocationState>();
   const { path, appInfo } = location.state;
+  const [loading, setLoading] = useState<boolean>(true);
+  const [errorMessage, setErrorMessage] = useState<string | undefined>();
 
   useEffect(() => {
     if (path) {
-      window.electron?.ipcRendererInvoke("openBrowserView", `${path}`, {
+      E.ipcRendererInvoke("openBrowserView", path, {
         boundaries: BROWSER_VIEW_DEV_BOUNDARIES,
         enableDevTools: true,
         autoResize: BROWSER_VIEW_AUTO_RESIZE
       });
+      E.receiveMessage("did-finish-load", () => {
+        setLoading(false);
+      });
+      E.receiveMessage("did-fail-load", (error: unknown[]) => {
+        const [[errorMessage]] = error as [string[], string];
+        setErrorMessage(`${errorMessage}`);
+      });
     }
-  }, []);
+  }, [path]);
   const handleClose = async () => {
-    window.electron?.closeBrowserView("developerView");
+    E.closeBrowserView("developerView");
     history.push("/app-view");
   };
+
+  if (errorMessage) {
+    return (
+      <ErrorBoundary
+        errorMessage={errorMessage || ""}
+        handleCancel={handleClose}
+      />
+    );
+  }
 
   return (
     <>
       <SidekickAppHeader onClose={() => handleClose()} headerInfo={appInfo} />
-      <AppDeveloperBody />;
+      <AppDeveloperBody isLoading={loading} />;
     </>
   );
 };

@@ -236,6 +236,18 @@ class WindowManager {
           this.appView?.setBounds(boundaries);
         })
         .catch(e => console.error(e));
+      this.appView.webContents.on("did-finish-load", () => {
+        this.appView.webContents.send("did-finish-load");
+      });
+      this.appView.webContents.on(
+        "did-fail-load",
+        (_event, errorCode, errorDescription) => {
+          this.appView.webContents.send("did-fail-load", [
+            errorCode,
+            errorDescription
+          ]);
+        }
+      );
     }
   }
 

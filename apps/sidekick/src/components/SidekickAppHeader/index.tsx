@@ -8,10 +8,10 @@ const BASE_CLASS = "sidekick-app-header";
 
 interface Props {
   onClose: () => void;
-  headerInfo?: AppInfo;
+  headerInfo: AppInfo;
 }
 export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
-  const { name, icon, category } = headerInfo ?? {};
+  const { name, icon, category } = headerInfo;
 
   return (
     <div className={BASE_CLASS}>
@@ -32,7 +32,7 @@ export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
         <div className={`${BASE_CLASS}__content`}>
           <div className={`${BASE_CLASS}__content-main`}>
             <div className={`${BASE_CLASS}__info`}>
-              <h1 className={`${BASE_CLASS}__name`}>{name}</h1>
+              <p className={`${BASE_CLASS}__name`}>{name}</p>
               <p className={`${BASE_CLASS}__category`}>{category}</p>
             </div>
           </div>

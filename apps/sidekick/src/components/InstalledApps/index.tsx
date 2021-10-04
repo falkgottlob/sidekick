@@ -9,16 +9,10 @@ export const InstalledApps: React.FC = () => {
   const store = useStore();
   const history = useHistory();
   // TODO: PLAT2-7962 implement uninstall functionality
-
-  const onSelect = (app: OpenChannelApps) => {
-    const savedInstalled = store?.installLocations || {};
-    const pathToInstalledApp = savedInstalled[app.appId];
-    if (!pathToInstalledApp) {
-      alert(
-        "there was an issue launching this app. Please try to refresh this page"
-      );
-      return;
-    }
+  const routeToInstalledApp = (
+    pathToInstalledApp: string,
+    app: OpenChannelApps
+  ) => {
     history.push({
       pathname: "sidekick-app",
       state: {
@@ -32,6 +26,20 @@ export const InstalledApps: React.FC = () => {
         }
       }
     });
+  };
+  const onSelect = (app: OpenChannelApps) => {
+    const savedInstalled = store?.installLocations || {};
+    const pathToInstalledApp = savedInstalled[app.appId];
+    if (!pathToInstalledApp) {
+      // TODO: PLAT2-9100 create an alert that does not have the electron logo
+      alert(
+        `There was an issue launching this app. Please try to refresh this page by pressing ${
+          window.navigator.platform === "MacIntel" ? "Cmd+R" : "Ctrl+R"
+        }`
+      );
+      return;
+    }
+    routeToInstalledApp(pathToInstalledApp, app);
   };
 
   return (
