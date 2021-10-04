@@ -23,6 +23,12 @@ jobs:
           path: dist/libs/sidekick-components
           name: dist-sidekick-components
           retention-days: 1
+      - name: "Upload @commure/sidekick-components-react"
+        uses: actions/upload-artifact@v2
+        with:
+          path: dist/libs/sidekick-components-react
+          name: dist-sidekick-components-react
+          retention-days: 1
 
   cloudsmith-libraries-upload:
     runs-on: ubuntu-latest
@@ -36,6 +42,10 @@ jobs:
         uses: actions/download-artifact@v2
         with:
           name: dist-sidekick-components
+      - name: "Get sidekick-components-react artifact"
+        uses: actions/download-artifact@v2
+        with:
+          name: dist-sidekick-components-react
       - name: "Upload sidekick-components artifact"
         uses: cloudsmith-io/action@master
         with:
@@ -46,4 +56,15 @@ jobs:
           repo: "sidekick-testbed-internal"
           file: "*.tgz"
           name: "@commure/sidekick-components"
+          version: ${{ github.sha }}
+      - name: "Upload sidekick-components-react artifact"
+        uses: cloudsmith-io/action@master
+        with:
+          api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
+          command: "push"
+          format: "npm"
+          owner: "commure"
+          repo: "sidekick-testbed-internal"
+          file: "*.tgz"
+          name: "@commure/sidekick-components-react"
           version: ${{ github.sha }}
