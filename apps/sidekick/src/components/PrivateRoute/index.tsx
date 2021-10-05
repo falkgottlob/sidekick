@@ -30,7 +30,11 @@ export const PrivateRoute: React.FC<PrivateRouteProps> = ({
         }
 
         // check if route is restricted by role
-        if (roles?.indexOf(store?.userRole as UserRole) === -1) {
+        if (
+          roles?.indexOf(
+            store?.openChannelUserInfo?.customData?.sidekickRole as UserRole
+          ) === -1
+        ) {
           // role not authorised so redirect to home page
           return <Redirect to={{ pathname: "/app-view" }} />;
         }

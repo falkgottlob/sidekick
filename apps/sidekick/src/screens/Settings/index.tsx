@@ -29,7 +29,9 @@ export const Settings: React.FC = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    setUserRole(store?.userRole || UserRole.CLINICIAN);
+    setUserRole(
+      store?.openChannelUserInfo?.customData?.sidekickRole || UserRole.CLINICIAN
+    );
     setAcceptedDevToc(store?.acceptedDevToc || false);
   }, [store]);
 
@@ -74,7 +76,6 @@ export const Settings: React.FC = () => {
       sidekickRole: userRole
     });
     setIsLoading(false);
-    window.electron?.updateReactStoreValue(StoreKey.USER_ROLE, userRole);
     setUserRole(userRole);
     history.replace("/");
   };
