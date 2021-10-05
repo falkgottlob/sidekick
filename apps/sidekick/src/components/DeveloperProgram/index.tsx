@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import { TERMS_AND_CONDITIONS_URL, PRIVACY_POLICY_URL } from "@app/static";
 import { SkButton, SkCheckbox } from "@commure/sidekick-components-react";
-import { StoreKey, UserRole } from "@commure/sidekick-utils";
+import { UserRole } from "@commure/sidekick-utils";
 
 import { DEVELOPER_PROGRAM_VALUES } from "./constants";
 

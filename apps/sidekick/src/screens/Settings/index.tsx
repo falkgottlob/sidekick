@@ -12,7 +12,7 @@ import {
 } from "@app/static";
 import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
-import { StoreKey, UserRole } from "@commure/sidekick-utils";
+import { UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";

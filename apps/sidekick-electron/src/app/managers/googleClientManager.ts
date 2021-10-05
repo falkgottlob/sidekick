@@ -1,8 +1,7 @@
 import {
   DisplayUserInfo,
   GooglePersonResponse,
-  StoreKey,
-  UserRole
+  StoreKey
 } from "@commure/sidekick-utils";
 import {
   CodeChallengeMethod,
