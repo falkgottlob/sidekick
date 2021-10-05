@@ -2,7 +2,7 @@ import path, { join } from "path";
 import { format } from "url";
 
 import { EventType } from "@commure/sidekick-utils";
-import { BrowserWindow, screen, Size, app } from "electron";
+import { BrowserWindow, screen, Rectangle, app } from "electron";
 
 import { App } from "../app";
 import {
@@ -16,7 +16,7 @@ import { EventManager } from "./eventManager";
 class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
   private isWindowFocused = false;
-  private windowScreenSize: Size | undefined;
+  private windowWorkArea: Rectangle | undefined;
 
   get isFocused() {
     return this.isWindowFocused;
@@ -26,10 +26,19 @@ class AppStoreWindowManager {
     this.isWindowFocused = newVal;
   }
 
-  get screenSize() {
-    this.windowScreenSize ??= screen.getPrimaryDisplay().workAreaSize;
-    return this.windowScreenSize;
+  get workArea() {
+    this.windowWorkArea ??= screen.getPrimaryDisplay().workArea;
+    return this.windowWorkArea;
   }
+
+  onReady() {
+    screen.on("display-metrics-changed", this.refreshPosition);
+  }
+
+  refreshPosition = () => {
+    // clear work area cache
+    this.windowWorkArea = undefined;
+  };
 
   openWindow() {
     if (this.appStoreWindow && !this.appStoreWindow.isVisible()) {
@@ -39,7 +48,7 @@ class AppStoreWindowManager {
 
     if (!this.appStoreWindow) {
       this.appStoreWindow = new BrowserWindow({
-        ...getAppStoreBounds(this.screenSize),
+        ...getAppStoreBounds(this.workArea),
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
           preload: path.resolve(path.join(__dirname, "preloadWindow.js")),
