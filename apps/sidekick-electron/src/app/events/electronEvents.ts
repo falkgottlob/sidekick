@@ -11,7 +11,8 @@ import {
   EventScreen,
   EventToApp,
   EventType,
-  StoreKey
+  StoreKey,
+  UpdateOpenChannelUser
 } from "@commure/sidekick-utils";
 import { app, dialog, ipcMain, Notification, shell } from "electron";
 import { v4 as uuidv4 } from "uuid";
@@ -21,7 +22,8 @@ import {
   windowManager,
   appStoreWindowManager,
   terminalManager,
-  StoreManager
+  StoreManager,
+  openChannelManager
 } from "../managers";
 import { anAuthenticatedDeveloper } from "../utils";
 
@@ -211,3 +213,10 @@ ipcMain.on("quitApp", async () => {
 
   app.quit();
 });
+
+ipcMain.handle(
+  "updateOpenChannelUserData",
+  async (_event, updateData: UpdateOpenChannelUser) => {
+    await openChannelManager.updateOpenChannelUser(updateData);
+  }
+);

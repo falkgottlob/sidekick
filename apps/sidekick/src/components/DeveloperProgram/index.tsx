@@ -37,10 +37,9 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
 
   const changeToDeveloperRole = async () => {
     try {
-      await window.electron?.updateReactStoreValue(
-        StoreKey.USER_ROLE,
-        UserRole.DEVELOPER
-      );
+      await window.electron?.updateOpenChannelUserData({
+        sidekickRole: UserRole.DEVELOPER
+      });
       await window.electron?.updateReactStoreValue(
         StoreKey.ACCEPTED_DEV_TOC,
         true

@@ -1,10 +1,6 @@
 import { OpenChannelCredentials } from "@commure/sidekick-utils";
 
-import {
-  OpenChannelApps,
-  OpenChannelUserObject,
-  UserRole
-} from "./openChannelTypes";
+import { OpenChannelApps, OpenChannelUserObject } from "./openChannelTypes";
 import { DisplayUserInfo, SidekickLocalApp } from "./types";
 
 export enum StoreKey {
@@ -16,7 +12,6 @@ export enum StoreKey {
   REACT_STORE = "reactStore",
   TOKEN_EXPIRY = "tokenExpiry",
   USER_INFO = "userInfo",
-  USER_ROLE = "userRole",
   OPEN_CHANNEL_USER_INFO = "openChannelUserInfo",
   UNIQUE_DEVICE_ID = "uniqueDeviceID",
   ACCEPTED_DEV_TOC = "acceptedDevToc"
@@ -37,5 +32,4 @@ export type ReactStore = {
   [StoreKey.LOCAL_APPS]: SidekickLocalApp[];
   [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
   [StoreKey.USER_INFO]: DisplayUserInfo;
-  [StoreKey.USER_ROLE]?: UserRole;
 };
