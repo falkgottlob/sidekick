@@ -1,0 +1,57 @@
+name: Component Library Builds
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "libs/sidekick-components/**"
+
+jobs:
+  libraries-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-node@master
+        with:
+          node-version: 14
+          cache: "yarn"
+      - name: Install dependencies
+        run: yarn
+      - name: Build Library
+        run: yarn build:libraries
+      - name: Package Library
+        run: yarn pack:libraries
+      - name: Upload sidekick-components artifact
+        uses: cloudsmith-io/action@master
+        with:
+          api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
+          command: "push"
+          format: "npm"
+          owner: "commure"
+          repo: "sidekick-testbed-internal"
+          file: "dist/libs/sidekick-components/*.tgz"
+          name: "@commure/sidekick-components"
+          version: ${{ github.sha }}
+      - name: Upload sidekick-components-react artifact
+        uses: cloudsmith-io/action@master
+        with:
+          api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
+          command: "push"
+          format: "npm"
+          owner: "commure"
+          repo: "sidekick-testbed-internal"
+          file: "dist/libs/sidekick-components-react/*.tgz"
+          name: "@commure/sidekick-components-react"
+          version: ${{ github.sha }}
+      - name: Upload sidekick-components-angular artifact
+        uses: cloudsmith-io/action@master
+        with:
+          api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
+          command: "push"
+          format: "npm"
+          owner: "commure"
+          repo: "sidekick-testbed-internal"
+          file: "dist/libs/sidekick-components-angular/*.tgz"
+          name: "@commure/sidekick-components-angular"
+          version: ${{ github.sha }}
