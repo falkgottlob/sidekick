@@ -44,3 +44,14 @@ jobs:
           file: "dist/libs/sidekick-components-react/*.tgz"
           name: "@commure/sidekick-components-react"
           version: ${{ github.sha }}
+      - name: Upload sidekick-components-angular artifact
+        uses: cloudsmith-io/action@master
+        with:
+          api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
+          command: "push"
+          format: "npm"
+          owner: "commure"
+          repo: "sidekick-testbed-internal"
+          file: "dist/libs/sidekick-components-angular/*.tgz"
+          name: "@commure/sidekick-components-angular"
+          version: ${{ github.sha }}

@@ -12,8 +12,7 @@ const currentLibraries = [
 
 const distDirectory = "./dist/libs";
 
-for (let i = 0; i < currentLibraries.length; i++) {
-  const lib = currentLibraries[i];
+for (const lib of currentLibraries) {
   const absoluteDistDirectory = path.resolve(
     rootDir,
     `${distDirectory}/${lib}/`
