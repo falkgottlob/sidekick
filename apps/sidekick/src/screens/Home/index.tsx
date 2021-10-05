@@ -1,18 +1,15 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 
 import { InstalledApps, LocalApps } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
-// TODO: PLAT2-8608 Open Channel Bug
-// import { OpenChannelUserObject } from "@commure/sidekick-utils";
-import { UserRole } from "@commure/sidekick-utils";
+import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
 
 export const Home: React.FC = () => {
-  // TODO: PLAT2-8608 Open Channel Bug
-  // const [userInfo, setUserInfo] = useState<OpenChannelUserObject>({});
+  const [userInfo, setUserInfo] = useState<OpenChannelUserObject>({});
   const store = useStore();
   const history = useHistory();
 
@@ -20,10 +17,9 @@ export const Home: React.FC = () => {
     if (!store?.isAuthenticated) {
       history?.replace("/");
     }
-    // TODO: PLAT2-8608 Open Channel Bug
-    // if (store?.openChannelUserInfo) {
-    //   setUserInfo(store.openChannelUserInfo as OpenChannelUserObject);
-    // }
+    if (store?.openChannelUserInfo) {
+      setUserInfo(store.openChannelUserInfo as OpenChannelUserObject);
+    }
   }, [history, store]);
 
   return (
@@ -43,7 +39,9 @@ export const Home: React.FC = () => {
           Explore Sidekick Apps
         </SkButton>
       </div>
-      {store?.userRole === UserRole.DEVELOPER && <LocalApps />}
+      {userInfo.customData?.sidekickRole === UserRole.DEVELOPER && (
+        <LocalApps />
+      )}
     </div>
   );
 };

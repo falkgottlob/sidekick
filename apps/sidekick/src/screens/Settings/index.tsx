@@ -26,6 +26,7 @@ export const Settings: React.FC = () => {
   const [developerModal, setDeveloperModal] = useState(false);
   const [userRole, setUserRole] = useState<UserRole>(UserRole.CLINICIAN);
   const [acceptedDevToc, setAcceptedDevToc] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setUserRole(store?.userRole || UserRole.CLINICIAN);
@@ -67,9 +68,15 @@ export const Settings: React.FC = () => {
     window.location.href = `mailto:${SUPPORT_EMAIL_TEXT}`;
   };
 
-  const changeUserRole = (userRole: UserRole) => {
+  const changeUserRole = async (userRole: UserRole) => {
+    setIsLoading(true);
+    await window.electron?.updateOpenChannelUserData({
+      sidekickRole: userRole
+    });
+    setIsLoading(false);
     window.electron?.updateReactStoreValue(StoreKey.USER_ROLE, userRole);
     setUserRole(userRole);
+    history.replace("/");
   };
 
   const handleClinicianRole = () => changeUserRole(UserRole.CLINICIAN);
@@ -79,8 +86,13 @@ export const Settings: React.FC = () => {
       ? changeUserRole(UserRole.DEVELOPER)
       : setDeveloperModal(true);
 
+  const onCloseDeveloperModal = () => {
+    setDeveloperModal(false);
+    history.replace("/");
+  };
+
   if (developerModal) {
-    return <DeveloperProgram closeModal={() => setDeveloperModal(false)} />;
+    return <DeveloperProgram closeModal={onCloseDeveloperModal} />;
   }
 
   return (
@@ -100,6 +112,7 @@ export const Settings: React.FC = () => {
             header={"Are you a developer?"}
             subText={"Build your first Sidekick App"}
             onClick={handleDeveloperRole}
+            isLoading={isLoading}
           />
         )}
         {isAuthenticated && userRole === UserRole.DEVELOPER && (
@@ -108,6 +121,7 @@ export const Settings: React.FC = () => {
             header={"Are you a clinician?"}
             subText={"Explore the Clinician Experience"}
             onClick={handleClinicianRole}
+            isLoading={isLoading}
           />
         )}
         <SkButton
