@@ -73,12 +73,9 @@ class GoogleClientManager {
               name: userInfo?.userName,
               email: userInfo?.userEmail,
               deviceId: uniqueDeviceId as string,
-              ...(!currentUser?.customData?.sidekickRole && {
-                // TODO: Change the role to UserRole.CLINICIAN once we can switch it through settings
-                sidekickRole: UserRole.DEVELOPER
-              }),
-              // TODO: On a device basis PLAT2-
-              acceptedDeveloperTos: false
+              // TODO: PLAT2-7752 store data on a per device basis
+              acceptedDeveloperTos:
+                currentUser.customData?.acceptedDeveloperTos || false
             });
           } catch (e) {
             console.error(e);

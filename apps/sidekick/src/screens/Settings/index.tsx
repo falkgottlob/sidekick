@@ -25,14 +25,17 @@ export const Settings: React.FC = () => {
   const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
   const [developerModal, setDeveloperModal] = useState(false);
   const [userRole, setUserRole] = useState<UserRole>(UserRole.CLINICIAN);
-  const [acceptedDevToc, setAcceptedDevToc] = useState<boolean>(false);
+  const [acceptedDevTos, setAcceptedDevTos] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setUserRole(
       store?.openChannelUserInfo?.customData?.sidekickRole || UserRole.CLINICIAN
     );
-    setAcceptedDevToc(store?.acceptedDevToc || false);
+    // TODO: PLAT2-7752 store data on a per device basis
+    setAcceptedDevTos(
+      store?.openChannelUserInfo?.customData?.acceptedDeveloperTos || false
+    );
   }, [store]);
 
   useLayoutEffect(() => {

@@ -38,12 +38,10 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
   const changeToDeveloperRole = async () => {
     try {
       await window.electron?.updateOpenChannelUserData({
-        sidekickRole: UserRole.DEVELOPER
+        sidekickRole: UserRole.DEVELOPER,
+        // TODO: PLAT2-7752 store data on a per device basis
+        acceptedDeveloperTos: true
       });
-      await window.electron?.updateReactStoreValue(
-        StoreKey.ACCEPTED_DEV_TOS,
-        true
-      );
       closeModal();
     } catch (e) {
       console.error(e);
