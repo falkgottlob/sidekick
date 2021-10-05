@@ -83,7 +83,7 @@ export const Settings: React.FC = () => {
   const handleClinicianRole = () => changeUserRole(UserRole.CLINICIAN);
 
   const handleDeveloperRole = () =>
-    acceptedDevToc
+    acceptedDevTos
       ? changeUserRole(UserRole.DEVELOPER)
       : setDeveloperModal(true);
 

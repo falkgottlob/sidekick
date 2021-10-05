@@ -14,7 +14,7 @@ export enum StoreKey {
   USER_INFO = "userInfo",
   OPEN_CHANNEL_USER_INFO = "openChannelUserInfo",
   UNIQUE_DEVICE_ID = "uniqueDeviceID",
-  ACCEPTED_DEV_TOC = "acceptedDevToc"
+  ACCEPTED_DEV_TOS = "acceptedDevTos"
 }
 
 export type ElectronStore = {
@@ -26,7 +26,7 @@ export type ElectronStore = {
 };
 
 export type ReactStore = {
-  [StoreKey.ACCEPTED_DEV_TOC]?: boolean;
+  [StoreKey.ACCEPTED_DEV_TOS]?: boolean;
   [StoreKey.INSTALLED_APPS]: OpenChannelApps[];
   [StoreKey.IS_AUTHENTICATED]: boolean;
   [StoreKey.LOCAL_APPS]: SidekickLocalApp[];

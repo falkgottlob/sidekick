@@ -41,7 +41,7 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
         sidekickRole: UserRole.DEVELOPER
       });
       await window.electron?.updateReactStoreValue(
-        StoreKey.ACCEPTED_DEV_TOC,
+        StoreKey.ACCEPTED_DEV_TOS,
         true
       );
       closeModal();
