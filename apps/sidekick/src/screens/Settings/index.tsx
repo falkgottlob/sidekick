@@ -12,7 +12,7 @@ import {
 } from "@app/static";
 import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
-import { StoreKey, UserRole } from "@commure/sidekick-utils";
+import { UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";
@@ -25,14 +25,17 @@ export const Settings: React.FC = () => {
   const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
   const [developerModal, setDeveloperModal] = useState(false);
   const [userRole, setUserRole] = useState<UserRole>(UserRole.CLINICIAN);
-  const [acceptedDevToc, setAcceptedDevToc] = useState<boolean>(false);
+  const [acceptedDevTos, setAcceptedDevTos] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setUserRole(
       store?.openChannelUserInfo?.customData?.sidekickRole || UserRole.CLINICIAN
     );
-    setAcceptedDevToc(store?.acceptedDevToc || false);
+    // TODO: PLAT2-7752 store data on a per device basis
+    setAcceptedDevTos(
+      store?.openChannelUserInfo?.customData?.acceptedDeveloperTos || false
+    );
   }, [store]);
 
   useLayoutEffect(() => {
@@ -83,7 +86,7 @@ export const Settings: React.FC = () => {
   const handleClinicianRole = () => changeUserRole(UserRole.CLINICIAN);
 
   const handleDeveloperRole = () =>
-    acceptedDevToc
+    acceptedDevTos
       ? changeUserRole(UserRole.DEVELOPER)
       : setDeveloperModal(true);
 
