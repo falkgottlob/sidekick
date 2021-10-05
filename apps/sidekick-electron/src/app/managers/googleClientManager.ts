@@ -76,7 +76,9 @@ class GoogleClientManager {
               ...(!currentUser?.customData?.sidekickRole && {
                 // TODO: Change the role to UserRole.CLINICIAN once we can switch it through settings
                 sidekickRole: UserRole.DEVELOPER
-              })
+              }),
+              // TODO: On a device basis PLAT2-
+              acceptedDeveloperTos: false
             });
           } catch (e) {
             console.error(e);

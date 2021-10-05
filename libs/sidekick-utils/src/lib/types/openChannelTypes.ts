@@ -20,6 +20,7 @@ export interface UpdateOpenChannelUser
   extends Omit<OpenChannelUserObject, "customData" | "created"> {
   deviceId?: string;
   sidekickRole?: UserRole;
+  acceptedDeveloperTos: boolean;
 }
 
 export interface OpenChannelUserObject {
@@ -37,6 +38,8 @@ export interface OpenChannelUserObject {
 interface UserObjectCustomData {
   developerTosAgreements: DeveloperTosAgreements[];
   sidekickRole: UserRole;
+  // TODO: On a device basis PLAT2-
+  acceptedDeveloperTos: boolean;
 }
 
 interface DeveloperTosAgreements {
