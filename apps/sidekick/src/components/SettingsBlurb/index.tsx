@@ -1,6 +1,6 @@
 import React, { ComponentProps } from "react";
 
-import { SkIcon } from "@commure/sidekick-components-react";
+import { SkIcon, SkLoader } from "@commure/sidekick-components-react";
 
 const BASE_CLASS = "settings-blurb-container";
 
@@ -9,16 +9,18 @@ interface SettingsBlurbProps {
   subText?: string;
   icon: ComponentProps<typeof SkIcon>["icon"];
   onClick: () => void;
+  isLoading?: boolean;
 }
 
 export const SettingsBlurb: React.FC<SettingsBlurbProps> = ({
   header,
   subText,
   onClick,
-  icon
+  icon,
+  isLoading
 }) => {
   return (
-    <button className={BASE_CLASS} onClick={onClick}>
+    <button className={BASE_CLASS} onClick={onClick} disabled={isLoading}>
       <SkIcon icon={icon} size={16} color="neutral-white" />
       <section className={`${BASE_CLASS}__text-section`}>
         <span className={`${BASE_CLASS}__text-section__header`}>{header}</span>
@@ -28,6 +30,7 @@ export const SettingsBlurb: React.FC<SettingsBlurbProps> = ({
           </span>
         )}
       </section>
+      {isLoading && <SkLoader size={24} />}
     </button>
   );
 };

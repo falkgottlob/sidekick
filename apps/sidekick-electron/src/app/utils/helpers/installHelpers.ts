@@ -39,10 +39,10 @@ export const downloadZip = async (
   }
 };
 
-export const checkInstallLocaiton = (app: OpenChannelApps) => {
-  const installedApps =
+export const verifyInstallOrDownload = (app: OpenChannelApps) => {
+  const appInstallLocations =
     StoreManager.getReactStoreValue(StoreKey.INSTALL_LOCATIONS) || {};
-  if (installedApps[app.appId]) return;
+  if (appInstallLocations[app.appId]) return;
   if (!app.customData?.bundle) {
     console.error(
       `${app.name} (id: ${app.appId}) is not installed and is missing a bundled file`

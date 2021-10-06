@@ -86,19 +86,24 @@ export class AppDetailsComponent {
       );
       throw new Error(`${app.name} (id: ${app.id}) is missing a bundle`);
     }
-    this.sendInstallRequest(app).subscribe((res: OwnershipModelResponse) => {
-      // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
-      if (!Array.isArray(res)) {
-        this.electronService
-          .downloadAppZip(app.bundle, app.id)
-          .then(res => {
-            if (res === "installed") {
+    this.sendInstallRequest(app).subscribe(
+      async (res: OwnershipModelResponse) => {
+        // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
+        if (!Array.isArray(res)) {
+          try {
+            const downloadResult = await this.electronService.downloadAppZip(
+              app.bundle,
+              app.id
+            );
+            if (downloadResult === "installed") {
               app.isInstalled = true;
               this.eventService.dispatchAction(Actions.APP_INSTALLED);
             }
-          })
-          .catch(e => console.error(e));
+          } catch (e) {
+            console.error(e);
+          }
+        }
       }
-    });
+    );
   }
 }

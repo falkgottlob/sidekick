@@ -46,7 +46,6 @@ class AppStoreWindowManager {
           devTools: App.isDevelopmentMode(),
           webSecurity: true
         },
-        resizable: false,
         minimizable: false,
         maximizable: false,
         autoHideMenuBar: true,

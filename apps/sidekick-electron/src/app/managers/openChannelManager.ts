@@ -13,7 +13,7 @@ import {
 } from "@commure/sidekick-utils";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
-import { HTTP_OK, checkInstallLocaiton } from "../utils";
+import { HTTP_OK, verifyInstallOrDownload } from "../utils";
 import { StoreManager } from "./storeManager";
 
 class OpenChannelManager {
@@ -251,7 +251,7 @@ class OpenChannelManager {
     StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, installedApps);
     // make sure apps are actually installed
     installedApps.forEach((app: OpenChannelApps) => {
-      checkInstallLocaiton(app);
+      verifyInstallOrDownload(app);
     });
   }
 }
