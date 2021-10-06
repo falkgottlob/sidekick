@@ -139,7 +139,7 @@
           "options": {
             "outputPath": "dist/apps/sidekick",
             "index": "apps/sidekick/src/index.html",
-            "main": "apps/sidekick/src/main.tsx",
+            "main": "apps/sidekick/src/Main.tsx",
             "tsConfig": "apps/sidekick/tsconfig.app.json",
             "assets": [
               "apps/sidekick/src/favicon.ico",

@@ -64,7 +64,7 @@ export const TitleBar: React.FC = () => {
         cursor="default"
         isIconOnly
         isOnPrimary
-        icon={isMacOs ? "PUSH" : "CLOSE"}
+        icon={isMacOs ? "PUSH" : "MINUS"}
       />
       <IconCommure className={`${BASE_CLASS}__logo`} />
       <SkButton
