@@ -25,7 +25,7 @@ import {
   StoreManager,
   openChannelManager
 } from "../managers";
-import { anAuthenticatedDeveloper } from "../utils";
+import { anAuthenticatedDeveloper, downloadZip } from "../utils";
 
 export class ElectronEvents {
   static toggleWindowVisibility = () => {
@@ -88,6 +88,10 @@ ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
 
 ipcMain.handle("getOpenChannelCreds", () =>
   StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
+);
+
+ipcMain.handle("downloadAppZip", (_event, bundle: string, appId: string) =>
+  downloadZip(bundle, appId)
 );
 
 ipcMain.on("ping", (_event, appName, message) =>

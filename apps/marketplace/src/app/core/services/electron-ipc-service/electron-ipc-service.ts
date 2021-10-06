@@ -11,4 +11,8 @@ export class ElectronService {
   async getOpenChannelCredentials() {
     return await window.electron.getOpenChannelCreds();
   }
+
+  async downloadAppZip(bundle: string, appId: string) {
+    return await window.electron.downloadAppZip(bundle, appId);
+  }
 }

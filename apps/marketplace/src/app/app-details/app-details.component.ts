@@ -14,11 +14,12 @@ import { catchError } from "rxjs/operators";
 export interface AppDisplayDetails {
   id: string;
   name: string;
-  summary: string;
+  summary?: string;
   categories?: string[];
   icon?: string;
   model: AppModelResponse;
   isInstalled: boolean;
+  bundle?: string;
 }
 
 @Component({
@@ -32,7 +33,7 @@ export class AppDetailsComponent {
   openChannelCredentials?: OpenChannelCredentials;
 
   constructor(
-    electronService: ElectronService,
+    private electronService: ElectronService,
     private eventService: EventService,
     private ownershipService: OwnershipService
   ) {
@@ -79,12 +80,30 @@ export class AppDetailsComponent {
   }
 
   install(app: AppDisplayDetails) {
-    this.sendInstallRequest(app).subscribe((res: OwnershipModelResponse) => {
-      // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
-      if (!Array.isArray(res)) {
-        app.isInstalled = true;
-        this.eventService.dispatchAction(Actions.APP_INSTALLED);
+    if (!app.bundle) {
+      window.alert(
+        `${app.name} cannot be installed because it is missing a bundled file`
+      );
+      throw new Error(`${app.name} (id: ${app.id}) is missing a bundle`);
+    }
+    this.sendInstallRequest(app).subscribe(
+      async (res: OwnershipModelResponse) => {
+        // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
+        if (!Array.isArray(res)) {
+          try {
+            const downloadResult = await this.electronService.downloadAppZip(
+              app.bundle,
+              app.id
+            );
+            if (downloadResult === "installed") {
+              app.isInstalled = true;
+              this.eventService.dispatchAction(Actions.APP_INSTALLED);
+            }
+          } catch (e) {
+            console.error(e);
+          }
+        }
       }
-    });
+    );
   }
 }

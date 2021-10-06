@@ -1,4 +1,4 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { OpenChannelCredentials } from "@commure/sidekick-utils";
@@ -165,9 +165,13 @@ export class HomeComponent implements OnInit, OnDestroy {
       return of(result as T);
     };
   }
-
+  /**
+   * Fetch all apps from openchannel and order them by name in asc.
+   * @returns An Observable with ExpectedAppFetch interface.
+   */
   fetchAllOpenChannelApps() {
-    return this.http.get(`${environment.apiUrl}v2/apps`).pipe(
+    const params = new HttpParams({ fromString: "sort={name:1}" });
+    return this.http.get(`${environment.apiUrl}v2/apps`, { params }).pipe(
       catchError(
         this.handleError("fetchAllOpenChannelApps", {
           count: 0,
@@ -215,7 +219,8 @@ export class HomeComponent implements OnInit, OnDestroy {
               categories: app.customData.categories,
               icon: `https:${app.customData.icon}`,
               model: app.model[0],
-              isInstalled: ownedIds.has(app.appId)
+              isInstalled: ownedIds.has(app.appId),
+              bundle: app.customData?.bundle
             };
           }
         );
