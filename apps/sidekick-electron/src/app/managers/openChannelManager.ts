@@ -242,10 +242,13 @@ class OpenChannelManager {
 
   async updateInstalledApps() {
     const headers = this.generateHeaders();
-    const response = await fetch(`${GET_APPS_ENDPOINT}?isOwner=true`, {
-      method: "GET",
-      headers
-    });
+    const response = await fetch(
+      `${GET_APPS_ENDPOINT}?isOwner=true&sort={name:1}`,
+      {
+        method: "GET",
+        headers
+      }
+    );
     const ownedApps: OpenChannelAppResponse = await response.json();
     const installedApps = ownedApps?.list || [];
     StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, installedApps);
