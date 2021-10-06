@@ -4,6 +4,7 @@ import {
   OPEN_CHANNEL_SITE,
   OpenChannelCsrfItems,
   OpenChannelUserObject,
+  OpenChannelApps,
   OpenChannelAppResponse,
   StoreKey,
   UpdateOpenChannelUser,
@@ -12,7 +13,7 @@ import {
 } from "@commure/sidekick-utils";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
-import { HTTP_OK } from "../utils";
+import { HTTP_OK, verifyInstallOrDownload } from "../utils";
 import { StoreManager } from "./storeManager";
 
 class OpenChannelManager {
@@ -251,6 +252,10 @@ class OpenChannelManager {
     const ownedApps: OpenChannelAppResponse = await response.json();
     const installedApps = ownedApps?.list || [];
     StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, installedApps);
+    // make sure apps are actually installed
+    installedApps.forEach((app: OpenChannelApps) => {
+      verifyInstallOrDownload(app);
+    });
   }
 }
 
