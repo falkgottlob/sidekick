@@ -166,12 +166,11 @@ export class HomeComponent implements OnInit, OnDestroy {
     };
   }
   /**
-   *
-   * @param order order apps by name, 1 for asc ordering and -1 for desc.
-   * @returns
+   * Fetch all apps from openchannel and order them by name in asc.
+   * @returns An Observable with ExpectedAppFetch interface.
    */
-  fetchAllOpenChannelApps(order: number) {
-    const params = new HttpParams({ fromString: "sort={name:" + order + "}" });
+  fetchAllOpenChannelApps() {
+    const params = new HttpParams({ fromString: "sort={name:1}" });
     return this.http.get(`${environment.apiUrl}v2/apps`, { params }).pipe(
       catchError(
         this.handleError("fetchAllOpenChannelApps", {
@@ -206,7 +205,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
     this.openChannelCredentialsPromise.then(() => {
       zip(
-        this.fetchAllOpenChannelApps(1),
+        this.fetchAllOpenChannelApps(),
         this.fetchOwnedOpenChannelApps()
       ).subscribe(([allApps, ownedApps]) => {
         const ownedIds = new Set(ownedApps.list.map(app => app.appId));
