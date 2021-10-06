@@ -1,7 +1,9 @@
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
+import { OpenChannelCredentials } from "@commure/sidekick-utils";
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
+import { ElectronService } from "@core/services/electron-ipc-service/electron-ipc-service";
 import { environment } from "@env";
 import { LoadingBarService } from "@ngx-loading-bar/core";
 import { LoadingBarState } from "@ngx-loading-bar/core/loading-bar.state";
@@ -15,7 +17,7 @@ import {
   AppResponse
 } from "@openchannel/angular-common-services";
 import { forIn } from "lodash";
-import { Observable, of, Subject } from "rxjs";
+import { Observable, of, Subject, zip } from "rxjs";
 import { forkJoin } from "rxjs/internal/observable/forkJoin";
 import { catchError, takeUntil, tap } from "rxjs/operators";
 
@@ -24,7 +26,7 @@ import { AppDisplayDetails } from "../app-details/app-details.component";
 
 interface ExpectedAppFetch {
   count: number;
-  list: [];
+  list: AppResponse[];
   pageNumber: number;
   pages: number;
 }
@@ -76,14 +78,25 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   private destroy$: Subject<void> = new Subject();
 
+  openChannelCredentials?: OpenChannelCredentials;
+  openChannelCredentialsPromise: Promise<void>;
+
   constructor(
+    electronService: ElectronService,
     private http: HttpClient,
     private loadingBar: LoadingBarService,
     private siteService: SiteConfigService,
     private titleService: TitleService,
     private cmsService: CmsContentService,
     public router: Router
-  ) {}
+  ) {
+    this.openChannelCredentialsPromise = electronService
+      .getOpenChannelCredentials()
+      .then(res => {
+        this.openChannelCredentials = res;
+      })
+      .catch(e => console.error(e));
+  }
 
   ngOnInit(): void {
     this.loader = this.loadingBar.useRef();
@@ -157,32 +170,63 @@ export class HomeComponent implements OnInit, OnDestroy {
    * @param order order apps by name, 1 for asc ordering and -1 for desc.
    * @returns
    */
-  fetchOpenChannelApps(order: number) {
+  fetchAllOpenChannelApps(order: number) {
     const params = new HttpParams({ fromString: "sort={name:" + order + "}" });
+    return this.http.get(`${environment.apiUrl}v2/apps`, { params }).pipe(
+      catchError(
+        this.handleError("fetchAllOpenChannelApps", {
+          count: 0,
+          list: [],
+          pageNumber: 0,
+          pages: 0
+        })
+      )
+    ) as Observable<ExpectedAppFetch>;
+  }
+
+  fetchOwnedOpenChannelApps() {
     return this.http
-      .get(`${environment.apiUrl}v2/apps`, { params })
-      .pipe(catchError(this.handleError("fetchOpenChannelApps", [])));
+      .get(
+        `${environment.apiUrl}v2/apps?isOwner=true&userId=${this.openChannelCredentials.userId}`
+      )
+      .pipe(
+        catchError(
+          this.handleError("fetchOwnedOpenChannelApps", {
+            count: 0,
+            list: [],
+            pageNumber: 0,
+            pages: 0
+          })
+        )
+      ) as Observable<ExpectedAppFetch>;
   }
 
   getApps(): Observable<AppDisplayDetails[]> {
     let filteredApps = [];
-    this.fetchOpenChannelApps(1).subscribe((fetchedApps: ExpectedAppFetch) => {
-      // TODO: find a way to integrate isOwned = true to set app.isInstalled boolean (PLAT2-8813)
-      const mappedApps: AppDisplayDetails[] = fetchedApps?.list?.map(
-        (app: AppResponse) => {
-          return {
-            id: app.appId,
-            name: app.name,
-            summary: app.customData.summary,
-            categories: app.customData.categories,
-            icon: `https:${app.customData.icon}`,
-            model: app.model[0],
-            isInstalled: false
-          };
-        }
-      );
-      filteredApps = mappedApps;
-      this.generatedDisplay = mappedApps;
+
+    this.openChannelCredentialsPromise.then(() => {
+      zip(
+        this.fetchAllOpenChannelApps(1),
+        this.fetchOwnedOpenChannelApps()
+      ).subscribe(([allApps, ownedApps]) => {
+        const ownedIds = new Set(ownedApps.list.map(app => app.appId));
+
+        const mappedApps: AppDisplayDetails[] = allApps.list.map(
+          (app: AppResponse) => {
+            return {
+              id: app.appId,
+              name: app.name,
+              summary: app.customData.summary,
+              categories: app.customData.categories,
+              icon: `https:${app.customData.icon}`,
+              model: app.model[0],
+              isInstalled: ownedIds.has(app.appId)
+            };
+          }
+        );
+        filteredApps = mappedApps;
+        this.generatedDisplay = mappedApps;
+      });
     });
     return of(filteredApps);
   }

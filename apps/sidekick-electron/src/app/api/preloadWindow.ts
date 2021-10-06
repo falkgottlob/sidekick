@@ -3,7 +3,8 @@ import {
   EventToApp,
   EventType,
   OpenChannelCredentials,
-  ReactStore
+  ReactStore,
+  UpdateOpenChannelUser
 } from "@commure/sidekick-utils";
 import { contextBridge, ipcRenderer } from "electron";
 
@@ -88,6 +89,10 @@ const exposedMethods = {
 
   quitApp() {
     ipcRenderer.send("quitApp");
+  },
+
+  updateOpenChannelUserData(updateData: UpdateOpenChannelUser) {
+    return ipcRenderer.invoke("updateOpenChannelUserData", updateData);
   }
 };
 
