@@ -12,7 +12,7 @@ import {
 } from "@app/static";
 import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
-import { StoreKey, UserRole } from "@commure/sidekick-utils";
+import { UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";
@@ -25,11 +25,17 @@ export const Settings: React.FC = () => {
   const [logOutAttempt, setLogOutAttempt] = useState<boolean>(false);
   const [developerModal, setDeveloperModal] = useState(false);
   const [userRole, setUserRole] = useState<UserRole>(UserRole.CLINICIAN);
-  const [acceptedDevToc, setAcceptedDevToc] = useState<boolean>(false);
+  const [acceptedDevTos, setAcceptedDevTos] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
-    setUserRole(store?.userRole || UserRole.CLINICIAN);
-    setAcceptedDevToc(store?.acceptedDevToc || false);
+    setUserRole(
+      store?.openChannelUserInfo?.customData?.sidekickRole || UserRole.CLINICIAN
+    );
+    // TODO: PLAT2-7752 store data on a per device basis
+    setAcceptedDevTos(
+      store?.openChannelUserInfo?.customData?.acceptedDeveloperTos || false
+    );
   }, [store]);
 
   useLayoutEffect(() => {
@@ -67,20 +73,30 @@ export const Settings: React.FC = () => {
     window.location.href = `mailto:${SUPPORT_EMAIL_TEXT}`;
   };
 
-  const changeUserRole = (userRole: UserRole) => {
-    window.electron?.updateReactStoreValue(StoreKey.USER_ROLE, userRole);
+  const changeUserRole = async (userRole: UserRole) => {
+    setIsLoading(true);
+    await window.electron?.updateOpenChannelUserData({
+      sidekickRole: userRole
+    });
+    setIsLoading(false);
     setUserRole(userRole);
+    history.replace("/");
   };
 
   const handleClinicianRole = () => changeUserRole(UserRole.CLINICIAN);
 
   const handleDeveloperRole = () =>
-    acceptedDevToc
+    acceptedDevTos
       ? changeUserRole(UserRole.DEVELOPER)
       : setDeveloperModal(true);
 
+  const onCloseDeveloperModal = () => {
+    setDeveloperModal(false);
+    history.replace("/");
+  };
+
   if (developerModal) {
-    return <DeveloperProgram closeModal={() => setDeveloperModal(false)} />;
+    return <DeveloperProgram closeModal={onCloseDeveloperModal} />;
   }
 
   return (
@@ -100,6 +116,7 @@ export const Settings: React.FC = () => {
             header={"Are you a developer?"}
             subText={"Build your first Sidekick App"}
             onClick={handleDeveloperRole}
+            isLoading={isLoading}
           />
         )}
         {isAuthenticated && userRole === UserRole.DEVELOPER && (
@@ -108,6 +125,7 @@ export const Settings: React.FC = () => {
             header={"Are you a clinician?"}
             subText={"Explore the Clinician Experience"}
             onClick={handleClinicianRole}
+            isLoading={isLoading}
           />
         )}
         <SkButton

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import { TERMS_AND_CONDITIONS_URL, PRIVACY_POLICY_URL } from "@app/static";
 import { SkButton, SkCheckbox } from "@commure/sidekick-components-react";
-import { StoreKey, UserRole } from "@commure/sidekick-utils";
+import { UserRole } from "@commure/sidekick-utils";
 
 import { DEVELOPER_PROGRAM_VALUES } from "./constants";
 
@@ -37,14 +37,11 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
 
   const changeToDeveloperRole = async () => {
     try {
-      await window.electron?.updateReactStoreValue(
-        StoreKey.USER_ROLE,
-        UserRole.DEVELOPER
-      );
-      await window.electron?.updateReactStoreValue(
-        StoreKey.ACCEPTED_DEV_TOC,
-        true
-      );
+      await window.electron?.updateOpenChannelUserData({
+        sidekickRole: UserRole.DEVELOPER,
+        // TODO: PLAT2-7752 store data on a per device basis
+        acceptedDeveloperTos: true
+      });
       closeModal();
     } catch (e) {
       console.error(e);
