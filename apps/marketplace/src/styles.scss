@@ -21,6 +21,16 @@
   min-height: 100%;
 }
 
+h1 {
+  @extend %title-h4-18-24;
+  line-height: 58px;
+}
+
+h3 {
+  @extend %title-h4-18-24;
+  color: color(neutral, 800);
+}
+
 .container.container-s {
   width: 730px;
   margin: 0 auto;
@@ -73,7 +83,7 @@
 }
 
 .fr-box.fr-basic .fr-element {
-  font-family: "Rubik Regular", sans-serif !important;
+  @extend %body-semibold-14-18;
   padding: 16px !important;
   height: 100%;
 
@@ -150,10 +160,8 @@ body {
 }
 
 body {
-  font-family: "Rubik", sans-serif;
-  font-style: normal;
-  font-weight: 400;
-  margin: 0;
+  @extend %body-semibold-14-18;
+  color: color(neutral, 800);
 }
 
 .forms-container {

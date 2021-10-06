@@ -33,6 +33,11 @@
                 "output": "apps/marketplace/src/assets/angular-common-components"
               }
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "libs/sidekick-components/src/scss"
+              ]
+            },
             "styles": [
               "apps/marketplace/src/styles.scss",
               "node_modules/ngx-toastr/toastr.css"

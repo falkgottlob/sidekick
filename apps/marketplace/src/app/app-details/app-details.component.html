@@ -1,5 +1,8 @@
 <div class="sidekick-app-details">
-  <p class="app-section-title">Recently Added</p>
+  <h3 class="app-section-title">Recently Added</h3>
+  <p class="app-section-description">
+    The latest apps that help you and your team work and build faster
+  </p>
   <div class="app-list-container">
     <div *ngFor="let app of apps" class="app-details-section">
       <img [src]="app.icon" class="app-icon" />
@@ -11,11 +14,11 @@
         <p *ngIf="app.summary" class="app-summary">{{ app.summary }}</p>
         <sk-button
           *ngIf="app.isInstalled !== true"
+          size="small"
           icon="ARROW_DOWN"
           (click)="install(app)"
           variant="secondary"
-          icon-position="after"
-          class="app-install-button"
+          icon-position="before"
           name="install app"
         >
           Install
