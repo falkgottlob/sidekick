@@ -37,7 +37,8 @@ export function getSidecarExtendedBounds(workArea: Rectangle): Rectangle {
 
 export function getAppViewBounds(workArea: Rectangle): Rectangle {
   return {
-    ...workArea,
+    x: 0,
+    y: 0,
     width: workArea.width - SIDECAR_WIDTH,
     height: workArea.height
   };
@@ -45,8 +46,8 @@ export function getAppViewBounds(workArea: Rectangle): Rectangle {
 
 export function getBrowserViewBounds(workArea: Rectangle): Rectangle {
   return {
-    x: workArea.x,
-    y: TITLE_BAR_HEIGHT + workArea.y,
+    x: 0,
+    y: TITLE_BAR_HEIGHT,
     width: SIDECAR_WIDTH,
     height: workArea.height
   };
