@@ -152,15 +152,15 @@ export class HomeComponent implements OnInit, OnDestroy {
       return of(result as T);
     };
   }
-/**
- * 
- * @param order order apps by name, 1 for asc ordering and -1 for desc.
- * @returns 
- */
+  /**
+   *
+   * @param order order apps by name, 1 for asc ordering and -1 for desc.
+   * @returns
+   */
   fetchOpenChannelApps(order: number) {
-    const params = new HttpParams({fromString: "sort={name:" + order + "}"});
+    const params = new HttpParams({ fromString: "sort={name:" + order + "}" });
     return this.http
-      .get(`${environment.apiUrl}v2/apps`, {params})
+      .get(`${environment.apiUrl}v2/apps`, { params })
       .pipe(catchError(this.handleError("fetchOpenChannelApps", [])));
   }
 
