@@ -5,7 +5,7 @@ import { BrowserWindow, shell, app } from "electron";
 import { environment } from "../environments/environment";
 import { ElectronEvents } from "./events";
 import { appStoreInterceptor } from "./interceptors";
-import { windowManager } from "./managers";
+import { appStoreWindowManager, windowManager } from "./managers";
 import { initializeMenu, destroyTray, registerTray } from "./utils";
 
 export class App {
@@ -76,6 +76,9 @@ export class App {
       ElectronEvents.toggleWindowVisibility();
     });
     appStoreInterceptor();
+
+    windowManager.onReady();
+    appStoreWindowManager.onReady();
   }
 
   private static onActivate() {
