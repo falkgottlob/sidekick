@@ -1,4 +1,4 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpClient, HttpParams } from "@angular/common/http";
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { CmsContentService } from "@core/services/cms-content-service/cms-content-service.service";
@@ -152,18 +152,23 @@ export class HomeComponent implements OnInit, OnDestroy {
       return of(result as T);
     };
   }
-
-  fetchOpenChannelApps() {
+/**
+ * 
+ * @param order order apps by name, 1 for asc ordering and -1 for desc.
+ * @returns 
+ */
+  fetchOpenChannelApps(order: number) {
+    const params = new HttpParams({fromString: "sort={name:" + order + "}"});
     return this.http
-      .get(`${environment.apiUrl}v2/apps`)
+      .get(`${environment.apiUrl}v2/apps`, {params})
       .pipe(catchError(this.handleError("fetchOpenChannelApps", [])));
   }
 
   getApps(): Observable<AppDisplayDetails[]> {
     let filteredApps = [];
-    this.fetchOpenChannelApps().subscribe((fetchedApps: ExpectedAppFetch) => {
+    this.fetchOpenChannelApps(1).subscribe((fetchedApps: ExpectedAppFetch) => {
       // TODO: find a way to integrate isOwned = true to set app.isInstalled boolean (PLAT2-8813)
-      const mappedApps: AppDisplayDetails[] = fetchedApps.list.map(
+      const mappedApps: AppDisplayDetails[] = fetchedApps?.list?.map(
         (app: AppResponse) => {
           return {
             id: app.appId,

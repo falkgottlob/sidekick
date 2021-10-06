@@ -241,7 +241,7 @@ class OpenChannelManager {
 
   async updateInstalledApps() {
     const headers = this.generateHeaders();
-    const response = await fetch(`${GET_APPS_ENDPOINT}?isOwner=true`, {
+    const response = await fetch(`${GET_APPS_ENDPOINT}?isOwner=true&sort={name:1}`, {
       method: "GET",
       headers
     });
