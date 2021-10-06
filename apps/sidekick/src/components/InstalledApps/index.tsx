@@ -27,14 +27,15 @@ export const InstalledApps: React.FC = () => {
       }
     });
   };
-  const onSelect = (app: OpenChannelApps) => {
+  const onSelect = async (app: OpenChannelApps) => {
     const savedInstalled = store?.installLocations || {};
     const pathToInstalledApp = savedInstalled[app.appId];
     if (!pathToInstalledApp) {
+      const currentPlatform = await window.electron.getPlatform();
       // TODO: PLAT2-9100 create an alert that does not have the electron logo
       alert(
         `There was an issue launching this app. Please try to refresh this page by pressing ${
-          window.navigator.platform === "MacIntel" ? "Cmd+R" : "Ctrl+R"
+          currentPlatform === "darwin" ? "Cmd+R" : "Ctrl+R"
         }`
       );
       return;

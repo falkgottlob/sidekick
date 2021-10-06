@@ -40,7 +40,11 @@ export const SidekickApp: React.FC = () => {
   };
 
   const validatePath = async (path: string) => {
-    const pathToValidate = window.navigator.platform === "MacIntel" ? path.split("file://")[1] : path.split("file:///")[1]
+    const currentPlatform = await E.getPlatform().catch(e => console.error(e));
+    const pathToValidate =
+      currentPlatform === "darwin"
+        ? path.split("file://")[1]
+        : path.split("file:///")[1];
     try {
       const folderContents = await E.ipcRendererInvoke(
         "readDirectoryContents",
