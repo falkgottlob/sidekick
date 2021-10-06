@@ -9,7 +9,7 @@ import {
   EventScreen,
   ReactStore
 } from "@commure/sidekick-utils";
-import { BrowserView, BrowserWindow, screen, Size, app } from "electron";
+import { BrowserView, BrowserWindow, screen, app, Rectangle } from "electron";
 
 import { App } from "../app";
 import {
@@ -37,7 +37,7 @@ class WindowManager {
   private googleAuthWindow?: BrowserView;
   private isCurrentWindowHidden = true;
   private isWindowsFocused = false;
-  private windowScreenSize?: Size;
+  private windowWorkArea?: Rectangle;
 
   get isWindowHidden() {
     return this.isCurrentWindowHidden;
@@ -55,6 +55,11 @@ class WindowManager {
     this.isWindowsFocused = newVal;
   }
 
+  private get workArea(): Rectangle {
+    this.windowWorkArea ??= screen.getPrimaryDisplay().workArea;
+    return this.windowWorkArea;
+  }
+
   constructor() {
     // default to login screen if not an authenticated developer
     if (!anAuthenticatedDeveloper()) {
@@ -62,10 +67,24 @@ class WindowManager {
     }
   }
 
-  get screenSize() {
-    this.windowScreenSize ??= screen.getPrimaryDisplay().workAreaSize;
-    return this.windowScreenSize;
+  onReady() {
+    screen.on("display-metrics-changed", this.refreshPosition);
   }
+
+  refreshPosition = () => {
+    // clear work area cache
+    this.windowWorkArea = undefined;
+
+    if (!this.window) {
+      this.initMainWindow();
+    } else {
+      if (this.isWindowHidden && process.platform === "darwin") {
+        this.window?.setBounds(getClosedSidecarBounds(this.workArea), false);
+      } else {
+        this.window?.setBounds(getSidecarBounds(this.workArea), false);
+      }
+    }
+  };
 
   initMainWindow() {
     if (this.window && !this.window.isVisible) {
@@ -75,8 +94,8 @@ class WindowManager {
     if (!this.window) {
       const initialBounds =
         process.platform === "darwin"
-          ? getClosedSidecarBounds(this.screenSize)
-          : getSidecarBounds(this.screenSize);
+          ? getClosedSidecarBounds(this.workArea)
+          : getSidecarBounds(this.workArea);
 
       this.window = new BrowserWindow({
         ...initialBounds,
@@ -137,6 +156,11 @@ class WindowManager {
       });
 
       this.window.on("closed", () => App.application.quit());
+
+      if (process.platform === "win32") {
+        // for when the display metrics changed while the window was hidden
+        this.window.on("restore", this.refreshPosition);
+      }
     }
 
     // Enables smooth window expansion from the right of the screen on Mac
@@ -215,7 +239,7 @@ class WindowManager {
   openBrowserView(
     url = APP_URL,
     { enableDevTools, boundaries, autoResize } = {
-      boundaries: getAppViewBounds(this.screenSize),
+      boundaries: getAppViewBounds(this.workArea),
       enableDevTools: false,
       autoResize: { width: true, height: true }
     }
@@ -299,10 +323,10 @@ class WindowManager {
     if (this.isWindowHidden) {
       this.isWindowHidden = false;
       this.window?.show();
-      this.window?.setBounds(getSidecarBounds(this.screenSize), true);
+      this.window?.setBounds(getSidecarBounds(this.workArea), true);
     } else {
       this.isWindowHidden = true;
-      this.window?.setBounds(getClosedSidecarBounds(this.screenSize), true);
+      this.window?.setBounds(getClosedSidecarBounds(this.workArea), true);
       setTimeout(() => {
         this.window?.hide();
       }, 100);
@@ -331,7 +355,7 @@ class WindowManager {
       const authUrl = await googleClientManager.getAuthUrl();
       authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
       this.window?.setBrowserView(this.googleAuthWindow);
-      this.googleAuthWindow.setBounds(getBrowserViewBounds(this.screenSize));
+      this.googleAuthWindow.setBounds(getBrowserViewBounds(this.workArea));
     } catch (error) {
       console.error(error);
     }
