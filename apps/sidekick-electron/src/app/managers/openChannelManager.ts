@@ -251,6 +251,7 @@ class OpenChannelManager {
     );
     const ownedApps: OpenChannelAppResponse = await response.json();
     const installedApps = ownedApps?.list || [];
+    StoreManager.deleteFromReactStore(StoreKey.NEW_APP_LOADING);
     StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, installedApps);
     // make sure apps are actually installed
     installedApps.forEach((app: OpenChannelApps) => {

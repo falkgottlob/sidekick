@@ -1,0 +1,14 @@
+.loading-app {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  padding: 13px;
+  margin-bottom: 16px;
+  background-color: color(neutral, white);
+  border-radius: 4px;
+  &__text {
+    padding-left: 10px;
+    color: #2b2f40;
+    @extend %body-semibold-12-16;
+  }
+}

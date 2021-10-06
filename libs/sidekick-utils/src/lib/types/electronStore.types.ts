@@ -9,6 +9,7 @@ export enum StoreKey {
   INSTALL_LOCATIONS = "installLocations",
   IS_AUTHENTICATED = "isAuthenticated",
   LOCAL_APPS = "localApps",
+  NEW_APP_LOADING = "newAppLoading",
   OPEN_CHANNEL_CREDENTIALS = "openChannelCredentials",
   REACT_STORE = "reactStore",
   TOKEN_EXPIRY = "tokenExpiry",
@@ -32,4 +33,5 @@ export type ReactStore = {
   [StoreKey.LOCAL_APPS]: SidekickLocalApp[];
   [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
   [StoreKey.USER_INFO]: DisplayUserInfo;
+  [StoreKey.NEW_APP_LOADING]?: string;
 };

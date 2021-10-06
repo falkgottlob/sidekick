@@ -2,6 +2,7 @@ import React from "react";
 
 import { AppCard } from "@app/components";
 import { useStore } from "@app/StoreContext";
+import { SkLoader } from "@commure/sidekick-components-react";
 import { OpenChannelApps } from "@commure/sidekick-utils";
 
 export const InstalledApps: React.FC = () => {
@@ -23,6 +24,12 @@ export const InstalledApps: React.FC = () => {
             }
           />
         ))}
+      {store?.newAppLoading && (
+        <div className="loading-app">
+          <SkLoader size={30} />
+          <p className="loading-app__text">Installing {store?.newAppLoading}</p>
+        </div>
+      )}
     </div>
   );
 };
