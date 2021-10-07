@@ -1,3 +1,7 @@
+@import "functions";
+@import "variables";
+@import "typography";
+
 .sidekick-app-details {
   font-style: normal;
   text-align: left;
@@ -7,10 +11,13 @@ $details-line-height: 16px;
 
 .app {
   &-section-title {
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 32px;
     padding-left: 20px;
+    line-height: 32px;
+  }
+  &-section-description {
+    padding-left: 20px;
+    color: color(neutral, 600);
+    font-size: 14px;
   }
   &-list-container {
     display: flex;
@@ -34,38 +41,26 @@ $details-line-height: 16px;
     margin-right: 16px;
   }
   &-name {
+    @extend %body-semibold-12-16;
     font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.2px;
+    margin-bottom: 1rem;
   }
   &-categories {
-    font-size: 12px;
-    font-weight: 400;
-    padding-top: 8px;
-    letter-spacing: 0.2px;
-    text-align: left;
-    color: #545d7d;
+    @extend %body-regular-12-16;
+    color: color(neutral, 600);
   }
   &-summary {
-    $padding-top: 8px;
-    font-size: 12px;
-    font-weight: 400;
-    padding-top: $padding-top;
-    letter-spacing: 0.2px;
-    text-align: left;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
-    height: ($details-line-height * 3) + $padding-top;
+    @extend %body-regular-12-16;
+    height: 50px;
   }
+
   &-install-button {
-    height: 28px;
     &--installed {
+      @extend %body-semibold-14-18;
       font-size: 14px;
-      font-weight: 500;
-      color: #8890af;
-      border: transparent;
+      color: color(neutral, 400);
+      border: none;
+      background-color: #ffffff;
       cursor: default;
 
       img {
