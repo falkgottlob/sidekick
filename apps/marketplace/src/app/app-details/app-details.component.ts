@@ -81,7 +81,6 @@ export class AppDetailsComponent {
   }
 
   install(app: AppDisplayDetails) {
-    this.eventService.dispatchAction(Actions.NEW_APP_INSTALL, `${app.name}`);
     app.isLoading = true;
     if (!app.bundle) {
       window.alert(
@@ -90,6 +89,7 @@ export class AppDetailsComponent {
       app.isLoading = false;
       throw new Error(`${app.name} (id: ${app.id}) is missing a bundle`);
     }
+    this.eventService.dispatchAction(Actions.NEW_APP_INSTALL, `${app.name}`);
     this.sendInstallRequest(app).subscribe(
       async (res: OwnershipModelResponse) => {
         // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
@@ -105,6 +105,7 @@ export class AppDetailsComponent {
               this.eventService.dispatchAction(Actions.APP_INSTALLED);
             }
           } catch (e) {
+            app.isLoading = false;
             console.error(e);
           }
         }
