@@ -83,6 +83,7 @@ class WindowManager {
       } else {
         this.window?.setBounds(getSidecarBounds(this.workArea), false);
       }
+      this.googleAuthWindow?.setBounds(getBrowserViewBounds(this.workArea));
     }
   };
 

@@ -6,7 +6,7 @@
       <div>
         <h3 class="app-name">{{ app.name }}</h3>
         <p *ngIf="app.categories" class="app-categories">
-          {{ app.categories }}
+          {{ app.categories.join(", ") }}
         </p>
         <p *ngIf="app.summary" class="app-summary">{{ app.summary }}</p>
         <sk-button
