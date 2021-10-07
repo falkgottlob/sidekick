@@ -68,5 +68,18 @@ $details-line-height: 16px;
         margin-right: 4px;
       }
     }
+    &--loader,
+    &--installed {
+      padding-top: 4px;
+      background-color: #ffffff;
+    }
+
+    &--loader {
+      height: 28px;
+      width: 99px;
+      border: 1px solid;
+      border-radius: 4px;
+      border-color: #4369f4;
+    }
   }
 }

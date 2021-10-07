@@ -13,8 +13,8 @@
         </p>
         <p *ngIf="app.summary" class="app-summary">{{ app.summary }}</p>
         <sk-button
-          *ngIf="app.isInstalled !== true"
           size="small"
+          *ngIf="app.isInstalled !== true && app.isLoading === false"
           icon="ARROW_DOWN"
           (click)="install(app)"
           variant="secondary"
@@ -23,6 +23,9 @@
         >
           Install
         </sk-button>
+        <button *ngIf="app.isLoading" class="app-install-button--loader">
+          <sk-loader size="16"></sk-loader>
+        </button>
         <button
           *ngIf="app.isInstalled"
           class="app-install-button--installed"

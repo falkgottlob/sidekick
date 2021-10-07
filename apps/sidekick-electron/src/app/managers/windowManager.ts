@@ -83,6 +83,7 @@ class WindowManager {
       } else {
         this.window?.setBounds(getSidecarBounds(this.workArea), false);
       }
+      this.googleAuthWindow?.setBounds(getBrowserViewBounds(this.workArea));
     }
   };
 
@@ -225,8 +226,13 @@ class WindowManager {
   }
 
   handleActions(message: EventToApp) {
+    if (message.type === Actions.NEW_APP_INSTALL) {
+      StoreManager.setReactStoreValue(
+        StoreKey.NEW_APP_LOADING,
+        message.payload as string
+      );
+    }
     if (message.type === Actions.APP_INSTALLED) {
-      this.window?.webContents.reload();
       EventManager.track(EventType.INSTALL_APP, EventScreen.EXPLORE_APPS);
       openChannelManager.updateInstalledApps();
     }
