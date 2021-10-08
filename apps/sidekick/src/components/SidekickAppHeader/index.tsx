@@ -1,17 +1,17 @@
 import React from "react";
 
-import { IconApp } from "@app/components";
+import { CardMenu, IconApp } from "@app/components";
 import { SkButton } from "@commure/sidekick-components-react";
-import { AppInfo } from "@commure/sidekick-utils";
+import { SidekickAppInfo } from "@commure/sidekick-utils";
 
 const BASE_CLASS = "sidekick-app-header";
 
 interface Props {
   onClose: () => void;
-  headerInfo: AppInfo;
+  headerInfo: SidekickAppInfo;
 }
 export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
-  const { name, icon, category } = headerInfo;
+  const { id, name, icon, category } = headerInfo;
 
   return (
     <div className={BASE_CLASS}>
@@ -39,6 +39,13 @@ export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
         </div>
 
         <div className={`${BASE_CLASS}__icons`}>
+          <CardMenu
+            aboutAction={() => {}}
+            id={id}
+            onRemove={() => {}}
+            removalAction="Uninstall"
+            popover="left"
+          />
           <SkButton
             className={`${BASE_CLASS}__close-icon`}
             onClick={onClose}

@@ -19,6 +19,7 @@ export const InstalledApps: React.FC = () => {
       state: {
         path: pathToInstalledApp,
         appInfo: {
+          id: app.appId,
           name: app.name,
           icon: app.customData?.icon
             ? `https:${app.customData?.icon}`
@@ -51,6 +52,7 @@ export const InstalledApps: React.FC = () => {
           <AppCard
             key={installedApp.appId}
             id={installedApp.appId}
+            aboutAction={() => {}}
             category={installedApp.customData?.categories?.join(", ") || ""}
             name={installedApp.name}
             icon={
@@ -59,6 +61,8 @@ export const InstalledApps: React.FC = () => {
                 : undefined
             }
             onSelect={() => onSelect(installedApp)}
+            onRemove={() => {}}
+            removalAction="Uninstall"
           />
         ))}
       {store?.newAppLoading && (
