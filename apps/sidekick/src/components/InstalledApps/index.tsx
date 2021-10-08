@@ -4,10 +4,46 @@ import { AppCard } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
 import { OpenChannelApps } from "@commure/sidekick-utils";
+import { useHistory } from "react-router-dom";
 
 export const InstalledApps: React.FC = () => {
   const store = useStore();
+  const history = useHistory();
   // TODO: PLAT2-7962 implement uninstall functionality
+  const routeToInstalledApp = (
+    pathToInstalledApp: string,
+    app: OpenChannelApps
+  ) => {
+    history.push({
+      pathname: "sidekick-app",
+      state: {
+        path: pathToInstalledApp,
+        appInfo: {
+          name: app.name,
+          icon: app.customData?.icon
+            ? `https:${app.customData?.icon}`
+            : undefined,
+          category: app.customData?.categories?.join(", ") || ""
+        }
+      }
+    });
+  };
+  const onSelect = async (app: OpenChannelApps) => {
+    const savedInstalled = store?.installLocations || {};
+    const pathToInstalledApp = savedInstalled[app.appId];
+    if (!pathToInstalledApp) {
+      const currentPlatform = await window.electron.getPlatform();
+      // TODO: PLAT2-9100 create an alert that does not have the electron logo
+      alert(
+        `There was an issue launching this app. Please try to refresh this page by pressing ${
+          currentPlatform === "darwin" ? "Cmd+R" : "Ctrl+R"
+        }`
+      );
+      return;
+    }
+    routeToInstalledApp(pathToInstalledApp, app);
+  };
+
   return (
     <div className="sk-home__apps">
       {store?.installedApps &&
@@ -22,6 +58,7 @@ export const InstalledApps: React.FC = () => {
                 ? `https:${installedApp.customData?.icon}`
                 : undefined
             }
+            onSelect={() => onSelect(installedApp)}
           />
         ))}
       {store?.newAppLoading && (
