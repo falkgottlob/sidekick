@@ -24,7 +24,7 @@ $dev-program-margin: 16px;
     @extend %body-semibold-14-18;
     font-weight: 400;
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 50px;
   }
 
   &__values {
@@ -32,7 +32,7 @@ $dev-program-margin: 16px;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 20px 16px 0;
+    padding: 0 16px 10px;
   }
 
   &__value {
@@ -55,17 +55,19 @@ $dev-program-margin: 16px;
     justify-content: center;
     display: flex;
     flex-direction: column;
+    padding: 0 16px;
 
     sk-button {
-      width: 296px;
+      width: 100%;
       margin-bottom: 16px;
     }
 
     &-section {
       @extend %body-regular-12-16;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       padding: 16px 0;
+      width: 100%;
 
       &--text {
         margin: 0;
@@ -74,13 +76,14 @@ $dev-program-margin: 16px;
 
       &--link {
         cursor: pointer;
+        font-size: 12px;
         font-weight: 600;
         text-decoration: none;
         color: color(primary, 400);
         border: none;
         background: transparent;
-        padding-left: 3px;
-        padding-right: 3px;
+        padding-left: 2px;
+        padding-right: 2px;
       }
 
       input {

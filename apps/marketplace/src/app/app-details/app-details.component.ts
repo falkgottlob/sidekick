@@ -20,6 +20,7 @@ export interface AppDisplayDetails {
   model: AppModelResponse;
   isInstalled: boolean;
   bundle?: string;
+  isLoading?: boolean;
 }
 
 @Component({
@@ -80,12 +81,15 @@ export class AppDetailsComponent {
   }
 
   install(app: AppDisplayDetails) {
+    app.isLoading = true;
     if (!app.bundle) {
       window.alert(
         `${app.name} cannot be installed because it is missing a bundled file`
       );
+      app.isLoading = false;
       throw new Error(`${app.name} (id: ${app.id}) is missing a bundle`);
     }
+    this.eventService.dispatchAction(Actions.NEW_APP_INSTALL, `${app.name}`);
     this.sendInstallRequest(app).subscribe(
       async (res: OwnershipModelResponse) => {
         // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
@@ -97,9 +101,11 @@ export class AppDetailsComponent {
             );
             if (downloadResult === "installed") {
               app.isInstalled = true;
+              app.isLoading = false;
               this.eventService.dispatchAction(Actions.APP_INSTALLED);
             }
           } catch (e) {
+            app.isLoading = false;
             console.error(e);
           }
         }

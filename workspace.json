@@ -33,6 +33,11 @@
                 "output": "apps/marketplace/src/assets/angular-common-components"
               }
             ],
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "libs/sidekick-components/src/scss"
+              ]
+            },
             "styles": [
               "apps/marketplace/src/styles.scss",
               "node_modules/ngx-toastr/toastr.css"
@@ -139,7 +144,7 @@
           "options": {
             "outputPath": "dist/apps/sidekick",
             "index": "apps/sidekick/src/index.html",
-            "main": "apps/sidekick/src/main.tsx",
+            "main": "apps/sidekick/src/Main.tsx",
             "tsConfig": "apps/sidekick/tsconfig.app.json",
             "assets": [
               "apps/sidekick/src/favicon.ico",

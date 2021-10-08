@@ -1,5 +1,5 @@
 import { isDevBypassLoginFeatureFlag, StoreKey } from "@commure/sidekick-utils";
-import { Size, Rectangle } from "electron";
+import { Rectangle } from "electron";
 
 import { App } from "../../app";
 import { StoreManager } from "../../managers";
@@ -22,57 +22,51 @@ export function shouldRefreshTokens(tokenExpiry: string): boolean {
   return currentDateMs >= tokenExpiryMs;
 }
 
-export function getSidecarBounds(screen: Size): Rectangle {
+export function getSidecarBounds(workArea: Rectangle): Rectangle {
   return {
     width: SIDECAR_WIDTH,
-    height: screen.height,
-    x: screen.width - SIDECAR_WIDTH,
-    y: 0
+    height: workArea.height,
+    x: workArea.width - SIDECAR_WIDTH + workArea.x,
+    y: workArea.y
   };
 }
 
-export function getSidecarExtendedBounds(screen: Size): Rectangle {
+export function getSidecarExtendedBounds(workArea: Rectangle): Rectangle {
+  return { ...workArea };
+}
+
+export function getAppViewBounds(workArea: Rectangle): Rectangle {
   return {
-    width: screen.width,
-    height: screen.height,
     x: 0,
-    y: 0
+    y: 0,
+    width: workArea.width - SIDECAR_WIDTH,
+    height: workArea.height
   };
 }
 
-export function getAppViewBounds(screen: Size): Rectangle {
-  return {
-    width: screen.width - SIDECAR_WIDTH,
-    height: screen.height,
-    x: 0,
-    y: 0
-  };
-}
-
-export function getBrowserViewBounds(screen: Size): Rectangle {
+export function getBrowserViewBounds(workArea: Rectangle): Rectangle {
   return {
     x: 0,
     y: TITLE_BAR_HEIGHT,
     width: SIDECAR_WIDTH,
-    height: screen.height
+    height: workArea.height
   };
 }
 
-export function getClosedSidecarBounds(screen: Size): Rectangle {
+export function getClosedSidecarBounds(workArea: Rectangle): Rectangle {
   return {
-    x: screen.width - 1,
-    y: 0,
-    height: screen.height,
+    x: workArea.width - 1 + workArea.x,
+    y: workArea.y,
+    height: workArea.height,
     width: 1
   };
 }
 
-export function getAppStoreBounds(screen: Size): Rectangle {
+export function getAppStoreBounds(workArea: Rectangle): Rectangle {
   return {
-    x: 0,
-    y: 0,
-    width: screen.width - SIDECAR_WIDTH,
-    height: screen.height
+    ...workArea,
+    width: workArea.width - SIDECAR_WIDTH,
+    height: workArea.height
   };
 }
 

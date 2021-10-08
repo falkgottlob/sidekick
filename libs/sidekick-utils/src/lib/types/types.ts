@@ -42,7 +42,8 @@ export enum AppStatus {
 }
 
 export enum Actions {
-  APP_INSTALLED = "appInstalled"
+  APP_INSTALLED = "appInstalled",
+  NEW_APP_INSTALL = "newAppInstall"
 }
 
 export interface StoredAppObject {
