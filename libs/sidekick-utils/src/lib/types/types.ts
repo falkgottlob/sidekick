@@ -40,6 +40,16 @@ export interface EventToApp {
   payload?: unknown;
 }
 
+export enum AppRemovalType {
+  DELETE = "Delete",
+  UNINSTALL = "Uninstall"
+}
+
+export enum Popover {
+  BOTTOM = "bottom",
+  LEFT = "left"
+}
+
 export enum AppStatus {
   DRAFT = "Draft",
   PENDING = "Pending",

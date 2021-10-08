@@ -3,7 +3,7 @@ import React from "react";
 import { AppCard } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
-import { OpenChannelApps } from "@commure/sidekick-utils";
+import { AppRemovalType, OpenChannelApps } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
 export const InstalledApps: React.FC = () => {
@@ -71,7 +71,7 @@ export const InstalledApps: React.FC = () => {
             }
             onSelect={() => onSelect(installedApp)}
             onRemove={uninstallApp}
-            removalAction="Uninstall"
+            removalType={AppRemovalType.UNINSTALL}
           />
         ))}
       {store?.newAppLoading && (

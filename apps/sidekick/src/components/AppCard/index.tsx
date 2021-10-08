@@ -1,7 +1,7 @@
 import React from "react";
 
 import { IconApp, AppStatusTag, CardMenu } from "@app/components";
-import { AppStatus } from "@commure/sidekick-utils";
+import { AppStatus, AppRemovalType } from "@commure/sidekick-utils";
 
 interface AppCardProps {
   id: string;
@@ -15,7 +15,7 @@ interface AppCardProps {
   status?: AppStatus;
   onRemove?: (appId: string) => void;
   onSelect?: () => void;
-  removalAction?: "Delete" | "Uninstall";
+  removalType?: AppRemovalType;
 }
 
 const BASE_CLASS = "app-card";
@@ -32,7 +32,7 @@ export const AppCard: React.FC<AppCardProps> = ({
   status,
   onRemove,
   onSelect,
-  removalAction = "Delete"
+  removalType
 }) => {
   const handleSelect = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -72,7 +72,7 @@ export const AppCard: React.FC<AppCardProps> = ({
             aboutAction={aboutAction}
             id={id}
             onRemove={onRemove}
-            removalAction={removalAction}
+            removalType={removalType}
           />
         </div>
 
