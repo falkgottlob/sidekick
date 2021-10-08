@@ -1,20 +1,21 @@
-import React, { useState, useRef, useEffect } from "react";
+import React from "react";
 
-import { IconApp, AppStatusTag } from "@app/components";
-import { SkButton, SkIcon } from "@commure/sidekick-components-react";
+import { IconApp, AppStatusTag, CardMenu } from "@app/components";
 import { AppStatus } from "@commure/sidekick-utils";
 
 interface AppCardProps {
   id: string;
   name: string;
+  aboutAction?: () => void;
   category?: string;
   description?: string;
   icon?: string;
   iconNotify?: boolean;
   version?: string;
   status?: AppStatus;
-  onDelete?: (appId: string) => void;
+  onRemove?: (appId: string) => void;
   onSelect?: () => void;
+  removalAction?: "Delete" | "Uninstall";
 }
 
 const BASE_CLASS = "app-card";
@@ -22,72 +23,20 @@ const BASE_CLASS = "app-card";
 export const AppCard: React.FC<AppCardProps> = ({
   id,
   name,
+  aboutAction,
   category,
   description,
   icon = "default",
   iconNotify,
   version,
   status,
-  onDelete,
-  onSelect
+  onRemove,
+  onSelect,
+  removalAction = "Delete"
 }) => {
-  const node = useRef<HTMLDivElement>(null);
-  const [menuState, setMenuState] = useState(false);
-
-  const handleMenuState = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setMenuState(!menuState);
-  };
-
-  const handleDelete = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    onDelete?.(id);
-    setMenuState(!menuState);
-  };
-
   const handleSelect = (e: React.MouseEvent) => {
     e.preventDefault();
     onSelect?.();
-  };
-
-  const handleOutsideClick = (e: Event) => {
-    const currentNode = node.current;
-
-    const clickedOutside =
-      currentNode !== null && currentNode.contains(e.target as Node) === false;
-
-    if (clickedOutside) {
-      setMenuState(false);
-    }
-  };
-
-  const Menu: React.FC = () => (
-    <div className={getToggleButtonClass()} ref={node}>
-      <SkButton onClick={handleMenuState} isIconOnly icon="KEBAB_MENU" />
-      {menuState && (
-        <ul className={`${BASE_CLASS}__menu`}>
-          <li className={`${BASE_CLASS}__menu-item`} onClick={handleDelete}>
-            <SkIcon icon="MINUS_CIRCLE" color="neutral-800" />
-            <span className={`${BASE_CLASS}__menu-item-text`}>Delete</span>
-          </li>
-        </ul>
-      )}
-    </div>
-  );
-
-  useEffect(() => {
-    document.addEventListener("mousedown", handleOutsideClick);
-
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-    };
-  }, []);
-
-  const getToggleButtonClass = () => {
-    const toggleButtonClass = `${BASE_CLASS}__action`;
-    return menuState
-      ? `${toggleButtonClass} ${toggleButtonClass}--active`
-      : toggleButtonClass;
   };
 
   const getIconNotifyButtonClass = () => {
@@ -119,7 +68,12 @@ export const AppCard: React.FC<AppCardProps> = ({
             <p className={`${BASE_CLASS}__category`}>{category}</p>
             <p className={`${BASE_CLASS}__desc`}>{description}</p>
           </div>
-          {onDelete && <Menu />}
+          <CardMenu
+            aboutAction={aboutAction}
+            id={id}
+            onRemove={onRemove}
+            removalAction={removalAction}
+          />
         </div>
 
         {(version || status) && (

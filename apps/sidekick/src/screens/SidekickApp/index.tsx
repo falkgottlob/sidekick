@@ -7,12 +7,12 @@ import {
   BROWSER_VIEW_AUTO_RESIZE,
   PROJECT_ERROR
 } from "@app/screens/AppLaunch/constants";
-import { AppInfo } from "@commure/sidekick-utils";
+import { SidekickAppInfo } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
 interface ExpectedLocationState {
   path: string;
-  appInfo: AppInfo;
+  appInfo: SidekickAppInfo;
 }
 const E = window.electron;
 export const SidekickApp: React.FC = () => {

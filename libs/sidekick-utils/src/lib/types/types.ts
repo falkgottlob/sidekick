@@ -25,9 +25,16 @@ export interface SidekickJsonFile {
 
 export interface AppInfo extends SidekickJsonFile {
   createdOn?: string;
-  category?: string;
 }
 
+export interface SidekickAppInfo {
+  aboutApp: () => void;
+  category?: string;
+  icon?: string;
+  id: string;
+  name: string;
+  uninstall: () => void;
+}
 export interface EventToApp {
   type: string;
   payload?: unknown;

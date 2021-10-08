@@ -101,7 +101,7 @@ export const LocalApps: React.FC = () => {
             name={localApp.name}
             description={`Created on ${localApp.description}`}
             onSelect={() => routeToLaunchApp(localApp.path)}
-            onDelete={() => handleDeleteLocalApp(localApp.id)}
+            onRemove={() => handleDeleteLocalApp(localApp.id)}
             status={AppStatus.DRAFT}
             version={localApp.version}
           />
