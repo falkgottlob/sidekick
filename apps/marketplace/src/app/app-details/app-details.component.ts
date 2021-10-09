@@ -89,11 +89,14 @@ export class AppDetailsComponent {
       app.isLoading = false;
       throw new Error(`${app.name} (id: ${app.id}) is missing a bundle`);
     }
-    this.eventService.dispatchAction(Actions.NEW_APP_INSTALL, `${app.name}`);
     this.sendInstallRequest(app).subscribe(
       async (res: OwnershipModelResponse) => {
         // TODO: Will need to grab res.ownershipId in order to uninstall apps (PLAT2-7962)
         if (!Array.isArray(res)) {
+          this.eventService.dispatchAction(
+            Actions.NEW_APP_INSTALL,
+            `${app.name}`
+          );
           try {
             const downloadResult = await this.electronService.downloadAppZip(
               app.bundle,
