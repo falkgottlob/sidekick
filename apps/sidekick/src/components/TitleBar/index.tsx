@@ -2,19 +2,28 @@ import React, { useEffect, useState } from "react";
 
 import { IconCommure } from "@app/components";
 import { SkButton } from "@commure/sidekick-components-react";
-import { EventType, EventScreen } from "@commure/sidekick-utils";
+import {
+  EventType,
+  EventScreen,
+  ExpectedLocationState
+} from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
 const BASE_CLASS = "sk-title-bar";
+
+interface Location {
+  pathname: string;
+  state: ExpectedLocationState;
+}
 
 export const TitleBar: React.FC = () => {
   const [platform, setPlatform] = useState<string | undefined>();
   const [settingsActive, setSettingsActive] = useState<boolean | undefined>(
     false
   );
-
   const history = useHistory();
-  const location = useLocation().pathname;
+  const location: Location = useLocation();
+  const [savedState, setSavedState] = useState<Location>(location);
 
   useEffect(() => {
     window.electron
@@ -30,22 +39,26 @@ export const TitleBar: React.FC = () => {
   };
 
   useEffect(() => {
-    if (location.includes("/settings")) {
+    if (location.pathname.includes("/settings")) {
       setSettingsActive(true);
     } else {
       setSettingsActive(false);
     }
-  }, [location]);
+  }, [location.pathname]);
 
   const handleSettingsToggle = () => {
-    if (location.includes("/settings")) {
+    if (location.pathname.includes("/settings")) {
       if (history.length > 1) {
-        history.goBack();
+        history.push({
+          pathname: savedState.pathname,
+          state: savedState.state
+        });
         window.electron.toggleSettingsInBrowserView("appView");
       } else {
         history.push(`/appView`);
       }
     } else {
+      setSavedState(location);
       history.push(`/settings`);
       window.electron.toggleSettingsInBrowserView("settings");
       window.electron.trackEvent(EventType.OPEN_SETTINGS, EventScreen.MAIN);

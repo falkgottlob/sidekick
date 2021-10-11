@@ -34,9 +34,7 @@
               }
             ],
             "stylePreprocessorOptions": {
-              "includePaths": [
-                "libs/sidekick-components/src/scss"
-              ]
+              "includePaths": ["libs/sidekick-components/src/scss"]
             },
             "styles": [
               "apps/marketplace/src/styles.scss",
