@@ -14,33 +14,34 @@ export class SkButton {
   @Element() hostElement: HTMLSkButtonElement;
 
   /** (optional) The size of the button */
-  @Prop() size: "small" | "large" = "large";
+  @Prop({ mutable: true }) size: "small" | "large" = "large";
   /** (optional) The size adjustment of the button */
-  @Prop() fit: "tight" | "loose" = "tight";
+  @Prop({ mutable: true }) fit: "tight" | "loose" = "tight";
   /** (optional) Button variant */
-  @Prop() variant: "primary" | "secondary" = "primary";
+  @Prop({ mutable: true }) variant: "primary" | "secondary" = "primary";
   /** (optional) whether the button is on a primary color surface */
-  @Prop() isOnPrimary?: boolean = false;
+  @Prop({ mutable: true }) isOnPrimary?: boolean = false;
   /** (optional) If `true`, the button is disabled */
-  @Prop() isDisabled?: boolean = false;
+  @Prop({ mutable: true }) isDisabled?: boolean = false;
   /** (optional) Button type */
   @Prop() type?: "reset" | "submit" | "button";
   /** (optional) Set to `true` when the button contains only an icon */
-  @Prop() isIconOnly?: boolean = false;
+  @Prop({ mutable: true }) isIconOnly?: boolean = false;
   /** (optional) Icon position related to the label */
-  @Prop({ reflect: true }) iconPosition: "before" | "after" = "before";
+  @Prop({ reflect: true, mutable: true }) iconPosition: "before" | "after" =
+    "before";
   /** (optional) aria-label attribute needed for icon-only buttons */
   @Prop() ariaLabel: string;
   /** (optional) When present, an <a> tag will be used */
   @Prop() href?: string;
   /** (optional) The target attribute for the <a> tag */
-  @Prop() target?: string = "_self";
+  @Prop({ mutable: true }) target?: string = "_self";
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
   /** (optional) If `true`, a download is triggered */
-  @Prop() isDownload?: boolean = false;
-  /**(optional) Set the type of button cursor */
-  @Prop() cursor?: string | "default" | "pointer" = "pointer";
+  @Prop({ mutable: true }) isDownload?: boolean = false;
+  /** (optional) Set the type of button cursor */
+  @Prop({ mutable: true }) cursor?: string | "default" | "pointer" = "pointer";
   /** (optional) icon name */
   @Prop() icon?: IconName;
 

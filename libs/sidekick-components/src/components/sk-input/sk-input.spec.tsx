@@ -91,8 +91,8 @@ describe("sk-input", () => {
   });
 
   it("should react on change event", async () => {
-    // const changeSpy = jest.fn();
-    // page.doc.addEventListener('skChange', changeSpy);
+    const changeSpy = jest.fn();
+    page.doc.addEventListener("skChange", changeSpy);
     const inputField = page.root.shadowRoot.querySelector("input");
     inputField.value = TEST_VALUE;
     await inputField.dispatchEvent(new Event("change"));
@@ -102,12 +102,11 @@ describe("sk-input", () => {
     await inputField.dispatchEvent(new Event("change"));
     await page.waitForChanges();
     expect(page.rootInstance.value).toBe("");
-    // expect(changeSpy).toHaveBeenCalled();
+    expect(changeSpy).toHaveBeenCalled();
   });
 
   it("should emit on change", async () => {
     const emitSpy = jest.fn();
-    const emitSpyLegacy = jest.fn();
     page.doc.addEventListener("skChange", emitSpy);
     page.rootInstance.emitChange();
     await page.waitForChanges();
