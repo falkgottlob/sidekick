@@ -61,7 +61,7 @@ export const InstalledApps: React.FC = () => {
           <AppCard
             key={installedApp.appId}
             id={installedApp.appId}
-            aboutAction={displayAboutInfo}
+            onAbout={displayAboutInfo}
             category={installedApp.customData?.categories?.join(", ") || ""}
             name={installedApp.name}
             icon={

@@ -6,7 +6,7 @@ import { AppStatus, AppRemovalType } from "@commure/sidekick-utils";
 interface AppCardProps {
   id: string;
   name: string;
-  aboutAction?: () => void;
+  onAbout?: () => void;
   category?: string;
   description?: string;
   icon?: string;
@@ -23,7 +23,7 @@ const BASE_CLASS = "app-card";
 export const AppCard: React.FC<AppCardProps> = ({
   id,
   name,
-  aboutAction,
+  onAbout,
   category,
   description,
   icon = "default",
@@ -69,7 +69,7 @@ export const AppCard: React.FC<AppCardProps> = ({
             <p className={`${BASE_CLASS}__desc`}>{description}</p>
           </div>
           <CardMenu
-            aboutAction={aboutAction}
+            onAbout={onAbout}
             id={id}
             onRemove={onRemove}
             removalType={removalType}

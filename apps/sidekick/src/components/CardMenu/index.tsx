@@ -6,14 +6,14 @@ import { AppRemovalType, Popover } from "@commure/sidekick-utils";
 const BASE_CLASS = "card-menu";
 
 interface CardMenuProps {
-  aboutAction?: () => void;
+  onAbout?: () => void;
   id: string;
   onRemove?: (appId: string) => void;
   removalType?: AppRemovalType;
   popover?: Popover;
 }
 export const CardMenu: React.FC<CardMenuProps> = ({
-  aboutAction,
+  onAbout,
   id,
   onRemove,
   removalType = AppRemovalType.DELETE,
@@ -42,7 +42,7 @@ export const CardMenu: React.FC<CardMenuProps> = ({
 
   const handleAboutClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    aboutAction?.();
+    onAbout?.();
   };
 
   const handleOutsideClick = (e: Event) => {
@@ -77,7 +77,7 @@ export const CardMenu: React.FC<CardMenuProps> = ({
               {removalType}
             </span>
           </li>
-          {aboutAction && (
+          {onAbout && (
             <li
               className={`${BASE_CLASS}__container-item`}
               onClick={handleAboutClick}
