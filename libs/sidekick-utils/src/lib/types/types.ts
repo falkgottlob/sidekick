@@ -69,5 +69,5 @@ export interface StoredAppObject {
 
 export interface ExpectedLocationState {
   path: string;
-  appInfo: AppInfo;
+  appInfo: SidekickAppInfo;
 }
