@@ -65,7 +65,7 @@
     }
 
     &.sk-button--on-primary {
-      background: color(primary, 400);
+      background: transparent;
       border-radius: 50%;
       line-height: 1;
       @include setSkIconColor(color(neutral, white));
@@ -99,7 +99,7 @@
     }
 
     &.sk-button--on-primary {
-      background: color(primary, 400);
+      background: transparent;
       border-color: color(neutral, white);
       color: color(neutral, white);
 

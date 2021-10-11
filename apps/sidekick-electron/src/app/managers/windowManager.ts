@@ -16,7 +16,6 @@ import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
   RENDERER_APP_NAME,
-  SIDECAR_BACKGROUND_COLOR,
   SIDECAR_LOCAL_URL,
   getAppViewBounds,
   getClosedSidecarBounds,
@@ -105,9 +104,9 @@ class WindowManager {
           preload: resolve(join(__dirname, "preloadWindow.js")),
           devTools: App.isDevelopmentMode()
         },
-        backgroundColor: SIDECAR_BACKGROUND_COLOR,
         resizable: false,
         frame: false,
+        transparent: true,
         closable: false,
         movable: false,
         acceptFirstMouse: true

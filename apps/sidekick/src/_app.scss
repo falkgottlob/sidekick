@@ -12,3 +12,14 @@
   align-content: flex-start;
   background-image: $sidecarGradient;
 }
+
+.is-windows {
+  ::-webkit-scrollbar {
+    width: 5px;
+    background-color: transparent; /* or add it to the track */
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color(neutral, 300);
+    border-radius: 500px;
+  }
+}
