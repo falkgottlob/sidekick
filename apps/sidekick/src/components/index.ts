@@ -1,5 +1,6 @@
 export * from "./AppCard";
 export * from "./AppStatusTag";
+export * from "./CardMenu";
 export * from "./DeveloperProgram";
 export * from "./ErrorBoundary";
 export * from "./Icons";

@@ -25,12 +25,29 @@ export interface SidekickJsonFile {
 
 export interface AppInfo extends SidekickJsonFile {
   createdOn?: string;
-  category?: string;
 }
 
+export interface SidekickAppInfo {
+  aboutApp: () => void;
+  category?: string;
+  icon?: string;
+  id: string;
+  name: string;
+  uninstall: () => void;
+}
 export interface EventToApp {
   type: string;
   payload?: unknown;
+}
+
+export enum AppRemovalType {
+  DELETE = "Delete",
+  UNINSTALL = "Uninstall"
+}
+
+export enum Popover {
+  BOTTOM = "bottom",
+  LEFT = "left"
 }
 
 export enum AppStatus {
@@ -52,5 +69,5 @@ export interface StoredAppObject {
 
 export interface ExpectedLocationState {
   path: string;
-  appInfo: AppInfo;
+  appInfo: SidekickAppInfo;
 }
