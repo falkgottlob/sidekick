@@ -9,7 +9,8 @@ import {
   StoreKey,
   UpdateOpenChannelUser,
   USER_ACCOUNT_ENDPOINT,
-  GET_APPS_ENDPOINT
+  GET_APPS_ENDPOINT,
+  OWNERSHIP_ENDPOINT
 } from "@commure/sidekick-utils";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
@@ -257,6 +258,22 @@ class OpenChannelManager {
     installedApps.forEach((app: OpenChannelApps) => {
       verifyInstallOrDownload(app);
     });
+  }
+
+  async uninstallApp(app: OpenChannelApps) {
+    const headers = this.generateHeaders();
+    const response = await fetch(
+      `${OWNERSHIP_ENDPOINT}/uninstall/${app?.ownership?.ownershipId}}`,
+      {
+        method: "POST",
+        headers
+      }
+    );
+    const uninstallResponse = await response.json();
+    if (response.status === HTTP_OK) {
+      this.updateInstalledApps;
+    }
+    return uninstallResponse;
   }
 }
 

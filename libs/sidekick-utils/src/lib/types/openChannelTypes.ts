@@ -75,11 +75,22 @@ type OpenChannelAppStatus =
   | "approved"
   | "suspended"
   | "rejected";
+
 interface OpenChannelAppStatusResponse {
   value: OpenChannelAppStatus;
   lastUpdated: number;
   modifiedBy: string;
   reason: string;
+}
+
+interface OpenChannelOwnership {
+  appId: string;
+  date: number;
+  developerId: string;
+  ownershipId: string;
+  ownershipStatus: string;
+  ownershipType: string;
+  productKey: string;
 }
 
 interface OpenChannelAppCustomData {
@@ -101,6 +112,7 @@ export interface OpenChannelApps {
   access?: string[];
   restrict?: OpenChannelRestrictResponse;
   allow?: OpenChannelRestrictResponse;
+  ownership: OpenChannelOwnership;
   submittedDate: Date | number;
   created: Date | number;
   rating: number;

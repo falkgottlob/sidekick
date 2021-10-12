@@ -45,6 +45,10 @@ export const InstalledApps: React.FC = () => {
     routeToInstalledApp(pathToInstalledApp, app);
   };
 
+  const removeApplication = (installedApp: OpenChannelApps) => {
+    history.push({ pathname: "uninstall", state: { installedApp } });
+  };
+
   return (
     <div className="sk-home__apps">
       {store?.installedApps &&
@@ -61,7 +65,7 @@ export const InstalledApps: React.FC = () => {
                 : undefined
             }
             onSelect={() => onSelect(installedApp)}
-            onRemove={() => {}}
+            onRemove={() => removeApplication(installedApp)}
             removalAction="Uninstall"
           />
         ))}

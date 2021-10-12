@@ -224,3 +224,7 @@ ipcMain.handle(
     await openChannelManager.updateOpenChannelUser(updateData);
   }
 );
+
+ipcMain.handle("uninstallApp", async (_event, appToUninstall) => {
+  return await openChannelManager.uninstallApp(appToUninstall);
+});
