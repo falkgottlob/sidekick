@@ -17,22 +17,12 @@ interface Location {
 }
 
 export const TitleBar: React.FC = () => {
-  const [platform, setPlatform] = useState<string | undefined>();
   const [settingsActive, setSettingsActive] = useState<boolean | undefined>(
     false
   );
   const history = useHistory();
   const location: Location = useLocation();
   const [savedState, setSavedState] = useState<Location>(location);
-
-  useEffect(() => {
-    window.electron
-      ?.getPlatform()
-      .then(response => {
-        setPlatform(response);
-      })
-      .catch(e => console.error(e));
-  }, []);
 
   const handleToggleView = () => {
     window.electron.toggleView();
@@ -65,7 +55,6 @@ export const TitleBar: React.FC = () => {
     }
   };
 
-  const isMacOs = platform === "darwin";
   const settingsActiveClass = settingsActive
     ? `${BASE_CLASS}__settings--active`
     : "";
@@ -77,7 +66,7 @@ export const TitleBar: React.FC = () => {
         cursor="default"
         isIconOnly
         isOnPrimary
-        icon={isMacOs ? "PUSH" : "MINUS"}
+        icon="PUSH"
       />
       <IconCommure className={`${BASE_CLASS}__logo`} />
       <SkButton

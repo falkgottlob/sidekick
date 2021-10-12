@@ -15,6 +15,7 @@ const trayImagePath = path.resolve(
 
 export const registerTray = (onClick: () => void) => {
   tray ??= new Tray(trayImagePath);
+  tray.setIgnoreDoubleClickEvents(true);
   tray.on("click", onClick);
 };
 
@@ -22,3 +23,5 @@ export const destroyTray = () => {
   tray?.destroy();
   tray = undefined;
 };
+
+export const getTray = (): Tray | undefined => tray;

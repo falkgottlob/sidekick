@@ -43,7 +43,7 @@ export class ElectronEvents {
   };
 
   static removeSetBrowserView = () => {
-    windowManager?.removeSetBrowserView();
+    windowManager?.setBrowserView(null);
   };
   static clearAuthWindow = () => {
     windowManager?.clearGoogleAuthWindow();
@@ -224,3 +224,5 @@ ipcMain.handle(
     await openChannelManager.updateOpenChannelUser(updateData);
   }
 );
+
+ipcMain.handle("getHidden", () => windowManager.isWindowHidden);
