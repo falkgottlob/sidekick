@@ -234,32 +234,6 @@
             "outputPath": "dist/libs/sidekick-components"
           }
         },
-        "sidekick-components-react": {
-          "root": "libs/sidekick-components-react",
-          "sourceRoot": "libs/sidekick-components-react/src",
-          "projectType": "library",
-          "targets": {
-            "build": {
-              "executor": "@nrwl/web:package",
-              "outputs": ["{options.outputPath}"],
-              "options": {
-                "outputPath": "dist/libs/sidekick-components-react",
-                "tsConfig": "libs/sidekick-components-react/tsconfig.lib.json",
-                "project": "libs/sidekick-components-react/package.json",
-                "entryFile": "libs/sidekick-components-react/src/index.ts",
-                "external": ["react/jsx-runtime"],
-                "rollupConfig": "@nrwl/react/plugins/bundle-rollup",
-                "assets": [
-                  {
-                    "glob": "libs/sidekick-components-react/README.md",
-                    "input": ".",
-                    "output": "."
-                  }
-                ]
-              }
-            }
-          }
-        },
         "lint": {
           "executor": "@nrwl/linter:eslint",
           "options": {

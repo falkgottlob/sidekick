@@ -3,13 +3,13 @@ import React from "react";
 import { AppCard } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
-import { OpenChannelApps } from "@commure/sidekick-utils";
+import { AppRemovalType, OpenChannelApps } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
 export const InstalledApps: React.FC = () => {
   const store = useStore();
   const history = useHistory();
-  // TODO: PLAT2-7962 implement uninstall functionality
+
   const routeToInstalledApp = (
     pathToInstalledApp: string,
     app: OpenChannelApps
@@ -24,7 +24,9 @@ export const InstalledApps: React.FC = () => {
           icon: app.customData?.icon
             ? `https:${app.customData?.icon}`
             : undefined,
-          category: app.customData?.categories?.join(", ") || ""
+          category: app.customData?.categories?.join(", ") || "",
+          aboutApp: displayAboutInfo,
+          uninstall: uninstallApp
         }
       }
     });
@@ -45,10 +47,13 @@ export const InstalledApps: React.FC = () => {
     routeToInstalledApp(pathToInstalledApp, app);
   };
 
-  const removeApplication = (installedApp: OpenChannelApps) => {
+  const uninstallApp = (installedApp: OpenChannelApps) => {
     history.push({ pathname: "uninstall", state: { installedApp } });
   };
 
+  const displayAboutInfo = () => {
+    // TODO: define "about" section and display on click (no tickets yet)
+  };
   return (
     <div className="sk-home__apps">
       {store?.installedApps &&
@@ -56,7 +61,7 @@ export const InstalledApps: React.FC = () => {
           <AppCard
             key={installedApp.appId}
             id={installedApp.appId}
-            aboutAction={() => {}}
+            onAbout={displayAboutInfo}
             category={installedApp.customData?.categories?.join(", ") || ""}
             name={installedApp.name}
             icon={
@@ -65,8 +70,8 @@ export const InstalledApps: React.FC = () => {
                 : undefined
             }
             onSelect={() => onSelect(installedApp)}
-            onRemove={() => removeApplication(installedApp)}
-            removalAction="Uninstall"
+            onRemove={() => uninstallApp(installedApp)}
+            removalType={AppRemovalType.UNINSTALL}
           />
         ))}
       {store?.newAppLoading && (

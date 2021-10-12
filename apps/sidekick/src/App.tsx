@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 
 import { PrivateRoute, TitleBar } from "@app/components";
 import { Home, Login, Settings, SidekickApp, AppLaunch, Uninstall } from "@app/screens";
@@ -10,8 +10,21 @@ import { StoreProvider } from "./StoreContext";
 import "./styles/all.scss";
 
 export const App: React.FC = () => {
+  const [platform, setPlatform] = useState<string | undefined>();
+
+  useEffect(() => {
+    window.electron
+      ?.getPlatform()
+      .then(response => {
+        setPlatform(response);
+      })
+      .catch(e => console.error(e));
+  }, []);
+
+  const isWindows = platform !== "darwin" && platform?.includes("win");
+
   return (
-    <div className="sidekick-body">
+    <div className={`sidekick-body ${isWindows ? "is-windows" : ""}`}>
       <StoreProvider>
         <Router>
           <Route component={TitleBar} />

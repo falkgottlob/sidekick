@@ -1,12 +1,12 @@
-import React, { useState, useRef, useEffect } from "react";
+import React from "react";
 
 import { IconApp, AppStatusTag, CardMenu } from "@app/components";
-import { AppStatus } from "@commure/sidekick-utils";
+import { AppStatus, AppRemovalType } from "@commure/sidekick-utils";
 
 interface AppCardProps {
   id: string;
   name: string;
-  aboutAction?: () => void;
+  onAbout?: () => void;
   category?: string;
   description?: string;
   icon?: string;
@@ -15,7 +15,7 @@ interface AppCardProps {
   status?: AppStatus;
   onRemove?: (appId: string) => void;
   onSelect?: () => void;
-  removalAction?: "Delete" | "Uninstall";
+  removalType?: AppRemovalType;
 }
 
 const BASE_CLASS = "app-card";
@@ -23,7 +23,7 @@ const BASE_CLASS = "app-card";
 export const AppCard: React.FC<AppCardProps> = ({
   id,
   name,
-  aboutAction,
+  onAbout,
   category,
   description,
   icon = "default",
@@ -32,7 +32,7 @@ export const AppCard: React.FC<AppCardProps> = ({
   status,
   onRemove,
   onSelect,
-  removalAction = "Delete"
+  removalType
 }) => {
   const handleSelect = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -69,10 +69,10 @@ export const AppCard: React.FC<AppCardProps> = ({
             <p className={`${BASE_CLASS}__desc`}>{description}</p>
           </div>
           <CardMenu
-            aboutAction={aboutAction}
+            onAbout={onAbout}
             id={id}
             onRemove={onRemove}
-            removalAction={removalAction}
+            removalType={removalType}
           />
         </div>
 

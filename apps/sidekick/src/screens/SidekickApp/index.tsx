@@ -7,13 +7,9 @@ import {
   BROWSER_VIEW_AUTO_RESIZE,
   PROJECT_ERROR
 } from "@app/screens/AppLaunch/constants";
-import { SidekickAppInfo } from "@commure/sidekick-utils";
+import { ExpectedLocationState } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
-interface ExpectedLocationState {
-  path: string;
-  appInfo: SidekickAppInfo;
-}
 const E = window.electron;
 export const SidekickApp: React.FC = () => {
   const history = useHistory();
@@ -56,7 +52,9 @@ export const SidekickApp: React.FC = () => {
       }
       launchBrowserView(`${path}/index.html`);
     } catch (error) {
-      addError(error.toString());
+      addError(
+        `This app may have an unexpected bundle type: ${error.toString()}`
+      );
     }
   };
 
@@ -93,7 +91,7 @@ export const SidekickApp: React.FC = () => {
   return (
     <>
       <SidekickAppHeader onClose={() => handleClose()} headerInfo={appInfo} />
-      <AppDeveloperBody isLoading={loading} />;
+      <AppDeveloperBody isLoading={loading} />
     </>
   );
 };

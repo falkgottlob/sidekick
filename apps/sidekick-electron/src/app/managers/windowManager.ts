@@ -16,7 +16,6 @@ import {
   APP_URL,
   DEFAULT_WEB_PREFERENCES,
   RENDERER_APP_NAME,
-  SIDECAR_BACKGROUND_COLOR,
   SIDECAR_LOCAL_URL,
   getAppViewBounds,
   getClosedSidecarBounds,
@@ -105,9 +104,9 @@ class WindowManager {
           preload: resolve(join(__dirname, "preloadWindow.js")),
           devTools: App.isDevelopmentMode()
         },
-        backgroundColor: SIDECAR_BACKGROUND_COLOR,
         resizable: false,
         frame: false,
+        transparent: true,
         closable: false,
         movable: false,
         acceptFirstMouse: true
@@ -138,6 +137,7 @@ class WindowManager {
           StoreKey.TOKEN_EXPIRY
         );
         if (shouldForceLogout(inactiveTime)) {
+          this.closeBrowserView();
           this.logout().catch(e => console.error(e));
         }
         if (
@@ -266,18 +266,20 @@ class WindowManager {
           this.appView?.setBounds(boundaries);
         })
         .catch(e => console.error(e));
-      this.appView.webContents.on("did-finish-load", () => {
-        this.appView.webContents.send("did-finish-load");
-      });
-      this.appView.webContents.on(
-        "did-fail-load",
-        (_event, errorCode, errorDescription) => {
-          this.appView.webContents.send("did-fail-load", [
-            errorCode,
-            errorDescription
-          ]);
-        }
-      );
+      if (this.appView) {
+        this.appView.webContents.on("did-finish-load", () => {
+          this.window?.webContents.send("did-finish-load");
+        });
+        this.appView.webContents.on(
+          "did-fail-load",
+          (_event, errorCode, errorDescription) => {
+            this.window?.webContents.send("did-fail-load", [
+              errorCode,
+              errorDescription
+            ]);
+          }
+        );
+      }
     }
   }
 

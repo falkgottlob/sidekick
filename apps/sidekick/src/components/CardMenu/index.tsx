@@ -1,24 +1,27 @@
 import React, { useEffect, useState, useRef } from "react";
+
 import { SkButton, SkIcon } from "@commure/sidekick-components-react";
+import { AppRemovalType, Popover } from "@commure/sidekick-utils";
 
 const BASE_CLASS = "card-menu";
 
 interface CardMenuProps {
-  aboutAction?: () => void;
+  onAbout?: () => void;
   id: string;
   onRemove?: (appId: string) => void;
-  removalAction: "Delete" | "Uninstall";
-  popover?: "bottom" | "left";
+  removalType?: AppRemovalType;
+  popover?: Popover;
 }
 export const CardMenu: React.FC<CardMenuProps> = ({
-  aboutAction,
+  onAbout,
   id,
   onRemove,
-  removalAction,
-  popover = "bottom"
+  removalType = AppRemovalType.DELETE,
+  popover = Popover.BOTTOM
 }) => {
   const node = useRef<HTMLDivElement>(null);
   const [menuState, setMenuState] = useState(false);
+
   const getToggleButtonClass = () => {
     const toggleButtonClass = `${BASE_CLASS}__action`;
     return menuState
@@ -38,8 +41,9 @@ export const CardMenu: React.FC<CardMenuProps> = ({
 
   const handleAboutClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    aboutAction?.();
+    onAbout?.();
   };
+
   const handleOutsideClick = (e: Event) => {
     const currentNode = node.current;
     const clickedOutside =
@@ -69,10 +73,10 @@ export const CardMenu: React.FC<CardMenuProps> = ({
           >
             <SkIcon icon="MINUS_CIRCLE" color="neutral-800" />
             <span className={`${BASE_CLASS}__container-item-text`}>
-              {removalAction}
+              {removalType}
             </span>
           </li>
-          {aboutAction && (
+          {onAbout && (
             <li
               className={`${BASE_CLASS}__container-item`}
               onClick={handleAboutClick}

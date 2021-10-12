@@ -24,7 +24,7 @@ const BASE_CLASS = "sk-input";
 })
 export class SkInput {
   /** (optional) Input type */
-  @Prop() type?:
+  @Prop({ mutable: true }) type?:
     | "email"
     | "hidden"
     | "number"
@@ -34,25 +34,25 @@ export class SkInput {
     | "date"
     | "url" = "text";
   /** (optional) Input name */
-  @Prop() name?: string = "";
+  @Prop({ mutable: true }) name?: string = "";
   /** (optional) Input label */
-  @Prop() label: string = "";
+  @Prop({ mutable: true }) label = "";
   /** (optional) Input size */
-  @Prop() size?: "normal" | "medium" | "small" = "normal";
+  @Prop({ mutable: true }) size?: "normal" | "medium" | "small" = "normal";
   /** (optional) The size adjustment of the input */
-  @Prop() fit: "tight" | "loose" = "tight";
+  @Prop({ mutable: true }) fit: "tight" | "loose" = "tight";
   /** (optional) Input helper text */
-  @Prop() helperText?: string = "";
+  @Prop({ mutable: true }) helperText?: string = "";
   /** (optional) Input error status */
-  @Prop() hasError?: boolean = false;
+  @Prop({ mutable: true }) hasError?: boolean = false;
   /** (optional) Input max length */
   @Prop() maxLength?: number;
   /** (optional) Input min length */
   @Prop() minLength?: number;
   /** (optional) Input placeHolder */
-  @Prop() placeholder?: string = "";
+  @Prop({ mutable: true }) placeholder?: string = "";
   /** (optional) Input disabled */
-  @Prop() isDisabled?: boolean;
+  @Prop({ mutable: true }) isDisabled?: boolean;
   /** (optional) Input readonly */
   @Prop() isReadonly?: boolean;
   /** (optional) Input required */
@@ -60,7 +60,7 @@ export class SkInput {
   /** (optional) Input value */
   @Prop({ mutable: true }) value?: string | number | null = "";
   /** (optional) Input checkbox id */
-  @Prop() inputId?: string;
+  @Prop({ mutable: true }) inputId?: string;
 
   /** (optional) Injected CSS styles */
   @Prop() styles?: string;
@@ -77,7 +77,17 @@ export class SkInput {
   @Event() skKeyDown: EventEmitter<KeyboardEvent>;
 
   /** Whether the input element has focus */
-  @State() hasFocus: boolean = false;
+  @State() hasFocus = false;
+  /** Whether the input element is connected to dom */
+  @State() isDomConnected = false;
+
+  connectedCallback() {
+    this.isDomConnected = true;
+  }
+
+  disconnectedCallback() {
+    this.isDomConnected = false;
+  }
 
   componentWillLoad() {
     if (this.inputId == null) {
@@ -113,12 +123,16 @@ export class SkInput {
   };
 
   private handleFocus = () => {
-    this.skFocus.emit();
+    if (this.isDomConnected) {
+      this.skFocus.emit();
+    }
     this.hasFocus = true;
   };
 
   private handleBlur = () => {
-    this.skBlur.emit();
+    if (this.isDomConnected) {
+      this.skBlur.emit();
+    }
     this.hasFocus = false;
   };
 
