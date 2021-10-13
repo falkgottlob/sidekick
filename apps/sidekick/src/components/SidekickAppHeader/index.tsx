@@ -60,7 +60,7 @@ export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
 
         <div className={`${BASE_CLASS}__icons`}>
           <CardMenu
-            onAbout={handleAboutInfo}
+            onAbout={aboutApp && handleAboutInfo}
             id={app.appId}
             onRemove={uninstall}
             removalType={AppRemovalType.UNINSTALL}

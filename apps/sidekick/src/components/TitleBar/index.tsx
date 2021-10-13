@@ -53,7 +53,9 @@ export const TitleBar: React.FC = () => {
           pathname: savedState.pathname,
           state: savedState.state
         });
-        window.electron.toggleBrowserView("appView");
+        if (savedState.pathname !== "/about-app") {
+          window.electron.toggleBrowserView("appView");
+        }
       } else {
         history.push(`/appView`);
       }

@@ -1,8 +1,9 @@
 import React from "react";
+
 import { SidekickAppHeader } from "@app/components";
+import { SkButton } from "@commure/sidekick-components-react";
 import { OpenChannelApps } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
-import { SkButton } from "@commure/sidekick-components-react";
 
 interface Location {
   pathname: string;

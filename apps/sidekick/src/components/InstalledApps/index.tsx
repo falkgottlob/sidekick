@@ -5,6 +5,7 @@ import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
 import { AppRemovalType, OpenChannelApps } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
+
 interface Location {
   pathname: string;
   state?: unknown;
@@ -23,7 +24,7 @@ export const InstalledApps: React.FC = () => {
       state: {
         path: pathToInstalledApp,
         appInfo: {
-          app: app,
+          app,
           aboutApp: (app: OpenChannelApps, requestingLocation: Location) =>
             displayAboutInfo(app, requestingLocation),
           uninstall: uninstallApp
@@ -51,10 +52,7 @@ export const InstalledApps: React.FC = () => {
     // TODO: PLAT2-7962 implement uninstall functionality
   };
 
-  const displayAboutInfo = async (
-    app: OpenChannelApps,
-    requestingLocation: Location
-  ) => {
+  const formatDeveloperInfo = async (app: OpenChannelApps) => {
     const developers = (await window.electron.getDeveloperInfo()) || {};
     const date = new Date(app.lastUpdated);
     const [month, day, year] = [
@@ -62,19 +60,27 @@ export const InstalledApps: React.FC = () => {
       date.getDate(),
       date.getFullYear()
     ];
-    const displayInfo = {
+    const developerName = developers[app.developerId]?.name;
+    return {
       "Other categories": app.customData?.categories?.join(", ") || "",
       Version: app.version,
       "Last updated": `${month}/${day}/${year}`,
-      "Created by": developers[app.developerId]
+      "Created by": developerName
     };
+  };
+
+  const displayAboutInfo = async (
+    app: OpenChannelApps,
+    requestingLocation: Location
+  ) => {
+    const displayInfo = await formatDeveloperInfo(app);
     history.push({
       pathname: "about-app",
       state: {
-        displayInfo: displayInfo,
-        requestingLocation: requestingLocation,
+        displayInfo,
+        requestingLocation,
         appInfo: {
-          app: app,
+          app,
           uninstall: uninstallApp
         }
       }
