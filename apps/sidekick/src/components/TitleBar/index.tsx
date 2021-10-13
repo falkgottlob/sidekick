@@ -54,10 +54,11 @@ export const TitleBar: React.FC = () => {
           state: savedState.state
         });
         if (savedState.pathname !== "/about-app") {
+          // avoid placing browserView over about app section
           window.electron.toggleBrowserView("appView");
         }
       } else {
-        history.push(`/appView`);
+        history.push("/appView");
       }
     } else {
       setSavedState(location);

@@ -29,9 +29,9 @@ export interface AppInfo extends SidekickJsonFile {
   createdOn?: string;
 }
 
-interface Location {
+export interface Location {
   pathname: string;
-  state: unknown;
+  state?: unknown;
 }
 export interface SidekickAppInfo {
   aboutApp?: (app: OpenChannelApps, location: Location) => void;

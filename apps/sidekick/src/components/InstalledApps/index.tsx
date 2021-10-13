@@ -3,13 +3,12 @@ import React from "react";
 import { AppCard } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
-import { AppRemovalType, OpenChannelApps } from "@commure/sidekick-utils";
+import {
+  AppRemovalType,
+  OpenChannelApps,
+  Location
+} from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
-
-interface Location {
-  pathname: string;
-  state?: unknown;
-}
 
 export const InstalledApps: React.FC = () => {
   const store = useStore();
@@ -60,12 +59,11 @@ export const InstalledApps: React.FC = () => {
       date.getDate(),
       date.getFullYear()
     ];
-    const developerName = developers[app.developerId]?.name;
     return {
       "Other categories": app.customData?.categories?.join(", ") || "",
       Version: app.version,
       "Last updated": `${month}/${day}/${year}`,
-      "Created by": developerName
+      "Created by": developers[app.developerId]?.name
     };
   };
 

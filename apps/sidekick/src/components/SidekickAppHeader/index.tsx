@@ -9,19 +9,19 @@ import {
 } from "@commure/sidekick-utils";
 import { useLocation } from "react-router-dom";
 
-const BASE_CLASS = "sidekick-app-header";
-
-interface Location {
-  pathname: string;
-  state: unknown;
-}
 interface Props {
   onClose: () => void;
   headerInfo: SidekickAppInfo;
+  popover?: Popover;
 }
-export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
+const BASE_CLASS = "sidekick-app-header";
+export const SidekickAppHeader: React.FC<Props> = ({
+  onClose,
+  headerInfo,
+  popover = Popover.LEFT
+}) => {
   const { aboutApp, app, uninstall } = headerInfo;
-  const location: Location = useLocation();
+  const location = useLocation();
 
   const icon = app.customData?.icon
     ? `https:${app.customData?.icon}`
@@ -64,7 +64,7 @@ export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
             id={app.appId}
             onRemove={uninstall}
             removalType={AppRemovalType.UNINSTALL}
-            popover={Popover.LEFT}
+            popover={popover}
           />
           <SkButton
             className={`${BASE_CLASS}__close-icon`}

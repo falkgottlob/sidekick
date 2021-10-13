@@ -2,17 +2,17 @@ import React from "react";
 
 import { SidekickAppHeader } from "@app/components";
 import { SkButton } from "@commure/sidekick-components-react";
-import { OpenChannelApps } from "@commure/sidekick-utils";
+import { OpenChannelApps, Popover } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
-interface Location {
+interface ExpectedLocation {
   pathname: string;
   state: {
     displayInfo: {
-      devloperName: string | undefined;
-      lastUpdated: string;
+      categories: string;
       version: number;
-      categories: string | undefined;
+      lastUpdated: string;
+      devloperName: string | undefined;
     };
     requestingLocation: {
       pathname: string;
@@ -28,22 +28,27 @@ const BASE_CLASS = "about-app";
 
 export const AboutApp = () => {
   const history = useHistory();
-  const location: Location = useLocation();
-  const developerInfo = location.state?.displayInfo;
+  const location: ExpectedLocation = useLocation();
+  const developerInfo = location?.state.displayInfo;
 
   const backToApp = () => {
-    const stateToPush = location.state.requestingLocation;
+    const stateToPush = location?.state.requestingLocation;
     if (stateToPush.pathname === "/sidekick-app") {
       window.electron.toggleBrowserView("appView");
     }
     history.push(stateToPush);
   };
+  const backToList = () => {
+    window.electron.closeBrowserView("developerView");
+    history.push("/appView");
+  };
   return (
     <div className={BASE_CLASS}>
       <div className={`${BASE_CLASS}__header`}>
         <SidekickAppHeader
-          onClose={backToApp}
-          headerInfo={location.state?.appInfo}
+          onClose={backToList}
+          headerInfo={location?.state.appInfo}
+          popover={Popover.BOTTOM}
         />
       </div>
       <div className={`${BASE_CLASS}__body`}>
