@@ -1,17 +1,21 @@
 import React from "react";
 
-import { SkButton, SkIcon } from "@commure/sidekick-components-react";
+import { SkButton, SkIcon, SkLoader } from "@commure/sidekick-components-react";
 
 const BASE_CLASS = "sk-error-boundary";
 
 interface ErrorBoundaryProps {
   errorMessage: string;
-  handleCancel: () => void;
+  handleCancel?: () => void;
+  handleTryAgain?: () => void;
+  loading?: boolean;
 }
 
 export const ErrorBoundary: React.FC<ErrorBoundaryProps> = ({
   errorMessage,
-  handleCancel
+  handleCancel,
+  handleTryAgain,
+  loading
 }) => {
   return (
     <div className={BASE_CLASS}>
@@ -19,9 +23,15 @@ export const ErrorBoundary: React.FC<ErrorBoundaryProps> = ({
       <div className={`${BASE_CLASS}__title`}> Something went wrong</div>
       <div className={`${BASE_CLASS}__desc`}>{errorMessage}</div>
 
-      <SkButton fit="loose" onClick={handleCancel}>
-        Try Again
+      <SkButton fit="loose" onClick={handleTryAgain}>
+        {loading ? <SkLoader size={12} /> : "Try Again"}
       </SkButton>
+
+      {!!handleCancel && (
+        <SkButton variant="secondary" fit="loose" onClick={handleCancel}>
+          Cancel
+        </SkButton>
+      )}
     </div>
   );
 };

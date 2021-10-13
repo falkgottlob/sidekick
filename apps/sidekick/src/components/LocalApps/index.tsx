@@ -80,7 +80,7 @@ export const LocalApps: React.FC = () => {
       {errorMessage && (
         <ErrorBoundary
           errorMessage={errorMessage}
-          handleCancel={handleCancel}
+          handleTryAgain={handleCancel}
         />
       )}
       <div className="sk-home__header">

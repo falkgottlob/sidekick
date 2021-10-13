@@ -83,7 +83,7 @@ export const SidekickApp: React.FC = () => {
     return (
       <ErrorBoundary
         errorMessage={errorMessage || ""}
-        handleCancel={handleClose}
+        handleTryAgain={handleClose}
       />
     );
   }

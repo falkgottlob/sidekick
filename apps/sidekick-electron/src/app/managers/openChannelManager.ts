@@ -253,6 +253,7 @@ class OpenChannelManager {
     const ownedApps: OpenChannelAppResponse = await response.json();
     const installedApps = ownedApps?.list || [];
     StoreManager.deleteFromReactStore(StoreKey.NEW_APP_LOADING);
+    StoreManager.deleteFromReactStore(StoreKey.INSTALLED_APPS);
     StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, installedApps);
     // make sure apps are actually installed
     installedApps.forEach((app: OpenChannelApps) => {
@@ -262,8 +263,9 @@ class OpenChannelManager {
 
   async uninstallApp(app: OpenChannelApps) {
     const headers = this.generateHeaders();
+    const uninstallUrl = OWNERSHIP_ENDPOINT + "/uninstall/" + app.ownership.ownershipId;
     const response = await fetch(
-      `${OWNERSHIP_ENDPOINT}/uninstall/${app?.ownership?.ownershipId}}`,
+      uninstallUrl,
       {
         method: "POST",
         headers
@@ -271,6 +273,7 @@ class OpenChannelManager {
     );
     const uninstallResponse = await response.json();
     if (response.status === HTTP_OK) {
+      console.log("heyeeeee updating")
       this.updateInstalledApps;
     }
     return uninstallResponse;
