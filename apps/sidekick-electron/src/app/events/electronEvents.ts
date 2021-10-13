@@ -43,7 +43,7 @@ export class ElectronEvents {
   };
 
   static removeSetBrowserView = () => {
-    windowManager?.removeSetBrowserView();
+    windowManager?.setBrowserView(null);
   };
   static clearAuthWindow = () => {
     windowManager?.clearGoogleAuthWindow();
@@ -228,3 +228,5 @@ ipcMain.handle(
 ipcMain.handle("uninstallApp", async (_event, appToUninstall) => {
   return await openChannelManager.uninstallApp(appToUninstall);
 });
+
+ipcMain.handle("getHidden", () => windowManager.isWindowHidden);

@@ -2,5 +2,12 @@
   "$schema": "http://json-schema.org/schema",
   "cli": "nx",
   "$id": "update-app-version",
-  "type": "object"
+  "type": "object",
+  "properties": {
+    "cleanVersion": {
+      "type": "boolean",
+      "description": "Cleans the app version from the constants.ts file",
+      "default": false
+    }
+  }
 }

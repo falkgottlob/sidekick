@@ -18,20 +18,39 @@ import "./styles/all.scss";
 
 export const App: React.FC = () => {
   const [platform, setPlatform] = useState<string | undefined>();
+  const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
+    // Platform
     window.electron
       ?.getPlatform()
       .then(response => {
         setPlatform(response);
       })
       .catch(e => console.error(e));
+
+    // Hidden state
+    window.electron.electronToReact("setHidden", ([hidden]) =>
+      setHidden(hidden)
+    );
+
+    window.electron
+      .ipcRendererInvoke("getHidden")
+      .then(hidden => setHidden(hidden));
   }, []);
 
   const isWindows = platform !== "darwin" && platform?.includes("win");
 
+  const baseClassNames = [
+    "sidekick-body",
+    hidden && "sidekick-body-hidden",
+    isWindows && "is-windows"
+  ]
+    .filter(name => Boolean(name)) // Remove falsy values
+    .join(" ");
+
   return (
-    <div className={`sidekick-body ${isWindows ? "is-windows" : ""}`}>
+    <div className={baseClassNames}>
       <StoreProvider>
         <Router>
           <Route component={TitleBar} />
