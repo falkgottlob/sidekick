@@ -37,7 +37,7 @@ export class ElectronEvents {
   static folderSelector = () => {
     return dialog.showOpenDialogSync({
       title: "Select the project's folder",
-      buttonLabel: "Select Folder",
+      buttonLabel: "Select folder",
       properties: ["openDirectory"]
     });
   };
