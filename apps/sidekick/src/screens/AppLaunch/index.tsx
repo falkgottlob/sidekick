@@ -165,7 +165,10 @@ export const AppLaunch: React.FC = () => {
 
   if (errorMessage) {
     return (
-      <ErrorBoundary errorMessage={errorMessage} handleTryAgain={handleCancel} />
+      <ErrorBoundary
+        errorMessage={errorMessage}
+        handleTryAgain={handleCancel}
+      />
     );
   }
   return (

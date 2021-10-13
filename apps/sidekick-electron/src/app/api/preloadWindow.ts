@@ -2,7 +2,6 @@ import {
   EventMetadata,
   EventToApp,
   EventType,
-  OpenChannelApps,
   OpenChannelCredentials,
   ReactStore,
   UpdateOpenChannelUser
@@ -98,8 +97,7 @@ const exposedMethods = {
 
   updateOpenChannelUserData(updateData: UpdateOpenChannelUser) {
     return ipcRenderer.invoke("updateOpenChannelUserData", updateData);
-  },
-
+  }
 };
 
 export type SidecarWindowExposedMethods = typeof exposedMethods;

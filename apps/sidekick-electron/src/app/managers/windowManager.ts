@@ -113,6 +113,7 @@ class WindowManager {
       });
       this.window.once("ready-to-show", () => {
         const notifyReact = (newValue: ReactStore) => {
+          console.log("updating store", newValue);
           this.window?.webContents.send("updateStore", newValue);
         };
         StoreManager.getStoreObject().onDidChange(

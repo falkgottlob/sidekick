@@ -30,7 +30,10 @@ export const PrivateRoute: React.FC<PrivateRouteProps> = ({
         }
 
         // check if route is restricted by role
-        console.log("role", store?.openChannelUserInfo?.customData?.sidekickRole)
+        console.log(
+          "role",
+          store?.openChannelUserInfo?.customData?.sidekickRole
+        );
         if (
           roles?.indexOf(
             store?.openChannelUserInfo?.customData?.sidekickRole as UserRole
