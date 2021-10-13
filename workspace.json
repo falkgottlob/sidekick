@@ -454,6 +454,18 @@
             "outputPath": "dist/executables"
           }
         },
+        "make-local": {
+          "executor": "@nrwl/workspace:run-commands",
+          "options": {
+            "commands": [
+              "yarn update:envs",
+              "yarn make",
+              "nx workspace-generator updateEnvVars --cleanEnvs",
+              "nx workspace-generator updateAppVersion --cleanVersion"
+            ],
+            "parallel": false
+          }
+        },
         "lint": {
           "executor": "@nrwl/linter:eslint",
           "options": {

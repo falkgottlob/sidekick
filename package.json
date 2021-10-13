@@ -11,6 +11,7 @@
     "pack:libraries": "node ./scripts/pack-libraries.mjs",
     "package": "yarn build && nx run sidekick-electron:package",
     "make": "yarn build && nx run sidekick-electron:make",
+    "make:local": "nx run sidekick-electron:make-local",
     "test": "nx run-many --all --target=test",
     "lint": "nx run-many --target=lint --all",
     "e2e": "nx run-many --all --target=e2e",
