@@ -54,7 +54,7 @@ export const InstalledApps: React.FC = () => {
   const displayAboutInfo = () => {
     // TODO: define "about" section and display on click (no tickets yet)
   };
-  console.log("rendering isntqlled apps", store?.installedApps)
+  console.log("rendering isntqlled apps", store?.installedApps);
   return (
     <div className="sk-home__apps">
       {store?.installedApps &&

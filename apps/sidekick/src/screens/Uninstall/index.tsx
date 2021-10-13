@@ -1,8 +1,10 @@
 import React, { useState } from "react";
-import { useHistory, useLocation } from "react-router";
+
 import { ErrorBoundary, IconApp } from "@app/components";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
 import { OpenChannelApps } from "@commure/sidekick-utils";
+
+import { useHistory, useLocation } from "react-router";
 
 const BASE_CLASS = "sk-uninstall-app";
 
@@ -14,7 +16,7 @@ const handleCancel = () => {
   history.back();
 };
 
-export const Uninstall: React.FC<UninstallProps> = ({}) => {
+export const Uninstall: React.FC<UninstallProps> = () => {
   const [uninstalling, setUninstalling] = useState(false);
   const [error, setError] = useState("");
   const history = useHistory();
@@ -28,7 +30,7 @@ export const Uninstall: React.FC<UninstallProps> = ({}) => {
       appToUninstall
     );
     setUninstalling(false);
-    console.log("response", response)
+    console.log("response", response);
     if (response.ownershipId) {
       //await window?.electron?.ipcRendererInvoke("")
       history.push("/app-view");
@@ -39,7 +41,8 @@ export const Uninstall: React.FC<UninstallProps> = ({}) => {
 
   const getUninstallView = () => {
     return (
-      <div className={BASE_CLASS}>c
+      <div className={BASE_CLASS}>
+        c
         {appToUninstall && (
           <div className={`${BASE_CLASS}__logo`}>
             {appToUninstall.customData?.icon === "default" ? (
@@ -57,7 +60,6 @@ export const Uninstall: React.FC<UninstallProps> = ({}) => {
         <p className={`${BASE_CLASS}__desc`}>
           Are you sure you want to uninstall {appToUninstall.name}?
         </p>
-
         <SkButton fit="loose" onClick={() => handleUninstall(appToUninstall)}>
           {uninstalling ? <SkLoader size={12} /> : "Uninstall"}
         </SkButton>
