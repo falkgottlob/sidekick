@@ -62,11 +62,7 @@ export const App: React.FC = () => {
               roles={[UserRole.DEVELOPER]}
               component={AppLaunch}
             />
-            <PrivateRoute
-              path="/uninstall"
-              roles={[UserRole.DEVELOPER]}
-              component={Uninstall}
-            />
+            <Route path="/uninstall" component={Uninstall} />
             <Route path="/sidekick-app" component={SidekickApp} />
             <Route path="/" component={Login} />
           </Switch>

@@ -1,3 +1,5 @@
+import fs from "fs";
+
 import {
   CSRF_TOKEN_ENDPOINT,
   EXTERNAL_AUTH_ENDPOINT,
@@ -12,10 +14,8 @@ import {
   GET_APPS_ENDPOINT,
   OWNERSHIP_ENDPOINT
 } from "@commure/sidekick-utils";
-import fetch, { Headers, HeadersInit } from "node-fetch";
-
-import fs from "fs";
 import { app } from "electron";
+import fetch, { Headers, HeadersInit } from "node-fetch";
 
 import { HTTP_OK, verifyInstallOrDownload } from "../utils";
 import { StoreManager } from "./storeManager";
@@ -278,27 +278,28 @@ class OpenChannelManager {
     return uninstallResponse;
   }
 
-  cleanUp = (_app: OpenChannelApps) => {
+  cleanUp(appToUninstall: OpenChannelApps) {
     const installedApps = StoreManager.getReactStoreValue(
       StoreKey.INSTALLED_APPS
     );
     const updatedApps = installedApps.filter(
       installedApp =>
-        installedApp.ownership.ownershipId !== _app.ownership.ownershipId
+        installedApp.ownership.ownershipId !==
+        appToUninstall.ownership.ownershipId
     );
     StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, updatedApps);
     const installLocations = StoreManager.getReactStoreValue(
       StoreKey.INSTALL_LOCATIONS
     );
     const pathToUserData = app.getPath("userData");
-    const pathToDelete = pathToUserData + "/" + _app.appId;
+    const pathToDelete = pathToUserData + "/" + appToUninstall.appId;
     try {
       fs.rmdirSync(pathToDelete, { recursive: true });
     } catch (err) {
       console.error(err);
     }
     const updatedLocations = Object.keys(installLocations)
-      .filter(key => key !== _app.appId)
+      .filter(key => key !== appToUninstall.appId)
       .reduce((obj, key) => {
         obj[key] = installLocations[key];
         return obj;
@@ -307,7 +308,7 @@ class OpenChannelManager {
       StoreKey.INSTALL_LOCATIONS,
       updatedLocations
     );
-  };
+  }
 }
 
 export const openChannelManager = new OpenChannelManager();
