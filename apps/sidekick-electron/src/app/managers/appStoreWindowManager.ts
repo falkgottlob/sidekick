@@ -124,6 +124,12 @@ class AppStoreWindowManager {
     this.appStoreWindow?.focus();
   }
 
+  closeWindow() {
+    if (this.appStoreWindow) {
+      this.appStoreWindow.close();
+    }
+  }
+
   isOpen() {
     if (this.appStoreWindow) {
       return !this.appStoreWindow.isDestroyed();

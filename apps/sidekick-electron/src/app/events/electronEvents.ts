@@ -204,6 +204,7 @@ ipcMain.on("openAppStore", () => {
 });
 
 ipcMain.on("logout", () => {
+  appStoreWindowManager.closeWindow();
   windowManager?.logout();
 });
 
