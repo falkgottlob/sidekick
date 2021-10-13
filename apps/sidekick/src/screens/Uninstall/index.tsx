@@ -31,6 +31,7 @@ export const Uninstall: React.FC<UninstallProps> = () => {
     );
     setUninstalling(false);
     if (response.ownershipId) {
+      window.electron?.ipcRendererInvoke("reloadAppStore");
       history.push("/app-view");
     } else if (response?.errors[0]?.message || response?.status !== 200) {
       setError(response?.errors[0]?.message || "No additional information");
@@ -40,7 +41,6 @@ export const Uninstall: React.FC<UninstallProps> = () => {
   const getUninstallView = () => {
     return (
       <div className={BASE_CLASS}>
-        c
         {appToUninstall && (
           <div className={`${BASE_CLASS}__logo`}>
             {appToUninstall.customData?.icon === "default" ? (

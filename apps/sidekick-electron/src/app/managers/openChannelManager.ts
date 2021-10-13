@@ -10,8 +10,7 @@ import {
   UpdateOpenChannelUser,
   USER_ACCOUNT_ENDPOINT,
   GET_APPS_ENDPOINT,
-  OWNERSHIP_ENDPOINT,
-  ReactStore
+  OWNERSHIP_ENDPOINT
 } from "@commure/sidekick-utils";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
