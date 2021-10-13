@@ -3,7 +3,6 @@ import React, { useState } from "react";
 import { ErrorBoundary, IconApp } from "@app/components";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
 import { OpenChannelApps } from "@commure/sidekick-utils";
-
 import { useHistory, useLocation } from "react-router";
 
 const BASE_CLASS = "sk-uninstall-app";
@@ -12,16 +11,16 @@ interface UninstallProps {
   errorMessage: string;
 }
 
-const handleCancel = () => {
-  history.back();
-};
-
 export const Uninstall: React.FC<UninstallProps> = () => {
   const [uninstalling, setUninstalling] = useState(false);
   const [error, setError] = useState("");
   const history = useHistory();
   const location = useLocation<{ installedApp: OpenChannelApps }>();
   const appToUninstall = location.state.installedApp;
+
+  const handleCancel = () => {
+    history.goBack();
+  };
 
   const handleUninstall = async (appToUninstall: OpenChannelApps) => {
     setUninstalling(true);
