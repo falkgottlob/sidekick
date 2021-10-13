@@ -35,9 +35,9 @@ export class ElectronEvents {
   };
 
   static folderSelector = () => {
-    return dialog.showOpenDialog({
+    return dialog.showOpenDialogSync({
       title: "Select the project's folder",
-      buttonLabel: "select folder",
+      buttonLabel: "Select Folder",
       properties: ["openDirectory"]
     });
   };
@@ -154,9 +154,7 @@ ipcMain.handle("updateReactStoreValue", (_event, key, value) => {
   StoreManager.setReactStoreValue(key, value);
 });
 
-ipcMain.handle("folderSelector", () =>
-  ElectronEvents.folderSelector().then(paths => paths.filePaths)
-);
+ipcMain.handle("folderSelector", () => ElectronEvents.folderSelector());
 
 ipcMain.handle("readDirectoryContents", (_event, path: string) =>
   fs.readdirSync(path)
