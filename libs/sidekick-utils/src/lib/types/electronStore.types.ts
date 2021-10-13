@@ -4,6 +4,7 @@ import { OpenChannelApps, OpenChannelUserObject } from "./openChannelTypes";
 import { DisplayUserInfo, SidekickLocalApp, StoredAppObject } from "./types";
 
 export enum StoreKey {
+  DEVELOPER_INFO = "developerInfo",
   INACTIVE_TIME = "inactiveTime",
   INSTALLED_APPS = "installedApps",
   INSTALL_LOCATIONS = "installLocations",

@@ -5,6 +5,10 @@ import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
 import { AppRemovalType, OpenChannelApps } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
+interface Location {
+  pathname: string;
+  state?: unknown;
+}
 
 export const InstalledApps: React.FC = () => {
   const store = useStore();
@@ -19,13 +23,9 @@ export const InstalledApps: React.FC = () => {
       state: {
         path: pathToInstalledApp,
         appInfo: {
-          id: app.appId,
-          name: app.name,
-          icon: app.customData?.icon
-            ? `https:${app.customData?.icon}`
-            : undefined,
-          category: app.customData?.categories?.join(", ") || "",
-          aboutApp: displayAboutInfo,
+          app: app,
+          aboutApp: (app: OpenChannelApps, requestingLocation: Location) =>
+            displayAboutInfo(app, requestingLocation),
           uninstall: uninstallApp
         }
       }
@@ -51,9 +51,36 @@ export const InstalledApps: React.FC = () => {
     // TODO: PLAT2-7962 implement uninstall functionality
   };
 
-  const displayAboutInfo = () => {
-    // TODO: define "about" section and display on click (no tickets yet)
+  const displayAboutInfo = async (
+    app: OpenChannelApps,
+    requestingLocation: Location
+  ) => {
+    const developers = (await window.electron.getDeveloperInfo()) || {};
+    const date = new Date(app.lastUpdated);
+    const [month, day, year] = [
+      date.getMonth(),
+      date.getDate(),
+      date.getFullYear()
+    ];
+    const displayInfo = {
+      "Other categories": app.customData?.categories?.join(", ") || "",
+      Version: app.version,
+      "Last updated": `${month}/${day}/${year}`,
+      "Created by": developers[app.developerId]
+    };
+    history.push({
+      pathname: "about-app",
+      state: {
+        displayInfo: displayInfo,
+        requestingLocation: requestingLocation,
+        appInfo: {
+          app: app,
+          uninstall: uninstallApp
+        }
+      }
+    });
   };
+
   return (
     <div className="sk-home__apps">
       {store?.installedApps &&
@@ -61,7 +88,9 @@ export const InstalledApps: React.FC = () => {
           <AppCard
             key={installedApp.appId}
             id={installedApp.appId}
-            onAbout={displayAboutInfo}
+            onAbout={() =>
+              displayAboutInfo(installedApp, { pathname: "/app-view" })
+            }
             category={installedApp.customData?.categories?.join(", ") || ""}
             name={installedApp.name}
             icon={

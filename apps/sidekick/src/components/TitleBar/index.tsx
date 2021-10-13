@@ -53,14 +53,14 @@ export const TitleBar: React.FC = () => {
           pathname: savedState.pathname,
           state: savedState.state
         });
-        window.electron.toggleSettingsInBrowserView("appView");
+        window.electron.toggleBrowserView("appView");
       } else {
         history.push(`/appView`);
       }
     } else {
       setSavedState(location);
       history.push(`/settings`);
-      window.electron.toggleSettingsInBrowserView("settings");
+      window.electron.toggleBrowserView("remove");
       window.electron.trackEvent(EventType.OPEN_SETTINGS, EventScreen.MAIN);
     }
   };

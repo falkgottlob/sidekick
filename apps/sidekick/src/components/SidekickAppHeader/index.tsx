@@ -7,15 +7,31 @@ import {
   Popover,
   SidekickAppInfo
 } from "@commure/sidekick-utils";
+import { useLocation } from "react-router-dom";
 
 const BASE_CLASS = "sidekick-app-header";
 
+interface Location {
+  pathname: string;
+  state: unknown;
+}
 interface Props {
   onClose: () => void;
   headerInfo: SidekickAppInfo;
 }
 export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
-  const { aboutApp, category, icon, id, name, uninstall } = headerInfo;
+  const { aboutApp, app, uninstall } = headerInfo;
+  const location: Location = useLocation();
+
+  const icon = app.customData?.icon
+    ? `https:${app.customData?.icon}`
+    : undefined;
+  const category = app.customData?.categories?.join(", ") || "";
+
+  const handleAboutInfo = () => {
+    window.electron.toggleBrowserView("remove");
+    aboutApp?.(app, location);
+  };
 
   return (
     <div className={BASE_CLASS}>
@@ -36,7 +52,7 @@ export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
         <div className={`${BASE_CLASS}__content`}>
           <div className={`${BASE_CLASS}__content-main`}>
             <div className={`${BASE_CLASS}__info`}>
-              <p className={`${BASE_CLASS}__name`}>{name}</p>
+              <p className={`${BASE_CLASS}__name`}>{app.name}</p>
               <p className={`${BASE_CLASS}__category`}>{category}</p>
             </div>
           </div>
@@ -44,8 +60,8 @@ export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
 
         <div className={`${BASE_CLASS}__icons`}>
           <CardMenu
-            onAbout={aboutApp}
-            id={id}
+            onAbout={handleAboutInfo}
+            id={app.appId}
             onRemove={uninstall}
             removalType={AppRemovalType.UNINSTALL}
             popover={Popover.LEFT}
