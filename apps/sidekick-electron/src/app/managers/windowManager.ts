@@ -64,15 +64,12 @@ class WindowManager {
     return this.windowWorkArea;
   }
 
-  constructor() {
+  onReady() {
+    screen.on("display-metrics-changed", this.refreshPosition);
     // default to login screen if not an authenticated developer
     if (!anAuthenticatedDeveloper()) {
       StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
     }
-  }
-
-  onReady() {
-    screen.on("display-metrics-changed", this.refreshPosition);
   }
 
   refreshPosition = () => {
