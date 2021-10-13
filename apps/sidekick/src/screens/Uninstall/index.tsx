@@ -30,9 +30,7 @@ export const Uninstall: React.FC<UninstallProps> = () => {
       appToUninstall
     );
     setUninstalling(false);
-    console.log("response", response);
     if (response.ownershipId) {
-      //await window?.electron?.ipcRendererInvoke("")
       history.push("/app-view");
     } else if (response?.errors[0]?.message || response?.status !== 200) {
       setError(response?.errors[0]?.message || "No additional information");

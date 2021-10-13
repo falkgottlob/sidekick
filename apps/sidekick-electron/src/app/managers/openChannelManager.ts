@@ -15,6 +15,9 @@ import {
 } from "@commure/sidekick-utils";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
+import fs from "fs";
+import { app } from "electron";
+
 import { HTTP_OK, verifyInstallOrDownload } from "../utils";
 import { StoreManager } from "./storeManager";
 
@@ -271,17 +274,41 @@ class OpenChannelManager {
     });
     const uninstallResponse = await response.json();
     if (response.status === HTTP_OK) {
-      const installedApps = StoreManager.getReactStoreValue(
-        StoreKey.INSTALLED_APPS
-      );
-      const updatedApps = installedApps.filter(
-        installedApp =>
-          installedApp.ownership.ownershipId !== app.ownership.ownershipId
-      );
-      StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, updatedApps);
+      this.cleanUp(app);
     }
     return uninstallResponse;
   }
+
+  cleanUp = (_app: OpenChannelApps) => {
+    const installedApps = StoreManager.getReactStoreValue(
+      StoreKey.INSTALLED_APPS
+    );
+    const updatedApps = installedApps.filter(
+      installedApp =>
+        installedApp.ownership.ownershipId !== _app.ownership.ownershipId
+    );
+    StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, updatedApps);
+    const installLocations = StoreManager.getReactStoreValue(
+      StoreKey.INSTALL_LOCATIONS
+    );
+    const pathToUserData = app.getPath("userData");
+    const pathToDelete = pathToUserData + "/" + _app.appId;
+    try {
+      fs.rmdirSync(pathToDelete, { recursive: true });
+    } catch (err) {
+      console.error(err);
+    }
+    const updatedLocations = Object.keys(installLocations)
+      .filter(key => key !== _app.appId)
+      .reduce((obj, key) => {
+        obj[key] = installLocations[key];
+        return obj;
+      }, {});
+    StoreManager.setReactStoreValue(
+      StoreKey.INSTALL_LOCATIONS,
+      updatedLocations
+    );
+  };
 }
 
 export const openChannelManager = new OpenChannelManager();
