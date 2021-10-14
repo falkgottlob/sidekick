@@ -72,7 +72,7 @@ export const CardMenu: React.FC<CardMenuProps> = ({
             className={`${BASE_CLASS}__container-item`}
             onClick={handleRemove}
           >
-            <SkIcon icon="MINUS_CIRCLE" color="neutral-800" />
+            <SkIcon icon="MINUS_CIRCLE" color="neutral-700" />
             <span className={`${BASE_CLASS}__container-item-text`}>
               {removalType}
             </span>
@@ -82,7 +82,7 @@ export const CardMenu: React.FC<CardMenuProps> = ({
               className={`${BASE_CLASS}__container-item`}
               onClick={handleAboutClick}
             >
-              <SkIcon icon="INFO" color="neutral-800" />
+              <SkIcon icon="INFO" color="neutral-700" />
               <span className={`${BASE_CLASS}__container-item-text`}>
                 About
               </span>

@@ -8,7 +8,7 @@
   background: color(neutral, white);
   border: 1px solid color(neutral, 100);
   box-sizing: border-box;
-  box-shadow: 0 4px 4px rgba(24, 86, 159, 0.05);
+  box-shadow: 0px 4px 4px rgba(24, 86, 159, 0.05);
   border-radius: 10px;
 }
 .card-menu {
@@ -18,7 +18,6 @@
   padding: 13px;
   margin-bottom: 16px;
   font-weight: 400;
-  @extend %body-semibold-14-18;
 
   &__container {
     &__left {
@@ -27,6 +26,7 @@
       left: 59px;
       top: 43px;
       z-index: 1;
+      padding-bottom: 20px;
       @extend %popover-position-common;
     }
     &__bottom {
@@ -35,16 +35,20 @@
       left: -174px;
       top: 44px;
       z-index: 1;
+      padding-bottom: 24px;
       @extend %popover-position-common;
     }
     &-item {
-      padding: 14px;
+      padding-top: 24px;
+      padding-left: 24px;
       cursor: pointer;
       display: flex;
       align-items: center;
 
       &-text {
         padding-left: 8px;
+        color: color(neutral, 700);
+        @extend %body-regular-14-18;
       }
     }
   }
@@ -54,7 +58,7 @@
     position: relative;
     &--active {
       sk-button::part(base) {
-        background: color(neutral, 100);
+        background: color(neutral, 50);
       }
     }
   }

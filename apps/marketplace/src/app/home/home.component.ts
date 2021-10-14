@@ -223,7 +223,8 @@ export class HomeComponent implements OnInit, OnDestroy {
               model: app.model[0],
               isInstalled: ownedIds.has(app.appId),
               bundle: app.customData?.bundle,
-              isLoading: false
+              isLoading: false,
+              version: app.version
             };
           }
         );
