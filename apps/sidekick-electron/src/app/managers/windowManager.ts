@@ -362,7 +362,7 @@ class WindowManager {
     return false;
   }
 
-  toggleSettingsView() {
+  removeBrowserView() {
     const currentView = this.window.getBrowserView();
 
     if (currentView !== null) {
@@ -380,8 +380,8 @@ class WindowManager {
 
   toggleBrowserView(view: string) {
     switch (view) {
-      case "settings":
-        this.toggleSettingsView();
+      case "remove":
+        this.removeBrowserView();
         break;
       case "appView":
         this.toggleAppView();

@@ -7,15 +7,31 @@ import {
   Popover,
   SidekickAppInfo
 } from "@commure/sidekick-utils";
-
-const BASE_CLASS = "sidekick-app-header";
+import { useLocation } from "react-router-dom";
 
 interface Props {
   onClose: () => void;
   headerInfo: SidekickAppInfo;
+  popover?: Popover;
 }
-export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
-  const { aboutApp, category, icon, id, name, uninstall } = headerInfo;
+const BASE_CLASS = "sidekick-app-header";
+export const SidekickAppHeader: React.FC<Props> = ({
+  onClose,
+  headerInfo,
+  popover = Popover.LEFT
+}) => {
+  const { aboutApp, app, uninstall } = headerInfo;
+  const location = useLocation();
+
+  const icon = app.customData?.icon
+    ? `https:${app.customData?.icon}`
+    : undefined;
+  const category = app.customData?.categories?.join(", ") || "";
+
+  const handleAboutInfo = () => {
+    window.electron.toggleBrowserView("remove");
+    aboutApp?.(app, location);
+  };
 
   return (
     <div className={BASE_CLASS}>
@@ -36,7 +52,7 @@ export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
         <div className={`${BASE_CLASS}__content`}>
           <div className={`${BASE_CLASS}__content-main`}>
             <div className={`${BASE_CLASS}__info`}>
-              <p className={`${BASE_CLASS}__name`}>{name}</p>
+              <p className={`${BASE_CLASS}__name`}>{app.name}</p>
               <p className={`${BASE_CLASS}__category`}>{category}</p>
             </div>
           </div>
@@ -44,11 +60,11 @@ export const SidekickAppHeader: React.FC<Props> = ({ onClose, headerInfo }) => {
 
         <div className={`${BASE_CLASS}__icons`}>
           <CardMenu
-            onAbout={aboutApp}
-            id={id}
+            onAbout={aboutApp && handleAboutInfo}
+            id={app.appId}
             onRemove={uninstall}
             removalType={AppRemovalType.UNINSTALL}
-            popover={Popover.LEFT}
+            popover={popover}
           />
           <SkButton
             className={`${BASE_CLASS}__close-icon`}

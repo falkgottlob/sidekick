@@ -9,7 +9,8 @@ import {
   StoreKey,
   UpdateOpenChannelUser,
   USER_ACCOUNT_ENDPOINT,
-  GET_APPS_ENDPOINT
+  GET_APPS_ENDPOINT,
+  GET_DEVELOPER_ENDPOINT
 } from "@commure/sidekick-utils";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
@@ -240,6 +241,24 @@ class OpenChannelManager {
     return newUser;
   }
 
+  async extractDeveloperInfo(app: OpenChannelApps, headers: HeadersInit) {
+    const response = await fetch(
+      `${GET_DEVELOPER_ENDPOINT}/${app.developerId}`,
+      {
+        method: "GET",
+        headers
+      }
+    );
+    const developerProfile = await response.json();
+    const currentDevelopers =
+      StoreManager.getElectronStoreValue(StoreKey.DEVELOPER_INFO) || {};
+    currentDevelopers[app.developerId] = developerProfile;
+    StoreManager.setElectronStoreValue(
+      StoreKey.DEVELOPER_INFO,
+      currentDevelopers
+    );
+  }
+
   async updateInstalledApps() {
     const headers = this.generateHeaders();
     const response = await fetch(
@@ -256,6 +275,7 @@ class OpenChannelManager {
     // make sure apps are actually installed
     installedApps.forEach((app: OpenChannelApps) => {
       verifyInstallOrDownload(app);
+      this.extractDeveloperInfo(app, headers);
     });
   }
 }
