@@ -128,3 +128,17 @@ export interface OpenChannelAppResponse {
   pageNumber: number;
   list: OpenChannelApps[];
 }
+
+export interface OpenChannelDeveloper {
+  developerId: string;
+  accountCount?: number;
+  appCount?: number;
+  created: number;
+  customData?: unknown;
+  name?: string;
+  type?: string;
+}
+
+export interface StoredDevelopers {
+  [developerId: string]: OpenChannelDeveloper;
+}

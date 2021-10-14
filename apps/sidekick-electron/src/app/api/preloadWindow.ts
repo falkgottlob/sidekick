@@ -4,7 +4,8 @@ import {
   EventType,
   OpenChannelCredentials,
   ReactStore,
-  UpdateOpenChannelUser
+  UpdateOpenChannelUser,
+  StoredDevelopers
 } from "@commure/sidekick-utils";
 import { contextBridge, ipcRenderer } from "electron";
 
@@ -38,6 +39,10 @@ const exposedMethods = {
     ) as Promise<OpenChannelCredentials>;
   },
 
+  getDeveloperInfo: () => {
+    return ipcRenderer.invoke("getDeveloperInfo") as Promise<StoredDevelopers>;
+  },
+
   downloadAppZip: (bundle: string, appId: string) => {
     return ipcRenderer.invoke("downloadAppZip", bundle, appId);
   },
@@ -67,8 +72,8 @@ const exposedMethods = {
     ipcRenderer.send("toggleView");
   },
 
-  toggleSettingsInBrowserView: (view: string) => {
-    ipcRenderer.send("toggleSettingsInBrowserView", view);
+  toggleBrowserView: (view: string) => {
+    ipcRenderer.send("toggleBrowserView", view);
   },
 
   trackEvent: (

@@ -50,6 +50,13 @@ class AppStoreWindowManager {
       this.appStoreWindow = undefined;
     }
 
+    // In the case that the App Store window already exists
+    // selecting to "Open Window" wil trigger it to come
+    // back to focus
+    if (this.appStoreWindow) {
+      this.focusWindow();
+    }
+
     if (!this.appStoreWindow) {
       this.appStoreWindow = new BrowserWindow({
         ...getAppStoreBounds(this.workArea),
@@ -119,6 +126,12 @@ class AppStoreWindowManager {
 
   focusWindow() {
     this.appStoreWindow?.focus();
+  }
+
+  closeWindow() {
+    if (this.appStoreWindow) {
+      this.appStoreWindow.close();
+    }
   }
 
   isOpen() {
