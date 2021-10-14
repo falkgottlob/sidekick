@@ -94,8 +94,10 @@ ipcMain.handle("getOpenChannelCreds", () =>
   StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
 );
 
-ipcMain.handle("downloadAppZip", (_event, bundle: string, appId: string) =>
-  downloadZip(bundle, appId)
+ipcMain.handle(
+  "downloadAppZip",
+  (_event, bundle: string, appId: string, version: number) =>
+    downloadZip(bundle, appId, version)
 );
 
 ipcMain.on("ping", (_event, appName, message) =>

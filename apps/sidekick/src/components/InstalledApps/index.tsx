@@ -33,7 +33,7 @@ export const InstalledApps: React.FC = () => {
   };
   const onSelect = async (app: OpenChannelApps) => {
     const savedInstalled = store?.installLocations || {};
-    const pathToInstalledApp = savedInstalled[app.appId];
+    const pathToInstalledApp = savedInstalled[app.appId].location;
     if (!pathToInstalledApp) {
       const currentPlatform = await window.electron.getPlatform();
       // TODO: PLAT2-9100 create an alert that does not have the electron logo
