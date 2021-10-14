@@ -59,6 +59,9 @@
   &__desc {
     color: #545d7d;
   }
+  &__category {
+    text-transform: capitalize;
+  }
   &__category,
   &__desc,
   &__version {
