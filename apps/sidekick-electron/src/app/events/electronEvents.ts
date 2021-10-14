@@ -35,9 +35,9 @@ export class ElectronEvents {
   };
 
   static folderSelector = () => {
-    return dialog.showOpenDialog({
+    return dialog.showOpenDialogSync({
       title: "Select the project's folder",
-      buttonLabel: "select folder",
+      buttonLabel: "Select folder",
       properties: ["openDirectory"]
     });
   };
@@ -82,6 +82,10 @@ export class ElectronEvents {
   }
 }
 
+ipcMain.handle("getDeveloperInfo", () =>
+  StoreManager.getElectronStoreValue(StoreKey.DEVELOPER_INFO)
+);
+
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
 ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
@@ -124,7 +128,7 @@ ipcMain.on("openDocumentLink", (_event, documentLink) =>
 
 ipcMain.on("toggleView", ElectronEvents.toggleWindowVisibility);
 
-ipcMain.on("toggleSettingsInBrowserView", (_event, view: string) =>
+ipcMain.on("toggleBrowserView", (_event, view: string) =>
   windowManager.toggleBrowserView(view)
 );
 
@@ -154,9 +158,7 @@ ipcMain.handle("updateReactStoreValue", (_event, key, value) => {
   StoreManager.setReactStoreValue(key, value);
 });
 
-ipcMain.handle("folderSelector", () =>
-  ElectronEvents.folderSelector().then(paths => paths.filePaths)
-);
+ipcMain.handle("folderSelector", () => ElectronEvents.folderSelector());
 
 ipcMain.handle("readDirectoryContents", (_event, path: string) =>
   fs.readdirSync(path)
@@ -206,6 +208,7 @@ ipcMain.on("openAppStore", () => {
 });
 
 ipcMain.on("logout", () => {
+  appStoreWindowManager.closeWindow();
   windowManager?.logout();
 });
 

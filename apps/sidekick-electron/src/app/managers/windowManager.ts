@@ -7,6 +7,7 @@ import {
   Actions,
   EventType,
   EventScreen,
+  EventMetadata,
   ReactStore
 } from "@commure/sidekick-utils";
 import { BrowserView, BrowserWindow, screen, app, Rectangle } from "electron";
@@ -278,7 +279,11 @@ class WindowManager {
       );
     }
     if (message.type === Actions.APP_INSTALLED) {
-      EventManager.track(EventType.INSTALL_APP, EventScreen.EXPLORE_APPS);
+      EventManager.track(
+        EventType.INSTALL_APP,
+        EventScreen.EXPLORE_APPS,
+        message.payload as EventMetadata
+      );
       openChannelManager.updateInstalledApps();
     }
   }
@@ -357,7 +362,7 @@ class WindowManager {
     return false;
   }
 
-  toggleSettingsView() {
+  removeBrowserView() {
     const currentView = this.window.getBrowserView();
 
     if (currentView !== null) {
@@ -375,8 +380,8 @@ class WindowManager {
 
   toggleBrowserView(view: string) {
     switch (view) {
-      case "settings":
-        this.toggleSettingsView();
+      case "remove":
+        this.removeBrowserView();
         break;
       case "appView":
         this.toggleAppView();

@@ -1,7 +1,14 @@
 import React, { useState, useEffect } from "react";
 
 import { PrivateRoute, TitleBar } from "@app/components";
-import { Home, Login, Settings, SidekickApp, AppLaunch } from "@app/screens";
+import {
+  Home,
+  Login,
+  Settings,
+  SidekickApp,
+  AppLaunch,
+  AboutApp
+} from "@app/screens";
 import { UserRole } from "@commure/sidekick-utils";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
 
@@ -49,6 +56,7 @@ export const App: React.FC = () => {
           <Route component={TitleBar} />
           <Switch>
             <Route path="/app-view" component={Home} />
+            <Route path="/about-app" component={AboutApp} />
             <Route path="/settings" component={Settings} />
             <PrivateRoute
               path="/app-launch"

@@ -28,7 +28,9 @@ export const LocalApps: React.FC = () => {
 
   const handleUploadLocalApp = async () => {
     const paths = await window.electron?.ipcRendererInvoke("folderSelector");
-    if (paths && !paths.length) return;
+
+    // This indicates that the user had decided to cancel the dialog
+    if (paths === undefined) return;
 
     try {
       const sidekickDetails = await readSidekickInfo(paths[0]);
