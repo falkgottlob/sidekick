@@ -1,8 +1,12 @@
 #root {
   width: 100%;
+  overflow: hidden;
 }
 
 .sidekick-body {
+  transition: transform 0.5s ease-out;
+  will-change: transform;
+  border-radius: 10px;
   font-family: "Inter", sans-serif;
   height: 100vh;
   min-width: 360px;
@@ -11,15 +15,19 @@
   flex-direction: column;
   align-content: flex-start;
   background-image: $sidecarGradient;
+
+  .is-windows {
+    ::-webkit-scrollbar {
+      width: 5px;
+      background-color: transparent; /* or add it to the track */
+    }
+    ::-webkit-scrollbar-thumb {
+      background: color(neutral, 300);
+      border-radius: 500px;
+    }
+  }
 }
 
-.is-windows {
-  ::-webkit-scrollbar {
-    width: 5px;
-    background-color: transparent; /* or add it to the track */
-  }
-  ::-webkit-scrollbar-thumb {
-    background: color(neutral, 300);
-    border-radius: 500px;
-  }
+.sidekick-body-hidden {
+  transform: translateX(100%);
 }

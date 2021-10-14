@@ -53,15 +53,6 @@ export function getBrowserViewBounds(workArea: Rectangle): Rectangle {
   };
 }
 
-export function getClosedSidecarBounds(workArea: Rectangle): Rectangle {
-  return {
-    x: workArea.width - 1 + workArea.x,
-    y: workArea.y,
-    height: workArea.height,
-    width: 1
-  };
-}
-
 export function getAppStoreBounds(workArea: Rectangle): Rectangle {
   return {
     ...workArea,

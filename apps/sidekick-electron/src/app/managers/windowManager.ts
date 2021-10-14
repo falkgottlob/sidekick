@@ -18,12 +18,12 @@ import {
   RENDERER_APP_NAME,
   SIDECAR_LOCAL_URL,
   getAppViewBounds,
-  getClosedSidecarBounds,
   getSidecarBounds,
   getBrowserViewBounds,
   shouldForceLogout,
   shouldRefreshTokens,
-  anAuthenticatedDeveloper
+  anAuthenticatedDeveloper,
+  getTray
 } from "../utils";
 import { EventManager } from "./eventManager";
 import { googleClientManager } from "./googleClientManager";
@@ -34,7 +34,12 @@ class WindowManager {
   private window?: BrowserWindow;
   private appView?: BrowserView;
   private googleAuthWindow?: BrowserView;
+
   private isCurrentWindowHidden = true;
+  private transitionInProgress = false;
+
+  private currentBrowserView: BrowserView | null = null;
+
   private isWindowsFocused = false;
   private windowWorkArea?: Rectangle;
 
@@ -59,15 +64,12 @@ class WindowManager {
     return this.windowWorkArea;
   }
 
-  constructor() {
+  onReady() {
+    screen.on("display-metrics-changed", this.refreshPosition);
     // default to login screen if not an authenticated developer
     if (!anAuthenticatedDeveloper()) {
       StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
     }
-  }
-
-  onReady() {
-    screen.on("display-metrics-changed", this.refreshPosition);
   }
 
   refreshPosition = () => {
@@ -77,11 +79,7 @@ class WindowManager {
     if (!this.window) {
       this.initMainWindow();
     } else {
-      if (this.isWindowHidden && process.platform === "darwin") {
-        this.window?.setBounds(getClosedSidecarBounds(this.workArea), false);
-      } else {
-        this.window?.setBounds(getSidecarBounds(this.workArea), false);
-      }
+      this.window?.setBounds(getSidecarBounds(this.workArea), false);
       this.googleAuthWindow?.setBounds(getBrowserViewBounds(this.workArea));
     }
   };
@@ -92,10 +90,7 @@ class WindowManager {
       this.window = undefined;
     }
     if (!this.window) {
-      const initialBounds =
-        process.platform === "darwin"
-          ? getClosedSidecarBounds(this.workArea)
-          : getSidecarBounds(this.workArea);
+      const initialBounds = getSidecarBounds(this.workArea);
 
       this.window = new BrowserWindow({
         ...initialBounds,
@@ -106,9 +101,11 @@ class WindowManager {
         },
         resizable: false,
         frame: false,
+        roundedCorners: false,
         transparent: true,
         closable: false,
         movable: false,
+        minimizable: false,
         acceptFirstMouse: true
       });
       this.window.once("ready-to-show", () => {
@@ -129,6 +126,7 @@ class WindowManager {
       });
 
       this.window.on("focus", () => {
+        if (this.isWindowHidden) this.toggleWindowVisibility();
         this.isFocused = true;
         const inactiveTime = StoreManager.getElectronStoreValue(
           StoreKey.INACTIVE_TIME
@@ -149,6 +147,19 @@ class WindowManager {
       });
 
       this.window.on("blur", () => {
+        // The blur event is triggered before the tray callback is fired
+        // So, we need to detect if the tray icon was clicked.
+        // If the tray icon is clicked, our other handler will focus the window
+        const trayBounds = getTray()?.getBounds();
+        const cursorPos = screen.getCursorScreenPoint();
+        if (
+          cursorPos.x >= trayBounds.x &&
+          cursorPos.x < trayBounds.x + trayBounds.width &&
+          cursorPos.y >= trayBounds.y &&
+          cursorPos.y < trayBounds.y + trayBounds.height
+        )
+          return;
+
         this.isFocused = false;
         StoreManager.setElectronStoreValue(
           StoreKey.INACTIVE_TIME,
@@ -164,10 +175,8 @@ class WindowManager {
       }
     }
 
-    // Enables smooth window expansion from the right of the screen on Mac
-    if (process.platform === "darwin") {
-      setTimeout(() => this.toggleWindowVisibility(), 0);
-    }
+    // Smoothly animate Sidekick out when launched
+    this.toggleWindowVisibility();
   }
 
   loadMainWindow() {
@@ -209,15 +218,51 @@ class WindowManager {
   };
 
   toggleWindowVisibility() {
-    if (process.platform === "darwin") {
-      this.toggleVisibilityOnMac();
+    if (this.transitionInProgress) return;
+    this.transitionInProgress = true;
+
+    this.isWindowHidden = !this.isWindowHidden;
+    if (!this.isWindowHidden) {
+      // On macOS, minimizing the window shows a 2nd icon in the dock for the
+      // minimized window, so we hide it instead, which simply makes the window
+      // disappear without any other side effects.
+      // On Windows, hiding the window removes the Sidekick icon from the task
+      // bar completely. It also has an animation when un-hiding the window. So,
+      // we minimize the window, which has none of those side effects.
+      if (App.isMacPlatform) {
+        this.window?.show();
+      } else {
+        this.window?.restore();
+      }
     } else {
-      this.toggleVisibilityOnWindows();
+      this.window?.setBrowserView(null);
+    }
+    this.window?.webContents.send("setHidden", this.isWindowHidden);
+
+    setTimeout(() => this.onWindowTransitionFinished(), 500);
+  }
+
+  onWindowTransitionFinished() {
+    this.transitionInProgress = false;
+    if (this.isWindowHidden) {
+      if (App.isMacPlatform()) {
+        this.window?.hide();
+      } else {
+        this.window?.minimize();
+      }
+    } else {
+      this.window?.setBrowserView(this.currentBrowserView);
     }
   }
 
-  removeSetBrowserView() {
-    this.window?.setBrowserView(null);
+  // BrowserViews are detached during open / close animation because they cannot
+  // be animated with the rest of the content
+  setBrowserView(newView: BrowserView | null) {
+    this.currentBrowserView = newView;
+
+    if (!this.isWindowHidden && !this.transitionInProgress) {
+      this.window?.setBrowserView(newView);
+    }
   }
 
   sendMessageToApp(message: EventToApp) {
@@ -262,7 +307,7 @@ class WindowManager {
       this.appView.webContents
         .loadURL(url)
         .then(() => {
-          this.window?.setBrowserView(this.appView);
+          this.setBrowserView(this.appView);
           this.appView?.setBounds(boundaries);
         })
         .catch(e => console.error(e));
@@ -339,28 +384,6 @@ class WindowManager {
     }
   }
 
-  private toggleVisibilityOnMac() {
-    if (this.isWindowHidden) {
-      this.isWindowHidden = false;
-      this.window?.show();
-      this.window?.setBounds(getSidecarBounds(this.workArea), true);
-    } else {
-      this.isWindowHidden = true;
-      this.window?.setBounds(getClosedSidecarBounds(this.workArea), true);
-      setTimeout(() => {
-        this.window?.hide();
-      }, 100);
-    }
-  }
-
-  private toggleVisibilityOnWindows() {
-    if (!this.window?.isMinimized()) {
-      this.window?.minimize();
-    } else {
-      this.window?.restore();
-    }
-  }
-
   clearGoogleAuthWindow() {
     this.googleAuthWindow = undefined;
   }
@@ -374,7 +397,7 @@ class WindowManager {
     try {
       const authUrl = await googleClientManager.getAuthUrl();
       authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
-      this.window?.setBrowserView(this.googleAuthWindow);
+      this.setBrowserView(this.googleAuthWindow);
       this.googleAuthWindow.setBounds(getBrowserViewBounds(this.workArea));
     } catch (error) {
       console.error(error);

@@ -1,6 +1,13 @@
 import { normalizePath, Tree } from "@nrwl/devkit";
+import * as env from "dotenv";
 
-export default async function (tree: Tree, schema: any) {
+env.config();
+
+interface updateEnvVarsOptions {
+  cleanEnvs: boolean;
+}
+
+export default async function (tree: Tree, options: updateEnvVarsOptions) {
   const filePath = normalizePath(
     "apps/sidekick-electron/src/environments/environment.prod.ts"
   );
@@ -12,14 +19,16 @@ export default async function (tree: Tree, schema: any) {
   );
 
   const variablesToUpdate = {
-    version,
-    googleClientId: process.env.GOOGLE_CLIENT_ID,
-    googleClientSecret: process.env.GOOGLE_CLIENT_SECRET,
-    sumoLogUrl: process.env.SUMO_LOG_ENDPOINT
+    version: !options.cleanEnvs ? version : "",
+    googleClientId: !options.cleanEnvs ? process.env.GOOGLE_CLIENT_ID : "",
+    googleClientSecret: !options.cleanEnvs
+      ? process.env.GOOGLE_CLIENT_SECRET
+      : "",
+    sumoLogUrl: !options.cleanEnvs ? process.env.SUMO_LOG_ENDPOINT : ""
   };
 
   for (const [keyToSet, valueToSet] of Object.entries(variablesToUpdate)) {
-    const searchRegex = new RegExp(`${keyToSet}: ""`, "g");
+    const searchRegex = new RegExp(`${keyToSet}: ".*"`, "g");
     const replacementString = `${keyToSet}: "${valueToSet}"`;
 
     text = text.replace(searchRegex, replacementString);

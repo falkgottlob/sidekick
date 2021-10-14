@@ -35,15 +35,15 @@ export class ElectronEvents {
   };
 
   static folderSelector = () => {
-    return dialog.showOpenDialog({
+    return dialog.showOpenDialogSync({
       title: "Select the project's folder",
-      buttonLabel: "select folder",
+      buttonLabel: "Select folder",
       properties: ["openDirectory"]
     });
   };
 
   static removeSetBrowserView = () => {
-    windowManager?.removeSetBrowserView();
+    windowManager?.setBrowserView(null);
   };
   static clearAuthWindow = () => {
     windowManager?.clearGoogleAuthWindow();
@@ -158,9 +158,7 @@ ipcMain.handle("updateReactStoreValue", (_event, key, value) => {
   StoreManager.setReactStoreValue(key, value);
 });
 
-ipcMain.handle("folderSelector", () =>
-  ElectronEvents.folderSelector().then(paths => paths.filePaths)
-);
+ipcMain.handle("folderSelector", () => ElectronEvents.folderSelector());
 
 ipcMain.handle("readDirectoryContents", (_event, path: string) =>
   fs.readdirSync(path)
@@ -210,6 +208,7 @@ ipcMain.on("openAppStore", () => {
 });
 
 ipcMain.on("logout", () => {
+  appStoreWindowManager.closeWindow();
   windowManager?.logout();
 });
 
@@ -228,3 +227,5 @@ ipcMain.handle(
     await openChannelManager.updateOpenChannelUser(updateData);
   }
 );
+
+ipcMain.handle("getHidden", () => windowManager.isWindowHidden);
