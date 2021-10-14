@@ -5,6 +5,7 @@ type Neutrals =
   | "neutral-300"
   | "neutral-400"
   | "neutral-600"
+  | "neutral-700"
   | "neutral-800";
 
 type Primaries =
