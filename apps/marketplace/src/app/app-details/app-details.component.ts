@@ -21,6 +21,7 @@ export interface AppDisplayDetails {
   isInstalled: boolean;
   bundle?: string;
   isLoading?: boolean;
+  version: number;
 }
 
 @Component({
@@ -105,7 +106,11 @@ export class AppDetailsComponent {
             if (downloadResult === "installed") {
               app.isInstalled = true;
               app.isLoading = false;
-              this.eventService.dispatchAction(Actions.APP_INSTALLED);
+              this.eventService.dispatchAction(Actions.APP_INSTALLED, {
+                name: app.name,
+                categories: app.categories,
+                version: app.version
+              });
             }
           } catch (e) {
             app.isLoading = false;
