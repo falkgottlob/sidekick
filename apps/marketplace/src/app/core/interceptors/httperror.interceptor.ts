@@ -6,27 +6,15 @@ import {
   HttpRequest
 } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { Router } from "@angular/router";
-import { HttpConfigInterceptor } from "@core/interceptors/httpconfig.interceptor";
 import { OcErrorService } from "@openchannel/angular-common-components";
-import {
-  AuthHolderService,
-  AuthenticationService,
-  LoginResponse
-} from "@openchannel/angular-common-services";
 import { ToastrService } from "ngx-toastr";
-import { Observable, Subject, throwError } from "rxjs";
-import { catchError, switchMap, take } from "rxjs/operators";
+import { Observable, throwError } from "rxjs";
+import { catchError } from "rxjs/operators";
 
 @Injectable()
 export class HttpErrorInterceptor implements HttpInterceptor {
-  private isRefreshing = false;
-  private refreshTokenSubject: Subject<string> = new Subject<string>();
   constructor(
-    private router: Router,
     private errorService: OcErrorService,
-    private authHolderService: AuthHolderService,
-    private authenticationService: AuthenticationService,
     private toasterService: ToastrService
   ) {}
 
@@ -47,13 +35,7 @@ export class HttpErrorInterceptor implements HttpInterceptor {
       )
       .pipe(
         catchError((response: HttpErrorResponse) => {
-          if (
-            response instanceof HttpErrorResponse &&
-            response.status === 401 &&
-            !response.url?.includes("refresh")
-          ) {
-            return this.handle401Error(request, next);
-          } else if (response.error && response.error["validation-errors"]) {
+          if (response.error && response.error["validation-errors"]) {
             this.handleValidationError(response.error["validation-errors"]);
           } else if (
             response?.error?.errors?.length >= 1 &&
@@ -75,46 +57,6 @@ export class HttpErrorInterceptor implements HttpInterceptor {
   private handleValidationError(validationErrorList: any[]) {
     if (validationErrorList[0].field) {
       this.errorService.setServerErrorList(validationErrorList);
-    }
-  }
-
-  private handle401Error(request: HttpRequest<any>, next: HttpHandler) {
-    if (!this.isRefreshing) {
-      this.isRefreshing = true;
-      return this.authenticationService
-        .refreshToken({ refreshToken: this.authHolderService.refreshToken })
-        .pipe(
-          catchError(response => {
-            this.authHolderService.clearTokensInStorage();
-            this.router
-              .navigate(["/login"])
-              .then(() => (this.isRefreshing = false));
-            this.refreshTokenSubject.next(undefined);
-            return throwError(response);
-          }),
-          switchMap((response: LoginResponse) => {
-            this.authHolderService.persist(
-              response.accessToken,
-              response.refreshToken
-            );
-            this.refreshTokenSubject.next(response.accessToken);
-            this.isRefreshing = false;
-            return next.handle(
-              HttpConfigInterceptor.addToken(request, response.accessToken)
-            );
-          })
-        );
-    } else {
-      return this.refreshTokenSubject.pipe(
-        take(1),
-        switchMap(jwt => {
-          if (jwt !== null) {
-            return next.handle(HttpConfigInterceptor.addToken(request, jwt));
-          } else {
-            return next.handle(request);
-          }
-        })
-      );
     }
   }
 
