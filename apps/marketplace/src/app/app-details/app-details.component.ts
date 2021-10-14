@@ -46,7 +46,8 @@ export class AppDetailsComponent {
       .catch(e => console.error(e));
   }
 
-  private handleInstallError<T>(result?: T) {
+  private handleInstallError<T>(app: AppDisplayDetails, result?: T) {
+    app.isLoading = false;
     return (error: any): Observable<T> => {
       // TODO: We need to handle other install errors and find a way to roll back the install (PLAT2-8781)
       if (error.status === 409) {
@@ -77,7 +78,7 @@ export class AppDetailsComponent {
           Authorization: `Bearer ${this.openChannelCredentials.accessToken}`
         })
       )
-      .pipe(catchError(this.handleInstallError([])));
+      .pipe(catchError(this.handleInstallError(app, [])));
   }
 
   install(app: AppDisplayDetails) {
