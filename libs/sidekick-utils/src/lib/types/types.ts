@@ -1,3 +1,5 @@
+import { OpenChannelApps } from "./openChannelTypes";
+
 export type SvgProps = {
   fill?: string;
   className?: string;
@@ -27,12 +29,13 @@ export interface AppInfo extends SidekickJsonFile {
   createdOn?: string;
 }
 
+export interface Location {
+  pathname: string;
+  state?: unknown;
+}
 export interface SidekickAppInfo {
-  aboutApp: () => void;
-  category?: string;
-  icon?: string;
-  id: string;
-  name: string;
+  aboutApp?: (app: OpenChannelApps, location: Location) => void;
+  app: OpenChannelApps;
   uninstall: () => void;
 }
 export interface EventToApp {
