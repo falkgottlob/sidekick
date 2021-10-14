@@ -82,6 +82,10 @@ export class ElectronEvents {
   }
 }
 
+ipcMain.handle("getDeveloperInfo", () =>
+  StoreManager.getElectronStoreValue(StoreKey.DEVELOPER_INFO)
+);
+
 ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
 
 ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
@@ -124,7 +128,7 @@ ipcMain.on("openDocumentLink", (_event, documentLink) =>
 
 ipcMain.on("toggleView", ElectronEvents.toggleWindowVisibility);
 
-ipcMain.on("toggleSettingsInBrowserView", (_event, view: string) =>
+ipcMain.on("toggleBrowserView", (_event, view: string) =>
   windowManager.toggleBrowserView(view)
 );
 
