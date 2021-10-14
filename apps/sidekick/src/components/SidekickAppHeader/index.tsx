@@ -26,7 +26,7 @@ export const SidekickAppHeader: React.FC<Props> = ({
   const icon = app.customData?.icon
     ? `https:${app.customData?.icon}`
     : undefined;
-  const category = app.customData?.categories?.join(", ") || "";
+  const category = app.customData?.categories?.[0] || "";
 
   const handleAboutInfo = () => {
     window.electron.toggleBrowserView("remove");

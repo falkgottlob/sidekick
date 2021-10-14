@@ -60,7 +60,7 @@ export const InstalledApps: React.FC = () => {
       date.getFullYear()
     ];
     return {
-      "Other categories": app.customData?.categories?.join(", ") || "",
+      "Other categories": app.customData["other-categories"]?.join(", ") || "",
       Version: app.version,
       "Last updated": `${month}/${day}/${year}`,
       "Created by": developers[app.developerId]?.name
@@ -95,7 +95,7 @@ export const InstalledApps: React.FC = () => {
             onAbout={() =>
               displayAboutInfo(installedApp, { pathname: "/app-view" })
             }
-            category={installedApp.customData?.categories?.join(", ") || ""}
+            category={installedApp.customData?.categories?.[0] || ""}
             name={installedApp.name}
             icon={
               installedApp.customData?.icon
