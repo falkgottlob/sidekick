@@ -10,6 +10,8 @@ import {
 import { ExpectedLocationState } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
+import { createBrowserViewBoundaries } from "../helpers";
+
 const E = window.electron;
 export const SidekickApp: React.FC = () => {
   const history = useHistory();
@@ -20,7 +22,7 @@ export const SidekickApp: React.FC = () => {
 
   const launchBrowserView = (path: string) => {
     E.ipcRendererInvoke("openBrowserView", path, {
-      boundaries: BROWSER_VIEW_DEV_BOUNDARIES,
+      boundaries: createBrowserViewBoundaries(BROWSER_VIEW_DEV_BOUNDARIES),
       enableDevTools: false,
       autoResize: BROWSER_VIEW_AUTO_RESIZE
     });
