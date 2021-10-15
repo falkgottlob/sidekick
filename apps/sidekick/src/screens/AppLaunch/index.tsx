@@ -18,7 +18,7 @@ import { useStore } from "@app/StoreContext";
 import { AppInfo } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
-import { readSidekickInfo } from "../helpers";
+import { createBrowserViewBoundaries, readSidekickInfo } from "../helpers";
 
 export const AppLaunch: React.FC = () => {
   const store = useStore();
@@ -39,7 +39,7 @@ export const AppLaunch: React.FC = () => {
       "openBrowserView",
       `http://localhost:${port}`,
       {
-        boundaries: BROWSER_VIEW_DEV_BOUNDARIES,
+        boundaries: createBrowserViewBoundaries(BROWSER_VIEW_DEV_BOUNDARIES),
         enableDevTools: true,
         autoResize: BROWSER_VIEW_AUTO_RESIZE
       }

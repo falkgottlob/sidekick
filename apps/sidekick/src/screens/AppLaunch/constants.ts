@@ -11,7 +11,7 @@ export const LOCAL_HOST_PORT_REGEX = /(?<=http:\/\/localhost:)(\d+)/;
 export const BROWSER_VIEW_DEV_BOUNDARIES = {
   x: 16,
   y: 150,
-  width: window.outerWidth - 32,
-  height: window.innerHeight - 180
+  width: 32,
+  height: 180
 };
 export const BROWSER_VIEW_AUTO_RESIZE = { width: false, height: true };

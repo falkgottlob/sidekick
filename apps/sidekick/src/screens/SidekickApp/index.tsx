@@ -14,7 +14,10 @@ import {
 import { SidecarWindowExposedMethods } from "apps/sidekick-electron/src/app/api/preloadWindow";
 import { useHistory, useLocation } from "react-router-dom";
 
+import { createBrowserViewBoundaries } from "../helpers";
+
 let electronWindow: SidecarWindowExposedMethods | undefined;
+
 export const SidekickApp: React.FC = () => {
   const history = useHistory();
   const location = useLocation<ExpectedLocationState>();
@@ -27,7 +30,7 @@ export const SidekickApp: React.FC = () => {
 
   const launchBrowserView = (path: string) => {
     electronWindow?.ipcRendererInvoke("openBrowserView", path, {
-      boundaries: BROWSER_VIEW_DEV_BOUNDARIES,
+      boundaries: createBrowserViewBoundaries(BROWSER_VIEW_DEV_BOUNDARIES),
       enableDevTools: false,
       autoResize: BROWSER_VIEW_AUTO_RESIZE
     });

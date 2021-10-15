@@ -59,9 +59,11 @@ export const AboutApp = () => {
         <div className={`${BASE_CLASS}__body`}>
           {Object.entries(developerInfo).map(([key, value]) => (
             <div className={`${BASE_CLASS}__item`} key={key}>
-              <p className={`${BASE_CLASS}__item-title`}>{key}</p>
+              <p className={`${BASE_CLASS}__item-title`}>
+                {key === "Created by" ? value && key : key}
+              </p>
               <p className={`${BASE_CLASS}__item-info`}>
-                {value || "undefined"}
+                {key === "Created by" ? value && value : value || "-"}
               </p>
             </div>
           ))}
