@@ -22,6 +22,15 @@ $letter-spacing: 0.2px;
   letter-spacing: $letter-spacing;
 }
 
+// Body/Regular/14-18
+%body-regular-14-18 {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
 // Body/Semibold/14-18
 %body-semibold-14-18 {
   font-family: "Inter", sans-serif;

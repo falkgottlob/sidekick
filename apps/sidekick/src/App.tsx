@@ -7,7 +7,8 @@ import {
   Settings,
   SidekickApp,
   AppLaunch,
-  Uninstall
+  Uninstall,
+  AboutApp
 } from "@app/screens";
 import { UserRole } from "@commure/sidekick-utils";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
@@ -56,6 +57,7 @@ export const App: React.FC = () => {
           <Route component={TitleBar} />
           <Switch>
             <Route path="/app-view" component={Home} />
+            <Route path="/about-app" component={AboutApp} />
             <Route path="/settings" component={Settings} />
             <PrivateRoute
               path="/app-launch"
