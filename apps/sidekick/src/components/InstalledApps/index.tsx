@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
-import { AppCard } from "@app/components";
+import { AppCard, Uninstall } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
 import { AppRemovalType, OpenChannelApps } from "@commure/sidekick-utils";
@@ -9,6 +9,15 @@ import { useHistory } from "react-router-dom";
 export const InstalledApps: React.FC = () => {
   const store = useStore();
   const history = useHistory();
+  const [appToUninstall, setAppToUninstall] = useState<
+    OpenChannelApps | undefined
+  >(undefined);
+
+  useEffect(() => {
+    return () => {
+      console.log("byebye");
+    };
+  }, []);
 
   const routeToInstalledApp = (
     pathToInstalledApp: string,
@@ -19,14 +28,9 @@ export const InstalledApps: React.FC = () => {
       state: {
         path: pathToInstalledApp,
         appInfo: {
-          id: app.appId,
-          name: app.name,
-          icon: app.customData?.icon
-            ? `https:${app.customData?.icon}`
-            : undefined,
-          category: app.customData?.categories?.join(", ") || "",
-          aboutApp: displayAboutInfo,
-          uninstall: uninstallApp
+          app,
+          aboutApp: (app: OpenChannelApps, requestingLocation: any) =>
+            displayAboutInfo(app, requestingLocation)
         }
       }
     });
@@ -48,8 +52,7 @@ export const InstalledApps: React.FC = () => {
   };
 
   const uninstallApp = (installedApp: OpenChannelApps) => {
-    history.push({ pathname: "uninstall", state: { installedApp } });
-    window.electron.closeBrowserView("developerView");
+    setAppToUninstall(installedApp);
   };
 
   const formatDeveloperInfo = async (app: OpenChannelApps) => {
@@ -70,7 +73,7 @@ export const InstalledApps: React.FC = () => {
 
   const displayAboutInfo = async (
     app: OpenChannelApps,
-    requestingLocation: Location
+    requestingLocation: any
   ) => {
     const displayInfo = await formatDeveloperInfo(app);
     history.push({
@@ -86,34 +89,61 @@ export const InstalledApps: React.FC = () => {
     });
   };
 
+  const onCancelUninstall = () => {
+    setAppToUninstall(undefined);
+  };
+
+  const onUninstall = () => {
+    setAppToUninstall(undefined);
+    //history.push("/app-view");
+  };
+
+  const GetInstalledAppView = () => {
+    return (
+      <div className="sk-home__apps">
+        {store?.installedApps &&
+          store.installedApps.map((installedApp: OpenChannelApps) => (
+            <AppCard
+              key={installedApp.appId}
+              id={installedApp.appId}
+              onAbout={() =>
+                displayAboutInfo(installedApp, { pathname: "/app-view" })
+              }
+              category={installedApp.customData?.categories?.[0] || ""}
+              name={installedApp.name}
+              icon={
+                installedApp.customData?.icon
+                  ? `https:${installedApp.customData?.icon}`
+                  : undefined
+              }
+              onSelect={() => onSelect(installedApp)}
+              onRemove={() => uninstallApp(installedApp)}
+              removalType={AppRemovalType.UNINSTALL}
+            />
+          ))}
+        {store?.newAppLoading && (
+          <div className="loading-app">
+            <SkLoader size={30} />
+            <p className="loading-app__text">
+              Installing {store?.newAppLoading}
+            </p>
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
-    <div className="sk-home__apps">
-      {store?.installedApps &&
-        store.installedApps.map((installedApp: OpenChannelApps) => (
-          <AppCard
-            key={installedApp.appId}
-            id={installedApp.appId}
-            onAbout={() =>
-              displayAboutInfo(installedApp, { pathname: "/app-view" })
-            }
-            category={installedApp.customData?.categories?.[0] || ""}
-            name={installedApp.name}
-            icon={
-              installedApp.customData?.icon
-                ? `https:${installedApp.customData?.icon}`
-                : undefined
-            }
-            onSelect={() => onSelect(installedApp)}
-            onRemove={() => uninstallApp(installedApp)}
-            removalType={AppRemovalType.UNINSTALL}
-          />
-        ))}
-      {store?.newAppLoading && (
-        <div className="loading-app">
-          <SkLoader size={30} />
-          <p className="loading-app__text">Installing {store?.newAppLoading}</p>
-        </div>
+    <>
+      {!!appToUninstall ? (
+        <Uninstall
+          appToUninstall={appToUninstall}
+          onCancel={onCancelUninstall}
+          onUninstall={onUninstall}
+        />
+      ) : (
+        <GetInstalledAppView />
       )}
-    </div>
+    </>
   );
 };

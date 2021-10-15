@@ -1,25 +1,32 @@
 import React, { useState, useEffect } from "react";
 
-import { ErrorAlert, SidekickAppHeader } from "@app/components";
+import { ErrorAlert, SidekickAppHeader, Uninstall } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import {
   BROWSER_VIEW_DEV_BOUNDARIES,
   BROWSER_VIEW_AUTO_RESIZE,
   PROJECT_ERROR
 } from "@app/screens/AppLaunch/constants";
-import { ExpectedLocationState } from "@commure/sidekick-utils";
+import {
+  ExpectedLocationState,
+  OpenChannelApps
+} from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
+import { SidecarWindowExposedMethods } from "apps/sidekick-electron/src/app/api/preloadWindow";
 
-const E = window.electron;
+let E: SidecarWindowExposedMethods | undefined;
 export const SidekickApp: React.FC = () => {
   const history = useHistory();
   const location = useLocation<ExpectedLocationState>();
   const { path, appInfo } = location.state;
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
+  const [appToUninstall, setAppToUninstall] = useState<
+    OpenChannelApps | undefined
+  >(undefined);
 
   const launchBrowserView = (path: string) => {
-    E.ipcRendererInvoke("openBrowserView", path, {
+    E?.ipcRendererInvoke("openBrowserView", path, {
       boundaries: BROWSER_VIEW_DEV_BOUNDARIES,
       enableDevTools: false,
       autoResize: BROWSER_VIEW_AUTO_RESIZE
@@ -36,13 +43,13 @@ export const SidekickApp: React.FC = () => {
   };
 
   const validatePath = async (path: string) => {
-    const currentPlatform = await E.getPlatform().catch(e => console.error(e));
+    const currentPlatform = await E?.getPlatform().catch(e => console.error(e));
     const pathToValidate =
       currentPlatform === "darwin"
         ? path.split("file://")[1]
         : path.split("file:///")[1];
     try {
-      const folderContents = await E.ipcRendererInvoke(
+      const folderContents = await E?.ipcRendererInvoke(
         "readDirectoryContents",
         pathToValidate
       );
@@ -58,13 +65,23 @@ export const SidekickApp: React.FC = () => {
     }
   };
 
+  const uninstall = (appToUninstall: OpenChannelApps) => {
+    window.electron.toggleBrowserView("remove");
+    setAppToUninstall(appToUninstall);
+  };
+
+  useEffect(() => {
+    E = window.electron;
+    return () => (E = undefined);
+  }, []);
+
   useEffect(() => {
     if (path) {
       validatePath(path).catch(e => console.error(e));
-      E.receiveMessage("did-finish-load", () => {
+      E?.receiveMessage("did-finish-load", () => {
         setLoading(false);
       });
-      E.receiveMessage("did-fail-load", (error: unknown[]) => {
+      E?.receiveMessage("did-fail-load", (error: unknown[]) => {
         const [[errorMessage]] = error as [string[], string];
         addError(errorMessage);
       });
@@ -72,7 +89,7 @@ export const SidekickApp: React.FC = () => {
   }, [path]);
 
   const handleClose = async () => {
-    E.closeBrowserView("developerView");
+    E?.closeBrowserView("developerView");
     if (errorMessage) {
       setErrorMessage("");
     }
@@ -88,10 +105,33 @@ export const SidekickApp: React.FC = () => {
     );
   }
 
+  const onCancelUninstall = () => {
+    window.electron.toggleBrowserView("appView");
+    setAppToUninstall(undefined);
+  };
+  const onUninstall = () => {
+    setAppToUninstall(undefined);
+    history.push("app-view");
+  };
+
   return (
     <>
-      <SidekickAppHeader onClose={() => handleClose()} headerInfo={appInfo} />
-      <AppDeveloperBody isLoading={loading} />
+      {!!appToUninstall ? (
+        <Uninstall
+          appToUninstall={appToUninstall}
+          onCancel={onCancelUninstall}
+          onUninstall={onUninstall}
+        />
+      ) : (
+        <>
+          <SidekickAppHeader
+            onClose={() => handleClose()}
+            headerInfo={appInfo}
+            onRemove={() => uninstall(appInfo.app)}
+          />
+          <AppDeveloperBody isLoading={loading} />
+        </>
+      )}
     </>
   );
 };

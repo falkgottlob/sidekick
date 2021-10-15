@@ -7,7 +7,6 @@ import {
   Settings,
   SidekickApp,
   AppLaunch,
-  Uninstall,
   AboutApp
 } from "@app/screens";
 import { UserRole } from "@commure/sidekick-utils";
@@ -64,7 +63,6 @@ export const App: React.FC = () => {
               roles={[UserRole.DEVELOPER]}
               component={AppLaunch}
             />
-            <Route path="/uninstall" component={Uninstall} />
             <Route path="/sidekick-app" component={SidekickApp} />
             <Route path="/" component={Login} />
           </Switch>

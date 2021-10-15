@@ -80,10 +80,7 @@ export const LocalApps: React.FC = () => {
   return (
     <div className="sk-home__section">
       {errorMessage && (
-        <ErrorAlert
-          errorMessage={errorMessage}
-          handleTryAgain={handleCancel}
-        />
+        <ErrorAlert errorMessage={errorMessage} handleTryAgain={handleCancel} />
       )}
       <div className="sk-home__header">
         <h4 className="sk-home__title">Local Apps</h4>

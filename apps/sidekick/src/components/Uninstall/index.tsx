@@ -3,24 +3,22 @@ import React, { useState } from "react";
 import { ErrorAlert, IconApp } from "@app/components";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
 import { OpenChannelApps } from "@commure/sidekick-utils";
-import { useHistory, useLocation } from "react-router";
 
 const BASE_CLASS = "sk-uninstall-app";
 
 interface UninstallProps {
-  errorMessage: string;
+  appToUninstall: OpenChannelApps;
+  onCancel: () => void;
+  onUninstall: () => void;
 }
 
-export const Uninstall: React.FC<UninstallProps> = () => {
+export const Uninstall: React.FC<UninstallProps> = ({
+  appToUninstall,
+  onCancel,
+  onUninstall
+}) => {
   const [uninstalling, setUninstalling] = useState(false);
   const [error, setError] = useState("");
-  const history = useHistory();
-  const location = useLocation<{ installedApp: OpenChannelApps }>();
-  const appToUninstall = location.state.installedApp;
-
-  const handleCancel = () => {
-    history.goBack();
-  };
 
   const handleUninstall = async (appToUninstall: OpenChannelApps) => {
     setUninstalling(true);
@@ -31,7 +29,7 @@ export const Uninstall: React.FC<UninstallProps> = () => {
     setUninstalling(false);
     if (response.ownershipId) {
       window.electron?.ipcRendererInvoke("reloadAppStore");
-      history.push("/app-view");
+      onUninstall();
     } else if (response?.errors[0]?.message || response?.status !== 200) {
       setError(response?.errors[0]?.message || "No additional information");
     }
@@ -64,7 +62,7 @@ export const Uninstall: React.FC<UninstallProps> = () => {
           isDisabled={uninstalling}
           fit="loose"
           variant="secondary"
-          onClick={handleCancel}
+          onClick={onCancel}
         >
           Cancel
         </SkButton>
@@ -77,7 +75,7 @@ export const Uninstall: React.FC<UninstallProps> = () => {
       <ErrorAlert
         errorMessage={error}
         loading={uninstalling}
-        handleCancel={handleCancel}
+        handleCancel={onCancel}
         handleTryAgain={() => handleUninstall(appToUninstall)}
       />
     );
