@@ -230,4 +230,12 @@ ipcMain.handle(
   }
 );
 
+ipcMain.handle("uninstallApp", async (_event, appToUninstall) =>
+  openChannelManager.uninstallApp(appToUninstall)
+);
+
 ipcMain.handle("getHidden", () => windowManager.isWindowHidden);
+
+ipcMain.handle("reloadAppStore", () => {
+  appStoreWindowManager?.refresh();
+});

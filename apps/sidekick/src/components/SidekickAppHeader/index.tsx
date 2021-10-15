@@ -13,14 +13,16 @@ interface Props {
   onClose: () => void;
   headerInfo: SidekickAppInfo;
   popover?: Popover;
+  onRemove?: () => void;
 }
 const BASE_CLASS = "sidekick-app-header";
 export const SidekickAppHeader: React.FC<Props> = ({
   onClose,
   headerInfo,
-  popover = Popover.LEFT
+  popover = Popover.LEFT,
+  onRemove
 }) => {
-  const { aboutApp, app, uninstall } = headerInfo;
+  const { aboutApp, app } = headerInfo;
   const location = useLocation();
 
   const icon = app.customData?.icon
@@ -62,7 +64,7 @@ export const SidekickAppHeader: React.FC<Props> = ({
           <CardMenu
             onAbout={aboutApp && handleAboutInfo}
             id={app.appId}
-            onRemove={uninstall}
+            onRemove={onRemove}
             removalType={AppRemovalType.UNINSTALL}
             popover={popover}
           />

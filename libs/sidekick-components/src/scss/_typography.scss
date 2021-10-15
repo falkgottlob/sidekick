@@ -3,13 +3,23 @@
 //   @extend %body-semibold-12-16;
 // }
 
+$letter-spacing: 0.2px;
+
 // Body/Regular/12-16
 %body-regular-12-16 {
   font-family: "Inter", sans-serif;
   font-size: 12px;
   line-height: 16px;
   font-weight: 400;
-  letter-spacing: 0.2px;
+  letter-spacing: $letter-spacing;
+}
+
+%body-regular-14-18 {
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: $letter-spacing;
 }
 
 // Body/Regular/14-18
@@ -27,7 +37,7 @@
   font-size: 14px;
   line-height: 18px;
   font-weight: 600;
-  letter-spacing: 0.2px;
+  letter-spacing: $letter-spacing;
 }
 
 // Body/SemiBold/12-16
@@ -37,7 +47,7 @@
   font-weight: 600;
   font-size: 12px;
   line-height: 16px;
-  letter-spacing: 0.2px;
+  letter-spacing: $letter-spacing;
 }
 
 // Title/H4(18-24);
@@ -47,5 +57,5 @@
   font-style: normal;
   font-weight: 600;
   line-height: 24px;
-  letter-spacing: 0.2px;
+  letter-spacing: $letter-spacing;
 }

@@ -40,6 +40,10 @@ class AppStoreWindowManager {
     this.windowWorkArea = undefined;
   };
 
+  refresh() {
+    this.appStoreWindow?.reload();
+  }
+
   openWindow() {
     if (this.appStoreWindow && !this.appStoreWindow.isVisible()) {
       this.appStoreWindow.close();

@@ -36,7 +36,6 @@ export interface Location {
 export interface SidekickAppInfo {
   aboutApp?: (app: OpenChannelApps, location: Location) => void;
   app: OpenChannelApps;
-  uninstall: () => void;
 }
 export interface EventToApp {
   type: string;

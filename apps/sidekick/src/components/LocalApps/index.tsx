@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-import { AppCard, ErrorBoundary } from "@app/components";
+import { AppCard, ErrorAlert } from "@app/components";
 import { readSidekickInfo } from "@app/screens/helpers";
 import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
@@ -80,10 +80,7 @@ export const LocalApps: React.FC = () => {
   return (
     <div className="sk-home__section">
       {errorMessage && (
-        <ErrorBoundary
-          errorMessage={errorMessage}
-          handleCancel={handleCancel}
-        />
+        <ErrorAlert errorMessage={errorMessage} handleTryAgain={handleCancel} />
       )}
       <div className="sk-home__header">
         <h4 className="sk-home__title">Local Apps</h4>

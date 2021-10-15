@@ -1,0 +1,46 @@
+.sk-uninstall-app {
+  background-color: white;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  position: absolute;
+  top: 48px;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 1;
+
+  &__title {
+    @extend %title-h4-18-24;
+    margin: 0;
+    margin-top: 20px;
+    text-align: center;
+    color: color(neutral, 800);
+  }
+
+  &__desc {
+    color: color(neutral, 800);
+    @extend %body-regular-14-18;
+    font-weight: 400;
+    margin-top: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    word-break: break-word;
+  }
+
+  &__logo {
+    border-radius: 8px;
+  }
+
+  &__logo img {
+    width: 100px;
+    height: 100px;
+  }
+
+  sk-button {
+    margin-bottom: 20px;
+  }
+}

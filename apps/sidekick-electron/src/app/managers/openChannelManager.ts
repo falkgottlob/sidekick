@@ -1,3 +1,5 @@
+import fs from "fs";
+
 import {
   CSRF_TOKEN_ENDPOINT,
   EXTERNAL_AUTH_ENDPOINT,
@@ -10,8 +12,10 @@ import {
   UpdateOpenChannelUser,
   USER_ACCOUNT_ENDPOINT,
   GET_APPS_ENDPOINT,
+  OWNERSHIP_ENDPOINT,
   GET_DEVELOPER_ENDPOINT
 } from "@commure/sidekick-utils";
+import { app } from "electron";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
 import { HTTP_OK, verifyInstallOrDownload } from "../utils";
@@ -277,6 +281,53 @@ class OpenChannelManager {
       verifyInstallOrDownload(app);
       this.extractDeveloperInfo(app, headers);
     });
+  }
+
+  async uninstallApp(app: OpenChannelApps) {
+    const headers = this.generateHeaders();
+    const uninstallUrl =
+      OWNERSHIP_ENDPOINT + "/uninstall/" + app.ownership.ownershipId;
+    const response = await fetch(uninstallUrl, {
+      method: "POST",
+      headers
+    });
+    const uninstallResponse = await response.json();
+    if (response.status === HTTP_OK) {
+      this.cleanUp(app);
+    }
+    return uninstallResponse;
+  }
+
+  cleanUp(appToUninstall: OpenChannelApps) {
+    const installedApps = StoreManager.getReactStoreValue(
+      StoreKey.INSTALLED_APPS
+    );
+    const updatedApps = installedApps.filter(
+      installedApp =>
+        installedApp.ownership.ownershipId !==
+        appToUninstall.ownership.ownershipId
+    );
+    StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, updatedApps);
+    const installLocations = StoreManager.getReactStoreValue(
+      StoreKey.INSTALL_LOCATIONS
+    );
+    const pathToUserData = app.getPath("userData");
+    const pathToDelete = pathToUserData + "/" + appToUninstall.appId;
+    try {
+      fs.rmdirSync(pathToDelete, { recursive: true });
+    } catch (err) {
+      console.error(err);
+    }
+    const updatedLocations = Object.keys(installLocations)
+      .filter(key => key !== appToUninstall.appId)
+      .reduce((obj, key) => {
+        obj[key] = installLocations[key];
+        return obj;
+      }, {});
+    StoreManager.setReactStoreValue(
+      StoreKey.INSTALL_LOCATIONS,
+      updatedLocations
+    );
   }
 }
 
