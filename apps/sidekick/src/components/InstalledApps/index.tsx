@@ -52,8 +52,38 @@ export const InstalledApps: React.FC = () => {
     window.electron.closeBrowserView("developerView");
   };
 
-  const displayAboutInfo = () => {
-    // TODO: define "about" section and display on click (no tickets yet)
+  const formatDeveloperInfo = async (app: OpenChannelApps) => {
+    const developers = (await window.electron.getDeveloperInfo()) || {};
+    const date = new Date(app.lastUpdated);
+    const [month, day, year] = [
+      date.getMonth(),
+      date.getDate(),
+      date.getFullYear()
+    ];
+    return {
+      "Other categories": app.customData["other-categories"]?.join(", ") || "",
+      Version: app.version,
+      "Last updated": `${month}/${day}/${year}`,
+      "Created by": developers[app.developerId]?.name
+    };
+  };
+
+  const displayAboutInfo = async (
+    app: OpenChannelApps,
+    requestingLocation: Location
+  ) => {
+    const displayInfo = await formatDeveloperInfo(app);
+    history.push({
+      pathname: "about-app",
+      state: {
+        displayInfo,
+        requestingLocation,
+        appInfo: {
+          app,
+          uninstall: uninstallApp
+        }
+      }
+    });
   };
 
   return (
@@ -63,8 +93,10 @@ export const InstalledApps: React.FC = () => {
           <AppCard
             key={installedApp.appId}
             id={installedApp.appId}
-            onAbout={displayAboutInfo}
-            category={installedApp.customData?.categories?.join(", ") || ""}
+            onAbout={() =>
+              displayAboutInfo(installedApp, { pathname: "/app-view" })
+            }
+            category={installedApp.customData?.categories?.[0] || ""}
             name={installedApp.name}
             icon={
               installedApp.customData?.icon

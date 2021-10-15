@@ -48,6 +48,7 @@ $details-line-height: 16px;
   &-categories {
     @extend %body-regular-12-16;
     color: color(neutral, 600);
+    text-transform: capitalize;
   }
   &-summary {
     @extend %body-regular-12-16;

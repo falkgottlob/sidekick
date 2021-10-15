@@ -97,12 +97,13 @@ interface OpenChannelAppCustomData {
   summary?: string;
   icon?: string;
   description?: string;
-  categories?: string[];
+  categories: string[];
+  "other-categories"?: string[];
   bundle: string;
 }
 export interface OpenChannelApps {
   appId: string;
-  customData?: OpenChannelAppCustomData;
+  customData: OpenChannelAppCustomData;
   lastUpdated: Date | number;
   version: number;
   name: string;
