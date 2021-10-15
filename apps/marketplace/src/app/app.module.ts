@@ -4,7 +4,6 @@ import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { SidekickComponentsAngularModule } from "@commure/sidekick-components-angular";
-import { HttpConfigInterceptor } from "@core/interceptors/httpconfig.interceptor";
 import { HttpErrorInterceptor } from "@core/interceptors/httperror.interceptor";
 import { FileService } from "@core/services/file.service";
 import { OcAppsSearchService } from "@core/services/oc-apps-search.service";
@@ -65,11 +64,6 @@ export const OC_API_URL = getApiUrl();
     SidekickComponentsAngularModule
   ],
   providers: [
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: HttpConfigInterceptor,
-      multi: true
-    },
     { provide: HTTP_INTERCEPTORS, useClass: HttpErrorInterceptor, multi: true },
     { provide: FileUploaderService, useClass: FileService },
     { provide: AppsSearchService, useClass: OcAppsSearchService }
