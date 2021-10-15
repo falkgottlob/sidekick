@@ -2,7 +2,7 @@ export * from "./AppCard";
 export * from "./AppStatusTag";
 export * from "./CardMenu";
 export * from "./DeveloperProgram";
-export * from "./ErrorBoundary";
+export * from "./ErrorAlert";
 export * from "./Icons";
 export * from "./InstalledApps";
 export * from "./LocalApps";

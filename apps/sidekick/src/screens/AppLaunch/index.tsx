@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
-import { ErrorBoundary } from "@app/components";
+import { ErrorAlert } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
 import {
@@ -165,7 +165,7 @@ export const AppLaunch: React.FC = () => {
 
   if (errorMessage) {
     return (
-      <ErrorBoundary
+      <ErrorAlert
         errorMessage={errorMessage}
         handleTryAgain={handleCancel}
       />

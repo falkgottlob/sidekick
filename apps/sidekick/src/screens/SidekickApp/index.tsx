@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-import { ErrorBoundary, SidekickAppHeader } from "@app/components";
+import { ErrorAlert, SidekickAppHeader } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import {
   BROWSER_VIEW_DEV_BOUNDARIES,
@@ -81,7 +81,7 @@ export const SidekickApp: React.FC = () => {
 
   if (errorMessage) {
     return (
-      <ErrorBoundary
+      <ErrorAlert
         errorMessage={errorMessage || ""}
         handleTryAgain={handleClose}
       />

@@ -4,14 +4,14 @@ import { SkButton, SkIcon, SkLoader } from "@commure/sidekick-components-react";
 
 const BASE_CLASS = "sk-error-boundary";
 
-interface ErrorBoundaryProps {
+interface ErrorAlertProps {
   errorMessage: string;
   handleCancel?: () => void;
   handleTryAgain?: () => void;
   loading?: boolean;
 }
 
-export const ErrorBoundary: React.FC<ErrorBoundaryProps> = ({
+export const ErrorAlert: React.FC<ErrorAlertProps> = ({
   errorMessage,
   handleCancel,
   handleTryAgain,

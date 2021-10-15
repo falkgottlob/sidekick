@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import { ErrorBoundary, IconApp } from "@app/components";
+import { ErrorAlert, IconApp } from "@app/components";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
 import { OpenChannelApps } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router";
@@ -74,7 +74,7 @@ export const Uninstall: React.FC<UninstallProps> = () => {
 
   const getErrorView = (error: string) => {
     return (
-      <ErrorBoundary
+      <ErrorAlert
         errorMessage={error}
         loading={uninstalling}
         handleCancel={handleCancel}

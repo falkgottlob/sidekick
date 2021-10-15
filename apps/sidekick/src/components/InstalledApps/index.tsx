@@ -3,11 +3,7 @@ import React from "react";
 import { AppCard } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
-import {
-  AppRemovalType,
-  OpenChannelApps,
-  Location
-} from "@commure/sidekick-utils";
+import { AppRemovalType, OpenChannelApps } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
 export const InstalledApps: React.FC = () => {
@@ -23,9 +19,13 @@ export const InstalledApps: React.FC = () => {
       state: {
         path: pathToInstalledApp,
         appInfo: {
-          app,
-          aboutApp: (app: OpenChannelApps, requestingLocation: Location) =>
-            displayAboutInfo(app, requestingLocation),
+          id: app.appId,
+          name: app.name,
+          icon: app.customData?.icon
+            ? `https:${app.customData?.icon}`
+            : undefined,
+          category: app.customData?.categories?.join(", ") || "",
+          aboutApp: displayAboutInfo,
           uninstall: uninstallApp
         }
       }
@@ -49,40 +49,11 @@ export const InstalledApps: React.FC = () => {
 
   const uninstallApp = (installedApp: OpenChannelApps) => {
     history.push({ pathname: "uninstall", state: { installedApp } });
+    window.electron.closeBrowserView("developerView");
   };
 
-  const formatDeveloperInfo = async (app: OpenChannelApps) => {
-    const developers = (await window.electron.getDeveloperInfo()) || {};
-    const date = new Date(app.lastUpdated);
-    const [month, day, year] = [
-      date.getMonth(),
-      date.getDate(),
-      date.getFullYear()
-    ];
-    return {
-      "Other categories": app.customData?.categories?.join(", ") || "",
-      Version: app.version,
-      "Last updated": `${month}/${day}/${year}`,
-      "Created by": developers[app.developerId]?.name
-    };
-  };
-
-  const displayAboutInfo = async (
-    app: OpenChannelApps,
-    requestingLocation: Location
-  ) => {
-    const displayInfo = await formatDeveloperInfo(app);
-    history.push({
-      pathname: "about-app",
-      state: {
-        displayInfo,
-        requestingLocation,
-        appInfo: {
-          app,
-          uninstall: uninstallApp
-        }
-      }
-    });
+  const displayAboutInfo = () => {
+    // TODO: define "about" section and display on click (no tickets yet)
   };
 
   return (
@@ -92,9 +63,7 @@ export const InstalledApps: React.FC = () => {
           <AppCard
             key={installedApp.appId}
             id={installedApp.appId}
-            onAbout={() =>
-              displayAboutInfo(installedApp, { pathname: "/app-view" })
-            }
+            onAbout={displayAboutInfo}
             category={installedApp.customData?.categories?.join(", ") || ""}
             name={installedApp.name}
             icon={
