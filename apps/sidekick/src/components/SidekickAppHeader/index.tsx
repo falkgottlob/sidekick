@@ -22,7 +22,7 @@ export const SidekickAppHeader: React.FC<Props> = ({
   popover = Popover.LEFT,
   onRemove
 }) => {
-  const { aboutApp, app, uninstall } = headerInfo;
+  const { aboutApp, app } = headerInfo;
   const location = useLocation();
 
   const icon = app.customData?.icon

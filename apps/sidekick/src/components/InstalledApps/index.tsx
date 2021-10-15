@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 
 import { AppCard, Uninstall } from "@app/components";
 import { useStore } from "@app/StoreContext";
@@ -12,12 +12,6 @@ export const InstalledApps: React.FC = () => {
   const [appToUninstall, setAppToUninstall] = useState<
     OpenChannelApps | undefined
   >(undefined);
-
-  useEffect(() => {
-    return () => {
-      console.log("byebye");
-    };
-  }, []);
 
   const routeToInstalledApp = (
     pathToInstalledApp: string,
@@ -89,13 +83,8 @@ export const InstalledApps: React.FC = () => {
     });
   };
 
-  const onCancelUninstall = () => {
+  const onFinish = () => {
     setAppToUninstall(undefined);
-  };
-
-  const onUninstall = () => {
-    setAppToUninstall(undefined);
-    //history.push("/app-view");
   };
 
   const GetInstalledAppView = () => {
@@ -135,11 +124,11 @@ export const InstalledApps: React.FC = () => {
 
   return (
     <>
-      {!!appToUninstall ? (
+      {appToUninstall ? (
         <Uninstall
           appToUninstall={appToUninstall}
-          onCancel={onCancelUninstall}
-          onUninstall={onUninstall}
+          onCancel={onFinish}
+          onUninstall={onFinish}
         />
       ) : (
         <GetInstalledAppView />

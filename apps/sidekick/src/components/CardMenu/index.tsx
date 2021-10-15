@@ -28,6 +28,7 @@ export const CardMenu: React.FC<CardMenuProps> = ({
       ? `${toggleButtonClass} ${toggleButtonClass}--active`
       : toggleButtonClass;
   };
+
   const handleMenuState = (e: React.MouseEvent) => {
     e.stopPropagation();
     setMenuState(!menuState);
