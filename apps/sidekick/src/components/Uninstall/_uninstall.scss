@@ -18,11 +18,11 @@
     margin: 0;
     margin-top: 20px;
     text-align: center;
-    color: #3d464d;
+    color: color(neutral, 800);
   }
 
   &__desc {
-    color: #3d464c;
+    color: color(neutral, 800);
     @extend %body-regular-14-18;
     font-weight: 400;
     margin-top: 12px;

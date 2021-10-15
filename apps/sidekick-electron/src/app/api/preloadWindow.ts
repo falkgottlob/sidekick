@@ -43,8 +43,8 @@ const exposedMethods = {
     return ipcRenderer.invoke("getDeveloperInfo") as Promise<StoredDevelopers>;
   },
 
-  downloadAppZip: (bundle: string, appId: string) => {
-    return ipcRenderer.invoke("downloadAppZip", bundle, appId);
+  downloadAppZip: (bundle: string, appId: string, version: number) => {
+    return ipcRenderer.invoke("downloadAppZip", bundle, appId, version);
   },
 
   getPlatform: (): Promise<string> => {

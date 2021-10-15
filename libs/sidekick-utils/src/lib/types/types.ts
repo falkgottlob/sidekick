@@ -67,7 +67,10 @@ export enum Actions {
 }
 
 export interface StoredAppObject {
-  [appId: string]: string;
+  [appId: string]: {
+    location: string;
+    version: number;
+  };
 }
 
 export interface ExpectedLocationState {

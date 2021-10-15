@@ -48,9 +48,10 @@ export class AppDetailsComponent {
   }
 
   private handleInstallError<T>(app: AppDisplayDetails, result?: T) {
-    app.isLoading = false;
     return (error: any): Observable<T> => {
-      // TODO: We need to handle other install errors and find a way to roll back the install (PLAT2-8781)
+      if (error) {
+        app.isLoading = false;
+      }
       if (error.status === 409) {
         console.error(
           `Install failed: This app is already installed for the current user, ${error.message}`
@@ -102,7 +103,8 @@ export class AppDetailsComponent {
           try {
             const downloadResult = await this.electronService.downloadAppZip(
               app.bundle,
-              app.id
+              app.id,
+              app.version
             );
             if (downloadResult === "installed") {
               app.isInstalled = true;

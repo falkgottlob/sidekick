@@ -111,6 +111,7 @@ export const SidekickApp: React.FC = () => {
   };
   const onUninstall = () => {
     setAppToUninstall(undefined);
+    window.electron.closeBrowserView("developerView");
     history.push("app-view");
   };
 
