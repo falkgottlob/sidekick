@@ -1,4 +1,5 @@
 import { AppInfo } from "@commure/sidekick-utils";
+import { Rectangle } from "electron";
 
 export const readSidekickInfo = async (path: string) => {
   const folderInfo = await window.electron.ipcRendererInvoke(
@@ -19,3 +20,11 @@ export const readSidekickInfo = async (path: string) => {
     createdOn: folderBirthtime
   } as AppInfo;
 };
+
+export const createBrowserViewBoundaries = (
+  baseBoundaries: Rectangle
+): Rectangle => ({
+  ...baseBoundaries,
+  width: window.outerWidth - baseBoundaries.width,
+  height: window.innerHeight - baseBoundaries.height
+});
