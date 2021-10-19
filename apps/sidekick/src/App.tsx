@@ -18,8 +18,7 @@ import "./styles/all.scss";
 
 export const App: React.FC = () => {
   const [platform, setPlatform] = useState<string | undefined>();
-  const [hidden, setHidden] = useState(true);
-
+  const [[hidden, instant], setHidden] = useState([true, false]);
   useEffect(() => {
     // Platform
     window.electron
@@ -30,13 +29,13 @@ export const App: React.FC = () => {
       .catch(e => console.error(e));
 
     // Hidden state
-    window.electron.electronToReact("setHidden", ([hidden]) =>
-      setHidden(hidden)
+    window.electron.electronToReact("setHidden", ([hidden, instant]) =>
+      setHidden([hidden, instant])
     );
 
     window.electron
       .ipcRendererInvoke("getHidden")
-      .then(hidden => setHidden(hidden));
+      .then(hidden => setHidden([hidden, false]));
   }, []);
 
   const isWindows = platform !== "darwin" && platform?.includes("win");
@@ -44,6 +43,7 @@ export const App: React.FC = () => {
   const baseClassNames = [
     "sidekick-body",
     hidden && "sidekick-body-hidden",
+    instant && "sidekick-instant-transistion",
     isWindows && "is-windows"
   ]
     .filter(name => Boolean(name)) // Remove falsy values
