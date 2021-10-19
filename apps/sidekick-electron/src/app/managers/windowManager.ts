@@ -253,6 +253,11 @@ class WindowManager {
       }
     } else {
       this.window?.setBrowserView(this.currentBrowserView);
+
+      // On occasion, the BrowserView will be invisible unless its bounds are
+      // reset like this. I don't know why.
+      if (this.currentBrowserView)
+        this.currentBrowserView.setBounds(this.currentBrowserView.getBounds());
     }
   }
 
@@ -349,7 +354,7 @@ class WindowManager {
 
   closeBrowserView() {
     if (this.appView) {
-      this.window?.removeBrowserView(this.appView);
+      this.setBrowserView(null);
       this.appView = undefined;
     }
   }
@@ -374,7 +379,7 @@ class WindowManager {
     const nextBrowserView = this.googleAuthWindow || this.appView;
 
     if (nextBrowserView) {
-      this.window.setBrowserView(nextBrowserView);
+      this.setBrowserView(nextBrowserView);
     }
   }
 
