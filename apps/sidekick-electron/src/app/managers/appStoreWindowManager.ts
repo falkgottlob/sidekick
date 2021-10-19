@@ -2,14 +2,7 @@ import path, { join } from "path";
 import { format } from "url";
 
 import { EventType } from "@commure/sidekick-utils";
-import {
-  BrowserWindow,
-  screen,
-  Rectangle,
-  app,
-  ipcMain,
-  ipcRenderer
-} from "electron";
+import { BrowserWindow, screen, Rectangle, app } from "electron";
 
 import { App } from "../app";
 import {

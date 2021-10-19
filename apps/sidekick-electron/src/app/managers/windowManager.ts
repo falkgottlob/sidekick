@@ -98,7 +98,10 @@ class WindowManager {
         webPreferences: {
           ...DEFAULT_WEB_PREFERENCES,
           preload: resolve(join(__dirname, "preloadWindow.js")),
-          devTools: App.isDevelopmentMode()
+          devTools: App.isDevelopmentMode(),
+          // We need to do this so we can open and close sidecar offscreen for the
+          // taskbar thumbnail
+          backgroundThrottling: !App.isWindowsPlatform()
         },
         resizable: false,
         frame: false,
@@ -171,8 +174,12 @@ class WindowManager {
       this.window.on("closed", () => App.application.quit());
 
       if (process.platform === "win32") {
-        // for when the display metrics changed while the window was hidden
-        this.window.on("restore", this.refreshPosition);
+        // For when the display metrics changed while the window was hidden.
+        // We wait 50 ms because when it is minimized it is moved offscreen and expanded
+        // so we need to give it some time to shrink offscreen before we move it back
+        this.window.on("restore", () => {
+          setTimeout(this.refreshPosition, 50);
+        });
       }
     }
 
@@ -238,7 +245,8 @@ class WindowManager {
     } else {
       this.window?.setBrowserView(null);
     }
-    this.window?.webContents.send("setHidden", this.isWindowHidden);
+    // Shrink or expand with smooth transition.
+    this.window?.webContents.send("setHidden", this.isWindowHidden, false);
 
     setTimeout(() => this.onWindowTransitionFinished(), 500);
   }
@@ -249,7 +257,45 @@ class WindowManager {
       if (App.isMacPlatform()) {
         this.window?.hide();
       } else {
-        this.window?.minimize();
+        /*
+          We do this hacky business because Windows does this thing where if you hover
+          over the app icon in the taskbar, it will show you a little screenshot of the app windows,
+          even those that are minimized.
+
+          Cool feature, for sure.
+
+          Problem is this screenshot is taken when the window is minimized. For pretty much any
+          other app this would be fine, but we actually do this smooth transition and
+          shrink the window to a little sliver before we actually tell Windows to minimize it,
+          so the screenshot of the window that Windows takes is that little sliver and that's
+          what shows up when you hover over the sidekick icon when sidecar is minimized.
+
+          The solution is thus:
+            * To hide sidecar
+              1. Do a smooth shrink of the sidecar window, but don’t actually minimize it.
+              2. Move the window *WAY* offscreen, to coordinates {x: 99999, y: 99999}.
+              3. Expand sidecar, and tell it to skip the smooth transition, just do it instantly.
+              4. Wait 50 ms for Windows to catch its breath.
+              5. Actually minimize sidecar. At this point Windows will take
+                  a screenshot of the expanded sidecar.
+              6. Tell sidecar to shrink itself again and skip the transition (It won't actually do this
+                  yet because it's minimized).
+            * When we restore sidecar it's still way off-screen at {x: 99999, y: 99999}
+              1. Sidecar will realize it needs to immediately snap back to shrunk,
+                  because we told it to do it when it was minimized.
+              2. Tell sidecar to start smooth expanding.
+              3. Wait 50 ms for sidecar to wake up and snap back to hidden and then start expanding.
+              4. Move the window back to where it should be and let the expansion happen.
+
+        */
+        this.window.setPosition(99999, 99999, false);
+        // Expand without transition.
+        this.window?.webContents.send("setHidden", false, true);
+        setTimeout(() => {
+          this.window?.minimize();
+          // Shrink without transition.
+          this.window?.webContents.send("setHidden", true, true);
+        }, 100);
       }
     } else {
       this.window?.setBrowserView(this.currentBrowserView);
