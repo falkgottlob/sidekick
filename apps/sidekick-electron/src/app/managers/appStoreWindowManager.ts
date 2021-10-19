@@ -2,7 +2,14 @@ import path, { join } from "path";
 import { format } from "url";
 
 import { EventType } from "@commure/sidekick-utils";
-import { BrowserWindow, screen, Rectangle, app } from "electron";
+import {
+  BrowserWindow,
+  screen,
+  Rectangle,
+  app,
+  ipcMain,
+  ipcRenderer
+} from "electron";
 
 import { App } from "../app";
 import {
@@ -17,6 +24,7 @@ class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
   private isWindowFocused = false;
   private windowWorkArea: Rectangle | undefined;
+  private nextFailedLoadIsDueToReload = false;
 
   get isFocused() {
     return this.isWindowFocused;
@@ -41,6 +49,7 @@ class AppStoreWindowManager {
   };
 
   refresh() {
+    this.nextFailedLoadIsDueToReload = true;
     this.appStoreWindow?.reload();
   }
 
@@ -95,6 +104,15 @@ class AppStoreWindowManager {
         }
       );
 
+      this.appStoreWindow.webContents.on("did-fail-load", async err => {
+        if (this.nextFailedLoadIsDueToReload) {
+          this.nextFailedLoadIsDueToReload = false;
+          await this.loadAppstoreProd();
+        } else {
+          alert(err);
+        }
+      });
+
       EventManager.track(EventType.OPEN_APP_STORE);
       this.appStoreWindow.removeMenu();
 
@@ -107,20 +125,24 @@ class AppStoreWindowManager {
     }
   }
 
-  loadMainWindow() {
+  async loadAppstoreProd() {
+    return this.appStoreWindow
+      .loadURL(
+        format({
+          pathname: join(__dirname, "..", APP_STORE_NAME, "index.html"),
+          protocol: "file:",
+          slashes: true
+        })
+      )
+      .catch(e => console.error(e));
+  }
+
+  async loadMainWindow() {
     if (!this.appStoreWindow) return;
     if (App.isDevelopmentMode()) {
       this.appStoreWindow.loadURL(APP_STORE_URL).catch(e => console.error(e));
     } else {
-      this.appStoreWindow
-        .loadURL(
-          format({
-            pathname: join(__dirname, "..", APP_STORE_NAME, "index.html"),
-            protocol: "file:",
-            slashes: true
-          })
-        )
-        .catch(e => console.error(e));
+      await this.loadAppstoreProd();
     }
   }
 
