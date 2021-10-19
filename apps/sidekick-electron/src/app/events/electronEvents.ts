@@ -34,6 +34,12 @@ export class ElectronEvents {
     }
   };
 
+  static showWindow = () => {
+    if (windowManager.isWindowHidden) {
+      windowManager.toggleWindowVisibility();
+    }
+  };
+
   static folderSelector = () => {
     return dialog.showOpenDialogSync({
       title: "Select the project's folder",
