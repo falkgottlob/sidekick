@@ -35,7 +35,7 @@ export const Uninstall: React.FC<UninstallProps> = ({
     }
   };
 
-  const SetIcon = () => {
+  const AppIcon = (): JSX.Element => {
     let icon = "default";
     if (appToUninstall.customData?.icon) {
       icon = `https:${appToUninstall.customData.icon}`;
@@ -52,7 +52,7 @@ export const Uninstall: React.FC<UninstallProps> = ({
     return (
       <div className={BASE_CLASS}>
         {appToUninstall && (
-          <div className={`${BASE_CLASS}__logo`}>{<SetIcon />}</div>
+          <div className={`${BASE_CLASS}__logo`}>{<AppIcon />}</div>
         )}
         <h2 className={`${BASE_CLASS}__title`}>Uninstall</h2>
         <p className={`${BASE_CLASS}__desc`}>

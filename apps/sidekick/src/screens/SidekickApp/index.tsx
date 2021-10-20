@@ -84,8 +84,8 @@ export const SidekickApp: React.FC = () => {
       });
     }
     return () => {
-      electronWindow?.unsuscribeIpc("did-finish-load");
-      electronWindow?.unsuscribeIpc("did-fail-load");
+      electronWindow?.unsubscribeIpc("did-finish-load");
+      electronWindow?.unsubscribeIpc("did-fail-load");
     };
   }, [path]);
 

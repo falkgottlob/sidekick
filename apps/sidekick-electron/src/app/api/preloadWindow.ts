@@ -33,7 +33,7 @@ const exposedMethods = {
     ipcRenderer.on(channel, (_event, ...args) => func(args));
   },
 
-  unsuscribeIpc: (channel: string) => {
+  unsubscribeIpc: (channel: string) => {
     ipcRenderer.removeAllListeners(channel);
   },
 
