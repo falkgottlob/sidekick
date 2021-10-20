@@ -123,11 +123,13 @@ class WindowManager {
       });
       this.isFocused = this.window.isFocused();
 
-      this.window.webContents.on("before-input-event", (_event, input) => {
-        if (input.meta && input.key.toLowerCase() === "h") {
-          app.hide();
-        }
-      });
+      if (App.isMacPlatform()) {
+        this.window.webContents.on("before-input-event", (_event, input) => {
+          if (input.meta && input.key.toLowerCase() === "h") {
+            app.hide();
+          }
+        });
+      }
 
       this.window.on("focus", () => {
         if (this.isWindowHidden) this.toggleWindowVisibility();
