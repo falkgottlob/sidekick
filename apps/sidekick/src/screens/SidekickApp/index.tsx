@@ -11,12 +11,11 @@ import {
   ExpectedLocationState,
   OpenChannelApps
 } from "@commure/sidekick-utils";
-import { SidecarWindowExposedMethods } from "apps/sidekick-electron/src/app/api/preloadWindow";
 import { useHistory, useLocation } from "react-router-dom";
 
 import { createBrowserViewBoundaries } from "../helpers";
 
-let electronWindow: SidecarWindowExposedMethods | undefined;
+const electronWindow = window?.electron;
 
 export const SidekickApp: React.FC = () => {
   const history = useHistory();
@@ -64,21 +63,14 @@ export const SidekickApp: React.FC = () => {
       }
       launchBrowserView(`${path}/index.html`);
     } catch (error) {
-      addError(
-        `This app may have an unexpected bundle type: ${error.toString()}`
-      );
+      addError(`This app may have an unexpected bundle type: ${error}`);
     }
   };
 
   const uninstall = (appToUninstall: OpenChannelApps) => {
-    window.electron.toggleBrowserView("remove");
+    electronWindow.toggleBrowserView("remove");
     setAppToUninstall(appToUninstall);
   };
-
-  useEffect(() => {
-    electronWindow = window.electron;
-    return () => (electronWindow = undefined);
-  }, []);
 
   useEffect(() => {
     if (path) {
@@ -91,6 +83,10 @@ export const SidekickApp: React.FC = () => {
         addError(errorMessage);
       });
     }
+    return () => {
+      electronWindow?.unsubscribeIpc("did-finish-load");
+      electronWindow?.unsubscribeIpc("did-fail-load");
+    };
   }, [path]);
 
   const handleClose = async () => {
@@ -111,12 +107,12 @@ export const SidekickApp: React.FC = () => {
   }
 
   const onCancelUninstall = () => {
-    window.electron.toggleBrowserView("appView");
+    electronWindow.toggleBrowserView("appView");
     setAppToUninstall(undefined);
   };
   const onUninstall = () => {
     setAppToUninstall(undefined);
-    window.electron.closeBrowserView("developerView");
+    electronWindow.closeBrowserView("developerView");
     history.push("app-view");
   };
 

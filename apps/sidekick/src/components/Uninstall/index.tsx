@@ -35,21 +35,24 @@ export const Uninstall: React.FC<UninstallProps> = ({
     }
   };
 
+  const AppIcon = (): JSX.Element => {
+    let icon = "default";
+    if (appToUninstall.customData?.icon) {
+      icon = `https:${appToUninstall.customData.icon}`;
+    }
+
+    return icon === "default" ? (
+      <IconApp className={`${BASE_CLASS}__icon-image`} />
+    ) : (
+      <img className={`${BASE_CLASS}__icon-image`} src={icon} alt="App icon" />
+    );
+  };
+
   const getUninstallView = () => {
     return (
       <div className={BASE_CLASS}>
         {appToUninstall && (
-          <div className={`${BASE_CLASS}__logo`}>
-            {appToUninstall.customData?.icon === "default" ? (
-              <IconApp className={`${BASE_CLASS}__icon-image`} />
-            ) : (
-              <img
-                className={`${BASE_CLASS}__icon-image`}
-                src={appToUninstall.customData?.icon}
-                alt="App icon"
-              />
-            )}
-          </div>
+          <div className={`${BASE_CLASS}__logo`}>{<AppIcon />}</div>
         )}
         <h2 className={`${BASE_CLASS}__title`}>Uninstall</h2>
         <p className={`${BASE_CLASS}__desc`}>

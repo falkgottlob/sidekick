@@ -33,6 +33,10 @@ const exposedMethods = {
     ipcRenderer.on(channel, (_event, ...args) => func(args));
   },
 
+  unsubscribeIpc: (channel: string) => {
+    ipcRenderer.removeAllListeners(channel);
+  },
+
   getOpenChannelCreds: () => {
     return ipcRenderer.invoke(
       "getOpenChannelCreds"
