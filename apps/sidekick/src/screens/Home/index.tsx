@@ -23,15 +23,19 @@ export const Home: React.FC = () => {
     }
   }, [history, store]);
 
+  const isClinician =
+    store?.openChannelUserInfo?.customData?.sidekickRole === UserRole.CLINICIAN;
+  const isValidEmptyState =
+    isClinician && store?.installedApps?.length === 0 && !store?.newAppLoading;
+  const isValidAppsHeader =
+    !isClinician ||
+    (store && store?.installedApps?.length > 0) ||
+    store?.newAppLoading;
+
   return (
-    <div
-      className={`sk-home ${
-        store?.installedApps?.length === 0 && !store?.newAppLoading && "sk-home__empty"
-      }`}
-    >
+    <div className={`sk-home ${isValidEmptyState && "sk-home__empty"}`}>
       <div className="sk-home__section">
-        {((store && store?.installedApps?.length > 0) ||
-          store?.newAppLoading) && (
+        {isValidAppsHeader && (
           <div className="sk-home__header">
             <h4 className="sk-home__title">Sidekick Apps</h4>
             <SkButton
@@ -42,9 +46,7 @@ export const Home: React.FC = () => {
             />
           </div>
         )}
-        {store?.installedApps?.length === 0 && !store?.newAppLoading && (
-          <EmptyState />
-        )}
+        {isValidEmptyState && <EmptyState />}
         <InstalledApps />
         <SkButton fit="loose" onClick={handleOpenAppStore} isOnPrimary>
           Explore Sidekick Apps

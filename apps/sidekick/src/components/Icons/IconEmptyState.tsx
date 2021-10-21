@@ -225,18 +225,8 @@ export const IconEmptyState: React.FC<SvgProps> = ({ className }) => {
         strokeWidth="1.5"
         strokeLinecap="round"
       />
-      <path
-        opacity="0.4"
-        d="M142 173H246"
-        stroke="#5873C1"
-        strokeWidth="1.5"
-      />
-      <path
-        opacity="0.4"
-        d="M142 145H246"
-        stroke="#5873C1"
-        strokeWidth="1.5"
-      />
+      <path opacity="0.4" d="M142 173H246" stroke="#5873C1" strokeWidth="1.5" />
+      <path opacity="0.4" d="M142 145H246" stroke="#5873C1" strokeWidth="1.5" />
       <path
         d="M242 157L244.121 159.121L242 161.243"
         stroke="#5873C1"
