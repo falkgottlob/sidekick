@@ -1,4 +1,5 @@
 import React from "react";
+
 import { IconEmptyState } from "@app/components";
 
 export const EmptyState: React.FC = () => {
