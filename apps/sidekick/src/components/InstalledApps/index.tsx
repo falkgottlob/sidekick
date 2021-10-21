@@ -60,7 +60,7 @@ export const InstalledApps: React.FC = () => {
     return {
       "Other categories": app.customData["other-categories"]?.join(", ") || "",
       Version: app.version,
-      "Last updated": `${month}/${day}/${year}`,
+      "Last updated on": `${month}/${day}/${year}`,
       "Created by": developers[app.developerId]?.name
     };
   };
