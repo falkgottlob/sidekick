@@ -88,14 +88,16 @@ class AppStoreWindowManager {
 
       this.appStoreWindow.on("blur", blur);
 
-      this.appStoreWindow.webContents.on(
-        "before-input-event",
-        (_event, input) => {
-          if (input.meta && input.key.toLowerCase() === "h") {
-            app.hide();
+      if (App.isMacPlatform()) {
+        this.appStoreWindow.webContents.on(
+          "before-input-event",
+          (_event, input) => {
+            if (input.meta && input.key.toLowerCase() === "h") {
+              app.hide();
+            }
           }
-        }
-      );
+        );
+      }
 
       this.appStoreWindow.webContents.on("did-fail-load", async err => {
         if (this.nextFailedLoadIsDueToReload) {
