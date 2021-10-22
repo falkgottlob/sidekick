@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   margin: 0;
-  padding: 0;
+  padding: 5px 0;
   list-style-type: none;
   background: color(neutral, white);
   border: 1px solid color(neutral, 100);
@@ -26,7 +26,6 @@
       left: 59px;
       top: 43px;
       z-index: 1;
-      padding-bottom: 20px;
       @extend %popover-position-common;
     }
     &__bottom {
@@ -35,12 +34,10 @@
       left: -174px;
       top: 44px;
       z-index: 1;
-      padding-bottom: 24px;
       @extend %popover-position-common;
     }
     &-item {
-      padding-top: 24px;
-      padding-left: 24px;
+      padding: 14px 24px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -50,6 +47,9 @@
         color: color(neutral, 700);
         @extend %body-regular-14-18;
       }
+    }
+    &-item:hover {
+      background-color: color(neutral, 50);
     }
   }
   &__action {
