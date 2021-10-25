@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import { InstalledApps, LocalApps } from "@app/components";
 import { EmptyState } from "@app/components/EmptyState";
 import { useStore } from "@app/StoreContext";
-import { SkButton } from "@commure/sidekick-components-react";
+import { SkButton, SkLoader } from "@commure/sidekick-components-react";
 import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
@@ -11,6 +11,7 @@ const handleOpenAppStore = () => window.electron.openAppStore();
 
 export const Home: React.FC = () => {
   const [userInfo, setUserInfo] = useState<OpenChannelUserObject>({});
+  const [loading, setLoading] = useState(true);
   const store = useStore();
   const history = useHistory();
 
@@ -18,10 +19,20 @@ export const Home: React.FC = () => {
     if (!store?.authenticatedWithGoogle) {
       history?.replace("/");
     }
-    if (store?.openChannelUserInfo) {
+
+    if (store?.authenticatedWithOpenChannel && store?.openChannelUserInfo) {
+      setLoading(false);
       setUserInfo(store.openChannelUserInfo as OpenChannelUserObject);
     }
   }, [history, store]);
+
+  if (loading) {
+    return (
+      <div className="sk-home--loading" data-testid="loader">
+        <SkLoader />
+      </div>
+    );
+  }
 
   const isClinician =
     store?.openChannelUserInfo?.customData?.sidekickRole === UserRole.CLINICIAN;
