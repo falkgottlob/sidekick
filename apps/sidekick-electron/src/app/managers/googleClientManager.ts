@@ -134,7 +134,7 @@ class GoogleClientManager {
   }
 
   clearAuthStoreValues() {
-    StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
+    StoreManager.setReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE, false);
     StoreManager.deleteFromReactStore(StoreKey.USER_INFO);
     StoreManager.deleteFromElectronStore(StoreKey.TOKEN_EXPIRY);
     StoreManager.deleteFromElectronStore(StoreKey.INACTIVE_TIME);
@@ -145,7 +145,7 @@ class GoogleClientManager {
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
     if (code && this.oAuthClient && this.codeChallengeObject) {
-      StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
+      StoreManager.setReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE, true);
       ElectronEvents.removeSetBrowserView();
       try {
         const tokenObject = await this.oAuthClient.getToken({
@@ -162,7 +162,10 @@ class GoogleClientManager {
         sendAuthEvent();
       } catch (error) {
         console.error(error);
-        StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
+        StoreManager.setReactStoreValue(
+          StoreKey.AUTHENTICATED_WITH_GOOGLE,
+          false
+        );
         ElectronEvents.clearAuthWindow();
       }
     } else {

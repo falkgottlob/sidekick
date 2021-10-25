@@ -69,7 +69,13 @@ class WindowManager {
     screen.on("display-metrics-changed", this.refreshPosition);
     // default to login screen if not an authenticated developer
     if (!anAuthenticatedDeveloper()) {
-      StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
+      StoreManager.setReactStoreValue(
+        StoreKey.AUTHENTICATED_WITH_GOOGLE,
+        false
+      );
+      StoreManager.deleteFromReactStore(
+        StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL
+      );
     }
   }
 
@@ -145,7 +151,7 @@ class WindowManager {
           this.logout().catch(e => console.error(e));
         }
         if (
-          StoreManager.getReactStoreValue(StoreKey.IS_AUTHENTICATED) &&
+          StoreManager.getReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE) &&
           shouldRefreshTokens(tokenExpiry)
         ) {
           googleClientManager.refreshTokens();

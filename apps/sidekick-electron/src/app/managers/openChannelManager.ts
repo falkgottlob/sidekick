@@ -76,6 +76,7 @@ class OpenChannelManager {
     this.openChannelCsrfToken = undefined;
     StoreManager.deleteFromElectronStore(StoreKey.OPEN_CHANNEL_CREDENTIALS);
     StoreManager.deleteFromReactStore(StoreKey.OPEN_CHANNEL_USER_INFO);
+    StoreManager.deleteFromReactStore(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL);
   }
 
   async authenticateOpenChannel(
@@ -135,6 +136,11 @@ class OpenChannelManager {
         headers
       });
       this.saveUserToStore(await response.json());
+      // Successfully authenticated with Open Channel
+      StoreManager.setReactStoreValue(
+        StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL,
+        true
+      );
     } catch (error) {
       console.error(error);
     }

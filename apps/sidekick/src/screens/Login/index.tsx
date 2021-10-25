@@ -14,7 +14,7 @@ export const Login: React.FC = () => {
   const store = useStore();
 
   useEffect(() => {
-    if (store?.isAuthenticated) {
+    if (store?.authenticatedWithGoogle) {
       history?.replace("/app-view");
     }
   }, [store, history]);
