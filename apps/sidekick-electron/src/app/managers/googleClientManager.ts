@@ -76,6 +76,11 @@ class GoogleClientManager {
               acceptedDeveloperTos:
                 currentUser.customData?.acceptedDeveloperTos || false
             });
+            // Successfully authenticated with Open Channel
+            StoreManager.setReactStoreValue(
+              StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL,
+              true
+            );
           } catch (e) {
             console.error(e);
           }
@@ -135,6 +140,7 @@ class GoogleClientManager {
 
   clearAuthStoreValues() {
     StoreManager.setReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE, false);
+    StoreManager.deleteFromReactStore(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL);
     StoreManager.deleteFromReactStore(StoreKey.USER_INFO);
     StoreManager.deleteFromElectronStore(StoreKey.TOKEN_EXPIRY);
     StoreManager.deleteFromElectronStore(StoreKey.INACTIVE_TIME);

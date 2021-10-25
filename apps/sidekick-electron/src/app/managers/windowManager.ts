@@ -73,6 +73,9 @@ class WindowManager {
         StoreKey.AUTHENTICATED_WITH_GOOGLE,
         false
       );
+      StoreManager.deleteFromReactStore(
+        StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL
+      );
     }
   }
 
