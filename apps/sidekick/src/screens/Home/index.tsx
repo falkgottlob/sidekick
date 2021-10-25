@@ -15,7 +15,7 @@ export const Home: React.FC = () => {
   const history = useHistory();
 
   useEffect(() => {
-    if (!store?.isAuthenticated) {
+    if (!store?.authenticatedWithGoogle) {
       history?.replace("/");
     }
     if (store?.openChannelUserInfo) {

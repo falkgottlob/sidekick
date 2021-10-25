@@ -61,7 +61,7 @@ describe("Setting page", () => {
       render(
         <StoreContext.Provider
           value={{
-            isAuthenticated: true,
+            authenticatedWithGoogle: true,
             localApps: [],
             userInfo: SIDEKICK_DEV_USER_INFO,
             installedApps: [],

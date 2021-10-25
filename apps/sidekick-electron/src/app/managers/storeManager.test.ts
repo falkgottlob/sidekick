@@ -69,10 +69,10 @@ describe("StoreManager", () => {
 
   describe("setReactStoreValue", () => {
     it("should set the right key and value in the store", () => {
-      StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
+      StoreManager.setReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE, true);
 
       expect(mockStore.set).toBeCalledWith(
-        `${StoreKey.REACT_STORE}.${StoreKey.IS_AUTHENTICATED}`,
+        `${StoreKey.REACT_STORE}.${StoreKey.AUTHENTICATED_WITH_GOOGLE}`,
         true
       );
     });
@@ -80,10 +80,10 @@ describe("StoreManager", () => {
 
   describe("deleteFromReactStore", () => {
     it("should the delete the right key from the store", () => {
-      StoreManager.deleteFromReactStore(StoreKey.IS_AUTHENTICATED);
+      StoreManager.deleteFromReactStore(StoreKey.AUTHENTICATED_WITH_GOOGLE);
 
       expect(mockStore.delete).toBeCalledWith(
-        `${StoreKey.REACT_STORE}.${StoreKey.IS_AUTHENTICATED}`
+        `${StoreKey.REACT_STORE}.${StoreKey.AUTHENTICATED_WITH_GOOGLE}`
       );
     });
   });

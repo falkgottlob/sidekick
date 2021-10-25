@@ -12,7 +12,7 @@ export enum StoreKey {
   INACTIVE_TIME = "inactiveTime",
   INSTALLED_APPS = "installedApps",
   INSTALL_LOCATIONS = "installLocations",
-  IS_AUTHENTICATED = "isAuthenticated",
+  AUTHENTICATED_WITH_GOOGLE = "authenticatedWithGoogle",
   LOCAL_APPS = "localApps",
   NEW_APP_LOADING = "newAppLoading",
   OPEN_CHANNEL_CREDENTIALS = "openChannelCredentials",
@@ -35,7 +35,7 @@ export type ElectronStore = {
 export type ReactStore = {
   [StoreKey.INSTALLED_APPS]: OpenChannelApps[];
   [StoreKey.INSTALL_LOCATIONS]: StoredAppObject;
-  [StoreKey.IS_AUTHENTICATED]: boolean;
+  [StoreKey.AUTHENTICATED_WITH_GOOGLE]: boolean;
   [StoreKey.LOCAL_APPS]: SidekickLocalApp[];
   [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
   [StoreKey.USER_INFO]: DisplayUserInfo;
