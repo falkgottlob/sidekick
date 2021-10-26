@@ -63,7 +63,6 @@ describe("Setting page", () => {
           value={{
             authenticatedWithGoogle: true,
             localApps: [],
-            userInfo: SIDEKICK_DEV_USER_INFO,
             installedApps: [],
             installLocations: {}
           }}

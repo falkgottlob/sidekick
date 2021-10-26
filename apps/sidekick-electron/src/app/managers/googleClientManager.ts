@@ -62,7 +62,7 @@ class GoogleClientManager {
         });
         if (result?.status === HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
-          StoreManager.setReactStoreValue(StoreKey.USER_INFO, userInfo);
+
           const uniqueDeviceId = StoreManager.getElectronStoreValue(
             StoreKey.UNIQUE_DEVICE_ID
           );
@@ -135,7 +135,6 @@ class GoogleClientManager {
 
   clearAuthStoreValues() {
     StoreManager.setReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE, false);
-    StoreManager.deleteFromReactStore(StoreKey.USER_INFO);
     StoreManager.deleteFromElectronStore(StoreKey.TOKEN_EXPIRY);
     StoreManager.deleteFromElectronStore(StoreKey.INACTIVE_TIME);
     StoreManager.deleteFromReactStore(StoreKey.INSTALLED_APPS);
