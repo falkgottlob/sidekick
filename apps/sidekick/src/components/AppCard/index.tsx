@@ -26,7 +26,7 @@ export const AppCard: React.FC<AppCardProps> = ({
   onAbout,
   category,
   description,
-  icon = "default",
+  icon,
   iconNotify,
   version,
   status,
@@ -48,43 +48,41 @@ export const AppCard: React.FC<AppCardProps> = ({
 
   return (
     <div className={BASE_CLASS} onClick={handleSelect}>
-      {icon && (
-        <div className={getIconNotifyButtonClass()}>
-          {icon === "default" ? (
-            <IconApp className={`${BASE_CLASS}__icon-image`} />
-          ) : (
-            <img
-              className={`${BASE_CLASS}__icon-image`}
-              src={icon}
-              alt="App card icon"
-            />
-          )}
-        </div>
-      )}
-      <div className={`${BASE_CLASS}__content`}>
-        <div className={`${BASE_CLASS}__content-main`}>
-          <div className={`${BASE_CLASS}__info`}>
-            <h1 className={`${BASE_CLASS}__name`}>{name}</h1>
-            <p className={`${BASE_CLASS}__category`}>{category}</p>
-            <p className={`${BASE_CLASS}__desc`}>{description}</p>
-          </div>
-          <CardMenu
-            onAbout={onAbout}
-            id={id}
-            onRemove={onRemove}
-            removalType={removalType}
-          />
-        </div>
-
-        {(version || status) && (
-          <div className={`${BASE_CLASS}__content-status`}>
-            {version && (
-              <p className={`${BASE_CLASS}__version`}>Version {version}</p>
+      <div className={`${BASE_CLASS}__main`}>
+        {icon && (
+          <div className={getIconNotifyButtonClass()}>
+            {icon === "default" ? (
+              <IconApp className={`${BASE_CLASS}__icon-image`} />
+            ) : (
+              <img
+                className={`${BASE_CLASS}__icon-image`}
+                src={icon}
+                alt="App card icon"
+              />
             )}
-            {status && <AppStatusTag status={status} />}
           </div>
         )}
+        <div className={`${BASE_CLASS}__content`}>
+          <h1 className={`${BASE_CLASS}__name`}>{name}</h1>
+          <p className={`${BASE_CLASS}__category`}>{category}</p>
+          <p className={`${BASE_CLASS}__desc`}>{description}</p>
+        </div>
+
+        <CardMenu
+          onAbout={onAbout}
+          id={id}
+          onRemove={onRemove}
+          removalType={removalType}
+        />
       </div>
+      {(version || status) && (
+        <div className={`${BASE_CLASS}__additional-info`}>
+          {version && (
+            <p className={`${BASE_CLASS}__version`}>Version {version}</p>
+          )}
+          {status && <AppStatusTag status={status} />}
+        </div>
+      )}
     </div>
   );
 };
