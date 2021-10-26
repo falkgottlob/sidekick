@@ -5,7 +5,8 @@ import {
   OpenChannelCredentials,
   ReactStore,
   UpdateOpenChannelUser,
-  StoredDevelopers
+  StoredDevelopers,
+  CreateBrowserViewOptions
 } from "@commure/sidekick-utils";
 import { contextBridge, ipcRenderer } from "electron";
 
@@ -55,9 +56,21 @@ const exposedMethods = {
     return ipcRenderer.invoke("getPlatform") as Promise<string>;
   },
 
-  openGoogleAuthWindow: () => {
-    ipcRenderer.send("openGoogleAuthWindow");
-  },
+  /*
+   * Browser View Controls
+   */
+
+  closeBrowserView: () => ipcRenderer.send("closeBrowserView"),
+  reloadBrowserView: () => ipcRenderer.send("reloadBrowserView"),
+  openDevToolsBrowserView: () => ipcRenderer.send("openDevToolsBrowserView"),
+  closeDevToolsBrowserView: () => ipcRenderer.send("closeDevToolsBrowserView"),
+  setVisibleBrowserView: (visible: boolean) =>
+    ipcRenderer.send("setVisibleBrowserView", visible),
+
+  openBrowserView: (options: CreateBrowserViewOptions) =>
+    ipcRenderer.send("openBrowserView", options),
+
+  openGoogleAuthView: () => ipcRenderer.send("openGoogleAuthView"),
 
   openDocumentLink: (documentLink: string) => {
     ipcRenderer.send("openDocumentLink", documentLink);
@@ -66,18 +79,11 @@ const exposedMethods = {
   ping: (appName: string, message: string) =>
     ipcRenderer.send("ping", appName, message),
 
-  sendEventToApps: (message: EventToApp) =>
-    ipcRenderer.send("sendEventToApps", message),
-
   sendEventToElectron: (message: EventToApp) =>
     ipcRenderer.send("sendEventToElectron", message),
 
   toggleView: () => {
     ipcRenderer.send("toggleView");
-  },
-
-  toggleBrowserView: (view: string) => {
-    ipcRenderer.send("toggleBrowserView", view);
   },
 
   trackEvent: (
@@ -90,10 +96,6 @@ const exposedMethods = {
 
   openAppStore: () => {
     ipcRenderer.send("openAppStore");
-  },
-
-  closeBrowserView: (browseViewId: string) => {
-    ipcRenderer.send("closeBrowserView", browseViewId);
   },
 
   logout() {

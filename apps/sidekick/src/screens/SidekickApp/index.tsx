@@ -2,18 +2,12 @@ import React, { useState, useEffect } from "react";
 
 import { ErrorAlert, SidekickAppHeader, Uninstall } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
-import {
-  BROWSER_VIEW_DEV_BOUNDARIES,
-  BROWSER_VIEW_AUTO_RESIZE,
-  PROJECT_ERROR
-} from "@app/screens/AppLaunch/constants";
+import { PROJECT_ERROR } from "@app/screens/AppLaunch/constants";
 import {
   ExpectedLocationState,
   OpenChannelApps
 } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
-
-import { createBrowserViewBoundaries } from "../helpers";
 
 const electronWindow = window?.electron;
 
@@ -28,11 +22,7 @@ export const SidekickApp: React.FC = () => {
   >(undefined);
 
   const launchBrowserView = (path: string) => {
-    electronWindow?.ipcRendererInvoke("openBrowserView", path, {
-      boundaries: createBrowserViewBoundaries(BROWSER_VIEW_DEV_BOUNDARIES),
-      enableDevTools: false,
-      autoResize: BROWSER_VIEW_AUTO_RESIZE
-    });
+    electronWindow?.openBrowserView({ type: "app", url: path });
   };
   const checkFolderContents = (folder: string[]) => {
     const mandatoryFiles = ["index.html", "sidekick.json"];
@@ -68,7 +58,7 @@ export const SidekickApp: React.FC = () => {
   };
 
   const uninstall = (appToUninstall: OpenChannelApps) => {
-    electronWindow.toggleBrowserView("remove");
+    window.electron.setVisibleBrowserView(false);
     setAppToUninstall(appToUninstall);
   };
 
@@ -90,7 +80,7 @@ export const SidekickApp: React.FC = () => {
   }, [path]);
 
   const handleClose = async () => {
-    electronWindow?.closeBrowserView("developerView");
+    electronWindow?.closeBrowserView();
     if (errorMessage) {
       setErrorMessage("");
     }
@@ -107,12 +97,12 @@ export const SidekickApp: React.FC = () => {
   }
 
   const onCancelUninstall = () => {
-    electronWindow.toggleBrowserView("appView");
+    window.electron.setVisibleBrowserView(true);
     setAppToUninstall(undefined);
   };
   const onUninstall = () => {
     setAppToUninstall(undefined);
-    electronWindow.closeBrowserView("developerView");
+    window.electron.closeBrowserView();
     history.push("app-view");
   };
 

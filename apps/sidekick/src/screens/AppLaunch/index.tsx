@@ -4,8 +4,6 @@ import { ErrorAlert } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
 import {
-  BROWSER_VIEW_AUTO_RESIZE,
-  BROWSER_VIEW_DEV_BOUNDARIES,
   ERROR_FOLDER,
   INSTALL_DEPS_ERROR,
   LOCAL_HOST_PORT_REGEX,
@@ -18,7 +16,7 @@ import { useStore } from "@app/StoreContext";
 import { AppInfo } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
-import { createBrowserViewBoundaries, readSidekickInfo } from "../helpers";
+import { readSidekickInfo } from "../helpers";
 
 export const AppLaunch: React.FC = () => {
   const store = useStore();
@@ -35,15 +33,12 @@ export const AppLaunch: React.FC = () => {
       addError(PORT_ERROR);
       return;
     }
-    window.electron?.ipcRendererInvoke(
-      "openBrowserView",
-      `http://localhost:${port}`,
-      {
-        boundaries: createBrowserViewBoundaries(BROWSER_VIEW_DEV_BOUNDARIES),
-        enableDevTools: true,
-        autoResize: BROWSER_VIEW_AUTO_RESIZE
-      }
-    );
+
+    window.electron.openBrowserView({
+      type: "app",
+      url: `http://localhost:${port}`,
+      devTools: true
+    });
   }, []);
 
   const preloadPage = useCallback(
@@ -112,8 +107,8 @@ export const AppLaunch: React.FC = () => {
     // This is the component cleanup.
     return () => {
       if (isServerUp.current) {
-        window.electron?.ipcRendererInvoke("closeDevToolsDevApp");
-        window.electron?.closeBrowserView("developerView");
+        window.electron?.closeDevToolsBrowserView();
+        window.electron?.closeBrowserView();
       }
       window.electron
         ?.ipcRendererInvoke("killDevServer")
@@ -151,11 +146,11 @@ export const AppLaunch: React.FC = () => {
 
   const handleOpenDevTools = () => {
     if (!isServerUp.current) return;
-    window.electron?.ipcRendererInvoke("openDevToolsDevApp");
+    window.electron?.openDevToolsBrowserView();
   };
 
   const handleReload = () => {
-    window.electron?.ipcRendererInvoke("reloadBrowserView");
+    window.electron?.reloadBrowserView();
   };
 
   const handleCancel = () => {

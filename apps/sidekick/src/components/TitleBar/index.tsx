@@ -45,7 +45,7 @@ export const TitleBar: React.FC = () => {
         });
         if (savedState.pathname !== "/about-app") {
           // avoid placing browserView over about app section
-          window.electron.toggleBrowserView("appView");
+          window.electron.setVisibleBrowserView(true);
         }
       } else {
         history.push("/appView");
@@ -53,7 +53,7 @@ export const TitleBar: React.FC = () => {
     } else {
       setSavedState(location);
       history.push(`/settings`);
-      window.electron.toggleBrowserView("remove");
+      window.electron.setVisibleBrowserView(false);
       window.electron.trackEvent(EventType.OPEN_SETTINGS, EventScreen.MAIN);
     }
   };

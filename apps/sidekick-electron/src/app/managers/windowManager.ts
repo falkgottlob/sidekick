@@ -14,18 +14,16 @@ import { BrowserView, BrowserWindow, screen, app, Rectangle } from "electron";
 
 import { App } from "../app";
 import {
-  APP_URL,
   DEFAULT_WEB_PREFERENCES,
   RENDERER_APP_NAME,
   SIDECAR_LOCAL_URL,
-  getAppViewBounds,
   getSidecarBounds,
-  getBrowserViewBounds,
   shouldForceLogout,
   shouldRefreshTokens,
   anAuthenticatedDeveloper,
   getTray
 } from "../utils";
+import { browserViewManager } from "./browserViewManager";
 import { EventManager } from "./eventManager";
 import { googleClientManager } from "./googleClientManager";
 import { openChannelManager } from "./openChannelManager";
@@ -33,13 +31,14 @@ import { StoreManager } from "./storeManager";
 
 class WindowManager {
   private window?: BrowserWindow;
-  private appView?: BrowserView;
-  private googleAuthWindow?: BrowserView;
 
   private isCurrentWindowHidden = true;
   private transitionInProgress = false;
 
-  private currentBrowserView: BrowserView | null = null;
+  private currentBrowserView: {
+    browserView: BrowserView;
+    boundsCalculator: (workArea: Rectangle) => Rectangle;
+  } | null = null;
 
   private isWindowsFocused = false;
   private windowWorkArea?: Rectangle;
@@ -87,7 +86,9 @@ class WindowManager {
       this.initMainWindow();
     } else {
       this.window?.setBounds(getSidecarBounds(this.workArea), false);
-      this.googleAuthWindow?.setBounds(getBrowserViewBounds(this.workArea));
+      this.currentBrowserView?.browserView.setBounds(
+        this.currentBrowserView.boundsCalculator(this.workArea)
+      );
     }
   };
 
@@ -147,7 +148,7 @@ class WindowManager {
           StoreKey.TOKEN_EXPIRY
         );
         if (shouldForceLogout(inactiveTime)) {
-          this.closeBrowserView();
+          browserViewManager.close();
           this.logout().catch(e => console.error(e));
         }
         if (
@@ -306,28 +307,37 @@ class WindowManager {
         }, 100);
       }
     } else {
-      this.window?.setBrowserView(this.currentBrowserView);
+      this.window?.setBrowserView(this.currentBrowserView?.browserView);
 
       // On occasion, the BrowserView will be invisible unless its bounds are
       // reset like this. I don't know why.
-      if (this.currentBrowserView)
-        this.currentBrowserView.setBounds(this.currentBrowserView.getBounds());
+      this.currentBrowserView?.browserView.setBounds(
+        this.currentBrowserView.boundsCalculator(this.workArea)
+      );
     }
   }
 
   // BrowserViews are detached during open / close animation because they cannot
   // be animated with the rest of the content
-  setBrowserView(newView: BrowserView | null) {
-    this.currentBrowserView = newView;
+  setBrowserView(
+    browserView: BrowserView,
+    boundsCalculator: (workArea: Rectangle) => Rectangle
+  ) {
+    this.currentBrowserView = { browserView, boundsCalculator };
 
     if (!this.isWindowHidden && !this.transitionInProgress) {
-      this.window?.setBrowserView(newView);
+      this.window?.setBrowserView(browserView);
+
+      this.currentBrowserView.browserView.setBounds(
+        this.currentBrowserView.boundsCalculator(this.workArea)
+      );
     }
   }
 
-  sendMessageToApp(message: EventToApp) {
-    // warning: third party apps depend on this event, modify carefully.
-    this.appView?.webContents.send("mainEvent", message);
+  removeBrowserView() {
+    this.currentBrowserView = null;
+
+    this.window?.setBrowserView(null);
   }
 
   handleActions(message: EventToApp) {
@@ -349,138 +359,6 @@ class WindowManager {
 
   sendLocalServerData(data: string) {
     this.window?.webContents.send("devServerUp", [data.toString()]);
-  }
-
-  openBrowserView(
-    url = APP_URL,
-    { enableDevTools, boundaries, autoResize } = {
-      boundaries: getAppViewBounds(this.workArea),
-      enableDevTools: false,
-      autoResize: { width: true, height: true }
-    }
-  ) {
-    if (!this.appView) {
-      this.appView = new BrowserView({
-        webPreferences: {
-          ...DEFAULT_WEB_PREFERENCES,
-          preload: resolve(join(__dirname, "preloadView.js")),
-          devTools: enableDevTools
-        }
-      });
-      this.appView.setAutoResize(autoResize);
-      this.appView.webContents
-        .loadURL(url)
-        .then(() => {
-          this.setBrowserView(this.appView);
-          this.appView?.setBounds(boundaries);
-        })
-        .catch(e => console.error(e));
-      if (this.appView) {
-        this.appView.webContents.on("did-finish-load", () => {
-          this.window?.webContents.send("did-finish-load");
-        });
-        this.appView.webContents.on(
-          "did-fail-load",
-          (_event, errorCode, errorDescription) => {
-            this.window?.webContents.send("did-fail-load", [
-              errorCode,
-              errorDescription
-            ]);
-          }
-        );
-      }
-    }
-  }
-
-  openDevToolsAppView() {
-    if (this.appView) {
-      this.appView.webContents.openDevTools({ mode: "undocked" });
-      return true;
-    }
-    return false;
-  }
-
-  reloadBrowserView() {
-    if (this.appView) {
-      this.appView.webContents.reload();
-    }
-  }
-
-  closeBrowserView() {
-    if (this.appView) {
-      this.setBrowserView(null);
-      this.appView = undefined;
-    }
-  }
-
-  closeDevToolsAppView() {
-    if (this.appView) {
-      this.appView.webContents.closeDevTools();
-      return true;
-    }
-    return false;
-  }
-
-  removeBrowserView() {
-    const currentView = this.window.getBrowserView();
-
-    if (currentView !== null) {
-      this.window.removeBrowserView(currentView);
-    }
-  }
-
-  toggleAppView() {
-    const nextBrowserView = this.googleAuthWindow || this.appView;
-
-    if (nextBrowserView) {
-      this.setBrowserView(nextBrowserView);
-    }
-  }
-
-  toggleBrowserView(view: string) {
-    switch (view) {
-      case "remove":
-        this.removeBrowserView();
-        break;
-      case "appView":
-        this.toggleAppView();
-        break;
-    }
-  }
-
-  clearGoogleAuthWindow() {
-    this.googleAuthWindow = undefined;
-  }
-
-  async createGoogleAuthView() {
-    this.googleAuthWindow = new BrowserView({
-      webPreferences: {
-        ...DEFAULT_WEB_PREFERENCES
-      }
-    });
-    try {
-      const authUrl = await googleClientManager.getAuthUrl();
-      authUrl && this.googleAuthWindow.webContents.loadURL(authUrl);
-      this.setBrowserView(this.googleAuthWindow);
-      this.googleAuthWindow.setBounds(getBrowserViewBounds(this.workArea));
-    } catch (error) {
-      console.error(error);
-    }
-
-    const getTokens = (authRedirectUri: string) =>
-      googleClientManager.getTokens(authRedirectUri);
-    const fetchPersonData = () => googleClientManager.fetchPersonData();
-    this.googleAuthWindow.webContents.on(
-      "did-redirect-navigation",
-      async (_, authRedirectUri) => {
-        try {
-          await getTokens(authRedirectUri);
-          await fetchPersonData();
-        } catch (error) {
-          console.error(error);
-        }
-      }
-    );
   }
 
   destroy() {

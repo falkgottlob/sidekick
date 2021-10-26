@@ -13,14 +13,6 @@ jest.mock("../../environments/environment", () => ({
     sumoLogUrl: process.env.SUMO_LOG_ENDPOINT
   }
 }));
-jest.mock("../events", () => ({
-  ElectronEvents: {
-    // eslint-disable-next-line @typescript-eslint/no-empty-function
-    clearAuthWindow: () => {},
-    // eslint-disable-next-line @typescript-eslint/no-empty-function
-    removeSetBrowserView: () => {}
-  }
-}));
 
 describe("extractUserInfo", () => {
   const formattedResult: DisplayUserInfo = {

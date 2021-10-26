@@ -23,9 +23,7 @@ export const Login: React.FC = () => {
       <p className="welcome-text">{welcomeMessage}</p>
       <LoginButton
         icon={<IconGoogleMultiColor className="google-logo" size={16} />}
-        loginCallback={() => {
-          window.electron.openGoogleAuthWindow();
-        }}
+        loginCallback={() => window.electron.openGoogleAuthView()}
         text="Sign in with Google"
       />
     </div>
