@@ -10,7 +10,6 @@ import {
 } from "google-auth-library";
 
 import { environment } from "../../environments/environment";
-import { ElectronEvents } from "../events";
 import {
   GOOGLE_PEOPLE_API_URL,
   HTTP_OK,
@@ -19,6 +18,7 @@ import {
   sendAuthEvent
 } from "../utils";
 import { openChannelManager, StoreManager } from "./";
+import { browserViewManager } from "./browserViewManager";
 
 class GoogleClientManager {
   private oAuthClient = new OAuth2Client({
@@ -28,7 +28,7 @@ class GoogleClientManager {
   });
   private codeChallengeObject?: CodeVerifierResults;
 
-  async getAuthUrl() {
+  private async getAuthUrl() {
     if (!this.oAuthClient) {
       throw new Error("An error occured initializing the oAuthClient");
     }
@@ -49,7 +49,7 @@ class GoogleClientManager {
     return authUrl;
   }
 
-  async fetchPersonData() {
+  private async fetchPersonData() {
     // NOTE: setting GOOGLE_PEOPLE_API_URL directly in request leads to the error "does not exist in type 'GaxiosOptions'"
     const url = GOOGLE_PEOPLE_API_URL;
     try {
@@ -62,7 +62,7 @@ class GoogleClientManager {
         });
         if (result?.status === HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
-          StoreManager.setReactStoreValue(StoreKey.USER_INFO, userInfo);
+
           const uniqueDeviceId = StoreManager.getElectronStoreValue(
             StoreKey.UNIQUE_DEVICE_ID
           );
@@ -79,7 +79,6 @@ class GoogleClientManager {
           } catch (e) {
             console.error(e);
           }
-          ElectronEvents.clearAuthWindow(); // NOTE: clear GoogleAuth window once person fetch is complete
         }
       }
     } catch (error) {
@@ -133,20 +132,19 @@ class GoogleClientManager {
     return false;
   }
 
-  clearAuthStoreValues() {
-    StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
-    StoreManager.deleteFromReactStore(StoreKey.USER_INFO);
+  private clearAuthStoreValues() {
+    StoreManager.setReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE, false);
     StoreManager.deleteFromElectronStore(StoreKey.TOKEN_EXPIRY);
     StoreManager.deleteFromElectronStore(StoreKey.INACTIVE_TIME);
     StoreManager.deleteFromReactStore(StoreKey.INSTALLED_APPS);
   }
 
-  async getTokens(authRedirectUri: string) {
+  private async getTokens(authRedirectUri: string) {
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
     if (code && this.oAuthClient && this.codeChallengeObject) {
-      StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, true);
-      ElectronEvents.removeSetBrowserView();
+      StoreManager.setReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE, true);
+      browserViewManager.close();
       try {
         const tokenObject = await this.oAuthClient.getToken({
           code,
@@ -162,15 +160,35 @@ class GoogleClientManager {
         sendAuthEvent();
       } catch (error) {
         console.error(error);
-        StoreManager.setReactStoreValue(StoreKey.IS_AUTHENTICATED, false);
-        ElectronEvents.clearAuthWindow();
+        StoreManager.setReactStoreValue(
+          StoreKey.AUTHENTICATED_WITH_GOOGLE,
+          false
+        );
+        browserViewManager.close();
       }
-    } else {
-      if (authRedirectUri.includes("error=access_denied#")) {
-        ElectronEvents.removeSetBrowserView();
-        ElectronEvents.clearAuthWindow();
-      }
+    } else if (authRedirectUri.includes("error=access_denied#")) {
+      browserViewManager.close();
     }
+  }
+
+  async openAuthView() {
+    const authUrl = await this.getAuthUrl();
+    const browserView = browserViewManager.create({
+      type: "auth",
+      url: authUrl
+    });
+
+    browserView.webContents.on(
+      "did-redirect-navigation",
+      async (_event, redirectUrl) => {
+        try {
+          await this.getTokens(redirectUrl);
+          await this.fetchPersonData();
+        } catch (error) {
+          console.error(error);
+        }
+      }
+    );
   }
 }
 

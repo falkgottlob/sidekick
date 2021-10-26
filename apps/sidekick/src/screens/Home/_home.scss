@@ -26,4 +26,11 @@
     color: color(neutral, white);
     margin: 0;
   }
+
+  &--loading {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+  }
 }

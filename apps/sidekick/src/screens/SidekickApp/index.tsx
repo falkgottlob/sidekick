@@ -1,21 +1,24 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 
 import { ErrorAlert, SidekickAppHeader, Uninstall } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
-import {
-  BROWSER_VIEW_DEV_BOUNDARIES,
-  BROWSER_VIEW_AUTO_RESIZE,
-  PROJECT_ERROR
-} from "@app/screens/AppLaunch/constants";
+import { PROJECT_ERROR } from "@app/screens/AppLaunch/constants";
 import {
   ExpectedLocationState,
   OpenChannelApps
 } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
-import { createBrowserViewBoundaries } from "../helpers";
-
 const electronWindow = window?.electron;
+
+const checkFolderContents = (folder: string[]) => {
+  const mandatoryFiles = ["index.html", "sidekick.json"];
+  return mandatoryFiles.every(file => folder.includes(file));
+};
+
+const launchBrowserView = (path: string) => {
+  electronWindow?.openBrowserView({ type: "app", url: path });
+};
 
 export const SidekickApp: React.FC = () => {
   const history = useHistory();
@@ -26,55 +29,49 @@ export const SidekickApp: React.FC = () => {
   const [appToUninstall, setAppToUninstall] = useState<
     OpenChannelApps | undefined
   >(undefined);
+  const [retryToggle, setRetryToggle] = useState<boolean>(false);
 
-  const launchBrowserView = (path: string) => {
-    electronWindow?.ipcRendererInvoke("openBrowserView", path, {
-      boundaries: createBrowserViewBoundaries(BROWSER_VIEW_DEV_BOUNDARIES),
-      enableDevTools: false,
-      autoResize: BROWSER_VIEW_AUTO_RESIZE
-    });
-  };
-  const checkFolderContents = (folder: string[]) => {
-    const mandatoryFiles = ["index.html", "sidekick.json"];
-    return mandatoryFiles.every(file => folder.includes(file));
-  };
-
-  const addError = (error: string) => {
-    setErrorMessage(error);
-    setLoading(false);
-  };
-
-  const validatePath = async (path: string) => {
-    const currentPlatform = await electronWindow
-      ?.getPlatform()
-      .catch(err => console.error(err));
-    const pathToValidate =
-      currentPlatform === "darwin"
-        ? path.split("file://")[1]
-        : path.split("file:///")[1];
-    try {
-      const folderContents = await electronWindow?.ipcRendererInvoke(
-        "readDirectoryContents",
-        pathToValidate
-      );
-      if (!checkFolderContents(folderContents)) {
-        addError(PROJECT_ERROR);
-        return;
-      }
-      launchBrowserView(`${path}/index.html`);
-    } catch (error) {
-      addError(`This app may have an unexpected bundle type: ${error}`);
-    }
-  };
+  const addError = useCallback(
+    (error: string) => {
+      setErrorMessage(error);
+      setLoading(false);
+    },
+    [setErrorMessage, setLoading]
+  );
 
   const uninstall = (appToUninstall: OpenChannelApps) => {
-    electronWindow.toggleBrowserView("remove");
+    window.electron.setVisibleBrowserView(false);
     setAppToUninstall(appToUninstall);
   };
 
   useEffect(() => {
+    const validatePath = async () => {
+      const currentPlatform = await electronWindow
+        ?.getPlatform()
+        .catch(err => console.error(err));
+      const pathToValidate =
+        currentPlatform === "darwin"
+          ? path.split("file://")[1]
+          : path.split("file:///")[1];
+      try {
+        const folderContents = await electronWindow?.ipcRendererInvoke(
+          "readDirectoryContents",
+          pathToValidate
+        );
+        if (!checkFolderContents(folderContents)) {
+          addError(PROJECT_ERROR);
+          return;
+        }
+        launchBrowserView(`${path}/index.html`);
+      } catch (error) {
+        addError(
+          `We couldn’t load ${appInfo.app.name}. It may have an unexpected bundle type.`
+        );
+      }
+    };
+
     if (path) {
-      validatePath(path).catch(e => console.error(e));
+      validatePath().catch(e => console.error(e));
       electronWindow?.receiveMessage("did-finish-load", () => {
         setLoading(false);
       });
@@ -87,32 +84,39 @@ export const SidekickApp: React.FC = () => {
       electronWindow?.unsubscribeIpc("did-finish-load");
       electronWindow?.unsubscribeIpc("did-fail-load");
     };
-  }, [path]);
+  }, [path, appInfo, addError, retryToggle]);
 
   const handleClose = async () => {
-    electronWindow?.closeBrowserView("developerView");
+    electronWindow?.closeBrowserView();
     if (errorMessage) {
       setErrorMessage("");
     }
     history.push("/app-view");
   };
 
+  const handleTryAgain = () => {
+    setLoading(true);
+    setErrorMessage("");
+    setRetryToggle(!retryToggle);
+  };
+
   if (errorMessage) {
     return (
       <ErrorAlert
         errorMessage={errorMessage || ""}
-        handleTryAgain={handleClose}
+        handleTryAgain={handleTryAgain}
+        handleCancel={handleClose}
       />
     );
   }
 
   const onCancelUninstall = () => {
-    electronWindow.toggleBrowserView("appView");
+    window.electron.setVisibleBrowserView(true);
     setAppToUninstall(undefined);
   };
   const onUninstall = () => {
     setAppToUninstall(undefined);
-    electronWindow.closeBrowserView("developerView");
+    window.electron.closeBrowserView();
     history.push("app-view");
   };
 

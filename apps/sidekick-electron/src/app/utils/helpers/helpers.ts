@@ -4,6 +4,7 @@ import { Rectangle } from "electron";
 import { App } from "../../app";
 import { StoreManager } from "../../managers";
 import {
+  APP_BROWSER_VIEW_BOUNDARIES,
   DEFAULT_INACTIVE_LOGOUT_SECONDS,
   SIDECAR_WIDTH,
   TITLE_BAR_HEIGHT
@@ -37,14 +38,14 @@ export function getSidecarExtendedBounds(workArea: Rectangle): Rectangle {
 
 export function getAppViewBounds(workArea: Rectangle): Rectangle {
   return {
-    x: 0,
-    y: 0,
-    width: workArea.width - SIDECAR_WIDTH,
-    height: workArea.height
+    x: APP_BROWSER_VIEW_BOUNDARIES.x,
+    y: APP_BROWSER_VIEW_BOUNDARIES.y,
+    width: SIDECAR_WIDTH - APP_BROWSER_VIEW_BOUNDARIES.horizontalMargin,
+    height: workArea.height - APP_BROWSER_VIEW_BOUNDARIES.verticalMargin
   };
 }
 
-export function getBrowserViewBounds(workArea: Rectangle): Rectangle {
+export function getAuthViewBounds(workArea: Rectangle): Rectangle {
   return {
     x: 0,
     y: TITLE_BAR_HEIGHT,
