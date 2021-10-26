@@ -5,7 +5,7 @@ import {
   OpenChannelUserObject,
   StoredDevelopers
 } from "./openChannelTypes";
-import { DisplayUserInfo, SidekickLocalApp, StoredAppObject } from "./types";
+import { SidekickLocalApp, StoredAppObject } from "./types";
 
 export enum StoreKey {
   DEVELOPER_INFO = "developerInfo",
@@ -19,7 +19,6 @@ export enum StoreKey {
   OPEN_CHANNEL_CREDENTIALS = "openChannelCredentials",
   REACT_STORE = "reactStore",
   TOKEN_EXPIRY = "tokenExpiry",
-  USER_INFO = "userInfo",
   OPEN_CHANNEL_USER_INFO = "openChannelUserInfo",
   UNIQUE_DEVICE_ID = "uniqueDeviceID"
 }
@@ -40,6 +39,5 @@ export type ReactStore = {
   [StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL]?: boolean;
   [StoreKey.LOCAL_APPS]: SidekickLocalApp[];
   [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
-  [StoreKey.USER_INFO]: DisplayUserInfo;
   [StoreKey.NEW_APP_LOADING]?: string;
 };
