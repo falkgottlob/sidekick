@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 
 import { ErrorAlert, SidekickAppHeader, Uninstall } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
@@ -11,6 +11,15 @@ import { useHistory, useLocation } from "react-router-dom";
 
 const electronWindow = window?.electron;
 
+const checkFolderContents = (folder: string[]) => {
+  const mandatoryFiles = ["index.html", "sidekick.json"];
+  return mandatoryFiles.every(file => folder.includes(file));
+};
+
+const launchBrowserView = (path: string) => {
+  electronWindow?.openBrowserView({ type: "app", url: path });
+};
+
 export const SidekickApp: React.FC = () => {
   const history = useHistory();
   const location = useLocation<ExpectedLocationState>();
@@ -20,42 +29,15 @@ export const SidekickApp: React.FC = () => {
   const [appToUninstall, setAppToUninstall] = useState<
     OpenChannelApps | undefined
   >(undefined);
+  const [retryToggle, setRetryToggle] = useState<boolean>(false);
 
-  const launchBrowserView = (path: string) => {
-    electronWindow?.openBrowserView({ type: "app", url: path });
-  };
-  const checkFolderContents = (folder: string[]) => {
-    const mandatoryFiles = ["index.html", "sidekick.json"];
-    return mandatoryFiles.every(file => folder.includes(file));
-  };
-
-  const addError = (error: string) => {
-    setErrorMessage(error);
-    setLoading(false);
-  };
-
-  const validatePath = async (path: string) => {
-    const currentPlatform = await electronWindow
-      ?.getPlatform()
-      .catch(err => console.error(err));
-    const pathToValidate =
-      currentPlatform === "darwin"
-        ? path.split("file://")[1]
-        : path.split("file:///")[1];
-    try {
-      const folderContents = await electronWindow?.ipcRendererInvoke(
-        "readDirectoryContents",
-        pathToValidate
-      );
-      if (!checkFolderContents(folderContents)) {
-        addError(PROJECT_ERROR);
-        return;
-      }
-      launchBrowserView(`${path}/index.html`);
-    } catch (error) {
-      addError(`This app may have an unexpected bundle type: ${error}`);
-    }
-  };
+  const addError = useCallback(
+    (error: string) => {
+      setErrorMessage(error);
+      setLoading(false);
+    },
+    [setErrorMessage, setLoading]
+  );
 
   const uninstall = (appToUninstall: OpenChannelApps) => {
     window.electron.setVisibleBrowserView(false);
@@ -63,8 +45,33 @@ export const SidekickApp: React.FC = () => {
   };
 
   useEffect(() => {
+    const validatePath = async () => {
+      const currentPlatform = await electronWindow
+        ?.getPlatform()
+        .catch(err => console.error(err));
+      const pathToValidate =
+        currentPlatform === "darwin"
+          ? path.split("file://")[1]
+          : path.split("file:///")[1];
+      try {
+        const folderContents = await electronWindow?.ipcRendererInvoke(
+          "readDirectoryContents",
+          pathToValidate
+        );
+        if (!checkFolderContents(folderContents)) {
+          addError(PROJECT_ERROR);
+          return;
+        }
+        launchBrowserView(`${path}/index.html`);
+      } catch (error) {
+        addError(
+          `We couldn’t load ${appInfo.app.name}. It may have an unexpected bundle type.`
+        );
+      }
+    };
+
     if (path) {
-      validatePath(path).catch(e => console.error(e));
+      validatePath().catch(e => console.error(e));
       electronWindow?.receiveMessage("did-finish-load", () => {
         setLoading(false);
       });
@@ -77,7 +84,7 @@ export const SidekickApp: React.FC = () => {
       electronWindow?.unsubscribeIpc("did-finish-load");
       electronWindow?.unsubscribeIpc("did-fail-load");
     };
-  }, [path]);
+  }, [path, appInfo, addError, retryToggle]);
 
   const handleClose = async () => {
     electronWindow?.closeBrowserView();
@@ -87,11 +94,18 @@ export const SidekickApp: React.FC = () => {
     history.push("/app-view");
   };
 
+  const handleTryAgain = () => {
+    setLoading(true);
+    setErrorMessage("");
+    setRetryToggle(!retryToggle);
+  };
+
   if (errorMessage) {
     return (
       <ErrorAlert
         errorMessage={errorMessage || ""}
-        handleTryAgain={handleClose}
+        handleTryAgain={handleTryAgain}
+        handleCancel={handleClose}
       />
     );
   }

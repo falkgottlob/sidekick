@@ -26,6 +26,7 @@ export const AppLaunch: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState<boolean | undefined>(undefined);
   const [appInfo, setAppInfo] = useState<AppInfo | undefined>();
+  const [retryToggle, setRetryToggle] = useState<boolean>(false);
   const isServerUp = useRef<boolean>(false);
 
   const loadServedPage = useCallback((port: string) => {
@@ -114,7 +115,7 @@ export const AppLaunch: React.FC = () => {
         ?.ipcRendererInvoke("killDevServer")
         .then(() => (isServerUp.current = false));
     };
-  }, [onFolderSelected, paths, preloadPage]);
+  }, [onFolderSelected, paths, preloadPage, retryToggle]);
 
   const addError = (error: string) => {
     setErrorMessage(error);
@@ -153,6 +154,12 @@ export const AppLaunch: React.FC = () => {
     window.electron?.reloadBrowserView();
   };
 
+  const handleTryAgain = () => {
+    setLoading(true);
+    setErrorMessage("");
+    setRetryToggle(!retryToggle);
+  };
+
   const handleCancel = () => {
     setErrorMessage("");
     history.push({ pathname: "/" });
@@ -160,7 +167,11 @@ export const AppLaunch: React.FC = () => {
 
   if (errorMessage) {
     return (
-      <ErrorAlert errorMessage={errorMessage} handleTryAgain={handleCancel} />
+      <ErrorAlert
+        errorMessage={errorMessage}
+        handleTryAgain={handleTryAgain}
+        handleCancel={handleCancel}
+      />
     );
   }
   return (
