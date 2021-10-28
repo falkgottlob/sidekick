@@ -1,6 +1,6 @@
 import os from "os";
 
-import { BrowserWindow, shell } from "electron";
+import { BrowserWindow, app } from "electron";
 
 import { environment } from "../environments/environment";
 import { ElectronEvents } from "./events";
@@ -13,16 +13,10 @@ import {
 import { initializeMenu, destroyTray, registerTray } from "./utils";
 
 export class App {
-  // Keep a global reference of the window object, if you don't, the window will
-  // be closed automatically when the JavaScript object is garbage collected.
-  static mainWindow: Electron.BrowserWindow;
-  static application: Electron.App;
-  static browserWindow;
-
   public static isDevelopmentMode() {
     const isEnvironmentSet: boolean = "ELECTRON_IS_DEV" in process.env;
     const getFromEnvironment: boolean =
-      parseInt(process.env.ELECTRON_IS_DEV, 10) === 1;
+      parseInt(String(process.env.ELECTRON_IS_DEV), 10) === 1;
 
     return isEnvironmentSet ? getFromEnvironment : !environment.production;
   }
@@ -35,21 +29,6 @@ export class App {
     return os.platform() === "darwin";
   }
 
-  private static onClose() {
-    // Dereference the window object, usually you would store windows
-    // in an array if your app supports multi windows, this is the time
-    // when you should delete the corresponding element.
-    App.mainWindow = null;
-  }
-
-  private static onRedirect(event: Event, url: string) {
-    if (url !== App.mainWindow.webContents.getURL()) {
-      // this is a normal external redirect, open it in a new browser window
-      event.preventDefault();
-      shell.openExternal(url);
-    }
-  }
-
   private static onReady() {
     // This method will be called when Electron has finished
     // initialization and is ready to create browser windows.
@@ -59,7 +38,7 @@ export class App {
     updatesManager.checkForUpdates();
 
     registerTray(() => {
-      App.application.focus({
+      app.focus({
         steal: true
       });
       for (const browserWindow of BrowserWindow.getAllWindows()) {
@@ -78,37 +57,23 @@ export class App {
 
   private static onActivate() {
     ElectronEvents.showWindow();
-
-    // On macOS it's common to re-create a window in the app when the
-    // dock icon is clicked and there are no other windows open.
-    if (App.mainWindow === null) {
-      App.onReady();
-    }
   }
 
-  static main(app: Electron.App, browserWindow: typeof BrowserWindow) {
-    // we pass the Electron.App object and the
-    // Electron.BrowserWindow into this function
-    // so this class has no dependencies. This
-    // makes the code easier to write tests for
-
-    App.browserWindow = browserWindow;
-    App.application = app;
-
-    const gotTheLock = App.application.requestSingleInstanceLock();
+  static main() {
+    const gotTheLock = app.requestSingleInstanceLock();
 
     // If you didn't get the lock it means that the app is already opened and this new instance should be closed.
     if (!gotTheLock) {
-      App.application.quit();
+      app.quit();
     } else {
       initializeMenu(App.isDevelopmentMode());
 
       // If someone tried to run a second instance, the already opened window should gain focus.
-      App.application.on("second-instance", windowManager.focusWindow);
+      app.on("second-instance", windowManager.focusWindow);
 
-      App.application.on("activate", App.onActivate); // App is activated
+      app.on("activate", App.onActivate); // App is activated
 
-      App.application.on("before-quit", () => {
+      app.on("before-quit", () => {
         /*
           `app.quit()` attempts to close all open windows in the same way as a user might.
           Because `windowManager` sets `closable: false` on the main window, which disables user closing,
@@ -120,7 +85,7 @@ export class App {
       });
 
       // Create myWindow, load the rest of the app, etc...
-      App.application.on("ready", App.onReady); // App is ready to load data
+      app.on("ready", App.onReady); // App is ready to load data
     }
   }
 }

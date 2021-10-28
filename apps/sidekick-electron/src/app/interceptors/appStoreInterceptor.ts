@@ -20,8 +20,9 @@ export const appStoreInterceptor = () => {
   session.defaultSession.webRequest.onHeadersReceived(
     urlsToIntercept,
     (details, callback) => {
-      details.responseHeaders["access-control-allow-origin"] = [APP_STORE_URL];
-      callback({ responseHeaders: details.responseHeaders });
+      const responseHeaders = details.responseHeaders ?? {};
+      responseHeaders["access-control-allow-origin"] = [APP_STORE_URL];
+      callback({ responseHeaders });
     }
   );
 };

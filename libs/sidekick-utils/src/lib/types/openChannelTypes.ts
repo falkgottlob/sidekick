@@ -37,13 +37,13 @@ export interface OpenChannelUserObject {
 }
 
 interface UserObjectCustomData {
-  developerTosAgreements: DeveloperTosAgreements[];
-  sidekickRole: UserRole;
+  developerTosAgreements?: DeveloperTosAgreements[];
+  sidekickRole?: UserRole;
   // TODO: PLAT2-7752 store data on a per device basis
-  acceptedDeveloperTos: boolean;
+  acceptedDeveloperTos?: boolean;
 }
 
-interface DeveloperTosAgreements {
+export interface DeveloperTosAgreements {
   deviceId: string;
   timestamp: number;
 }
