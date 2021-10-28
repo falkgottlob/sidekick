@@ -57,7 +57,6 @@ export const SidekickApp: React.FC = () => {
         "readDirectoryContents",
         pathToValidate
       );
-      await electronWindow?.ipcRendererInvoke("checkAppHash", pathToValidate, appInfo.app.name, appInfo.app.version)
       if (!checkFolderContents(folderContents)) {
         addError(PROJECT_ERROR);
         return;

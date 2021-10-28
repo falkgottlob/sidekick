@@ -26,7 +26,6 @@ import {
   openChannelManager
 } from "../managers";
 import { anAuthenticatedDeveloper, downloadZip } from "../utils";
-import {hashAppFiles, createHash} from "../../../../../tools/generators/validateSidekickApps/index"
 
 export class ElectronEvents {
   static toggleWindowVisibility = () => {
@@ -172,27 +171,6 @@ ipcMain.handle("folderSelector", () => ElectronEvents.folderSelector());
 ipcMain.handle("readDirectoryContents", (_event, path: string) =>
   fs.readdirSync(path)
 );
-
-ipcMain.handle("checkAppHash", async (_event, path: string, appName: string, appVersion: string) =>{
-  const storedHash = "hashFetchedFromAzure"; //will need appName and appVersion to grab correct hash
-  /*
-  The azure blob should look like this:
-  {
-    "dev-app": {
-      "versions": {
-        "0.0.1": "103808j230..."
-      }
-    }
-  }
-  */
-  const hashedFiles =  hashAppFiles(path)
-  const currentAppHash = createHash(hashes)
-  if (storedHash?.hash === currentAppHash?.hash){
-    console.log("The app is verified as the same inital download")
-  }else{
-    console.log("Something changed in the app, it should not be launched")
-  }
-});
 
 ipcMain.handle("readDirectoryStat", (_event, path: string) =>
   fs.statSync(path)
