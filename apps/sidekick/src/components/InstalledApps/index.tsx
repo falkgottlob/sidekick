@@ -104,7 +104,7 @@ export const InstalledApps: React.FC = () => {
           icon={
             installedApp.customData?.icon
               ? `https:${installedApp.customData?.icon}`
-              : undefined
+              : "default"
           }
           onSelect={() => onSelect(installedApp)}
           onRemove={() => uninstallApp(installedApp)}
