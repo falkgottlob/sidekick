@@ -35,7 +35,8 @@
     "dep-graph": "nx dep-graph",
     "help": "nx help",
     "update:envs": "nx workspace-generator updateEnvVars && nx workspace-generator updateAppVersion",
-    "postinstall": "exitzero electron-builder install-app-deps"
+    "postinstall": "exitzero electron-builder install-app-deps",
+    "encode-app": "nx workspace-generator validateSidekickApps"
   },
   "private": true,
   "dependencies": {
