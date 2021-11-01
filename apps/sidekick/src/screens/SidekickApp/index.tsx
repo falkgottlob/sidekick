@@ -57,6 +57,16 @@ export const SidekickApp: React.FC = () => {
         "readDirectoryContents",
         pathToValidate
       );
+      const isCorrectApp = await electronWindow?.ipcRendererInvoke(
+        "checkHashedValue",
+        pathToValidate,
+        appInfo.app.name,
+        appInfo.app.version
+      )
+      if(!isCorrectApp){
+        addError("Something went wrong. Please try uninstalling and installing this app")
+        return
+      }
       if (!checkFolderContents(folderContents)) {
         addError(PROJECT_ERROR);
         return;

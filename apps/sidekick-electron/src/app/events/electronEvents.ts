@@ -25,7 +25,7 @@ import {
   StoreManager,
   openChannelManager
 } from "../managers";
-import { anAuthenticatedDeveloper, downloadZip } from "../utils";
+import { anAuthenticatedDeveloper, downloadZip, verifyCurrentApp } from "../utils";
 
 export class ElectronEvents {
   static toggleWindowVisibility = () => {
@@ -185,6 +185,10 @@ ipcMain.handle(
     options = { encoding: "utf-8" }
   ) => fs.readFileSync(path.resolve(filePath, fileName), options)
 );
+
+ipcMain.handle("checkHashedValue", (_event, path: string, appName: string, appVersion: string) =>{
+  return verifyCurrentApp(path, appName, appVersion)
+})
 
 ipcMain.handle("reloadBrowserView", () => windowManager.reloadBrowserView());
 
