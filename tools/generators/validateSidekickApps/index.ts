@@ -2,8 +2,7 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 
-type FileData = 
-  {file: string, fullPath: string}
+type FileData = { file: string; fullPath: string };
 
 export const getAllFiles = (dirPath: string, fileData = []): FileData[] => {
   const files = fs.readdirSync(dirPath);
@@ -20,7 +19,7 @@ export const getAllFiles = (dirPath: string, fileData = []): FileData[] => {
   return fileData;
 };
 
-export const createHash = (valueToHash: string | Buffer | DataView) : string => {
+export const createHash = (valueToHash: string | Buffer | DataView): string => {
   const hash = crypto.createHash("sha256");
   hash.update(valueToHash);
   return hash.digest("hex");

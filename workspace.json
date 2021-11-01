@@ -514,6 +514,21 @@
           }
         }
       }
+    },
+    "tools": {
+      "root": "tools",
+      "sourceRoot": "tools/generators",
+      "projectType": "library",
+      "targets": {
+        "test": {
+          "executor": "@nrwl/jest:jest",
+          "outputs": ["coverage/tools/generators"],
+          "options": {
+            "jestConfig": "tools/jest.config.js",
+            "passWithNoTests": true
+          }
+        }
+      }
     }
   },
   "cli": {
