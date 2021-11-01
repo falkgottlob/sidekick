@@ -5,7 +5,7 @@ import path from "path";
 type FileData = 
   {file: string, fullPath: string}
 
-const getAllFiles = (dirPath: string, fileData = []): FileData[] => {
+export const getAllFiles = (dirPath: string, fileData = []): FileData[] => {
   const files = fs.readdirSync(dirPath);
 
   files.forEach((file: string) => {
@@ -44,5 +44,5 @@ export const hashAppFiles = (path: string): string => {
 export default async function (_, schema: { filePath: string }) {
   const appFileHashes = hashAppFiles(schema.filePath);
   const appHash = createHash(appFileHashes);
-  console.log(appHash);
+  console.log("Successfully hashed: ", appHash);
 }
