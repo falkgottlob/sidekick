@@ -22,7 +22,7 @@ export const TitleBar: React.FC = () => {
     false
   );
   // PLAT2-9679 TODO Offline functionality
-  const [onlineStatus, setOnlineStatus] = useState<boolean>(false);
+  const [onlineStatus, setOnlineStatus] = useState<boolean>(true);
   const history = useHistory();
   const location: Location = useLocation();
   const [savedState, setSavedState] = useState<Location>(location);
