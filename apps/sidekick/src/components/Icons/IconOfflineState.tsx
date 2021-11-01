@@ -3,7 +3,7 @@ import React from "react";
 import { SvgProps } from "@commure/sidekick-utils";
 
 export const IconOfflineState: React.FC<SvgProps & { size?: number }> = ({
-  size = 30,
+  size = 38,
   className
 }) => {
   return (
@@ -16,8 +16,8 @@ export const IconOfflineState: React.FC<SvgProps & { size?: number }> = ({
       className={className}
     >
       <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
+        fillRule="evenodd"
+        clipRule="evenodd"
         d="M12.0303 12.4697C11.7374 12.1768 11.2626 12.1768 10.9697 12.4697C10.6768 12.7626 10.6768 13.2374 10.9697 13.5303L12.5264 15.0871C12.4531 15.2343 12.3869 15.3856 12.3281 15.5406C10.9891 15.8922 10 17.1109 10 18.5625C10 20.2891 11.3984 21.6875 13.1234 21.6875H19.1268L20.9697 23.5303C21.2626 23.8232 21.7374 23.8232 22.0303 23.5303C22.3232 23.2374 22.3232 22.7626 22.0303 22.4697L12.0303 12.4697ZM17.6268 20.1875L13.6705 16.2312L13.4567 16.7952L12.709 16.9915C12.0127 17.1743 11.5 17.8097 11.5 18.5625C11.5 19.4611 12.2274 20.1875 13.1234 20.1875H17.6268Z"
         fill="white"
       />
