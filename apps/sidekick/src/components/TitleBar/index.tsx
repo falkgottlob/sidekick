@@ -79,7 +79,9 @@ export const TitleBar: React.FC = () => {
       <IconCommure className={`${BASE_CLASS}__logo`} />
       <div className={`${BASE_CLASS}__right-icons`}>
         {!onlineStatus && (
-          <ToolTip children={<IconOfflineState />} message={OFFLINE_MESSAGE} />
+          <ToolTip message={OFFLINE_MESSAGE}>
+            <IconOfflineState />
+          </ToolTip>
         )}
         <SkButton
           className={settingsActiveClass}

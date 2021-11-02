@@ -1,11 +1,11 @@
-import React, { ReactNode, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 
 import { TopArrow } from "./TopArrow";
 
 const BASE_CLASS = "sk-tooltip";
 
 interface ToolTipProps {
-  children: ReactNode;
+  children: React.ReactChild;
   message: string;
 }
 
