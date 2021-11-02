@@ -7,7 +7,7 @@ type FileData = { file: string; fullPath: string };
 export const getAllFiles = (dirPath: string, fileData = []): FileData[] => {
   const files = fs.readdirSync(dirPath);
 
-  files.forEach((file: string) => {
+  files?.forEach((file: string) => {
     if (fs.statSync(dirPath + "/" + file).isDirectory()) {
       // recursive action to get all files within nested directories
       fileData = getAllFiles(dirPath + "/" + file, fileData);
@@ -29,7 +29,7 @@ export const hashAppFiles = (path: string): string => {
   const hashPairsToSave = [];
   try {
     const files = getAllFiles(path);
-    files.forEach((fileData: FileData) => {
+    files?.forEach((fileData: FileData) => {
       let file_buffer = fs.readFileSync(fileData.fullPath);
       const hex = createHash(file_buffer);
       hashPairsToSave.push({ file: fileData.file, hash: hex });

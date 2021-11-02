@@ -1,34 +1,51 @@
 jest.mock("fs", () => ({
   readdirSync: jest.fn(),
-  statSync: jest.fn()
+  statSync: jest.fn(),
+  readFileSync: jest.fn()
 }));
-import { getAllFiles } from "./index";
+import { getAllFiles, hashAppFiles, createHash } from "./index";
 import fs from "fs";
 
-describe("FileSystem test suite", function () {
-  test("Should return the parsed JSON from a file specified as param", function (done) {
-    //@ts-ignore
-    fs.readdirSync.mockReturnValue([
-      "index.ts",
-      "plants.json",
-      "rainwater.txt"
-    ]);
-    //@ts-ignore
-    fs.statSync.mockReturnValue("index.ts");
-    const fileReader = getAllFiles("/plantProject");
-    //   const result = fileReader.parseJSONFile("test.json");
-    expect(fileReader).toEqual(["index.ts", "plants.json", "rainwater.txt"]);
-    done();
-  });
-});
-// describe("ValidateSidekickApps", () => {
+describe("hashAppFiles", function () {
+  // test("Should return the parsed JSON from a file specified as param", function (done) {
+  //   //@ts-ignore
+  //   fs.readdirSync.mockReturnValue([
+  //     "index.ts",
+  //     "plants.json",
+  //     "rainwater.txt"
+  //   ]);
+  //   //@ts-ignore
+  //   fs.statSync.mockReturnValue("index.ts");
+  //   const fileReader = getAllFiles("/plantProject");
+  //   //   const result = fileReader.parseJSONFile("test.json");
+  //   expect(fileReader).toEqual(["index.ts", "plants.json", "rainwater.txt"]);
+  //   done();
+  // });
+  test("does not error on undefined", function () {
+    const testData = hashAppFiles("mock.txt")
+    expect(testData).not.toBeNull();
 
-//     // describe("getAllFiles", () => {
-//     //   it('should unpack all files in a directory', () => {
-//     //      const expected = [{file: }]
-//     //     expect().toBe("http://test");
-//     //   });
-//     // });
+  })
+});
+
+describe("createHash", function (){
+  test("creates hash for any given string", function () {
+    const testData = createHash("mock.txt")
+    expect(testData).not.toBeNull();
+  });
+
+  test("can will return the same hash for the same value", function(){
+    const testString = "testingA, {value: one, hash: 197193797132}"
+    expect(createHash(testString)).toEqual(createHash(testString))
+  });
+  test("can will return a different hash for a different value", function(){
+    const valueA = "testingA, {value: one, hash: 197193797132}"
+    const valueB = "testingB, {value: one, hash: 197193797132}"
+    expect(createHash(valueA)).not.toEqual(createHash(valueB))
+  });
+})
+// describe("getAllFiles", () => {
+
 //     function MockFile() { };
 
 //     MockFile.prototype.create = function (name, size, mimeType) {
