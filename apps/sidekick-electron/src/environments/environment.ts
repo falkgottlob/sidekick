@@ -15,7 +15,8 @@ export const environment = {
   version: "DEV-VERSION",
   googleClientId: process.env.GOOGLE_CLIENT_ID,
   googleClientSecret: process.env.GOOGLE_CLIENT_SECRET,
-  sumoLogUrl: process.env.SUMO_LOG_ENDPOINT
+  sumoLogUrl: process.env.SUMO_LOG_ENDPOINT,
+  cloudsmithEntitlementToken: process.env.CLOUDSMITH_ENTITLEMENT_TOKEN
 };
 
 const missingEnvVarErrorMessage = `An environment variable is missing! \

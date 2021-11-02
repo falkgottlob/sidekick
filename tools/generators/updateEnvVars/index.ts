@@ -24,7 +24,10 @@ export default async function (tree: Tree, options: updateEnvVarsOptions) {
     googleClientSecret: !options.cleanEnvs
       ? process.env.GOOGLE_CLIENT_SECRET
       : "",
-    sumoLogUrl: !options.cleanEnvs ? process.env.SUMO_LOG_ENDPOINT : ""
+    sumoLogUrl: !options.cleanEnvs ? process.env.SUMO_LOG_ENDPOINT : "",
+    cloudsmithEntitlementToken: !options.cleanEnvs
+      ? process.env.CLOUDSMITH_ENTITLEMENT_TOKEN
+      : ""
   };
 
   for (const [keyToSet, valueToSet] of Object.entries(variablesToUpdate)) {

@@ -31,7 +31,7 @@ export const SidekickAppHeader: React.FC<Props> = ({
   const category = app.customData?.categories?.[0] || "";
 
   const handleAboutInfo = () => {
-    window.electron.toggleBrowserView("remove");
+    window.electron.setVisibleBrowserView(false);
     aboutApp?.(app, location);
   };
 

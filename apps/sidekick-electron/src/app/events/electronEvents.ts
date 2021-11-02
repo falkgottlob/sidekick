@@ -7,6 +7,7 @@ import fs from "fs";
 import path from "path";
 
 import {
+  CreateBrowserViewOptions,
   EventMetadata,
   EventScreen,
   EventToApp,
@@ -23,7 +24,9 @@ import {
   appStoreWindowManager,
   terminalManager,
   StoreManager,
-  openChannelManager
+  openChannelManager,
+  googleClientManager,
+  browserViewManager
 } from "../managers";
 import { anAuthenticatedDeveloper, downloadZip } from "../utils";
 
@@ -46,13 +49,6 @@ export class ElectronEvents {
       buttonLabel: "Select folder",
       properties: ["openDirectory"]
     });
-  };
-
-  static removeSetBrowserView = () => {
-    windowManager?.setBrowserView(null);
-  };
-  static clearAuthWindow = () => {
-    windowManager?.clearGoogleAuthWindow();
   };
 
   static handleWindowRestore = () => appStoreWindowManager.focusWindow();
@@ -118,16 +114,34 @@ ipcMain.on("showNotification", (_event, appName: string, message) => {
   new Notification(notification).show();
 });
 
-ipcMain.on("sendEventToApps", (_event, message) =>
-  windowManager.sendMessageToApp(message)
-);
-
 ipcMain.on("sendEventToElectron", (_event, action: EventToApp) =>
   windowManager.handleActions(action)
 );
 
-ipcMain.on("openGoogleAuthWindow", () => {
-  windowManager?.createGoogleAuthView();
+/*
+ * Browser View Controls
+ */
+
+ipcMain.on("closeBrowserView", () => browserViewManager.close());
+
+ipcMain.on("reloadBrowserView", () => browserViewManager.reload());
+
+ipcMain.on("openDevToolsBrowserView", () => browserViewManager.openDevTools());
+
+ipcMain.on("closeDevToolsBrowserView", () =>
+  browserViewManager.closeDevTools()
+);
+
+ipcMain.on("setVisibleBrowserView", (_event, visible: boolean) =>
+  browserViewManager.setVisibility(visible)
+);
+
+ipcMain.on("openBrowserView", (_event, options: CreateBrowserViewOptions) =>
+  browserViewManager.create(options)
+);
+
+ipcMain.on("openGoogleAuthView", () => {
+  googleClientManager.openAuthView();
 });
 
 ipcMain.on("openDocumentLink", (_event, documentLink) =>
@@ -135,10 +149,6 @@ ipcMain.on("openDocumentLink", (_event, documentLink) =>
 );
 
 ipcMain.on("toggleView", ElectronEvents.toggleWindowVisibility);
-
-ipcMain.on("toggleBrowserView", (_event, view: string) =>
-  windowManager.toggleBrowserView(view)
-);
 
 ipcMain.on(
   "trackEvent",
@@ -149,12 +159,6 @@ ipcMain.on(
     metadata?: EventMetadata
   ) => EventManager.track(eventName, screenName, metadata)
 );
-
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-ipcMain.on("closeBrowserView", (_event, _browserViewId: string) => {
-  // use the _browserViewId once we support more views
-  windowManager.closeBrowserView();
-});
 
 // sends app detail to the store
 ipcMain.handle("sendLocalAppToStore", (_event, localAppDetail) => {
@@ -186,8 +190,6 @@ ipcMain.handle(
   ) => fs.readFileSync(path.resolve(filePath, fileName), options)
 );
 
-ipcMain.handle("reloadBrowserView", () => windowManager.reloadBrowserView());
-
 ipcMain.handle(
   "startLocalServer",
   (_event, args?: string[], options?: Record<string, unknown>) => {
@@ -197,16 +199,6 @@ ipcMain.handle(
     );
     return !!process;
   }
-);
-
-ipcMain.handle("openBrowserView", (_event, url, options) =>
-  windowManager.openBrowserView(url, options)
-);
-
-ipcMain.handle("openDevToolsDevApp", () => windowManager.openDevToolsAppView());
-
-ipcMain.handle("closeDevToolsDevApp", () =>
-  windowManager.closeDevToolsAppView()
 );
 
 ipcMain.handle("killDevServer", () => terminalManager.killProcess());

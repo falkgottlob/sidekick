@@ -36,12 +36,12 @@ export const AboutApp = () => {
   const backToApp = () => {
     const stateToPush = location?.state.requestingLocation;
     if (stateToPush.pathname === "/sidekick-app") {
-      window.electron.toggleBrowserView("appView");
+      window.electron.setVisibleBrowserView(true);
     }
     history.push(stateToPush);
   };
   const backToList = () => {
-    window.electron.closeBrowserView("developerView");
+    window.electron.closeBrowserView();
     history.push("/appView");
   };
 
@@ -85,7 +85,7 @@ export const AboutApp = () => {
 
   const onUninstall = () => {
     setAppToUninstall(undefined);
-    window.electron.closeBrowserView("developerView");
+    window.electron.closeBrowserView();
     history.push("app-view");
   };
 

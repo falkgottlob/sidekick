@@ -48,7 +48,7 @@
   &__category {
     @extend %body-regular-12-16;
     margin: 0;
-    color: #545d7d;
+    color: color(neutral, 600);
   }
 
   &__icons {
