@@ -4,8 +4,6 @@ import { ErrorAlert } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
 import {
-  BROWSER_VIEW_AUTO_RESIZE,
-  BROWSER_VIEW_DEV_BOUNDARIES,
   ERROR_FOLDER,
   INSTALL_DEPS_ERROR,
   LOCAL_HOST_PORT_REGEX,
@@ -18,7 +16,7 @@ import { useStore } from "@app/StoreContext";
 import { AppInfo } from "@commure/sidekick-utils";
 import { useHistory, useLocation } from "react-router-dom";
 
-import { createBrowserViewBoundaries, readSidekickInfo } from "../helpers";
+import { readSidekickInfo } from "../helpers";
 
 export const AppLaunch: React.FC = () => {
   const store = useStore();
@@ -28,6 +26,7 @@ export const AppLaunch: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState<boolean | undefined>(undefined);
   const [appInfo, setAppInfo] = useState<AppInfo | undefined>();
+  const [retryToggle, setRetryToggle] = useState<boolean>(false);
   const isServerUp = useRef<boolean>(false);
 
   const loadServedPage = useCallback((port: string) => {
@@ -35,15 +34,12 @@ export const AppLaunch: React.FC = () => {
       addError(PORT_ERROR);
       return;
     }
-    window.electron?.ipcRendererInvoke(
-      "openBrowserView",
-      `http://localhost:${port}`,
-      {
-        boundaries: createBrowserViewBoundaries(BROWSER_VIEW_DEV_BOUNDARIES),
-        enableDevTools: true,
-        autoResize: BROWSER_VIEW_AUTO_RESIZE
-      }
-    );
+
+    window.electron.openBrowserView({
+      type: "app",
+      url: `http://localhost:${port}`,
+      devTools: true
+    });
   }, []);
 
   const preloadPage = useCallback(
@@ -112,14 +108,14 @@ export const AppLaunch: React.FC = () => {
     // This is the component cleanup.
     return () => {
       if (isServerUp.current) {
-        window.electron?.ipcRendererInvoke("closeDevToolsDevApp");
-        window.electron?.closeBrowserView("developerView");
+        window.electron?.closeDevToolsBrowserView();
+        window.electron?.closeBrowserView();
       }
       window.electron
         ?.ipcRendererInvoke("killDevServer")
         .then(() => (isServerUp.current = false));
     };
-  }, [onFolderSelected, paths, preloadPage]);
+  }, [onFolderSelected, paths, preloadPage, retryToggle]);
 
   const addError = (error: string) => {
     setErrorMessage(error);
@@ -151,11 +147,17 @@ export const AppLaunch: React.FC = () => {
 
   const handleOpenDevTools = () => {
     if (!isServerUp.current) return;
-    window.electron?.ipcRendererInvoke("openDevToolsDevApp");
+    window.electron?.openDevToolsBrowserView();
   };
 
   const handleReload = () => {
-    window.electron?.ipcRendererInvoke("reloadBrowserView");
+    window.electron?.reloadBrowserView();
+  };
+
+  const handleTryAgain = () => {
+    setLoading(true);
+    setErrorMessage("");
+    setRetryToggle(!retryToggle);
   };
 
   const handleCancel = () => {
@@ -165,7 +167,11 @@ export const AppLaunch: React.FC = () => {
 
   if (errorMessage) {
     return (
-      <ErrorAlert errorMessage={errorMessage} handleTryAgain={handleCancel} />
+      <ErrorAlert
+        errorMessage={errorMessage}
+        handleTryAgain={handleTryAgain}
+        handleCancel={handleCancel}
+      />
     );
   }
   return (

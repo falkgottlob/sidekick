@@ -63,6 +63,8 @@
     "chart.js": "^3.3.2",
     "clsx": "^1.1.1",
     "core-js": "^3.6.5",
+    "electron-log": "^4.4.1",
+    "electron-updater": "^4.3.9",
     "electron-store": "^8.0.0",
     "google-auth-library": "^7.3.0",
     "lodash": "^4.17.21",

@@ -11,6 +11,13 @@ export const UPDATE_SERVER_URL = "https://deployment-server-url.com";
 export const SIDECAR_WIDTH = 360;
 export const TITLE_BAR_HEIGHT = 48;
 
+export const APP_BROWSER_VIEW_BOUNDARIES = {
+  x: 16,
+  y: 150,
+  horizontalMargin: 32,
+  verticalMargin: 180
+};
+
 export const SIDECAR_LOCAL_URL = `http://localhost:${RENDERER_APP_PORT}`;
 export const APP_URL = "http://localhost:3000";
 export const APP_STORE_URL = `http://localhost:${APP_STORE_PORT}`;

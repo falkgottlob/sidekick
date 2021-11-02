@@ -22,7 +22,7 @@ export const PrivateRoute: React.FC<PrivateRouteProps> = ({
     <Route
       {...rest}
       render={props => {
-        if (!store?.isAuthenticated) {
+        if (!store?.authenticatedWithGoogle) {
           // not logged in so redirect to login page with the return url
           return (
             <Redirect to={{ pathname: "/", state: { from: props.location } }} />

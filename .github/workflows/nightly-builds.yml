@@ -36,12 +36,17 @@ jobs:
           SUMO_LOG_ENDPOINT: ${{ secrets.SUMO_LOG_ENDPOINT }}
       - name: Build installer
         run: yarn make
-      - name: "Upload Artifact"
-        uses: actions/upload-artifact@v2
+      # This step is needed to enable the Linux job (cloudsmith-windows-upload)
+      # to access this cache created on Windows.
+      # Issue: https://github.com/actions/cache/issues/576#issuecomment-830796954
+      - name: Use GNU tar instead BSD tar
+        shell: cmd
+        run: echo C:\Program Files\Git\usr\bin>>"%GITHUB_PATH%"
+      - name: Cache installer
+        uses: actions/cache@v2
         with:
           path: dist/executables/*.exe
-          name: windows-build
-          retention-days: 1
+          key: windows-installer-${{ github.sha }}
 
   macos-build:
     runs-on: macos-latest
@@ -74,12 +79,11 @@ jobs:
           APPLE_ID_PASSWORD: ${{ secrets.APPLE_PWD }}
       - name: Verify signed bundles
         run: security find-identity -v -p codesigning
-      - name: "Upload Artifact"
-        uses: actions/upload-artifact@v2
+      - name: Cache installer
+        uses: actions/cache@v2
         with:
           path: dist/executables/*.dmg
-          name: macos-build
-          retention-days: 1
+          key: macos-installer-${{ github.sha }}
 
   cloudsmith-windows-upload:
     runs-on: ubuntu-latest
@@ -89,11 +93,12 @@ jobs:
       - uses: actions/setup-node@v1
         with:
           node-version: 14
-      - name: "Get Windows artifact"
-        uses: actions/download-artifact@v2
+      - name: Get Windows cache
+        uses: actions/cache@v2
         with:
-          name: windows-build
-      - name: "Upload Windows Artifact"
+          path: dist/executables/*.exe
+          key: windows-installer-${{ github.sha }}
+      - name: Upload Windows Artifact
         uses: cloudsmith-io/action@master
         with:
           api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
@@ -101,7 +106,7 @@ jobs:
           format: "raw"
           owner: "commure"
           repo: "sidekick-testbed-internal"
-          file: "*.exe"
+          file: "dist/executables/*.exe"
           name: "sidekick-nightly-win"
           version: ${{ github.sha }}
 
@@ -113,11 +118,12 @@ jobs:
       - uses: actions/setup-node@v1
         with:
           node-version: 14
-      - name: "Get macOS artifact"
-        uses: actions/download-artifact@v2
+      - name: Get macOS cache
+        uses: actions/cache@v2
         with:
-          name: macos-build
-      - name: "Upload macOS Artifact"
+          path: dist/executables/*.dmg
+          key: macos-installer-${{ github.sha }}
+      - name: Upload macOS Artifact
         uses: cloudsmith-io/action@master
         with:
           api-key: ${{ secrets.CLOUDSMITH_API_KEY }}
@@ -125,6 +131,6 @@ jobs:
           format: "raw"
           owner: "commure"
           repo: "sidekick-testbed-internal"
-          file: "*.dmg"
+          file: "dist/executables/*.dmg"
           name: "sidekick-nightly-mac"
           version: ${{ github.sha }}
