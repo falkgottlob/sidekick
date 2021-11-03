@@ -8,3 +8,5 @@ export const PORT_ERROR =
 export const SIDEKICK_FILE_PARSE_ERROR =
   "Error reading sidekick.json, please fix the errors on this file";
 export const LOCAL_HOST_PORT_REGEX = /(?<=http:\/\/localhost:)(\d+)/;
+
+export const APP_TRANSITION = { duration: 0.5, ease: [0.6, 0.01, -0.05, 0.9] };

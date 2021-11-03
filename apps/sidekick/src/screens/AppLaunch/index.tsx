@@ -4,6 +4,7 @@ import { ErrorAlert } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import { AppDeveloperMenu } from "@app/components/AppDeveloperMenu";
 import {
+  APP_TRANSITION,
   ERROR_FOLDER,
   INSTALL_DEPS_ERROR,
   LOCAL_HOST_PORT_REGEX,
@@ -18,8 +19,6 @@ import { motion } from "framer-motion";
 import { useHistory, useLocation } from "react-router-dom";
 
 import { readSidekickInfo } from "../helpers";
-
-const transition = { duration: 0.5, ease: [0.6, 0.01, -0.05, 0.9] };
 
 export const AppLaunch: React.FC = () => {
   const store = useStore();
@@ -179,7 +178,7 @@ export const AppLaunch: React.FC = () => {
   }
   return (
     <motion.div
-      className="app-developer"
+      className="sk-app-local"
       initial={{
         height: 99,
         y: position?.y || 0
@@ -187,7 +186,7 @@ export const AppLaunch: React.FC = () => {
       animate={{
         height: "calc(100vh - 48px)",
         y: 0,
-        transition
+        transition: APP_TRANSITION
       }}
     >
       <AppDeveloperMenu
