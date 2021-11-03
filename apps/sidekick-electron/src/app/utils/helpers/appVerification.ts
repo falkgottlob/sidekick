@@ -17,7 +17,7 @@ export const verifyCurrentApp = async (
   path: string,
   safeName: string,
   appVersion: string
-): { status: string; validHash: boolean } => {
+): Promise<{ status: string; validHash: boolean }> => {
   let storedAppHash = "";
   const response = await fetch(`${AZURE_ENDPOINT}/${safeName}.json`, {
     method: "GET"
@@ -36,7 +36,7 @@ export const verifyCurrentApp = async (
   const hashedFiles = hashAppFiles(path);
   const currentAppHash = createHash(hashedFiles);
   return {
-    status: response?.status,
+    status: `${response?.status}`,
     validHash: storedAppHash === currentAppHash
   };
 };

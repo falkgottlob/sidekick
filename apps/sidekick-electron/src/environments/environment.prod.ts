@@ -17,6 +17,7 @@ export const environment = {
   version: "",
   googleClientId: "",
   googleClientSecret: "",
-  sumoLogUrl: ""
+  sumoLogUrl: "",
+  cloudsmithEntitlementToken: ""
   // End automatically generated properties
 };

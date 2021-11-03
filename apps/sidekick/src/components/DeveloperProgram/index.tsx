@@ -79,7 +79,7 @@ export const DeveloperProgram: React.FC<DeveloperProgramProps> = ({
             >
               Terms &amp; Conditions
             </button>
-            &amp;
+            ;
             <button
               className={`${BASE_CLASS}__footer-section--link`}
               onClick={() => {

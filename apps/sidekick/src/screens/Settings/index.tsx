@@ -39,8 +39,8 @@ export const Settings: React.FC = () => {
   }, [store]);
 
   useLayoutEffect(() => {
-    setIsAuthenticated(store?.isAuthenticated);
-    if (!store?.isAuthenticated && logOutAttempt) {
+    setIsAuthenticated(store?.authenticatedWithGoogle);
+    if (!store?.authenticatedWithGoogle && logOutAttempt) {
       history?.replace("/");
     }
   }, [store, history, logOutAttempt]);

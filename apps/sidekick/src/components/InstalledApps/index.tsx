@@ -88,37 +88,51 @@ export const InstalledApps: React.FC = () => {
   };
 
   const GetInstalledAppView = () => {
-    return (
-      <div className="sk-home__apps">
-        {store?.installedApps &&
-          store.installedApps.map((installedApp: OpenChannelApps) => (
-            <AppCard
-              key={installedApp.appId}
-              id={installedApp.appId}
-              onAbout={() =>
-                displayAboutInfo(installedApp, { pathname: "/app-view" })
-              }
-              category={installedApp.customData?.categories?.[0] || ""}
-              name={installedApp.name}
-              icon={
-                installedApp.customData?.icon
-                  ? `https:${installedApp.customData?.icon}`
-                  : undefined
-              }
-              onSelect={() => onSelect(installedApp)}
-              onRemove={() => uninstallApp(installedApp)}
-              removalType={AppRemovalType.UNINSTALL}
-            />
-          ))}
-        {store?.newAppLoading && (
-          <div className="loading-app">
+    const apps: { appName: string; card: JSX.Element }[] = (
+      store?.installedApps ?? []
+    ).map((installedApp: OpenChannelApps) => ({
+      appName: installedApp.name,
+      card: (
+        <AppCard
+          key={installedApp.appId}
+          id={installedApp.appId}
+          onAbout={() =>
+            displayAboutInfo(installedApp, { pathname: "/app-view" })
+          }
+          category={installedApp.customData?.categories?.[0] || ""}
+          name={installedApp.name}
+          icon={
+            installedApp.customData?.icon
+              ? `https:${installedApp.customData?.icon}`
+              : "default"
+          }
+          onSelect={() => onSelect(installedApp)}
+          onRemove={() => uninstallApp(installedApp)}
+          removalType={AppRemovalType.UNINSTALL}
+        />
+      )
+    }));
+
+    if (store?.newAppLoading) {
+      apps.push({
+        appName: store.newAppLoading,
+        card: (
+          <div key="installing-app" className="loading-app">
             <SkLoader size={30} />
             <p className="loading-app__text">
               Installing {store?.newAppLoading}
             </p>
           </div>
-        )}
-      </div>
+        )
+      });
+    }
+
+    const sortedApps = apps.sort(({ appName: a }, { appName: b }) =>
+      a.localeCompare(b)
+    );
+
+    return (
+      <div className="sk-home__apps">{sortedApps.map(({ card }) => card)}</div>
     );
   };
 

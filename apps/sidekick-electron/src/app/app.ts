@@ -1,11 +1,15 @@
 import os from "os";
 
-import { BrowserWindow, shell, app } from "electron";
+import { BrowserWindow, shell } from "electron";
 
 import { environment } from "../environments/environment";
 import { ElectronEvents } from "./events";
 import { appStoreInterceptor } from "./interceptors";
-import { appStoreWindowManager, windowManager } from "./managers";
+import {
+  appStoreWindowManager,
+  updatesManager,
+  windowManager
+} from "./managers";
 import { initializeMenu, destroyTray, registerTray } from "./utils";
 
 export class App {
@@ -52,13 +56,8 @@ export class App {
     // Some APIs can only be used after this event occurs.
 
     ElectronEvents.createWindow();
-    // Wait until app is ready making sure constant in App has been updated
-    // And make sure it's not running in dev
-    // If you get a code sign error on startup then autoUpdater is running and it is highly
-    // advised that it does not run in development mode
-    if (app.isPackaged) {
-      // new AutoUpdateEvents(SIDEKICK_UPDATE_URL, autoUpdater);
-    }
+    updatesManager.checkForUpdates();
+
     registerTray(() => {
       App.application.focus({
         steal: true

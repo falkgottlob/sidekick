@@ -20,15 +20,17 @@ export const LocalApps: React.FC = () => {
   const history = useHistory();
   const [localApps, setLocalApps] = useState<SidekickLocalApp[]>([]);
   const [errorMessage, setErrorMessage] = useState<string>();
+  const [cachedPaths, setCachedPaths] = useState<string[]>();
 
   const routeToLaunchApp = (paths: string[]) => {
     history.push({ pathname: "app-launch", state: { paths } });
     window.electron.trackEvent(EventType.OPEN_TEST_APPS, EventScreen.TEST_APPS);
   };
 
-  const handleUploadLocalApp = async () => {
-    const paths = await window.electron?.ipcRendererInvoke("folderSelector");
-
+  const uploadLocalApp = async (paths?: string[]) => {
+    if (paths == null) {
+      paths = cachedPaths;
+    }
     // This indicates that the user had decided to cancel the dialog
     if (paths === undefined) return;
 
@@ -57,6 +59,12 @@ export const LocalApps: React.FC = () => {
     }
   };
 
+  const handleUploadLocalApp = async () => {
+    const paths = await window.electron?.ipcRendererInvoke("folderSelector");
+    setCachedPaths(paths);
+    uploadLocalApp(paths);
+  };
+
   const handleDeleteLocalApp = (id: string) => {
     const localAppsFiltered = localApps?.filter(app => app.id !== id);
 
@@ -77,10 +85,18 @@ export const LocalApps: React.FC = () => {
 
   const handleCancel = () => setErrorMessage("");
 
+  const handleTryAgain = () => {
+    uploadLocalApp();
+  };
+
   return (
     <div className="sk-home__section">
       {errorMessage && (
-        <ErrorAlert errorMessage={errorMessage} handleTryAgain={handleCancel} />
+        <ErrorAlert
+          errorMessage={errorMessage}
+          handleCancel={handleCancel}
+          handleTryAgain={handleTryAgain}
+        />
       )}
       <div className="sk-home__header">
         <h4 className="sk-home__title">Local Apps</h4>

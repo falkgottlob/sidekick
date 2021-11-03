@@ -1,0 +1,26 @@
+.sk-tooltip {
+  &__popover {
+    margin-left: 14px;
+    position: absolute;
+
+    &__bottom {
+      @extend %body-semibold-12-16;
+      background: #3d464c;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      position: absolute;
+      left: -250px;
+      top: 6px;
+
+      z-index: 1;
+
+      height: 40px;
+      width: 260px;
+      border-radius: 4px;
+      padding: 4px 8px;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+name: Windows Build
+on:
+  # Allow manual trigger
+  workflow_dispatch:
+  # Allow execution from another workflow
+  workflow_call:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v2
+
+      - name: Run a one-line script
+        run: echo Hello, windows world!

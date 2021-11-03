@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-import { IconCommure } from "@app/components";
+import { IconCommure, IconOfflineState, ToolTip } from "@app/components";
 import { SkButton } from "@commure/sidekick-components-react";
 import {
   EventType,
@@ -10,7 +10,8 @@ import {
 import { useHistory, useLocation } from "react-router-dom";
 
 const BASE_CLASS = "sk-title-bar";
-
+const OFFLINE_MESSAGE =
+  " You are currently working offline, some of the actions might be restricted.";
 interface Location {
   pathname: string;
   state: ExpectedLocationState;
@@ -20,6 +21,8 @@ export const TitleBar: React.FC = () => {
   const [settingsActive, setSettingsActive] = useState<boolean | undefined>(
     false
   );
+  // PLAT2-9679 TODO Offline functionality
+  const [onlineStatus, setOnlineStatus] = useState<boolean>(true);
   const history = useHistory();
   const location: Location = useLocation();
   const [savedState, setSavedState] = useState<Location>(location);
@@ -45,7 +48,7 @@ export const TitleBar: React.FC = () => {
         });
         if (savedState.pathname !== "/about-app") {
           // avoid placing browserView over about app section
-          window.electron.toggleBrowserView("appView");
+          window.electron.setVisibleBrowserView(true);
         }
       } else {
         history.push("/appView");
@@ -53,7 +56,7 @@ export const TitleBar: React.FC = () => {
     } else {
       setSavedState(location);
       history.push(`/settings`);
-      window.electron.toggleBrowserView("remove");
+      window.electron.setVisibleBrowserView(false);
       window.electron.trackEvent(EventType.OPEN_SETTINGS, EventScreen.MAIN);
     }
   };
@@ -64,22 +67,31 @@ export const TitleBar: React.FC = () => {
 
   return (
     <div className={BASE_CLASS}>
-      <SkButton
-        onClick={handleToggleView}
-        cursor="default"
-        isIconOnly
-        isOnPrimary
-        icon="PUSH"
-      />
+      <div className={`${BASE_CLASS}__left-icons`}>
+        <SkButton
+          onClick={handleToggleView}
+          cursor="default"
+          isIconOnly
+          isOnPrimary
+          icon="PUSH"
+        />
+      </div>
       <IconCommure className={`${BASE_CLASS}__logo`} />
-      <SkButton
-        className={settingsActiveClass}
-        onClick={handleSettingsToggle}
-        cursor="default"
-        isIconOnly
-        isOnPrimary
-        icon="SETTINGS"
-      />
+      <div className={`${BASE_CLASS}__right-icons`}>
+        {!onlineStatus && (
+          <ToolTip message={OFFLINE_MESSAGE}>
+            <IconOfflineState />
+          </ToolTip>
+        )}
+        <SkButton
+          className={settingsActiveClass}
+          onClick={handleSettingsToggle}
+          cursor="default"
+          isIconOnly
+          isOnPrimary
+          icon="SETTINGS"
+        />
+      </div>
     </div>
   );
 };
