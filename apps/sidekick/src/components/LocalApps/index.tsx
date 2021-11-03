@@ -22,8 +22,8 @@ export const LocalApps: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string>();
   const [cachedPaths, setCachedPaths] = useState<string[]>();
 
-  const routeToLaunchApp = (paths: string[]) => {
-    history.push({ pathname: "app-launch", state: { paths } });
+  const routeToLaunchApp = (paths: string[], position?: DOMRect) => {
+    history.push({ pathname: "app-launch", state: { paths, position } });
     window.electron.trackEvent(EventType.OPEN_TEST_APPS, EventScreen.TEST_APPS);
   };
 
@@ -115,7 +115,7 @@ export const LocalApps: React.FC = () => {
             id={localApp.id}
             name={localApp.name}
             description={`Created on ${localApp.description}`}
-            onSelect={() => routeToLaunchApp(localApp.path)}
+            onSelect={position => routeToLaunchApp(localApp.path, position)}
             onRemove={() => handleDeleteLocalApp(localApp.id)}
             status={AppStatus.DRAFT}
             version={localApp.version}

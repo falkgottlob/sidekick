@@ -10,6 +10,7 @@ import {
   AboutApp
 } from "@app/screens";
 import { UserRole } from "@commure/sidekick-utils";
+import { AnimatePresence } from "framer-motion";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
 
 import { StoreProvider } from "./StoreContext";
@@ -53,19 +54,25 @@ export const App: React.FC = () => {
     <div className={baseClassNames}>
       <StoreProvider>
         <Router>
-          <Route component={TitleBar} />
-          <Switch>
-            <Route path="/app-view" component={Home} />
-            <Route path="/about-app" component={AboutApp} />
-            <Route path="/settings" component={Settings} />
-            <PrivateRoute
-              path="/app-launch"
-              roles={[UserRole.DEVELOPER]}
-              component={AppLaunch}
-            />
-            <Route path="/sidekick-app" component={SidekickApp} />
-            <Route path="/" component={Login} />
-          </Switch>
+          <TitleBar />
+          <Route
+            render={({ location }) => (
+              <AnimatePresence initial={false} exitBeforeEnter>
+                <Switch location={location} key={location.pathname}>
+                  <Route path="/app-view" component={Home} />
+                  <Route path="/about-app" component={AboutApp} />
+                  <Route path="/settings" component={Settings} />
+                  <PrivateRoute
+                    path="/app-launch"
+                    roles={[UserRole.DEVELOPER]}
+                    component={AppLaunch}
+                  />
+                  <Route path="/sidekick-app" component={SidekickApp} />
+                  <Route path="/" component={Login} />
+                </Switch>
+              </AnimatePresence>
+            )}
+          />
         </Router>
       </StoreProvider>
     </div>

@@ -1,0 +1,5 @@
+.app-developer {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - #{$title-bar-height});
+}

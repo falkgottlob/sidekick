@@ -14,14 +14,17 @@ import {
 import { ANSI_CODES_REGEX } from "@app/static";
 import { useStore } from "@app/StoreContext";
 import { AppInfo } from "@commure/sidekick-utils";
+import { motion } from "framer-motion";
 import { useHistory, useLocation } from "react-router-dom";
 
 import { readSidekickInfo } from "../helpers";
 
+const transition = { duration: 0.5, ease: [0.6, 0.01, -0.05, 0.9] };
+
 export const AppLaunch: React.FC = () => {
   const store = useStore();
-  const { state: { paths } = { paths: store?.localApps[0].path } } =
-    useLocation<{ paths: string[] }>();
+  const { state: { paths, position } = { paths: store?.localApps[0].path } } =
+    useLocation<{ paths: string[]; position: DOMRect }>();
   const history = useHistory();
   const [errorMessage, setErrorMessage] = useState("");
   const [loading, setLoading] = useState<boolean | undefined>(undefined);
@@ -175,7 +178,18 @@ export const AppLaunch: React.FC = () => {
     );
   }
   return (
-    <>
+    <motion.div
+      className="app-developer"
+      initial={{
+        height: 99,
+        y: position?.y || 0
+      }}
+      animate={{
+        height: "calc(100vh - 48px)",
+        y: 0,
+        transition
+      }}
+    >
       <AppDeveloperMenu
         headerInfo={appInfo}
         onClose={handleClose}
@@ -184,6 +198,6 @@ export const AppLaunch: React.FC = () => {
         hideRuntimeActions={loading === undefined || loading || !!errorMessage}
       />
       <AppDeveloperBody isLoading={loading === undefined || loading} />
-    </>
+    </motion.div>
   );
 };
