@@ -26,7 +26,7 @@ export const createHash = (valueToHash: string | Buffer | DataView): string => {
 };
 
 export const hashAppFiles = (path: string): string => {
-  if (!path) return
+  if (!path) return;
   const hashPairsToSave = [];
   try {
     const files = getAllFiles(path);
@@ -41,12 +41,6 @@ export const hashAppFiles = (path: string): string => {
   return JSON.stringify(hashPairsToSave);
 };
 
-export function summarizeFilesInDirectorySync(directory) {
-  return fs.readdirSync(directory).map(fileName => ({
-    directory,
-    fileName,
-  }));
-}
 
 export default async function (_, schema: { filePath: string }) {
   const appFileHashes = hashAppFiles(schema.filePath);

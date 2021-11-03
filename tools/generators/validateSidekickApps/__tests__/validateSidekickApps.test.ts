@@ -1,31 +1,28 @@
-// jest.mock("fs", () => ({
-//   readdirSync: jest.fn(),
-//   statSync: jest.fn(),
-//   readFileSync: jest.fn()
-// }));
-import { getAllFiles, hashAppFiles, createHash } from "../index";
-import fs from "fs";
-import { randomInt } from "crypto";
-const mockDataFolderPath = __dirname + "/mockData"
+import { hashAppFiles, createHash } from "../index";
 
-const editFiles = async () => {
-  console.log("TRYING TO OPEN FILE")
-  const pathToFile = mockDataFolderPath + "/assets/index.7f10520a.js.map"
-  console.log("editFiles -> pathToFile", pathToFile)
-  await fs.open(pathToFile, 'a', function(err, fd) {
-    console.log("IN EDIT FILE")
-    if(err) {
-        console.log('Cant open file');
-    }else {
-      const randomString = randomInt(12).toString();
-      fs.write(fd, randomString, (err, bytes)=>{
-        if(err){
-            console.log(err.message);
-        }
-    }) 
-    }
-  })
-}
+const mockAPath = __dirname + "/mockA";
+const mockBPath = __dirname + "/mockB";
+const mockCPath = __dirname + "/mockC";
+// const editFiles = async () => {
+//   // const mockDataFolderPath = __dirname + "/mockData";
+//   console.log("TRYING TO OPEN FILE");
+//   const pathToFile = mockDataFolderPath + "/assets/index.7f10520a.js.map";
+//   console.log("editFiles -> pathToFile", pathToFile);
+//   await fs.open(pathToFile, "a", function (err, fd) {
+//       console.log("IN EDIT FILE");
+//       if (err) {
+//       console.log("Cant open file");
+//       } else {
+//       const randomString = randomInt(12).toString();
+//       fs.write(fd, randomString, (err, bytes) => {
+//           if (err) {
+//           console.log(err.message);
+//           }
+//       });
+//       }
+//   });
+// };
+
 describe("hashAppFiles", function () {
   // test("Should return the parsed JSON from a file specified as param", function (done) {
   //   //@ts-ignore
@@ -42,14 +39,14 @@ describe("hashAppFiles", function () {
   //   expect(fileReader).toEqual(["index.ts", "plants.json", "rainwater.txt"]);
   //   done();
   // });
-  const mockDataHashed = hashAppFiles(mockDataFolderPath);
+  const mockDataHashed = hashAppFiles(mockAPath);
   // console.log("mockDataHashed", mockDataHashed, typeof(mockDataHashed))
-  
+
   test("does not return hashable instance if path is undefined", function () {
     expect(hashAppFiles(undefined)).toBe(undefined);
   });
   test("returns a string", function () {
-    expect(typeof(mockDataHashed)).toBe("string");
+    expect(typeof mockDataHashed).toBe("string");
   });
 });
 
@@ -70,26 +67,53 @@ describe("createHash", function () {
   });
 });
 
-describe("compairing app hashes", function(){
-  const mockDataHashed = hashAppFiles(mockDataFolderPath);
-  const originalMockDataHash = createHash(mockDataHashed)
+describe("compairing app hashes", function () {
+  const mockAFileHashes = hashAppFiles(mockAPath);
+  const mockAHash = createHash(mockAFileHashes);
   // console.log("mockDataHashed", mockDataHashed,"+++", originalMockDataHash)
-  
-  test("returns the same hash for unchanged files", function () {
-    const testHash = hashAppFiles(mockDataFolderPath);
-    const testCompareHash = createHash(testHash);
-    expect(testCompareHash).toEqual(originalMockDataHash);
-  });
 
-  test("returns a different hash if file content changes", async function(){
-    await editFiles()
-    const updatedMockData = hashAppFiles(mockDataFolderPath);
-    const updatedHash = createHash(updatedMockData);
-    console.log("updatedHash", updatedHash)
-    console.log("Original", originalMockDataHash)
-    expect(updatedHash).not.toEqual(originalMockDataHash);
+  test("returns the same hash for unchanged files", function () {
+    const secondMockA = hashAppFiles(mockAPath);
+    const secondMockAHash = createHash(secondMockA);
+    expect(mockAHash).toEqual(secondMockAHash);
+  });
+  test("returns a different hash for file content changes", function(){
+    const mockBFileHashes = hashAppFiles(mockBPath);
+    const mockBHash = createHash(mockBFileHashes);
+    expect(mockAHash).not.toEqual(mockBHash);
+  });
+  test("returns a different hash for a file name change", function(){
+    const mockCFileHashes = hashAppFiles(mockCPath);
+    const mockCHash = createHash(mockCFileHashes);
+    expect(mockAHash).not.toEqual(mockCHash);
   })
-})
+});
+
+  // test("returns a different hash if file content changes", async function () {
+  //   // await editFiles();
+  //   // const updatedMockData = hashAppFiles(mockAPath);
+  //   // const updatedHash = createHash(updatedMockData);
+  //   // console.log("updatedHash", updatedHash);
+  //   // console.log("Original", originalMockDataHash);
+  //   // expect(updatedHash).not.toEqual(originalMockDataHash);
+  // });
+  // test('the data is peanut butter', done => {
+  //   async function callback() {
+  //     try {
+  //       await editFiles();
+  //       const updatedMockData = hashAppFiles(mockAPath);
+  //       const updatedHash = createHash(updatedMockData);
+  //       console.log("updatedHash", updatedHash);
+  //       console.log("Original", originalMockDataHash);
+  //       expect(updatedHash).not.toEqual(originalMockDataHash);
+  //       done();
+  //     } catch (error) {
+  //       done(error);
+  //     }
+  //   }
+  //   callback()
+  // });
+
 // describe("getAllFiles", () => {
 
 //     function MockFile() { };
