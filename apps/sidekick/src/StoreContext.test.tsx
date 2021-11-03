@@ -10,23 +10,29 @@ const StoreConsumer: React.FC = () => {
   return <div data-testid="store">{JSON.stringify(store)}</div>;
 };
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore Mock data!
-const INITIAL_STORE: ReactStore = { step: "initial store" };
+const INITIAL_STORE: ReactStore = {
+  authenticatedWithGoogle: false,
+  installLocations: {},
+  installedApps: [],
+  localApps: []
+};
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore Mock data!
-const UPDATED_STORE: ReactStore = { step: "updated store" };
+const UPDATED_STORE: ReactStore = {
+  ...INITIAL_STORE,
+  authenticatedWithGoogle: true,
+  authenticatedWithOpenChannel: true
+};
 
 describe("StoreProvider", () => {
-  let updateStoreCallback: (store: [ReactStore]) => void;
+  let updateStoreCallback: (store: unknown[]) => void;
 
   beforeAll(() => {
     window.electron = {
       ...window.electron,
       fetchReactStore: jest.fn(async () => INITIAL_STORE),
       electronToReact: jest.fn(
-        (_event, callback) => (updateStoreCallback = callback)
+        (_event, callback) =>
+          (updateStoreCallback = callback as typeof updateStoreCallback)
       )
     };
   });
