@@ -57,15 +57,23 @@ export const SidekickApp: React.FC = () => {
         "readDirectoryContents",
         pathToValidate
       );
-      const isCorrectApp = await electronWindow?.ipcRendererInvoke(
+      const verifiedHash = await electronWindow?.ipcRendererInvoke(
         "checkHashedValue",
         pathToValidate,
-        appInfo.app.name,
+        appInfo.app.safeName?.[0],
         appInfo.app.version
-      )
-      if(!isCorrectApp){
-        addError("Something went wrong. Please try uninstalling and installing this app")
-        return
+      );
+      if (verifiedHash.status !== 200) {
+        addError(
+          `Verification Erorr: ${verifiedHash.status}. Please check your network connection, refresh the page and try again. If the issue persists check in with the Sidekick team to report the error.`
+        );
+        return;
+      }
+      if (!verifiedHash.validHash) {
+        addError(
+          "Unable to verify this app. Please try to uninstall and install again."
+        );
+        return;
       }
       if (!checkFolderContents(folderContents)) {
         addError(PROJECT_ERROR);
