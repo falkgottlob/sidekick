@@ -14,7 +14,7 @@ export const PRIVACY_POLICY_URL =
 export const PRIVACY_POLICY_TEXT = "Privacy Policy";
 
 // SIDEKICK VERSION DETAILS
-export const SIDEKICK_VERSION = "1.0.0"; // Sidekick version replace during build
+export const SIDEKICK_VERSION = "DEV-VERSION"; // Sidekick version replace during build
 
 // HELP AND SUPPORT
 export const HELP_AND_SUPPORT_TEXT = "Help and Support";

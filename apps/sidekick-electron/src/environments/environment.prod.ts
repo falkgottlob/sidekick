@@ -14,10 +14,10 @@ export const environment = {
    * These properties are automatically replaced by the updateEnvVars task when building in production.
    * When adding an environment variable, update the `updateEnvVars` task as well.
    */
-  version: "1.0.0",
-  googleClientId: "undefined",
-  googleClientSecret: "undefined",
-  sumoLogUrl: "undefined",
-  cloudsmithEntitlementToken: "undefined"
+  version: "",
+  googleClientId: "",
+  googleClientSecret: "",
+  sumoLogUrl: "",
+  cloudsmithEntitlementToken: ""
   // End automatically generated properties
 };
