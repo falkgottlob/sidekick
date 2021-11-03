@@ -4,7 +4,10 @@
   "overrides": [
     {
       "files": ["*.ts"],
-      "rules": {}
+      "rules": {
+        // nx requires default exports in generators and executors
+        "import/no-default-export": "warn"
+      }
     }
   ]
 }

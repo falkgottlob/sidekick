@@ -14,7 +14,7 @@ describe("ValidateSidekickApps", () => {
       expect(hashAppFiles(undefined)).toBe(undefined);
     });
 
-    it("should a string", () => {
+    it("should be a string", () => {
       expect(typeof mockDataHashed).toBe("string");
     });
   });

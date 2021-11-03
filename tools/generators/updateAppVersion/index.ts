@@ -3,7 +3,6 @@ import { Tree } from "@nrwl/devkit";
 interface UpdateAppVersionOptions {
   cleanVersion: boolean;
 }
-// eslint-disable-next-line import/no-default-export
 export default async function (tree: Tree, options: UpdateAppVersionOptions) {
   const filePath = `apps/sidekick/src/static/constants.ts`;
   const contents = tree.read(filePath);

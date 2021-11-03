@@ -6,7 +6,6 @@ env.config();
 interface UpdateEnvVarsOptions {
   cleanEnvs: boolean;
 }
-// eslint-disable-next-line import/no-default-export
 export default async function (tree: Tree, options: UpdateEnvVarsOptions) {
   const filePath = normalizePath(
     "apps/sidekick-electron/src/environments/environment.prod.ts"

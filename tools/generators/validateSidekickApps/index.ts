@@ -41,7 +41,6 @@ export const hashAppFiles = (path: string): string => {
   return JSON.stringify(hashPairsToSave);
 };
 
-// eslint-disable-next-line import/no-default-export
 export default async function (_, schema: { filePath: string }) {
   const appFileHashes = hashAppFiles(schema.filePath);
   const appHash = createHash(appFileHashes);
