@@ -527,6 +527,12 @@
             "jestConfig": "tools/jest.config.js",
             "passWithNoTests": true
           }
+        },
+        "lint": {
+          "executor": "@nrwl/linter:eslint",
+          "options": {
+            "lintFilePatterns": ["tools/generators/**/**/*.ts"]
+          }
         }
       }
     }

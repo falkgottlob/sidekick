@@ -3,11 +3,11 @@ import * as env from "dotenv";
 
 env.config();
 
-interface updateEnvVarsOptions {
+interface UpdateEnvVarsOptions {
   cleanEnvs: boolean;
 }
-
-export default async function (tree: Tree, options: updateEnvVarsOptions) {
+// eslint-disable-next-line import/no-default-export
+export default async function (tree: Tree, options: UpdateEnvVarsOptions) {
   const filePath = normalizePath(
     "apps/sidekick-electron/src/environments/environment.prod.ts"
   );
