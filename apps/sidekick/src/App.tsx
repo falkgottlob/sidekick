@@ -30,14 +30,11 @@ export const App: React.FC = () => {
       .catch(e => console.error(e));
 
     // Hidden state
-    window.electron.electronToReact<[boolean, boolean]>(
-      "setHidden",
-      ([hidden, instant]) => setHidden([hidden, instant])
+    window.electron.setListenerForSetHidden((hidden, instant) =>
+      setHidden([hidden, instant])
     );
 
-    window.electron
-      .ipcRendererInvoke("getHidden")
-      .then(hidden => setHidden([hidden, false]));
+    window.electron.getHidden().then(hidden => setHidden([hidden, false]));
   }, []);
 
   const isWindows = platform !== "darwin" && platform?.includes("win");

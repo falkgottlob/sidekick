@@ -51,7 +51,7 @@ export const LocalApps: React.FC = () => {
 
       currentStore.push(detailsToStore);
 
-      window.electron?.ipcRendererInvoke("sendLocalAppToStore", currentStore);
+      window.electron?.sendLocalAppToStore(currentStore);
 
       routeToLaunchApp(paths);
     } catch (e) {
@@ -60,7 +60,7 @@ export const LocalApps: React.FC = () => {
   };
 
   const handleUploadLocalApp = async () => {
-    const paths = await window.electron?.ipcRendererInvoke("folderSelector");
+    const paths = await window.electron?.folderSelector();
     setCachedPaths(paths);
     uploadLocalApp(paths);
   };
@@ -68,10 +68,7 @@ export const LocalApps: React.FC = () => {
   const handleDeleteLocalApp = (id: string) => {
     const localAppsFiltered = localApps?.filter(app => app.id !== id);
 
-    window.electron?.ipcRendererInvoke(
-      "sendLocalAppToStore",
-      localAppsFiltered
-    );
+    window.electron?.sendLocalAppToStore(localAppsFiltered);
 
     setLocalApps(localAppsFiltered);
   };

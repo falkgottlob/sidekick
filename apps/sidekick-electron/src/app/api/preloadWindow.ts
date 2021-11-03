@@ -1,119 +1,78 @@
-import {
-  EventMetadata,
-  EventToApp,
-  EventType,
-  OpenChannelCredentials,
-  ReactStore,
-  UpdateOpenChannelUser,
-  StoredDevelopers,
-  CreateBrowserViewOptions
-} from "@commure/sidekick-utils";
-import { contextBridge, ipcRenderer } from "electron";
+import { contextBridge } from "electron";
+
+import * as channels from "./channels";
 
 const exposedMethods = {
-  electronToReact: <T extends unknown[]>(
-    channel: string,
-    func: (args: T) => void
-  ) => {
-    ipcRenderer.on(channel, (_, ...args) => func(args as T));
-  },
+  fetchReactStore: channels.GetReactStoreValuesChannel.invoke,
 
-  fetchReactStore: () => {
-    return ipcRenderer.invoke("getReactStoreValues") as Promise<ReactStore>;
-  },
+  updateReactStoreValue: channels.UpdateReactStoreValueChannel.invoke,
 
-  updateReactStoreValue: <Key extends keyof ReactStore>(
-    key: Key,
-    value: ReactStore[Key]
-  ) => {
-    return ipcRenderer.invoke("updateReactStoreValue", key, value);
-  },
+  getOpenChannelCreds: channels.GetOpenChannelCredsChannel.invoke,
 
-  ipcRendererInvoke: (channel: string, ...args: unknown[]) =>
-    ipcRenderer.invoke(channel, ...args),
+  getDeveloperInfo: channels.GetDeveloperInfoChannel.invoke,
 
-  receiveMessage: <T extends unknown[]>(
-    channel: string,
-    func: (args: T) => void
-  ) => {
-    ipcRenderer.on(channel, (_event, ...args) => func(args as T));
-  },
+  downloadAppZip: channels.DownloadAppZipChannel.invoke,
 
-  unsubscribeIpc: (channel: string) => {
-    ipcRenderer.removeAllListeners(channel);
-  },
-
-  getOpenChannelCreds: () => {
-    return ipcRenderer.invoke(
-      "getOpenChannelCreds"
-    ) as Promise<OpenChannelCredentials>;
-  },
-
-  getDeveloperInfo: () => {
-    return ipcRenderer.invoke("getDeveloperInfo") as Promise<StoredDevelopers>;
-  },
-
-  downloadAppZip: (bundle: string, appId: string, version: number) => {
-    return ipcRenderer.invoke("downloadAppZip", bundle, appId, version);
-  },
-
-  getPlatform: (): Promise<string> => {
-    return ipcRenderer.invoke("getPlatform") as Promise<string>;
-  },
+  getPlatform: channels.GetPlatformChannel.invoke,
 
   /*
    * Browser View Controls
    */
 
-  closeBrowserView: () => ipcRenderer.send("closeBrowserView"),
-  reloadBrowserView: () => ipcRenderer.send("reloadBrowserView"),
-  openDevToolsBrowserView: () => ipcRenderer.send("openDevToolsBrowserView"),
-  closeDevToolsBrowserView: () => ipcRenderer.send("closeDevToolsBrowserView"),
-  setVisibleBrowserView: (visible: boolean) =>
-    ipcRenderer.send("setVisibleBrowserView", visible),
+  closeBrowserView: channels.CloseBrowserViewChannel.invoke,
+  reloadBrowserView: channels.ReloadBrowserViewChannel.invoke,
+  openDevToolsBrowserView: channels.OpenDevToolsBrowserViewChannel.invoke,
+  closeDevToolsBrowserView: channels.CloseDevToolsBrowserViewChannel.invoke,
+  setVisibleBrowserView: channels.SetVisibleBrowserViewChannel.invoke,
 
-  openBrowserView: (options: CreateBrowserViewOptions) =>
-    ipcRenderer.send("openBrowserView", options),
+  openBrowserView: channels.OpenBrowserViewChannel.invoke,
 
-  openGoogleAuthView: () => ipcRenderer.send("openGoogleAuthView"),
+  openGoogleAuthView: channels.OpenGoogleAuthViewChannel.invoke,
 
-  openDocumentLink: (documentLink: string) => {
-    ipcRenderer.send("openDocumentLink", documentLink);
-  },
+  openDocumentLink: channels.OpenDocumentLinkChannel.invoke,
 
-  ping: (appName: string, message: string) =>
-    ipcRenderer.send("ping", appName, message),
+  ping: channels.PingChannel.invoke,
 
-  sendEventToElectron: (message: EventToApp) =>
-    ipcRenderer.send("sendEventToElectron", message),
+  sendEventToElectron: channels.SendEventToElectronChannel.invoke,
 
-  toggleView: () => {
-    ipcRenderer.send("toggleView");
-  },
+  toggleView: channels.ToggleViewChannel.invoke,
 
-  trackEvent: (
-    eventName: EventType,
-    screenName: string,
-    metadata?: EventMetadata
-  ) => {
-    ipcRenderer.send("trackEvent", eventName, screenName, metadata);
-  },
+  trackEvent: channels.TrackEventChannel.invoke,
 
-  openAppStore: () => {
-    ipcRenderer.send("openAppStore");
-  },
+  openAppStore: channels.OpenAppStoreChannel.invoke,
 
-  logout() {
-    ipcRenderer.send("logout");
-  },
+  logout: channels.LogoutChannel.invoke,
 
-  quitApp() {
-    ipcRenderer.send("quitApp");
-  },
+  quitApp: channels.QuitAppChannel.invoke,
 
-  updateOpenChannelUserData(updateData: UpdateOpenChannelUser) {
-    return ipcRenderer.invoke("updateOpenChannelUserData", updateData);
-  }
+  updateOpenChannelUserData: channels.UpdateOpenChannelUserDataChannel.invoke,
+
+  setListenerForDevServerUp: channels.DevServerUpChannel.setListener,
+  removeListenerForDevServerUp: channels.DevServerUpChannel.removeListener,
+
+  setListenerForDidFinishLoad: channels.DidFinishLoadChannel.setListener,
+  removeListenerForDidFinishLoad: channels.DidFinishLoadChannel.removeListener,
+
+  setListenerForDidFailLoad: channels.DidFailLoadChannel.setListener,
+  removeListenerForDidFailLoad: channels.DidFailLoadChannel.removeListener,
+
+  setListenerForSetHidden: channels.SetHiddenChannel.setListener,
+  removeListenerForSetHidden: channels.SetHiddenChannel.removeListener,
+
+  setListenerForUpdateStore: channels.UpdateStoreChannel.setListener,
+  removeListenerForUpdateStore: channels.UpdateStoreChannel.removeListener,
+
+  uninstallApp: channels.UninstallAppChannel.invoke,
+  getHidden: channels.GetHiddenChannel.invoke,
+  sendLocalAppToStore: channels.SendLocalAppToStoreChannel.invoke,
+  folderSelector: channels.FolderSelectorChannel.invoke,
+  reloadAppStore: channels.ReloadAppStoreChannel.invoke,
+  readDirectoryStat: channels.ReadDirectoryStatChannel.invoke,
+  readFile: channels.ReadFileChannel.invoke,
+  readDirectoryContents: channels.ReadDirectoryContentsChannel.invoke,
+  killDevServer: channels.KillDevServerChannel.invoke,
+  startLocalServer: channels.StartLocalServerChannel.invoke,
+  checkHashedValue: channels.CheckHashedValueChannel.invoke
 };
 
 export type SidecarWindowExposedMethods = typeof exposedMethods;

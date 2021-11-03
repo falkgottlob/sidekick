@@ -18,17 +18,16 @@ const AUTHENTICATED: ReactStore = {
   openChannelUserInfo: {}
 };
 
-let updateStoreCallback: (store: unknown[]) => void;
+let updateStoreCallback: (newStoreValues: ReactStore | undefined) => void;
 
 beforeAll(() => {
   window.electron = {
     ...window.electron,
     openAppStore: jest.fn(),
     fetchReactStore: jest.fn(async () => NOT_AUTHENTICATED),
-    electronToReact: jest.fn(
-      (_event, callback) =>
-        (updateStoreCallback = callback as typeof updateStoreCallback)
-    )
+    setListenerForUpdateStore: jest.fn(listener => {
+      updateStoreCallback = listener;
+    })
   };
 });
 
@@ -50,7 +49,7 @@ describe("Home", (): void => {
 
   it("should click Explore Sidekick Apps button opens app store", () => {
     act(() => {
-      updateStoreCallback([AUTHENTICATED]);
+      updateStoreCallback(AUTHENTICATED);
     });
     const { getByText } = render(<Home />);
     fireEvent.click(getByText("Explore Sidekick Apps"));
