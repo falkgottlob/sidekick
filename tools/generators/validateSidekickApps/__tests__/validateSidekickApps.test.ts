@@ -1,8 +1,10 @@
+import { resolve } from "path";
+
 import { hashAppFiles, createHash } from "../index";
 
-const originalFolder = __dirname + "/original";
-const contentChangeFolder = __dirname + "/fileContentChange";
-const fileChangeFolder = __dirname + "/fileNameChange";
+const originalFolder = resolve(__dirname, "original");
+const contentChangeFolder = resolve(__dirname, "fileContentChange");
+const fileChangeFolder = resolve(__dirname, "fileNameChange");
 
 describe("ValidateSidekickApps", () => {
   describe("hashAppFiles", () => {
