@@ -11,9 +11,11 @@ import {
 import { contextBridge, ipcRenderer } from "electron";
 
 const exposedMethods = {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  electronToReact: (channel: string, func: (args: any[]) => void) => {
-    ipcRenderer.on(channel, (_, ...args) => func(args));
+  electronToReact: <T extends unknown[]>(
+    channel: string,
+    func: (args: T) => void
+  ) => {
+    ipcRenderer.on(channel, (_, ...args) => func(args as T));
   },
 
   fetchReactStore: () => {
@@ -30,8 +32,11 @@ const exposedMethods = {
   ipcRendererInvoke: (channel: string, ...args: unknown[]) =>
     ipcRenderer.invoke(channel, ...args),
 
-  receiveMessage: (channel: string, func: (args: unknown[]) => void) => {
-    ipcRenderer.on(channel, (_event, ...args) => func(args));
+  receiveMessage: <T extends unknown[]>(
+    channel: string,
+    func: (args: T) => void
+  ) => {
+    ipcRenderer.on(channel, (_event, ...args) => func(args as T));
   },
 
   unsubscribeIpc: (channel: string) => {

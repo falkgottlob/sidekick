@@ -30,8 +30,9 @@ export const App: React.FC = () => {
       .catch(e => console.error(e));
 
     // Hidden state
-    window.electron.electronToReact("setHidden", ([hidden, instant]) =>
-      setHidden([hidden, instant])
+    window.electron.electronToReact<[boolean, boolean]>(
+      "setHidden",
+      ([hidden, instant]) => setHidden([hidden, instant])
     );
 
     window.electron
