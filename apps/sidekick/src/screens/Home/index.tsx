@@ -44,7 +44,7 @@ export const Home: React.FC = () => {
     store?.newAppLoading;
 
   return (
-    <div className={`sk-home ${isValidEmptyState && "sk-home__empty"}`}>
+    <div className={`sk-home${isValidEmptyState ? " sk-home__empty" : ""}`}>
       <div className="sk-home__section">
         {isValidAppsHeader && (
           <div className="sk-home__header">
