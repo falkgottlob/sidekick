@@ -32,7 +32,6 @@ jobs:
       - name: Update envs
         run: yarn update:envs
         env:
-          GITHUB_TOKEN: ${{ secrets.RELEASES_GH_TOKEN}}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID}}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           SUMO_LOG_ENDPOINT: ${{ secrets.SUMO_LOG_ENDPOINT }}
@@ -72,7 +71,6 @@ jobs:
       - name: Update envs
         run: yarn update:envs
         env:
-          GITHUB_TOKEN: ${{ secrets.RELEASES_GH_TOKEN}}
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID}}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           SUMO_LOG_ENDPOINT: ${{ secrets.SUMO_LOG_ENDPOINT }}

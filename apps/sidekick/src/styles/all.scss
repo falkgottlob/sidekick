@@ -5,9 +5,11 @@
 
 // Screens
 @import "../screens/AboutApp/aboutApp";
+@import "../screens/AppLaunch/appLaunch";
 @import "../screens/Home/home";
 @import "../screens/Login/login";
 @import "../screens/Settings/settings";
+@import "../screens/SidekickApp/sidekickApp";
 
 // Components
 @import "../components/AppCard/appCard";
@@ -22,6 +24,7 @@
 @import "../components/LocalApps/localApps";
 @import "../components/LogOutCard/logOutCard";
 @import "../components/TitleBar/titleBar";
+@import "../components/ToolTip/toolTip";
 @import "../components/UserDisplay/userDisplay";
 @import "../components/Uninstall/uninstall";
 @import "../components/EmptyState/emptyState";
