@@ -10,8 +10,8 @@ describe("ValidateSidekickApps", () => {
   describe("hashAppFiles", () => {
     const mockDataHashed = hashAppFiles(originalFolder);
 
-    it("should not return hashable instance if path is undefined", () => {
-      expect(hashAppFiles(undefined)).toBe(undefined);
+    it("should return an empty string if given an undefined value", () => {
+      expect(hashAppFiles(undefined)).toHaveLength(0);
     });
 
     it("should be a string", () => {
