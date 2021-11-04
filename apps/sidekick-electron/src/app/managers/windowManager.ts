@@ -120,7 +120,7 @@ class WindowManager {
         acceptFirstMouse: true
       });
       this.window.once("ready-to-show", () => {
-        const notifyReact = (newValue: ReactStore) => {
+        const notifyReact = (newValue?: ReactStore) => {
           this.window?.webContents.send("updateStore", newValue);
         };
         StoreManager.getStoreObject().onDidChange(
@@ -166,6 +166,7 @@ class WindowManager {
         const trayBounds = getTray()?.getBounds();
         const cursorPos = screen.getCursorScreenPoint();
         if (
+          trayBounds &&
           cursorPos.x >= trayBounds.x &&
           cursorPos.x < trayBounds.x + trayBounds.width &&
           cursorPos.y >= trayBounds.y &&
@@ -180,7 +181,7 @@ class WindowManager {
         );
       });
 
-      this.window.on("closed", () => App.application.quit());
+      this.window.on("closed", () => app.quit());
 
       if (process.platform === "win32") {
         // For when the display metrics changed while the window was hidden.
@@ -246,7 +247,7 @@ class WindowManager {
       // On Windows, hiding the window removes the Sidekick icon from the task
       // bar completely. It also has an animation when un-hiding the window. So,
       // we minimize the window, which has none of those side effects.
-      if (App.isMacPlatform) {
+      if (App.isMacPlatform()) {
         this.window?.show();
       } else {
         this.window?.restore();
@@ -297,7 +298,7 @@ class WindowManager {
               4. Move the window back to where it should be and let the expansion happen.
 
         */
-        this.window.setPosition(99999, 99999, false);
+        this.window?.setPosition(99999, 99999, false);
         // Expand without transition.
         this.window?.webContents.send("setHidden", false, true);
         setTimeout(() => {
@@ -307,7 +308,7 @@ class WindowManager {
         }, 100);
       }
     } else {
-      this.window?.setBrowserView(this.currentBrowserView?.browserView);
+      this.window?.setBrowserView(this.currentBrowserView?.browserView ?? null);
 
       // On occasion, the BrowserView will be invisible unless its bounds are
       // reset like this. I don't know why.
@@ -362,7 +363,7 @@ class WindowManager {
   }
 
   destroy() {
-    this.window.destroy();
+    this.window?.destroy();
   }
 }
 

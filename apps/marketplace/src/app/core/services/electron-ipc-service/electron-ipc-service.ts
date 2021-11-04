@@ -13,6 +13,10 @@ export class ElectronService {
   }
 
   async downloadAppZip(bundle: string, appId: string, version: number) {
-    return await window.electron.downloadAppZip(bundle, appId, version);
+    return (await window.electron.downloadAppZip(
+      bundle,
+      appId,
+      version
+    )) as boolean;
   }
 }
