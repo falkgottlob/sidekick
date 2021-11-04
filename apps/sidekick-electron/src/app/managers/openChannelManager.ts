@@ -13,7 +13,8 @@ import {
   USER_ACCOUNT_ENDPOINT,
   GET_APPS_ENDPOINT,
   OWNERSHIP_ENDPOINT,
-  GET_DEVELOPER_ENDPOINT
+  GET_DEVELOPER_ENDPOINT,
+  DeveloperTosAgreements
 } from "@commure/sidekick-utils";
 import { app } from "electron";
 import fetch, { Headers, HeadersInit } from "node-fetch";
@@ -21,6 +22,7 @@ import fetch, { Headers, HeadersInit } from "node-fetch";
 import { HTTP_OK, verifyInstallOrDownload } from "../utils";
 import { StoreManager } from "./storeManager";
 
+type ArrayType<T> = T extends ReadonlyArray<infer R> ? R : never;
 class OpenChannelManager {
   public openChannelAccessToken?: string;
   private openChannelCsrfToken?: OpenChannelCsrfItems;
@@ -32,11 +34,17 @@ class OpenChannelManager {
     "permissions",
     "roles",
     "type"
-  ];
+  ] as const;
+
+  static isPrimaryData = (
+    key: string
+  ): key is ArrayType<typeof OpenChannelManager.primaryData> =>
+    (OpenChannelManager.primaryData as ReadonlyArray<string>).includes(key);
 
   get user(): Promise<OpenChannelUserObject> {
-    if (this.getUserFromStore()) {
-      return Promise.resolve(this.getUserFromStore());
+    const user = this.getUserFromStore();
+    if (user) {
+      return Promise.resolve(user);
     }
     return this.getUser();
   }
@@ -108,12 +116,13 @@ class OpenChannelManager {
 
       this.openChannelAccessToken = responseData.accessToken;
       this.updateInstalledApps();
-      this.saveUserToStore(await this.getUser());
 
-      if (this.openChannelAccessToken) {
+      const user = await this.getUser();
+
+      if (user?.userId && this.openChannelAccessToken) {
         StoreManager.setElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS, {
           accessToken: this.openChannelAccessToken,
-          userId: this.getUserFromStore()?.userId,
+          userId: user.userId,
           csrfToken
         });
       }
@@ -123,12 +132,18 @@ class OpenChannelManager {
   }
 
   async updateOpenChannelUser(updateData: UpdateOpenChannelUser) {
-    let userToUpdate: OpenChannelUserObject = this.getUserFromStore();
-    userToUpdate = this.updatePrimaryData(userToUpdate, updateData);
-    userToUpdate = this.updateCustomData(userToUpdate, updateData);
-    userToUpdate = this.updateDeviceId(userToUpdate, updateData.deviceId);
-
     try {
+      let userToUpdate = this.getUserFromStore();
+      if (userToUpdate === undefined) {
+        throw new Error("updateOpenChannelUser: user not defined");
+      }
+      userToUpdate = this.updatePrimaryData(userToUpdate, updateData);
+      userToUpdate = this.updateCustomData(userToUpdate, updateData);
+
+      if (updateData.deviceId !== undefined) {
+        userToUpdate = this.updateDeviceId(userToUpdate, updateData.deviceId);
+      }
+
       const headers = this.generateHeaders();
       const response = await fetch(USER_ACCOUNT_ENDPOINT, {
         method: "PATCH",
@@ -157,7 +172,7 @@ class OpenChannelManager {
     return user;
   }
 
-  private getUserFromStore(): OpenChannelUserObject {
+  private getUserFromStore(): OpenChannelUserObject | undefined {
     return StoreManager.getReactStoreValue(StoreKey.OPEN_CHANNEL_USER_INFO);
   }
 
@@ -204,9 +219,15 @@ class OpenChannelManager {
     updateData: UpdateOpenChannelUser
   ): OpenChannelUserObject {
     const newUser = { ...userToUpdate };
-    Object.keys(updateData).forEach(key => {
-      if (OpenChannelManager.primaryData.includes(key)) {
-        newUser[key] = updateData[key];
+    const assign = <K extends ArrayType<typeof OpenChannelManager.primaryData>>(
+      key: K
+    ) => {
+      newUser[key] = updateData[key];
+    };
+
+    (Object.keys(updateData) as Array<keyof typeof updateData>).forEach(key => {
+      if (OpenChannelManager.isPrimaryData(key)) {
+        assign(key);
       }
     });
     return newUser;
@@ -216,15 +237,16 @@ class OpenChannelManager {
     userToUpdate: OpenChannelUserObject,
     updateData: UpdateOpenChannelUser
   ): OpenChannelUserObject {
-    const newUser = { ...userToUpdate };
-    const customData = { ...newUser.customData };
-    Object.keys(updateData).forEach(key => {
-      if (!OpenChannelManager.primaryData.includes(key) && key !== "deviceId") {
-        customData[key] = updateData[key];
+    const { customData } = userToUpdate;
+    return {
+      ...userToUpdate,
+      customData: {
+        developerTosAgreements: customData?.developerTosAgreements,
+        acceptedDeveloperTos:
+          updateData.acceptedDeveloperTos ?? customData?.acceptedDeveloperTos,
+        sidekickRole: updateData.sidekickRole ?? customData?.sidekickRole
       }
-    });
-    newUser.customData = customData;
-    return newUser;
+    };
   }
 
   private updateDeviceId(
@@ -233,10 +255,8 @@ class OpenChannelManager {
   ): OpenChannelUserObject {
     const newUser = { ...userToUpdate };
     const customData = {
-      ...newUser.customData,
-      ...(!newUser?.customData?.developerTosAgreements && {
-        developerTosAgreements: []
-      })
+      developerTosAgreements: [] as DeveloperTosAgreements[],
+      ...newUser.customData
     };
     if (
       customData.developerTosAgreements.some(info => info.deviceId === deviceId)
@@ -324,12 +344,12 @@ class OpenChannelManager {
     } catch (err) {
       console.error(err);
     }
-    const updatedLocations = Object.keys(installLocations)
-      .filter(key => key !== appToUninstall.appId)
-      .reduce((obj, key) => {
-        obj[key] = installLocations[key];
-        return obj;
-      }, {});
+    const updatedLocations = Object.fromEntries(
+      Object.entries(installLocations).filter(
+        ([key]) => key !== appToUninstall.appId
+      )
+    );
+
     StoreManager.setReactStoreValue(
       StoreKey.INSTALL_LOCATIONS,
       updatedLocations

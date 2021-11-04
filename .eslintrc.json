@@ -113,6 +113,12 @@
             "trailingUnderscore": "forbid"
           },
           {
+            "selector": "classProperty",
+            "format": ["strictCamelCase", "UPPER_CASE"],
+            "modifiers": ["private"],
+            "leadingUnderscore": "allow"
+          },
+          {
             "selector": "objectLiteralProperty",
             // this is set to null because third parties objects may require specific case formats (e.g. object requests)
             "format": null,

@@ -122,7 +122,7 @@ class AppStoreWindowManager {
 
   async loadAppstoreProd() {
     return this.appStoreWindow
-      .loadURL(
+      ?.loadURL(
         format({
           pathname: join(__dirname, "..", APP_STORE_NAME, "index.html"),
           protocol: "file:",

@@ -37,8 +37,8 @@ class BrowserViewManager {
       boundsCalculator: type === "app" ? getAppViewBounds : getAuthViewBounds
     };
 
-    this.view.setAutoResize({ width: false, height: true });
-    this.view.webContents.loadURL(url);
+    this.view?.setAutoResize({ width: false, height: true });
+    this.view?.webContents.loadURL(url);
     this.setVisibility(true);
 
     return this.currentView.browserView;

@@ -1,6 +1,6 @@
 import "source-map-support/register";
 
-import { app, BrowserWindow } from "electron";
+import { app } from "electron";
 
 import { ElectronEvents, SquirrelEvents } from "./app/events";
 // App depends on ElectronEvents
@@ -17,7 +17,7 @@ export class Main {
   }
 
   static bootstrapApp() {
-    App.main(app, BrowserWindow);
+    App.main();
   }
 
   static bootstrapAppEvents() {

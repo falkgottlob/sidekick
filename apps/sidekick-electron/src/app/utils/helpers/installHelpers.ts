@@ -22,7 +22,7 @@ export const downloadZip = async (
   zipFile: string,
   appId: string,
   version: number
-): Promise<string> => {
+): Promise<boolean> => {
   const pathToUserData = app.getPath("userData");
   try {
     const response = await fetch(`https:${zipFile}`, {
@@ -37,9 +37,10 @@ export const downloadZip = async (
       slashes: true
     });
     saveInstallLocation(url, appId, version);
-    return "installed";
+    return true;
   } catch (error) {
     console.error(error);
+    return false;
   }
 };
 
