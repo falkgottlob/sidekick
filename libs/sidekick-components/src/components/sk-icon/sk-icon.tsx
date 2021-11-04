@@ -1,5 +1,6 @@
 import { FunctionalComponent, Component, h, Prop, Host } from "@stencil/core";
 import clsx from "clsx";
+
 import { Color } from "../../types/color.types";
 import { IconName, IconSVGProps } from "../../types/icon.types";
 import { getIcon } from "./helpers";
@@ -18,14 +19,14 @@ export class SkIcon {
   /**
    * Size of the icon
    */
-  @Prop() size: number = 16;
+  @Prop() size = 16;
 
   /**
    * Color of the icon
    */
   @Prop() color: Color = "neutral-600";
 
-  private BASE_CLASS = "sk-icon";
+  private baseClass = "sk-icon";
 
   render() {
     try {
@@ -33,9 +34,9 @@ export class SkIcon {
         this.icon
       );
       return (
-        <Host class={this.BASE_CLASS}>
+        <Host class={this.baseClass}>
           <IconComponent
-            baseClass={this.BASE_CLASS}
+            baseClass={this.baseClass}
             size={this.size}
             color={this.color}
           />
@@ -43,7 +44,6 @@ export class SkIcon {
       );
     } catch (e) {
       if (e instanceof Error) {
-        // eslint-disable-next-line no-console
         console.error(e.message);
       }
       return <Host></Host>;

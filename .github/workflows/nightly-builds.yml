@@ -34,6 +34,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID}}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           SUMO_LOG_ENDPOINT: ${{ secrets.SUMO_LOG_ENDPOINT }}
+          CLOUDSMITH_ENTITLEMENT_TOKEN: ${{ secrets.CLOUDSMITH_ENTITLEMENT_TOKEN }}
       - name: Build installer
         run: yarn make
       # This step is needed to enable the Linux job (cloudsmith-windows-upload)
@@ -72,6 +73,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID}}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           SUMO_LOG_ENDPOINT: ${{ secrets.SUMO_LOG_ENDPOINT }}
+          CLOUDSMITH_ENTITLEMENT_TOKEN: ${{ secrets.CLOUDSMITH_ENTITLEMENT_TOKEN }}
       - name: Build installer
         run: yarn make
         env:

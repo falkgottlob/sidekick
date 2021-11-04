@@ -2,13 +2,12 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 
-type FileData = 
-  {file: string, fullPath: string}
+type FileData = { file: string; fullPath: string };
 
 export const getAllFiles = (dirPath: string, fileData = []): FileData[] => {
   const files = fs.readdirSync(dirPath);
 
-  files.forEach((file: string) => {
+  files?.forEach((file: string) => {
     if (fs.statSync(dirPath + "/" + file).isDirectory()) {
       // recursive action to get all files within nested directories
       fileData = getAllFiles(dirPath + "/" + file, fileData);
@@ -20,19 +19,20 @@ export const getAllFiles = (dirPath: string, fileData = []): FileData[] => {
   return fileData;
 };
 
-export const createHash = (valueToHash: string | Buffer | DataView) : string => {
+export const createHash = (valueToHash: string | Buffer | DataView): string => {
   const hash = crypto.createHash("sha256");
   hash.update(valueToHash);
   return hash.digest("hex");
 };
 
 export const hashAppFiles = (path: string): string => {
+  if (!path) return;
   const hashPairsToSave = [];
   try {
     const files = getAllFiles(path);
-    files.forEach((fileData: FileData) => {
-      let file_buffer = fs.readFileSync(fileData.fullPath);
-      const hex = createHash(file_buffer);
+    files?.forEach((fileData: FileData) => {
+      const fileBuffer = fs.readFileSync(fileData.fullPath);
+      const hex = createHash(fileBuffer);
       hashPairsToSave.push({ file: fileData.file, hash: hex });
     });
   } catch (err) {
