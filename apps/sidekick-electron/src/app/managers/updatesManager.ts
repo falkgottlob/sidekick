@@ -16,7 +16,7 @@ class UpdatesManager {
 
   checkForUpdates() {
     // This function looks for version updates only if the app is packaged.
-    autoUpdater.checkForUpdatesAndNotify();
+    autoUpdater.checkForUpdates();
   }
 }
 
