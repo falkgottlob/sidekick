@@ -4,20 +4,21 @@ import { act, screen, render, fireEvent } from "@testing-library/react";
 import { Home } from ".";
 import { StoreProvider } from "../../StoreContext";
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore Mock data!
 const NOT_AUTHENTICATED: ReactStore = {
+  authenticatedWithGoogle: false,
+  installLocations: {},
+  installedApps: [],
+  localApps: [],
   authenticatedWithOpenChannel: false
 };
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore Mock data!
 const AUTHENTICATED: ReactStore = {
+  ...NOT_AUTHENTICATED,
   authenticatedWithOpenChannel: true,
   openChannelUserInfo: {}
 };
 
-let updateStoreCallback: (store: [ReactStore]) => void;
+let updateStoreCallback: (store: unknown[]) => void;
 
 beforeAll(() => {
   window.electron = {
@@ -25,7 +26,8 @@ beforeAll(() => {
     openAppStore: jest.fn(),
     fetchReactStore: jest.fn(async () => NOT_AUTHENTICATED),
     electronToReact: jest.fn(
-      (_event, callback) => (updateStoreCallback = callback)
+      (_event, callback) =>
+        (updateStoreCallback = callback as typeof updateStoreCallback)
     )
   };
 });

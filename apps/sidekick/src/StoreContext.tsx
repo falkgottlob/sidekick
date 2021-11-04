@@ -23,9 +23,12 @@ const StoreProvider: React.FC<{
   }, []);
 
   useEffect(() => {
-    window.electron?.electronToReact("updateStore", ([newStoreValues]) => {
-      setStore(newStoreValues);
-    });
+    window.electron?.electronToReact<[ReactStore | undefined]>(
+      "updateStore",
+      ([newStoreValues]) => {
+        setStore(newStoreValues);
+      }
+    );
   }, []);
 
   return (
