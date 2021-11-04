@@ -1,10 +1,9 @@
 import { Tree } from "@nrwl/devkit";
 
-interface updateAppVersionOptions {
+interface UpdateAppVersionOptions {
   cleanVersion: boolean;
 }
-
-export default async function (tree: Tree, options: updateAppVersionOptions) {
+export default async function (tree: Tree, options: UpdateAppVersionOptions) {
   const filePath = `apps/sidekick/src/static/constants.ts`;
   const contents = tree.read(filePath);
 
