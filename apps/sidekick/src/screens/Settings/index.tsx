@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useState, useEffect } from "react";
 
-import { SettingsBlurb, LogOutCard, DeveloperProgram } from "@app/components";
+import { SettingsBlurb, LogOutCard, AgreeToTerms } from "@app/components";
 import {
   PRIVACY_POLICY_URL,
   SIDEKICK_VERSION,
@@ -96,7 +96,12 @@ export const Settings: React.FC = () => {
   };
 
   if (developerModal) {
-    return <DeveloperProgram closeModal={onCloseDeveloperModal} />;
+    return (
+      <AgreeToTerms
+        closeModal={onCloseDeveloperModal}
+        modalType="DEVELOPER_PROGRAM"
+      />
+    );
   }
 
   return (
