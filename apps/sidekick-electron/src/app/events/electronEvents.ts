@@ -28,7 +28,11 @@ import {
   googleClientManager,
   browserViewManager
 } from "../managers";
-import { anAuthenticatedDeveloper, downloadZip } from "../utils";
+import {
+  anAuthenticatedDeveloper,
+  downloadZip,
+  verifyCurrentApp
+} from "../utils";
 
 export class ElectronEvents {
   static toggleWindowVisibility = () => {
@@ -188,6 +192,13 @@ ipcMain.handle(
     filePath = __dirname,
     options = { encoding: "utf-8" }
   ) => fs.readFileSync(path.resolve(filePath, fileName), options)
+);
+
+ipcMain.handle(
+  "checkHashedValue",
+  (_event, path: string, safeName: string, appVersion: string) => {
+    return verifyCurrentApp(path, safeName, appVersion);
+  }
 );
 
 ipcMain.handle(
