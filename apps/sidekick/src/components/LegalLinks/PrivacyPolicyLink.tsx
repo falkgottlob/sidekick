@@ -1,7 +1,9 @@
 import { PRIVACY_POLICY_URL } from "@app/static";
 
-import { BASE_CLASS, LinkProps } from "../constants";
-import { openWindow } from "../helpers";
+import { openWindow } from "./helpers";
+import { LinkProps } from "./types";
+
+const BASE_CLASS = "terms-link";
 
 export const PrivacyPolicyLink: React.FC<LinkProps> = ({ size = "small" }) => {
   return (

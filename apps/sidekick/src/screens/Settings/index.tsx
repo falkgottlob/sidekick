@@ -1,6 +1,12 @@
 import React, { useLayoutEffect, useState, useEffect } from "react";
 
-import { SettingsBlurb, LogOutCard, AgreeToTerms } from "@app/components";
+import {
+  SettingsBlurb,
+  LogOutCard,
+  TermsModal,
+  DeveloperProgram,
+  AGREE_AND_JOIN
+} from "@app/components";
 import {
   PRIVACY_POLICY_URL,
   SIDEKICK_VERSION,
@@ -95,11 +101,26 @@ export const Settings: React.FC = () => {
     history.replace("/");
   };
 
+  const changeToDeveloperRole = async () => {
+    try {
+      await window.electron?.updateOpenChannelUserData({
+        sidekickRole: UserRole.DEVELOPER,
+        // TODO: PLAT2-7752 store data on a per device basis
+        acceptedDeveloperTos: true
+      });
+      onCloseDeveloperModal();
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   if (developerModal) {
     return (
-      <AgreeToTerms
+      <TermsModal
+        acceptAction={changeToDeveloperRole}
+        acceptButtonText={AGREE_AND_JOIN}
         closeModal={onCloseDeveloperModal}
-        modalType="DEVELOPER_PROGRAM"
+        modalContents={DeveloperProgram}
       />
     );
   }

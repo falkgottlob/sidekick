@@ -1,7 +1,9 @@
 import { TERMS_AND_CONDITIONS_URL } from "@app/static";
 
-import { BASE_CLASS, LinkProps } from "../constants";
-import { openWindow } from "../helpers";
+import { openWindow } from "./helpers";
+import { LinkProps } from "./types";
+
+const BASE_CLASS = "terms-link";
 
 export const TermsAndConditionsLink: React.FC<LinkProps> = ({
   size = "small"

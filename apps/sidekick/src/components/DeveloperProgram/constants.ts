@@ -1,23 +1,14 @@
-import { FC } from "react";
-
 import {
   LearningShare,
-  CheckDouble,
   ModuleTree,
-  UiColumns
-} from "./ValueIcons";
+  UiColumns,
+  CheckDouble
+} from "../ModalIcons";
 
-export interface LinkProps {
-  size?: "small" | "large";
-}
-
-export const ACCEPT_DEVELOPER = "Join as a Developer";
-
-export const ACCEPT_NEW_TERMS = "Accept and Continue";
-
-export const BASE_CLASS = "agree-to-terms";
-
-export const DEVELOPER_PROGRAM_VALUES: Array<{ title: string; icon: FC }> = [
+export const DEVELOPER_PROGRAM_VALUES: Array<{
+  title: string;
+  icon: React.FC;
+}> = [
   {
     title: "Get your healthcare technology in front of those who need it most",
     icon: LearningShare

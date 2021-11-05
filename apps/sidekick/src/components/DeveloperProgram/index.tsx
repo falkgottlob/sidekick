@@ -1,10 +1,11 @@
-import { BASE_CLASS, DEVELOPER_PROGRAM_VALUES } from "../constants";
+import { DEVELOPER_PROGRAM_VALUES } from "./constants";
 
 interface ValueProp {
   title: string;
   icon: React.FC;
 }
-
+const BASE_CLASS = "developer-program";
+export const AGREE_AND_JOIN = "Join as a Developer";
 // eslint-disable-next-line @typescript-eslint/naming-convention
 const Value: React.FC<ValueProp> = ({ title, icon: Icon }) => {
   return (
