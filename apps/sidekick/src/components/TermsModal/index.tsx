@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import { SkButton, SkCheckbox } from "@commure/sidekick-components-react";
 
-import { PrivacyPolicyLink, TermsAndConditionsLink } from "../LegalLinks";
+import { LegalLink } from "../LegalLinks";
 
 interface TermsModalProps {
   acceptAction: () => void;
@@ -35,7 +35,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({
             }}
           />
           <p className={`${BASE_CLASS}__footer-section--text`}>
-            I accept <TermsAndConditionsLink />; <PrivacyPolicyLink />
+            I accept <LegalLink type="TERMS" />; <LegalLink type="PRIVACY" />
           </p>
         </div>
         <SkButton

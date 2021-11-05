@@ -1,4 +1,4 @@
-import { PrivacyPolicyLink, TermsAndConditionsLink } from "../LegalLinks";
+import { LegalLink } from "../LegalLinks";
 import { TcIllustration } from "../ModalIcons";
 
 const BASE_CLASS = "terms-and-conditions";
@@ -12,8 +12,8 @@ export const NewTermsAndConditions: React.FC = () => {
       <div className={`${BASE_CLASS}__header`}>We've updated our Terms</div>
       <div className={`${BASE_CLASS}__subtext`}>
         To continue, please confirm that you agree to our{" "}
-        <TermsAndConditionsLink size="large" /> and have read our{" "}
-        <PrivacyPolicyLink size="large" />
+        <LegalLink size="large" type="TERMS" /> and have read our{" "}
+        <LegalLink size="large" type="PRIVACY" />
       </div>
     </section>
   );
