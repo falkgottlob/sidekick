@@ -1,6 +1,14 @@
 {
   "extends": "../../tsconfig.base.json",
-  "include": ["**/*.ts"],
+  "compilerOptions": {
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true
+  },
+  "files": [],
   "references": [
     {
       "path": "./tsconfig.app.json"

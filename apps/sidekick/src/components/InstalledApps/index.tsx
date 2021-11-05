@@ -15,7 +15,8 @@ export const InstalledApps: React.FC = () => {
 
   const routeToInstalledApp = (
     pathToInstalledApp: string,
-    app: OpenChannelApps
+    app: OpenChannelApps,
+    position?: DOMRect
   ) => {
     history.push({
       pathname: "sidekick-app",
@@ -25,11 +26,12 @@ export const InstalledApps: React.FC = () => {
           app,
           aboutApp: (app: OpenChannelApps, requestingLocation: any) =>
             displayAboutInfo(app, requestingLocation)
-        }
+        },
+        position
       }
     });
   };
-  const onSelect = async (app: OpenChannelApps) => {
+  const onSelect = async (app: OpenChannelApps, position?: DOMRect) => {
     const savedInstalled = store?.installLocations || {};
     const pathToInstalledApp = savedInstalled[app.appId].location;
     if (!pathToInstalledApp) {
@@ -42,7 +44,7 @@ export const InstalledApps: React.FC = () => {
       );
       return;
     }
-    routeToInstalledApp(pathToInstalledApp, app);
+    routeToInstalledApp(pathToInstalledApp, app, position);
   };
 
   const uninstallApp = (installedApp: OpenChannelApps) => {
@@ -106,7 +108,7 @@ export const InstalledApps: React.FC = () => {
               ? `https:${installedApp.customData?.icon}`
               : "default"
           }
-          onSelect={() => onSelect(installedApp)}
+          onSelect={position => onSelect(installedApp, position)}
           onRemove={() => uninstallApp(installedApp)}
           removalType={AppRemovalType.UNINSTALL}
         />

@@ -14,7 +14,7 @@ interface AppCardProps {
   version?: string;
   status?: AppStatus;
   onRemove?: (appId: string) => void;
-  onSelect?: () => void;
+  onSelect?: (position: DOMRect) => void;
   removalType?: AppRemovalType;
 }
 
@@ -34,9 +34,10 @@ export const AppCard: React.FC<AppCardProps> = ({
   onSelect,
   removalType
 }) => {
-  const handleSelect = (e: React.MouseEvent) => {
+  const handleSelect = (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();
-    onSelect?.();
+    const position = e.currentTarget.getBoundingClientRect();
+    onSelect?.(position);
   };
 
   const getIconNotifyButtonClass = () => {

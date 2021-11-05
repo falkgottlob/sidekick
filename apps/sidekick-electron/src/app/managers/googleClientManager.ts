@@ -32,21 +32,17 @@ class GoogleClientManager {
     if (!this.oAuthClient) {
       throw new Error("An error occured initializing the oAuthClient");
     }
-    if (!this.codeChallengeObject) {
-      this.codeChallengeObject =
-        await this.oAuthClient.generateCodeVerifierAsync();
-    }
-    let authUrl = null;
-    if (this.codeChallengeObject) {
-      authUrl = this.oAuthClient.generateAuthUrl({
-        access_type: "offline",
-        scope: ["email", "profile"],
-        // @ts-ignore: Property 'codeChallenge' does not exist on type 'CodeChallengeMethod'.
-        code_challenge: this.codeChallengeObject.codeChallenge,
-        code_challenge_method: CodeChallengeMethod.S256
-      });
-    }
-    return authUrl;
+
+    this.codeChallengeObject ??=
+      await this.oAuthClient.generateCodeVerifierAsync();
+    const codeChallengeObject = this.codeChallengeObject;
+
+    return this.oAuthClient.generateAuthUrl({
+      access_type: "offline",
+      scope: ["email", "profile"],
+      code_challenge: codeChallengeObject.codeChallenge,
+      code_challenge_method: CodeChallengeMethod.S256
+    });
   }
 
   private async fetchPersonData() {

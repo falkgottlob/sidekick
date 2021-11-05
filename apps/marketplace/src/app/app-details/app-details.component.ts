@@ -106,7 +106,7 @@ export class AppDetailsComponent {
               app.id,
               app.version
             );
-            if (downloadResult === "installed") {
+            if (downloadResult) {
               app.isInstalled = true;
               app.isLoading = false;
               this.eventService.dispatchAction(Actions.APP_INSTALLED, {

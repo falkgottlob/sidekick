@@ -5,7 +5,7 @@ import { Tray } from "electron";
 // We need to store tray in a scope that won't be dropped
 // This is related to garbage collection
 // See: https://www.electronjs.org/docs/faq#my-apps-tray-disappeared-after-a-few-minutes
-let tray: Tray;
+let tray: Tray | undefined;
 
 const trayImagePath = path.resolve(
   __dirname,

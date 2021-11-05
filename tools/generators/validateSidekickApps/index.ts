@@ -2,10 +2,15 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 
-type FileData = 
-  {file: string, fullPath: string}
+import { Tree } from "@nrwl/devkit";
 
-export const getAllFiles = (dirPath: string, fileData = []): FileData[] => {
+type FileData = { file: string; fullPath: string };
+type FileHashPairs = { file: string; hash: string };
+
+export const getAllFiles = (
+  dirPath: string,
+  fileData: FileData[] = []
+): FileData[] => {
   const files = fs.readdirSync(dirPath);
 
   files.forEach((file: string) => {
@@ -20,19 +25,20 @@ export const getAllFiles = (dirPath: string, fileData = []): FileData[] => {
   return fileData;
 };
 
-export const createHash = (valueToHash: string | Buffer | DataView) : string => {
+export const createHash = (valueToHash: string | Buffer | DataView): string => {
   const hash = crypto.createHash("sha256");
   hash.update(valueToHash);
   return hash.digest("hex");
 };
 
 export const hashAppFiles = (path: string): string => {
-  const hashPairsToSave = [];
+  if (!path) return "";
+  const hashPairsToSave: FileHashPairs[] = [];
   try {
     const files = getAllFiles(path);
-    files.forEach((fileData: FileData) => {
-      let file_buffer = fs.readFileSync(fileData.fullPath);
-      const hex = createHash(file_buffer);
+    files?.forEach((fileData: FileData) => {
+      const fileBuffer = fs.readFileSync(fileData.fullPath);
+      const hex = createHash(fileBuffer);
       hashPairsToSave.push({ file: fileData.file, hash: hex });
     });
   } catch (err) {
@@ -41,8 +47,14 @@ export const hashAppFiles = (path: string): string => {
   return JSON.stringify(hashPairsToSave);
 };
 
-export default async function (_, schema: { filePath: string }) {
+export default async function (_: Tree, schema: { filePath: string }) {
   const appFileHashes = hashAppFiles(schema.filePath);
+  if (!appFileHashes.length) {
+    console.log(
+      "There was an issue getting the app files, please double check the file path"
+    );
+    return;
+  }
   const appHash = createHash(appFileHashes);
   console.log("Successfully hashed: ", appHash);
 }

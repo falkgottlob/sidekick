@@ -64,8 +64,9 @@
     "clsx": "^1.1.1",
     "core-js": "^3.6.5",
     "electron-log": "^4.4.1",
-    "electron-updater": "^4.3.9",
     "electron-store": "^8.0.0",
+    "electron-updater": "^4.3.9",
+    "framer-motion": "^5.1.0",
     "google-auth-library": "^7.3.0",
     "lodash": "^4.17.21",
     "ngx-image-cropper": "^3.1.9",
@@ -122,6 +123,7 @@
     "@storybook/react": "^6.3.8",
     "@testing-library/jest-dom": "^5.14.1",
     "@testing-library/react": "11.2.6",
+    "@types/adm-zip": "^0.4.34",
     "@types/chart.js": "^2.9.20",
     "@types/jest": "^27.0.1",
     "@types/node": "14.14.33",
@@ -140,7 +142,7 @@
     "copy-webpack-plugin": "^9.0.1",
     "cypress": "^7.3.0",
     "dotenv": "~10.0.0",
-    "electron": "^13.1.4",
+    "electron": "^15.3.0",
     "electron-builder": "^22.10.5",
     "electron-notarize": "^1.1.0",
     "eslint": "7.32.0",
@@ -177,7 +179,7 @@
     "webpack-sources": "^3.0.2"
   },
   "volta": {
-    "node": "14.17.1",
+    "node": "16.13.0",
     "yarn": "1.22.10"
   }
 }

@@ -2,11 +2,15 @@ import React, { useState, useEffect, useCallback } from "react";
 
 import { ErrorAlert, SidekickAppHeader, Uninstall } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
-import { PROJECT_ERROR } from "@app/screens/AppLaunch/constants";
+import {
+  APP_TRANSITION,
+  PROJECT_ERROR
+} from "@app/screens/AppLaunch/constants";
 import {
   ExpectedLocationState,
   OpenChannelApps
 } from "@commure/sidekick-utils";
+import { motion } from "framer-motion";
 import { useHistory, useLocation } from "react-router-dom";
 
 const electronWindow = window?.electron;
@@ -23,7 +27,7 @@ const launchBrowserView = (path: string) => {
 export const SidekickApp: React.FC = () => {
   const history = useHistory();
   const location = useLocation<ExpectedLocationState>();
-  const { path, appInfo } = location.state;
+  const { path, appInfo, position } = location.state;
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
   const [appToUninstall, setAppToUninstall] = useState<
@@ -58,6 +62,24 @@ export const SidekickApp: React.FC = () => {
           "readDirectoryContents",
           pathToValidate
         );
+        const verifiedHash = await electronWindow?.ipcRendererInvoke(
+          "checkHashedValue",
+          pathToValidate,
+          appInfo.app.safeName?.[0],
+          appInfo.app.version
+        );
+        if (verifiedHash.status !== "200") {
+          addError(
+            `Verification Erorr: ${verifiedHash.status}. Please check your network connection, refresh the page and try again. If the issue persists check in with the Sidekick team to report the error.`
+          );
+          return;
+        }
+        if (!verifiedHash.validHash) {
+          addError(
+            "Unable to verify this app. Please try to uninstall and install again."
+          );
+          return;
+        }
         if (!checkFolderContents(folderContents)) {
           addError(PROJECT_ERROR);
           return;
@@ -129,14 +151,25 @@ export const SidekickApp: React.FC = () => {
           onUninstall={onUninstall}
         />
       ) : (
-        <>
+        <motion.div
+          className="sk-app-remote"
+          initial={{
+            height: 64,
+            y: position?.y || 0
+          }}
+          animate={{
+            height: "calc(100vh - 48px)",
+            y: 0,
+            transition: APP_TRANSITION
+          }}
+        >
           <SidekickAppHeader
             onClose={() => handleClose()}
             headerInfo={appInfo}
             onRemove={() => uninstall(appInfo.app)}
           />
           <AppDeveloperBody isLoading={loading} />
-        </>
+        </motion.div>
       )}
     </>
   );
