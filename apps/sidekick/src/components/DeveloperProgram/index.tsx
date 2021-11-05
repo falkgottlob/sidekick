@@ -5,7 +5,6 @@ interface ValueProp {
   icon: React.FC;
 }
 const BASE_CLASS = "developer-program";
-export const AGREE_AND_JOIN = "Join as a Developer";
 // eslint-disable-next-line @typescript-eslint/naming-convention
 const Value: React.FC<ValueProp> = ({ title, icon: Icon }) => {
   return (

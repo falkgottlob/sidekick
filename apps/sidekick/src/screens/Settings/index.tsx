@@ -4,10 +4,10 @@ import {
   SettingsBlurb,
   LogOutCard,
   TermsModal,
-  DeveloperProgram,
-  AGREE_AND_JOIN
+  DeveloperProgram
 } from "@app/components";
 import {
+  DEVELOPER_AGREEMENT_TEXT,
   PRIVACY_POLICY_URL,
   SIDEKICK_VERSION,
   TERMS_AND_CONDITIONS_URL,
@@ -118,7 +118,7 @@ export const Settings: React.FC = () => {
     return (
       <TermsModal
         acceptAction={changeToDeveloperRole}
-        acceptButtonText={AGREE_AND_JOIN}
+        acceptButtonText={DEVELOPER_AGREEMENT_TEXT}
         closeModal={onCloseDeveloperModal}
         modalContents={DeveloperProgram}
       />

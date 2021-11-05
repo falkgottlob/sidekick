@@ -3,8 +3,6 @@ import { TcIllustration } from "../ModalIcons";
 
 const BASE_CLASS = "terms-and-conditions";
 
-export const AGREE_TO_TERMS = "Accept and Continue";
-
 export const NewTermsAndConditions: React.FC = () => {
   return (
     <section className={`${BASE_CLASS}__center`}>
