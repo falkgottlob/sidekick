@@ -61,6 +61,7 @@ export const App: React.FC = () => {
               <AnimatePresence initial={false} exitBeforeEnter>
                 <Switch location={location} key={location.pathname}>
                   <Route path="/app-view" component={Home} />
+                  <Route path="/app/:appId" exact component={SidekickApp} />
                   <Route path="/app/:appId/about" exact component={AboutApp} />
                   <Route path="/settings" component={Settings} />
                   <PrivateRoute
@@ -68,7 +69,6 @@ export const App: React.FC = () => {
                     roles={[UserRole.DEVELOPER]}
                     component={AppLaunch}
                   />
-                  <Route path="/sidekick-app" component={SidekickApp} />
                   <Route path="/" component={Login} />
                 </Switch>
               </AnimatePresence>

@@ -14,17 +14,13 @@ export const InstalledApps: React.FC = () => {
   >(undefined);
 
   const routeToInstalledApp = (
-    pathToInstalledApp: string,
+    _pathToInstalledApp: string,
     app: OpenChannelApps,
     position?: DOMRect
   ) => {
     history.push({
-      pathname: "sidekick-app",
+      pathname: `/app/${app.appId}`,
       state: {
-        path: pathToInstalledApp,
-        appInfo: {
-          app
-        },
         position
       }
     });
