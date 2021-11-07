@@ -12,7 +12,7 @@ interface AppCardProps {
   iconNotify?: boolean;
   version?: string;
   status?: AppStatus;
-  onRemove?: (appId: string) => void;
+  onDeleteLocalApp?: (appId: string) => void;
   onSelect?: (position: DOMRect) => void;
   removalType?: AppRemovalType;
   displayAbout?: boolean;
@@ -29,9 +29,9 @@ export const AppCard: React.FC<AppCardProps> = ({
   iconNotify,
   version,
   status,
-  onRemove,
   onSelect,
   removalType,
+  onDeleteLocalApp,
   displayAbout
 }) => {
   const handleSelect = (e: React.MouseEvent<HTMLElement>) => {
@@ -72,8 +72,8 @@ export const AppCard: React.FC<AppCardProps> = ({
         <CardMenu
           displayAbout={displayAbout}
           id={id}
-          onRemove={onRemove}
           removalType={removalType}
+          onDeleteLocalApp={onDeleteLocalApp}
         />
       </div>
       {(version || status) && (

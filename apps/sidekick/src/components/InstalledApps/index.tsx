@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 
-import { AppCard, Uninstall } from "@app/components";
+import { AppCard } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
 import { AppRemovalType, OpenChannelApps } from "@commure/sidekick-utils";
@@ -9,9 +9,6 @@ import { useHistory } from "react-router-dom";
 export const InstalledApps: React.FC = () => {
   const store = useStore();
   const history = useHistory();
-  const [appToUninstall, setAppToUninstall] = useState<
-    OpenChannelApps | undefined
-  >(undefined);
 
   const routeToInstalledApp = (
     _pathToInstalledApp: string,
@@ -41,14 +38,6 @@ export const InstalledApps: React.FC = () => {
     routeToInstalledApp(pathToInstalledApp, app, position);
   };
 
-  const uninstallApp = (installedApp: OpenChannelApps) => {
-    setAppToUninstall(installedApp);
-  };
-
-  const onFinish = () => {
-    setAppToUninstall(undefined);
-  };
-
   const GetInstalledAppView = () => {
     const apps: { appName: string; card: JSX.Element }[] = (
       store?.installedApps ?? []
@@ -67,8 +56,6 @@ export const InstalledApps: React.FC = () => {
               : "default"
           }
           onSelect={position => onSelect(installedApp, position)}
-          // TODO - WHEN EVERYTHING IS LIKE THIS
-          onRemove={() => uninstallApp(installedApp)}
           removalType={AppRemovalType.UNINSTALL}
         />
       )
@@ -97,13 +84,5 @@ export const InstalledApps: React.FC = () => {
     );
   };
 
-  return appToUninstall ? (
-    <Uninstall
-      appToUninstall={appToUninstall}
-      onCancel={onFinish}
-      onUninstall={onFinish}
-    />
-  ) : (
-    <GetInstalledAppView />
-  );
+  return <GetInstalledAppView />;
 };

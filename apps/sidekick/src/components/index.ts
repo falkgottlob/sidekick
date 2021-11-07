@@ -13,4 +13,3 @@ export * from "./SidekickAppHeader";
 export * from "./TitleBar";
 export * from "./ToolTip";
 export * from "./UserDisplay";
-export * from "./Uninstall";

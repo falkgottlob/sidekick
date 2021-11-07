@@ -8,7 +8,6 @@ import { useHistory } from "react-router-dom";
 interface SidekickAppHeaderProps {
   onClose: () => void;
   popover?: Popover;
-  onRemove?: () => void;
   displayAbout?: boolean;
   headerDetails: {
     name: string;
@@ -23,7 +22,6 @@ const BASE_CLASS = "sidekick-app-header";
 export const SidekickAppHeader: React.FC<SidekickAppHeaderProps> = ({
   onClose,
   popover = Popover.LEFT,
-  onRemove,
   displayAbout,
   headerDetails
 }) => {
@@ -66,8 +64,6 @@ export const SidekickAppHeader: React.FC<SidekickAppHeaderProps> = ({
             onAbout={handleAboutInfo}
             id={id}
             displayAbout={displayAbout}
-            // TODO - WHEN EVERYTHING IS LIKE THIS
-            onRemove={onRemove}
             removalType={AppRemovalType.UNINSTALL}
             popover={popover}
           />

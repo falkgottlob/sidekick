@@ -7,7 +7,8 @@ import {
   Settings,
   SidekickApp,
   AppLaunch,
-  AboutApp
+  AboutApp,
+  UninstallApp
 } from "@app/screens";
 import { UserRole } from "@commure/sidekick-utils";
 import { AnimatePresence } from "framer-motion";
@@ -63,6 +64,11 @@ export const App: React.FC = () => {
                   <Route path="/app-view" component={Home} />
                   <Route path="/app/:appId" exact component={SidekickApp} />
                   <Route path="/app/:appId/about" exact component={AboutApp} />
+                  <Route
+                    path="/app/:appId/uninstall"
+                    exact
+                    component={UninstallApp}
+                  />
                   <Route path="/settings" component={Settings} />
                   <PrivateRoute
                     path="/app-launch"

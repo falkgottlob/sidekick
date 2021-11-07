@@ -9,18 +9,18 @@ const BASE_CLASS = "card-menu";
 interface CardMenuProps {
   onAbout?: () => void;
   id: string;
-  onRemove?: (appId: string) => void;
   removalType?: AppRemovalType;
   popover?: Popover;
   displayAbout?: boolean;
+  onDeleteLocalApp?: (appId: string) => void;
 }
 export const CardMenu: React.FC<CardMenuProps> = ({
   onAbout,
   id,
-  onRemove,
   displayAbout,
   removalType = AppRemovalType.DELETE,
-  popover = Popover.BOTTOM
+  popover = Popover.BOTTOM,
+  onDeleteLocalApp
 }) => {
   const node = useRef<HTMLDivElement>(null);
   const [menuState, setMenuState] = useState(false);
@@ -40,8 +40,12 @@ export const CardMenu: React.FC<CardMenuProps> = ({
 
   const handleRemove = (e: React.MouseEvent) => {
     e.stopPropagation();
-    onRemove?.(id);
     setMenuState(!menuState);
+    if (removalType === AppRemovalType.UNINSTALL) {
+      history.push(`/app/${id}/uninstall`);
+    } else {
+      onDeleteLocalApp?.(id);
+    }
   };
 
   const handleAboutClick = (e: React.MouseEvent) => {

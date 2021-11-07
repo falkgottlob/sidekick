@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from "react";
 
-import { ErrorAlert, SidekickAppHeader, Uninstall } from "@app/components";
+import { ErrorAlert, SidekickAppHeader } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import {
   APP_TRANSITION,
@@ -33,9 +33,7 @@ export const SidekickApp: React.FC = () => {
   const store = useStore();
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
-  const [appToUninstall, setAppToUninstall] = useState<
-    OpenChannelApps | undefined
-  >(undefined);
+
   const [retryToggle, setRetryToggle] = useState<boolean>(false);
   const [appDetails, setAppDetails] = useState<OpenChannelApps>();
 
@@ -46,11 +44,6 @@ export const SidekickApp: React.FC = () => {
     },
     [setErrorMessage, setLoading]
   );
-
-  const uninstall = (appToUninstall: OpenChannelApps) => {
-    window.electron.setVisibleBrowserView(false);
-    setAppToUninstall(appToUninstall);
-  };
 
   const validatePath = useCallback(
     async (pathInput: string, appDetails: OpenChannelApps) => {
@@ -151,16 +144,6 @@ export const SidekickApp: React.FC = () => {
     );
   }
 
-  const onCancelUninstall = () => {
-    window.electron.setVisibleBrowserView(true);
-    setAppToUninstall(undefined);
-  };
-  const onUninstall = () => {
-    setAppToUninstall(undefined);
-    window.electron.closeBrowserView();
-    history.push("app-view");
-  };
-
   if (appDetails === undefined) {
     return <div>uh oh </div>;
   }
@@ -172,13 +155,7 @@ export const SidekickApp: React.FC = () => {
     icon: appDetails.customData.icon
   };
 
-  return appToUninstall ? (
-    <Uninstall
-      appToUninstall={appToUninstall}
-      onCancel={onCancelUninstall}
-      onUninstall={onUninstall}
-    />
-  ) : (
+  return (
     <motion.div
       className="sk-app-remote"
       initial={{
@@ -194,7 +171,6 @@ export const SidekickApp: React.FC = () => {
       <SidekickAppHeader
         onClose={() => handleClose()}
         headerDetails={headerDetails}
-        onRemove={() => uninstall(appDetails)}
         displayAbout
       />
       <AppDeveloperBody isLoading={loading} />

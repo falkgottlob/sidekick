@@ -1,0 +1,103 @@
+import { useState, useEffect } from "react";
+
+import { ErrorAlert, IconApp } from "@app/components";
+import { useStore } from "@app/StoreContext";
+import { SkButton, SkLoader } from "@commure/sidekick-components-react";
+import { OpenChannelApps } from "@commure/sidekick-utils";
+import { useHistory, useParams } from "react-router-dom";
+
+const BASE_CLASS = "sk-uninstall-app";
+
+export const UninstallApp = () => {
+  const [uninstalling, setUninstalling] = useState(false);
+  const [error, setError] = useState("");
+  const history = useHistory();
+  const { appId } = useParams<{ appId: string }>();
+  const store = useStore();
+  const [betaAppToUninstall, setBetaAppToUninstall] =
+    useState<OpenChannelApps>();
+
+  useEffect(() => {
+    const app = store?.installedApps.filter(appDetails => {
+      return appDetails.appId === appId;
+    });
+
+    if (app) {
+      setBetaAppToUninstall(app[0]);
+    }
+  }, [store, appId, betaAppToUninstall]);
+
+  const handleUninstall = async () => {
+    setUninstalling(true);
+    const response = await window.electron?.ipcRendererInvoke(
+      "uninstallApp",
+      betaAppToUninstall
+    );
+    window.electron.closeBrowserView();
+    setUninstalling(false);
+    if (response.ownershipId) {
+      window.electron?.ipcRendererInvoke("reloadAppStore");
+      history.push("/app-view");
+    } else if (response?.errors[0]?.message || response?.status !== 200) {
+      setError(response?.errors[0]?.message || "No additional information");
+    }
+  };
+
+  const AppIcon = (): JSX.Element => {
+    let icon = "default";
+    if (betaAppToUninstall?.customData?.icon) {
+      icon = `https:${betaAppToUninstall.customData.icon}`;
+    }
+
+    return icon === "default" ? (
+      <IconApp className={`${BASE_CLASS}__icon-image`} />
+    ) : (
+      <img className={`${BASE_CLASS}__icon-image`} src={icon} alt="App icon" />
+    );
+  };
+
+  const handleCancel = () => {
+    // TODO - WHEN EVERYTHING IS LIKE THIS
+    history.goBack();
+  };
+
+  if (error) {
+    return (
+      <ErrorAlert
+        errorMessage={error}
+        loading={uninstalling}
+        handleCancel={handleCancel}
+        handleTryAgain={handleUninstall}
+      />
+    );
+  }
+
+  return (
+    <div className={BASE_CLASS}>
+      <div className={`${BASE_CLASS}__logo`}>{<AppIcon />}</div>
+      <h2 className={`${BASE_CLASS}__title`}>Uninstall</h2>
+      <p
+        className={`${BASE_CLASS}__desc`}
+        data-testid={`${BASE_CLASS}__description`}
+      >
+        Are you sure you want to uninstall {betaAppToUninstall?.name}?
+      </p>
+      <SkButton
+        fit="loose"
+        onClick={handleUninstall}
+        data-testid={`${BASE_CLASS}__uninstall`}
+      >
+        {uninstalling ? <SkLoader size={12} /> : "Uninstall"}
+      </SkButton>
+      <SkButton
+        isDisabled={uninstalling}
+        fit="loose"
+        variant="secondary"
+        onClick={handleCancel}
+        data-testid={`${BASE_CLASS}__cancel`}
+      >
+        Cancel
+      </SkButton>
+    </div>
+  );
+};
