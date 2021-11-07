@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { SidekickAppHeader, Uninstall } from "@app/components";
 import { SkButton } from "@commure/sidekick-components-react";
@@ -12,7 +12,7 @@ interface ExpectedLocation {
       categories: string;
       version: number;
       lastUpdated: string;
-      devloperName: string | undefined;
+      developerName: string | undefined;
     };
     requestingLocation: {
       pathname: string;
@@ -86,20 +86,16 @@ export const AboutApp = () => {
   const onUninstall = () => {
     setAppToUninstall(undefined);
     window.electron.closeBrowserView();
-    history.push("app-view");
+    history.push("/app-view");
   };
 
-  return (
-    <>
-      {appToUninstall ? (
-        <Uninstall
-          appToUninstall={location.state.appInfo.app}
-          onCancel={() => setAppToUninstall(undefined)}
-          onUninstall={onUninstall}
-        />
-      ) : (
-        <GetAboutAppView />
-      )}
-    </>
+  return appToUninstall ? (
+    <Uninstall
+      appToUninstall={location.state.appInfo.app}
+      onCancel={() => setAppToUninstall(undefined)}
+      onUninstall={onUninstall}
+    />
+  ) : (
+    <GetAboutAppView />
   );
 };

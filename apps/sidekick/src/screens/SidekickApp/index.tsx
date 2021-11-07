@@ -70,7 +70,7 @@ export const SidekickApp: React.FC = () => {
         );
         if (verifiedHash.status !== "200") {
           addError(
-            `Verification Erorr: ${verifiedHash.status}. Please check your network connection, refresh the page and try again. If the issue persists check in with the Sidekick team to report the error.`
+            `Verification Error: ${verifiedHash.status}. Please check your network connection, refresh the page and try again. If the issue persists check in with the Sidekick team to report the error.`
           );
           return;
         }
@@ -142,35 +142,31 @@ export const SidekickApp: React.FC = () => {
     history.push("app-view");
   };
 
-  return (
-    <>
-      {appToUninstall ? (
-        <Uninstall
-          appToUninstall={appToUninstall}
-          onCancel={onCancelUninstall}
-          onUninstall={onUninstall}
-        />
-      ) : (
-        <motion.div
-          className="sk-app-remote"
-          initial={{
-            height: 64,
-            y: position?.y || 0
-          }}
-          animate={{
-            height: "calc(100vh - 48px)",
-            y: 0,
-            transition: APP_TRANSITION
-          }}
-        >
-          <SidekickAppHeader
-            onClose={() => handleClose()}
-            headerInfo={appInfo}
-            onRemove={() => uninstall(appInfo.app)}
-          />
-          <AppDeveloperBody isLoading={loading} />
-        </motion.div>
-      )}
-    </>
+  return appToUninstall ? (
+    <Uninstall
+      appToUninstall={appToUninstall}
+      onCancel={onCancelUninstall}
+      onUninstall={onUninstall}
+    />
+  ) : (
+    <motion.div
+      className="sk-app-remote"
+      initial={{
+        height: 64,
+        y: position?.y || 0
+      }}
+      animate={{
+        height: "calc(100vh - 48px)",
+        y: 0,
+        transition: APP_TRANSITION
+      }}
+    >
+      <SidekickAppHeader
+        onClose={() => handleClose()}
+        headerInfo={appInfo}
+        onRemove={() => uninstall(appInfo.app)}
+      />
+      <AppDeveloperBody isLoading={loading} />
+    </motion.div>
   );
 };

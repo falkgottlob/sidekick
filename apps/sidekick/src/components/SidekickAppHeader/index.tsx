@@ -9,14 +9,19 @@ import {
 } from "@commure/sidekick-utils";
 import { useLocation } from "react-router-dom";
 
-interface Props {
+interface SidekickAppHeaderProps {
   onClose: () => void;
   headerInfo: SidekickAppInfo;
   popover?: Popover;
   onRemove?: () => void;
+  // appName: string;
+  // appDescription: string;
+  // appIcon?: string;
 }
+
 const BASE_CLASS = "sidekick-app-header";
-export const SidekickAppHeader: React.FC<Props> = ({
+
+export const SidekickAppHeader: React.FC<SidekickAppHeaderProps> = ({
   onClose,
   headerInfo,
   popover = Popover.LEFT,
