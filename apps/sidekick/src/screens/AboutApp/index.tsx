@@ -64,6 +64,7 @@ export const AboutApp = () => {
     <div className={BASE_CLASS}>
       <div className={`${BASE_CLASS}__header`}>
         <SidekickAppHeader
+          // TODO - WHEN EVERYTHING IS LIKE THIS
           onClose={() => history.push(`/app-view`)}
           popover={Popover.BOTTOM}
           headerDetails={headerDetails}
@@ -83,6 +84,7 @@ export const AboutApp = () => {
       </div>
       <div className={`${BASE_CLASS}__footer`}>
         <SkButton
+          // TODO - WHEN EVERYTHING IS LIKE THIS
           onClick={() => history.push("/app-view")}
           fit="loose"
           variant="secondary"

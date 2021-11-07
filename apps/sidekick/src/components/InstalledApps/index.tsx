@@ -71,6 +71,7 @@ export const InstalledApps: React.FC = () => {
               : "default"
           }
           onSelect={position => onSelect(installedApp, position)}
+          // TODO - WHEN EVERYTHING IS LIKE THIS
           onRemove={() => uninstallApp(installedApp)}
           removalType={AppRemovalType.UNINSTALL}
         />

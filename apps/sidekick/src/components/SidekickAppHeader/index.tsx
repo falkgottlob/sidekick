@@ -66,6 +66,7 @@ export const SidekickAppHeader: React.FC<SidekickAppHeaderProps> = ({
             onAbout={handleAboutInfo}
             id={id}
             displayAbout={displayAbout}
+            // TODO - WHEN EVERYTHING IS LIKE THIS
             onRemove={onRemove}
             removalType={AppRemovalType.UNINSTALL}
             popover={popover}
