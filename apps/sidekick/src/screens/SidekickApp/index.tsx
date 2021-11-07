@@ -125,7 +125,7 @@ export const SidekickApp: React.FC = () => {
     if (errorMessage) {
       setErrorMessage("");
     }
-    history.push("/app-view");
+    history.push("/home");
   };
 
   const handleTryAgain = () => {

@@ -64,8 +64,8 @@ export const AboutApp = () => {
     <div className={BASE_CLASS}>
       <div className={`${BASE_CLASS}__header`}>
         <SidekickAppHeader
-          // TODO - WHEN EVERYTHING IS LIKE THIS
-          onClose={() => history.push(`/app-view`)}
+          // TODO - WHEN EVERY THING IS LIKE THIS
+          onClose={() => history.push("/home")}
           popover={Popover.BOTTOM}
           headerDetails={headerDetails}
         />
@@ -85,7 +85,7 @@ export const AboutApp = () => {
       <div className={`${BASE_CLASS}__footer`}>
         <SkButton
           // TODO - WHEN EVERYTHING IS LIKE THIS
-          onClick={() => history.push("/app-view")}
+          onClick={() => history.push("/home")}
           fit="loose"
           variant="secondary"
           data-testid="sk-settings-quit"

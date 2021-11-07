@@ -51,11 +51,11 @@ export const TitleBar: React.FC = () => {
           window.electron.setVisibleBrowserView(true);
         }
       } else {
-        history.push("/appView");
+        history.push("/home");
       }
     } else {
       setSavedState(location);
-      history.push(`/settings`);
+      history.push("/settings");
       window.electron.setVisibleBrowserView(false);
       window.electron.trackEvent(EventType.OPEN_SETTINGS, EventScreen.MAIN);
     }

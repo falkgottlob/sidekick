@@ -37,7 +37,7 @@ export const UninstallApp = () => {
     setUninstalling(false);
     if (response.ownershipId) {
       window.electron?.ipcRendererInvoke("reloadAppStore");
-      history.push("/app-view");
+      history.push("/home");
     } else if (response?.errors[0]?.message || response?.status !== 200) {
       setError(response?.errors[0]?.message || "No additional information");
     }

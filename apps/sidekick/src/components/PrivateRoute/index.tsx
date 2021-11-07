@@ -36,7 +36,7 @@ export const PrivateRoute: React.FC<PrivateRouteProps> = ({
           ) === -1
         ) {
           // role not authorised so redirect to home page
-          return <Redirect to={{ pathname: "/app-view" }} />;
+          return <Redirect to={{ pathname: "/home" }} />;
         }
 
         // authorised so return component

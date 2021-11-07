@@ -144,7 +144,7 @@ export const AppLaunch: React.FC = () => {
   };
 
   const handleClose = async () => {
-    history.push("/app-view");
+    history.push("/home");
   };
 
   const handleOpenDevTools = () => {
@@ -164,7 +164,7 @@ export const AppLaunch: React.FC = () => {
 
   const handleCancel = () => {
     setErrorMessage("");
-    history.push({ pathname: "/" });
+    history.push("/home");
   };
 
   if (errorMessage) {

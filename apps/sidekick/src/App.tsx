@@ -61,7 +61,7 @@ export const App: React.FC = () => {
             render={({ location }) => (
               <AnimatePresence initial={false} exitBeforeEnter>
                 <Switch location={location} key={location.pathname}>
-                  <Route path="/app-view" component={Home} />
+                  <Route path="/home" component={Home} />
                   <Route path="/app/:appId" exact component={SidekickApp} />
                   <Route path="/app/:appId/about" exact component={AboutApp} />
                   <Route
