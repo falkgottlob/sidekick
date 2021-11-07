@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 
 import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 import { AppRemovalType, Popover } from "@commure/sidekick-utils";
+import { useHistory } from "react-router-dom";
 
 const BASE_CLASS = "card-menu";
 
@@ -11,16 +12,19 @@ interface CardMenuProps {
   onRemove?: (appId: string) => void;
   removalType?: AppRemovalType;
   popover?: Popover;
+  displayAbout?: boolean;
 }
 export const CardMenu: React.FC<CardMenuProps> = ({
   onAbout,
   id,
   onRemove,
+  displayAbout,
   removalType = AppRemovalType.DELETE,
   popover = Popover.BOTTOM
 }) => {
   const node = useRef<HTMLDivElement>(null);
   const [menuState, setMenuState] = useState(false);
+  const history = useHistory();
 
   const getToggleButtonClass = () => {
     const toggleButtonClass = `${BASE_CLASS}__action`;
@@ -43,6 +47,7 @@ export const CardMenu: React.FC<CardMenuProps> = ({
   const handleAboutClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     onAbout?.();
+    history.push(`/app/${id}/about`);
   };
 
   const handleOutsideClick = (e: Event) => {
@@ -77,7 +82,7 @@ export const CardMenu: React.FC<CardMenuProps> = ({
               {removalType}
             </span>
           </li>
-          {onAbout && (
+          {displayAbout && (
             <li
               className={`${BASE_CLASS}__container-item`}
               onClick={handleAboutClick}

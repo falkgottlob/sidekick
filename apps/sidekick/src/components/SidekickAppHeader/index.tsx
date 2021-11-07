@@ -2,50 +2,46 @@ import React from "react";
 
 import { CardMenu, IconApp } from "@app/components";
 import { SkButton } from "@commure/sidekick-components-react";
-import {
-  AppRemovalType,
-  Popover,
-  SidekickAppInfo
-} from "@commure/sidekick-utils";
-import { useLocation } from "react-router-dom";
+import { AppRemovalType, Popover } from "@commure/sidekick-utils";
+import { useHistory } from "react-router-dom";
 
 interface SidekickAppHeaderProps {
   onClose: () => void;
-  headerInfo: SidekickAppInfo;
   popover?: Popover;
   onRemove?: () => void;
-  // appName: string;
-  // appDescription: string;
-  // appIcon?: string;
+  displayAbout?: boolean;
+  headerDetails: {
+    name: string;
+    category: string;
+    icon?: string;
+    id: string;
+  };
 }
 
 const BASE_CLASS = "sidekick-app-header";
 
 export const SidekickAppHeader: React.FC<SidekickAppHeaderProps> = ({
   onClose,
-  headerInfo,
   popover = Popover.LEFT,
-  onRemove
+  onRemove,
+  displayAbout,
+  headerDetails
 }) => {
-  const { aboutApp, app } = headerInfo;
-  const location = useLocation();
-
-  const icon = app.customData?.icon
-    ? `https:${app.customData?.icon}`
-    : undefined;
-  const category = app.customData?.categories?.[0] || "";
+  const history = useHistory();
+  const { name, category, icon, id } = headerDetails;
+  const appIcon = icon ? `https:${icon}` : undefined;
 
   const handleAboutInfo = () => {
     window.electron.setVisibleBrowserView(false);
-    aboutApp?.(app, location);
+    history.push(`/app/${id}/about`);
   };
 
   return (
     <div className={BASE_CLASS}>
       <div className={`${BASE_CLASS}__header`}>
-        {icon && (
+        {appIcon && (
           <div className={`${BASE_CLASS}__icon`}>
-            {icon === "default" ? (
+            {appIcon === "default" ? (
               <IconApp className={`${BASE_CLASS}__icon-image`} />
             ) : (
               <img
@@ -59,7 +55,7 @@ export const SidekickAppHeader: React.FC<SidekickAppHeaderProps> = ({
         <div className={`${BASE_CLASS}__content`}>
           <div className={`${BASE_CLASS}__content-main`}>
             <div className={`${BASE_CLASS}__info`}>
-              <p className={`${BASE_CLASS}__name`}>{app.name}</p>
+              <p className={`${BASE_CLASS}__name`}>{name}</p>
               <p className={`${BASE_CLASS}__category`}>{category}</p>
             </div>
           </div>
@@ -67,8 +63,9 @@ export const SidekickAppHeader: React.FC<SidekickAppHeaderProps> = ({
 
         <div className={`${BASE_CLASS}__icons`}>
           <CardMenu
-            onAbout={aboutApp && handleAboutInfo}
-            id={app.appId}
+            onAbout={handleAboutInfo}
+            id={id}
+            displayAbout={displayAbout}
             onRemove={onRemove}
             removalType={AppRemovalType.UNINSTALL}
             popover={popover}

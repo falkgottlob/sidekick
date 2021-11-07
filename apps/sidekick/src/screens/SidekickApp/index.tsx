@@ -142,6 +142,13 @@ export const SidekickApp: React.FC = () => {
     history.push("app-view");
   };
 
+  const headerDetails = {
+    name: appInfo.app.name,
+    category: appInfo.app.customData.categories?.[0] || "",
+    id: appInfo.app.appId,
+    icon: appInfo.app.customData.icon
+  };
+
   return appToUninstall ? (
     <Uninstall
       appToUninstall={appToUninstall}
@@ -163,8 +170,9 @@ export const SidekickApp: React.FC = () => {
     >
       <SidekickAppHeader
         onClose={() => handleClose()}
-        headerInfo={appInfo}
+        headerDetails={headerDetails}
         onRemove={() => uninstall(appInfo.app)}
+        displayAbout
       />
       <AppDeveloperBody isLoading={loading} />
     </motion.div>

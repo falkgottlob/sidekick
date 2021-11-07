@@ -46,7 +46,7 @@ export const TitleBar: React.FC = () => {
           pathname: savedState.pathname,
           state: savedState.state
         });
-        if (savedState.pathname !== "/about-app") {
+        if (!savedState.pathname.includes("/about")) {
           // avoid placing browserView over about app section
           window.electron.setVisibleBrowserView(true);
         }
