@@ -18,6 +18,7 @@ import {
 import { app, dialog, ipcMain, Notification, shell } from "electron";
 import { v4 as uuidv4 } from "uuid";
 
+import * as channels from "../api/channels";
 import {
   EventManager,
   windowManager,
@@ -88,37 +89,39 @@ export class ElectronEvents {
   }
 }
 
-ipcMain.handle("getDeveloperInfo", () =>
+channels.GetDeveloperInfoChannel.setHandler(async () =>
   StoreManager.getElectronStoreValue(StoreKey.DEVELOPER_INFO)
 );
 
-ipcMain.handle("getPlatform", () => Promise.resolve(process.platform));
+channels.GetPlatformChannel.setHandler(() => Promise.resolve(process.platform));
 
-ipcMain.handle("getReactStoreValues", () => StoreManager.getReactStore());
+channels.GetReactStoreValuesChannel.setHandler(async () =>
+  StoreManager.getReactStore()
+);
 
-ipcMain.handle("getOpenChannelCreds", () =>
+channels.GetOpenChannelCredsChannel.setHandler(async () =>
   StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
 );
 
-ipcMain.handle(
-  "downloadAppZip",
-  (_event, bundle: string, appId: string, version: number) =>
-    downloadZip(bundle, appId, version)
+channels.DownloadAppZipChannel.setHandler((bundle, appId, version) =>
+  downloadZip(bundle, appId, version)
 );
 
-ipcMain.on("ping", (_event, appName, message) =>
+channels.PingChannel.setHandler(async (appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );
 
-ipcMain.on("showNotification", (_event, appName: string, message) => {
-  const notification = {
-    title: `${appName} Notification`,
-    body: message
-  };
-  new Notification(notification).show();
-});
+channels.ShowNotificationChannel.setHandler(
+  async (appName: string, message) => {
+    const notification = {
+      title: `${appName} Notification`,
+      body: message
+    };
+    new Notification(notification).show();
+  }
+);
 
-ipcMain.on("sendEventToElectron", (_event, action: EventToApp) =>
+channels.SendEventToElectronChannel.setHandler(async (action: EventToApp) =>
   windowManager.handleActions(action)
 );
 
@@ -126,38 +129,46 @@ ipcMain.on("sendEventToElectron", (_event, action: EventToApp) =>
  * Browser View Controls
  */
 
-ipcMain.on("closeBrowserView", () => browserViewManager.close());
+channels.CloseBrowserViewChannel.setHandler(async () =>
+  browserViewManager.close()
+);
 
-ipcMain.on("reloadBrowserView", () => browserViewManager.reload());
+channels.ReloadBrowserViewChannel.setHandler(async () =>
+  browserViewManager.reload()
+);
 
-ipcMain.on("openDevToolsBrowserView", () => browserViewManager.openDevTools());
+channels.OpenDevToolsBrowserViewChannel.setHandler(async () =>
+  browserViewManager.openDevTools()
+);
 
-ipcMain.on("closeDevToolsBrowserView", () =>
+channels.CloseDevToolsBrowserViewChannel.setHandler(async () =>
   browserViewManager.closeDevTools()
 );
 
-ipcMain.on("setVisibleBrowserView", (_event, visible: boolean) =>
+channels.SetVisibleBrowserViewChannel.setHandler(async (visible: boolean) =>
   browserViewManager.setVisibility(visible)
 );
 
-ipcMain.on("openBrowserView", (_event, options: CreateBrowserViewOptions) =>
-  browserViewManager.create(options)
+channels.OpenBrowserViewChannel.setHandler(
+  async (options: CreateBrowserViewOptions) => {
+    browserViewManager.create(options);
+  }
 );
 
-ipcMain.on("openGoogleAuthView", () => {
+channels.OpenGoogleAuthViewChannel.setHandler(async () => {
   googleClientManager.openAuthView();
 });
 
-ipcMain.on("openDocumentLink", (_event, documentLink) =>
+channels.OpenDocumentLinkChannel.setHandler(async documentLink =>
   shell.openExternal(documentLink)
 );
 
-ipcMain.on("toggleView", ElectronEvents.toggleWindowVisibility);
+channels.ToggleViewChannel.setHandler(async () =>
+  ElectronEvents.toggleWindowVisibility()
+);
 
-ipcMain.on(
-  "trackEvent",
-  (
-    _,
+channels.TrackEventChannel.setHandler(
+  async (
     eventName: EventType,
     screenName: EventScreen,
     metadata?: EventMetadata
@@ -165,45 +176,43 @@ ipcMain.on(
 );
 
 // sends app detail to the store
-ipcMain.handle("sendLocalAppToStore", (_event, localAppDetail) => {
+channels.SendLocalAppToStoreChannel.setHandler(async localAppDetail => {
   StoreManager.setReactStoreValue(StoreKey.LOCAL_APPS, localAppDetail);
 });
 
 // updates react store based give a key/value
-ipcMain.handle("updateReactStoreValue", (_event, key, value) => {
+channels.UpdateReactStoreValueChannel.setHandler(async (key, value) => {
   StoreManager.setReactStoreValue(key, value);
 });
 
-ipcMain.handle("folderSelector", () => ElectronEvents.folderSelector());
+channels.FolderSelectorChannel.setHandler(async () =>
+  ElectronEvents.folderSelector()
+);
 
-ipcMain.handle("readDirectoryContents", (_event, path: string) =>
+channels.ReadDirectoryContentsChannel.setHandler(async (path: string) =>
   fs.readdirSync(path)
 );
 
-ipcMain.handle("readDirectoryStat", (_event, path: string) =>
+channels.ReadDirectoryStatChannel.setHandler(async (path: string) =>
   fs.statSync(path)
 );
 
-ipcMain.handle(
-  "readFile",
-  (
-    _,
+channels.ReadFileChannel.setHandler(
+  async (
     fileName: string,
     filePath = __dirname,
     options = { encoding: "utf-8" }
   ) => fs.readFileSync(path.resolve(filePath, fileName), options)
 );
 
-ipcMain.handle(
-  "checkHashedValue",
-  (_event, path: string, safeName: string, appVersion: string) => {
+channels.CheckHashedValueChannel.setHandler(
+  async (path: string, safeName: string, appVersion: string) => {
     return verifyCurrentApp(path, safeName, appVersion);
   }
 );
 
-ipcMain.handle(
-  "startLocalServer",
-  (_event, args?: string[], options?: Record<string, unknown>) => {
+channels.StartLocalServerChannel.setHandler(
+  async (args?: string[], options?: Record<string, unknown>) => {
     const process = terminalManager.startNewPtyProcess(args, options);
     terminalManager.onData(
       windowManager.sendLocalServerData.bind(windowManager)
@@ -212,18 +221,20 @@ ipcMain.handle(
   }
 );
 
-ipcMain.handle("killDevServer", () => terminalManager.killProcess());
+channels.KillDevServerChannel.setHandler(async () =>
+  terminalManager.killProcess()
+);
 
-ipcMain.on("openAppStore", () => {
+channels.OpenAppStoreChannel.setHandler(async () => {
   appStoreWindowManager.openWindow();
 });
 
-ipcMain.on("logout", () => {
+channels.LogoutChannel.setHandler(async () => {
   appStoreWindowManager.closeWindow();
   windowManager?.logout();
 });
 
-ipcMain.on("quitApp", async () => {
+channels.QuitAppChannel.setHandler(async () => {
   // authenticated developers can choose to persist current credentials on app quit by avoiding logout
   if (!anAuthenticatedDeveloper()) {
     windowManager?.logout();
@@ -232,19 +243,18 @@ ipcMain.on("quitApp", async () => {
   app.quit();
 });
 
-ipcMain.handle(
-  "updateOpenChannelUserData",
-  async (_event, updateData: UpdateOpenChannelUser) => {
+channels.UpdateOpenChannelUserDataChannel.setHandler(
+  async (updateData: UpdateOpenChannelUser) => {
     await openChannelManager.updateOpenChannelUser(updateData);
   }
 );
 
-ipcMain.handle("uninstallApp", async (_event, appToUninstall) =>
+channels.UninstallAppChannel.setHandler(async appToUninstall =>
   openChannelManager.uninstallApp(appToUninstall)
 );
 
-ipcMain.handle("getHidden", () => windowManager.isWindowHidden);
+channels.GetHiddenChannel.setHandler(async () => windowManager.isWindowHidden);
 
-ipcMain.handle("reloadAppStore", () => {
+channels.ReloadAppStoreChannel.setHandler(async () => {
   appStoreWindowManager?.refresh();
 });

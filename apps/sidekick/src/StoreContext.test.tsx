@@ -24,16 +24,15 @@ const UPDATED_STORE: ReactStore = {
 };
 
 describe("StoreProvider", () => {
-  let updateStoreCallback: (store: unknown[]) => void;
+  let updateStoreCallback: (newStoreValues: ReactStore | undefined) => void;
 
   beforeAll(() => {
     window.electron = {
       ...window.electron,
       fetchReactStore: jest.fn(async () => INITIAL_STORE),
-      electronToReact: jest.fn(
-        (_event, callback) =>
-          (updateStoreCallback = callback as typeof updateStoreCallback)
-      )
+      setListenerForUpdateStore: jest.fn(listener => {
+        updateStoreCallback = listener;
+      })
     };
   });
 
@@ -55,7 +54,7 @@ describe("StoreProvider", () => {
 
   it("should provide a new store when updated", async () => {
     act(() => {
-      updateStoreCallback([UPDATED_STORE]);
+      updateStoreCallback(UPDATED_STORE);
     });
 
     expect(screen.getByTestId("store")).toHaveTextContent(

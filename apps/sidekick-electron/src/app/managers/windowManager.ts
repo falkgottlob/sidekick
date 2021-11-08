@@ -12,6 +12,11 @@ import {
 } from "@commure/sidekick-utils";
 import { BrowserView, BrowserWindow, screen, app, Rectangle } from "electron";
 
+import {
+  DevServerUpChannel,
+  SetHiddenChannel,
+  UpdateStoreChannel
+} from "../api/channels";
 import { App } from "../app";
 import {
   DEFAULT_WEB_PREFERENCES,
@@ -122,7 +127,9 @@ class WindowManager {
       });
       this.window.once("ready-to-show", () => {
         const notifyReact = (newValue?: ReactStore) => {
-          this.window?.webContents.send("updateStore", newValue);
+          if (this.window) {
+            UpdateStoreChannel.createSender(this.window.webContents)(newValue);
+          }
         };
         StoreManager.getStoreObject().onDidChange(
           StoreKey.REACT_STORE,
@@ -260,7 +267,12 @@ class WindowManager {
       this.window?.setBrowserView(null);
     }
     // Shrink or expand with smooth transition.
-    this.window?.webContents.send("setHidden", this.isWindowHidden, false);
+    if (this.window) {
+      SetHiddenChannel.createSender(this.window.webContents)(
+        this.isWindowHidden,
+        false
+      );
+    }
 
     setTimeout(() => this.onWindowTransitionFinished(), 500);
   }
@@ -304,11 +316,15 @@ class WindowManager {
         */
         this.window?.setPosition(99999, 99999, false);
         // Expand without transition.
-        this.window?.webContents.send("setHidden", false, true);
+        if (this.window) {
+          SetHiddenChannel.createSender(this.window.webContents)(false, true);
+        }
         setTimeout(() => {
           this.window?.minimize();
           // Shrink without transition.
-          this.window?.webContents.send("setHidden", true, true);
+          if (this.window) {
+            SetHiddenChannel.createSender(this.window.webContents)(true, true);
+          }
         }, 100);
       }
     } else {
@@ -363,7 +379,9 @@ class WindowManager {
   }
 
   sendLocalServerData(data: string) {
-    this.window?.webContents.send("devServerUp", [data.toString()]);
+    if (this.window) {
+      DevServerUpChannel.createSender(this.window.webContents)(data.toString());
+    }
   }
 
   destroy() {
