@@ -23,6 +23,7 @@ import {
   anAuthenticatedDeveloper,
   getTray
 } from "../utils";
+import * as OfflineChecker from "../utils/helpers/offlineChecker";
 import { browserViewManager } from "./browserViewManager";
 import { EventManager } from "./eventManager";
 import { googleClientManager } from "./googleClientManager";
@@ -252,6 +253,9 @@ class WindowManager {
       } else {
         this.window?.restore();
       }
+
+      // When the Sidecar is opened, check if we're offline
+      OfflineChecker.checkOfflineStatus();
     } else {
       this.window?.setBrowserView(null);
     }

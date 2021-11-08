@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import { IconCommure, IconOfflineState, ToolTip } from "@app/components";
+import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
 import {
   EventType,
@@ -21,8 +22,7 @@ export const TitleBar: React.FC = () => {
   const [settingsActive, setSettingsActive] = useState<boolean | undefined>(
     false
   );
-  // PLAT2-9679 TODO Offline functionality
-  const [onlineStatus, setOnlineStatus] = useState<boolean>(true);
+  const store = useStore();
   const history = useHistory();
   const location: Location = useLocation();
   const [savedState, setSavedState] = useState<Location>(location);
@@ -78,7 +78,7 @@ export const TitleBar: React.FC = () => {
       </div>
       <IconCommure className={`${BASE_CLASS}__logo`} />
       <div className={`${BASE_CLASS}__right-icons`}>
-        {!onlineStatus && (
+        {store?.isOffline && (
           <ToolTip message={OFFLINE_MESSAGE}>
             <IconOfflineState />
           </ToolTip>
