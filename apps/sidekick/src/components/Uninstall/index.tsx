@@ -12,6 +12,16 @@ interface UninstallProps {
   onUninstall: () => void;
 }
 
+function isRecord(val: unknown): val is Record<string, unknown> {
+  return typeof val === "object" && val !== null;
+}
+
+function hasErrors(
+  val: unknown
+): val is { errors: Array<Record<string, unknown>> } {
+  return isRecord(val) && "errors" in val && Array.isArray(val.errors);
+}
+
 export const Uninstall: React.FC<UninstallProps> = ({
   appToUninstall,
   onCancel,
@@ -22,16 +32,23 @@ export const Uninstall: React.FC<UninstallProps> = ({
 
   const handleUninstall = async (appToUninstall: OpenChannelApps) => {
     setUninstalling(true);
-    const response = await window.electron?.ipcRendererInvoke(
-      "uninstallApp",
-      appToUninstall
-    );
+    const response = await window.electron?.uninstallApp(appToUninstall);
     setUninstalling(false);
+    if (!isRecord(response)) {
+      throw new Error("Uninstall App response was not an object, ABORT!");
+    }
     if (response.ownershipId) {
-      window.electron?.ipcRendererInvoke("reloadAppStore");
+      window.electron?.reloadAppStore();
       onUninstall();
-    } else if (response?.errors[0]?.message || response?.status !== 200) {
-      setError(response?.errors[0]?.message || "No additional information");
+    } else if (
+      (hasErrors(response) && response?.errors[0]?.message) ||
+      response?.status !== 200
+    ) {
+      setError(
+        (hasErrors(response) &&
+          (response?.errors[0]?.message as string | undefined)) ||
+          "No additional information"
+      );
     }
   };
 

@@ -58,13 +58,17 @@ export const AppLaunch: React.FC = () => {
     [loadServedPage]
   );
 
+  function hasErrorMessage(e: unknown): e is { errorMessage: unknown } {
+    return typeof e === "object" && e !== null && "errorMessage" in e;
+  }
+
   const processSidekickInfo = useCallback(async (path: string) => {
     try {
       const sidekickInfo = await readSidekickInfo(path);
       setAppInfo(sidekickInfo);
     } catch (e) {
       addError(SIDEKICK_FILE_PARSE_ERROR);
-      console.error(e.errorMessage);
+      console.error(hasErrorMessage(e) && e.errorMessage);
       return false;
     }
     return true;
@@ -77,10 +81,7 @@ export const AppLaunch: React.FC = () => {
         addError(ERROR_FOLDER);
         return;
       }
-      const folderContents = await window.electron?.ipcRendererInvoke(
-        "readDirectoryContents",
-        path
-      );
+      const folderContents = await window.electron?.readDirectoryContents(path);
 
       if (!validateProject(folderContents)) {
         addError(PROJECT_ERROR);
@@ -100,10 +101,9 @@ export const AppLaunch: React.FC = () => {
   useEffect(() => {
     if (paths) {
       onFolderSelected(paths).catch(e => console.error(e));
-      window.electron?.receiveMessage("devServerUp", (log: unknown) => {
-        const [[logMessage]] = log as [string[], string];
+      window.electron?.setListenerForDevServerUp(log => {
         setLoading(!isServerUp.current);
-        if (logMessage) preloadPage(logMessage);
+        if (log) preloadPage(log);
       });
     }
 
@@ -113,9 +113,7 @@ export const AppLaunch: React.FC = () => {
         window.electron?.closeDevToolsBrowserView();
         window.electron?.closeBrowserView();
       }
-      window.electron
-        ?.ipcRendererInvoke("killDevServer")
-        .then(() => (isServerUp.current = false));
+      window.electron?.killDevServer().then(() => (isServerUp.current = false));
     };
   }, [onFolderSelected, paths, preloadPage, retryToggle]);
 
@@ -134,13 +132,9 @@ export const AppLaunch: React.FC = () => {
   };
 
   const startServer = (path: string) => {
-    window.electron?.ipcRendererInvoke(
-      "startLocalServer",
-      ["npm", "run", "dev"],
-      {
-        cwd: path
-      }
-    );
+    window.electron?.startLocalServer(["npm", "run", "dev"], {
+      cwd: path
+    });
   };
 
   const handleClose = async () => {

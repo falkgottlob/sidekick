@@ -58,19 +58,17 @@ export const SidekickApp: React.FC = () => {
           ? path.split("file://")[1]
           : path.split("file:///")[1];
       try {
-        const folderContents = await electronWindow?.ipcRendererInvoke(
-          "readDirectoryContents",
+        const folderContents = await electronWindow?.readDirectoryContents(
           pathToValidate
         );
-        const verifiedHash = await electronWindow?.ipcRendererInvoke(
-          "checkHashedValue",
+        const verifiedHash = await electronWindow?.checkHashedValue(
           pathToValidate,
           appInfo.app.safeName?.[0],
-          appInfo.app.version
+          String(appInfo.app.version)
         );
         if (verifiedHash.status !== "200") {
           addError(
-            `Verification Erorr: ${verifiedHash.status}. Please check your network connection, refresh the page and try again. If the issue persists check in with the Sidekick team to report the error.`
+            `Verification Error: ${verifiedHash.status}. Please check your network connection, refresh the page and try again. If the issue persists check in with the Sidekick team to report the error.`
           );
           return;
         }
@@ -94,17 +92,17 @@ export const SidekickApp: React.FC = () => {
 
     if (path) {
       validatePath().catch(e => console.error(e));
-      electronWindow?.receiveMessage("did-finish-load", () => {
+      electronWindow?.setListenerForDidFinishLoad(() => {
         setLoading(false);
       });
-      electronWindow?.receiveMessage("did-fail-load", (error: unknown[]) => {
+      electronWindow?.setListenerForDidFailLoad((error: unknown[]) => {
         const [[errorMessage]] = error as [string[], string];
         addError(errorMessage);
       });
     }
     return () => {
-      electronWindow?.unsubscribeIpc("did-finish-load");
-      electronWindow?.unsubscribeIpc("did-fail-load");
+      electronWindow?.removeListenerForDidFinishLoad();
+      electronWindow?.removeListenerForDidFailLoad();
     };
   }, [path, appInfo, addError, retryToggle]);
 

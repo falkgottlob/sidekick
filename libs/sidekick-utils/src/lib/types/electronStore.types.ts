@@ -20,7 +20,8 @@ export enum StoreKey {
   REACT_STORE = "reactStore",
   TOKEN_EXPIRY = "tokenExpiry",
   OPEN_CHANNEL_USER_INFO = "openChannelUserInfo",
-  UNIQUE_DEVICE_ID = "uniqueDeviceID"
+  UNIQUE_DEVICE_ID = "uniqueDeviceID",
+  IS_OFFLINE = "isOffline"
 }
 
 export type ElectronStore = {
@@ -40,4 +41,5 @@ export type ReactStore = {
   [StoreKey.LOCAL_APPS]: SidekickLocalApp[];
   [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
   [StoreKey.NEW_APP_LOADING]?: string;
+  [StoreKey.IS_OFFLINE]?: boolean;
 };
