@@ -1,13 +1,14 @@
-import { FC } from "react";
-
 import {
   LearningShare,
-  CheckDouble,
   ModuleTree,
-  UiColumns
-} from "./ValueIcons";
+  UiColumns,
+  CheckDouble
+} from "../ModalIcons";
 
-export const DEVELOPER_PROGRAM_VALUES: Array<{ title: string; icon: FC }> = [
+export const DEVELOPER_PROGRAM_VALUES: Array<{
+  title: string;
+  icon: React.FC;
+}> = [
   {
     title: "Get your healthcare technology in front of those who need it most",
     icon: LearningShare

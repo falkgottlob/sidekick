@@ -7,6 +7,10 @@ export const TERMS_AND_CONDITIONS_URL =
   "https://developer.commure.com/docs/legal/terms-of-use/";
 export const TERMS_AND_CONDITION_TEXT = "Terms and Conditions";
 
+// TERMS AGREEMENT
+export const DEVELOPER_AGREEMENT_TEXT = "Join as a Developer";
+export const AGREE_TO_TERMS = "Accept and Continue";
+
 // PRIVACY POLICY
 export const PRIVACY_POLICY_URL =
   "https://developer.commure.com/docs/legal/privacy-policy/";
