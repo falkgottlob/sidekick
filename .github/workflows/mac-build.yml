@@ -1,16 +1,70 @@
-name: MacOS Build
+name: Build MacOS
 on:
   # Allow manual trigger
   workflow_dispatch:
   # Allow execution from another workflow
   workflow_call:
-
+    inputs:
+      cache-key:
+        description: Identifier for the cached artifact
+        type: string
+        required: true
+      cache-path:
+        description: path for the cached artifact
+        type: string
+        required: true
+    secrets:
+      cert-osx:
+        required: true
+      cert-pwd:
+        required: true
+      google-client-id:
+        required: true
+      google-client-secret:
+        required: true
+      sumo-log-endpoint:
+        required: true
+      apple-id:
+        required: true
+      apple-pwd:
+        required: true
+      cloudsmith-entitlement-token:
+        required: true
 jobs:
   build:
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v2
-
-      - name: Run a one-line script
-        run: echo Hello, mac world!
+      - uses: actions/setup-node@master
+        with:
+          node-version: 14
+          cache: "yarn"
+      - name: Add certs
+        run: chmod +x apps/sidekick-electron/src/scripts/addOsxCert.sh && ./apps/sidekick-electron/src/scripts/addOsxCert.sh
+        env:
+          CERT_OSX: ${{ secrets.cert-osx}}
+          CERT_PWD: ${{ secrets.cert-pwd}}
+      - name: Installed certs
+        run: security find-identity -v
+      - name: Install dependencies
+        run: yarn
+      - name: Update envs
+        run: yarn update:envs
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.google-client-id}}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.google-client-secret }}
+          SUMO_LOG_ENDPOINT: ${{ secrets.sumo-log-endpoint }}
+          CLOUDSMITH_ENTITLEMENT_TOKEN: ${{ secrets.cloudsmith-entitlement-token }}
+      - name: Build
+        run: yarn make
+        env:
+          APPLE_ID: ${{ secrets.apple-id }}
+          APPLE_ID_PASSWORD: ${{ secrets.apple-pwd }}
+      - name: Verify signed bundles
+        run: security find-identity -v -p codesigning
+      - name: Cache Artifacts
+        uses: actions/cache@v2
+        with:
+          path: ${{ inputs.cache-path }}
+          key: ${{ inputs.cache-key }}
