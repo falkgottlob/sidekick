@@ -10,7 +10,11 @@ import { EmptyState } from "@app/components/EmptyState";
 import { AGREE_TO_TERMS } from "@app/static";
 import { useStore } from "@app/StoreContext";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
-import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
+import {
+  OpenChannelUserObject,
+  UserRole,
+  StoreKey
+} from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
@@ -28,6 +32,7 @@ export const Home: React.FC = () => {
     }
     if (store?.updateUserTerms) {
       setUpdateTerms(true);
+      setLoading(false);
     }
     if (store?.authenticatedWithOpenChannel && store?.openChannelUserInfo) {
       setLoading(false);
@@ -51,6 +56,7 @@ export const Home: React.FC = () => {
   const acceptNewTerms = async () => {
     try {
       // TODO: determine if we will use window.electron?.updateOpenChannelUserData or another method blocked by PLAT2-9700
+      window.electron.updateReactStoreValue(StoreKey.UPDATE_TERMS, false);
       setUpdateTerms(false);
     } catch (e) {
       console.error(e);

@@ -89,7 +89,7 @@ class OpenChannelManager {
 
   checkCurrentTerms(_user: OpenChannelUserObject) {
     // TODO: check user data for acceptedCurrentTos & or generalTosAgreements blocked by PLAT2-9700
-    const areCurrentTermsAccepted = true;
+    const areCurrentTermsAccepted = true; // to be changed to useful logic
     if (!areCurrentTermsAccepted) {
       // set updateTerms to true to display TermsModal
       StoreManager.setReactStoreValue(StoreKey.UPDATE_TERMS, true);

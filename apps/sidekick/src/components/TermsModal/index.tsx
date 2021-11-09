@@ -22,7 +22,7 @@ export const TermsModal: React.FC<TermsModalProps> = ({
   const [areTermsAccepted, setTermsAccepted] = useState(false);
 
   return (
-    <div className={BASE_CLASS}>
+    <div className={BASE_CLASS} data-testid={BASE_CLASS}>
       <div className={`${BASE_CLASS}__values`}>
         <ModalContents />
       </div>
