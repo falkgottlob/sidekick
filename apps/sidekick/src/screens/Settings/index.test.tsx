@@ -64,7 +64,8 @@ describe("Setting page", () => {
             authenticatedWithGoogle: true,
             localApps: [],
             installedApps: [],
-            installLocations: {}
+            installLocations: {},
+            updateUserTerms: false
           }}
         >
           <Settings />

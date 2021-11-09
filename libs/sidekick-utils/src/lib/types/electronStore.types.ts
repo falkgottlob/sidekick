@@ -8,20 +8,21 @@ import {
 import { SidekickLocalApp, StoredAppObject } from "./types";
 
 export enum StoreKey {
+  AUTHENTICATED_WITH_GOOGLE = "authenticatedWithGoogle",
+  AUTHENTICATED_WITH_OPEN_CHANNEL = "authenticatedWithOpenChannel",
   DEVELOPER_INFO = "developerInfo",
   INACTIVE_TIME = "inactiveTime",
   INSTALLED_APPS = "installedApps",
   INSTALL_LOCATIONS = "installLocations",
-  AUTHENTICATED_WITH_GOOGLE = "authenticatedWithGoogle",
-  AUTHENTICATED_WITH_OPEN_CHANNEL = "authenticatedWithOpenChannel",
+  IS_OFFLINE = "isOffline",
   LOCAL_APPS = "localApps",
   NEW_APP_LOADING = "newAppLoading",
   OPEN_CHANNEL_CREDENTIALS = "openChannelCredentials",
+  OPEN_CHANNEL_USER_INFO = "openChannelUserInfo",
   REACT_STORE = "reactStore",
   TOKEN_EXPIRY = "tokenExpiry",
-  OPEN_CHANNEL_USER_INFO = "openChannelUserInfo",
   UNIQUE_DEVICE_ID = "uniqueDeviceID",
-  IS_OFFLINE = "isOffline"
+  UPDATE_TERMS = "updateUserTerms"
 }
 
 export type ElectronStore = {
@@ -34,12 +35,13 @@ export type ElectronStore = {
 };
 
 export type ReactStore = {
-  [StoreKey.INSTALLED_APPS]: OpenChannelApps[];
-  [StoreKey.INSTALL_LOCATIONS]: StoredAppObject;
   [StoreKey.AUTHENTICATED_WITH_GOOGLE]: boolean;
   [StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL]?: boolean;
-  [StoreKey.LOCAL_APPS]: SidekickLocalApp[];
-  [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
-  [StoreKey.NEW_APP_LOADING]?: string;
+  [StoreKey.INSTALLED_APPS]: OpenChannelApps[];
+  [StoreKey.INSTALL_LOCATIONS]: StoredAppObject;
   [StoreKey.IS_OFFLINE]?: boolean;
+  [StoreKey.LOCAL_APPS]: SidekickLocalApp[];
+  [StoreKey.NEW_APP_LOADING]?: string;
+  [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
+  [StoreKey.UPDATE_TERMS]: boolean;
 };

@@ -87,6 +87,15 @@ class OpenChannelManager {
     StoreManager.deleteFromReactStore(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL);
   }
 
+  checkCurrentTerms(_user: OpenChannelUserObject) {
+    // TODO: check user data for acceptedCurrentTos & or generalTosAgreements blocked by PLAT2-9700
+    const areCurrentTermsAccepted = true;
+    if (!areCurrentTermsAccepted) {
+      // set updateTerms to true to display TermsModal
+      StoreManager.setReactStoreValue(StoreKey.UPDATE_TERMS, true);
+    }
+  }
+
   async authenticateOpenChannel(
     idToken: string | null | undefined,
     accessToken: string | null | undefined
@@ -177,6 +186,7 @@ class OpenChannelManager {
   }
 
   private saveUserToStore(user: OpenChannelUserObject) {
+    this.checkCurrentTerms(user);
     StoreManager.setReactStoreValue(StoreKey.OPEN_CHANNEL_USER_INFO, user);
   }
 
