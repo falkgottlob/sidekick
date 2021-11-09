@@ -62,19 +62,21 @@ describe("Home", (): void => {
     fireEvent.click(getByText("Explore Sidekick Apps"));
     expect(window.electron.openAppStore).toHaveBeenCalled();
   });
+});
 
-  it("should render TermsModal if updateUserTerms is true", () => {
+describe("When updateUserTerms is true", () => {
+  beforeEach(() => {
     act(() => {
       updateStoreCallback(UPDATE_TERMS);
     });
+  });
+
+  it("should render TermsModal if updateUserTerms is true", () => {
     const { getByTestId } = render(<Home />);
     expect(getByTestId("terms-modal")).toBeInTheDocument();
   });
 
   it("should logout if updateUserTerms is true and Cancel is pressed", () => {
-    act(() => {
-      updateStoreCallback(UPDATE_TERMS);
-    });
     const { getByText } = render(<Home />);
     fireEvent.click(getByText("Cancel"));
     expect(window.electron.logout).toHaveBeenCalled();
