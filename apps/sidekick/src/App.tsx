@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-import { PrivateRoute, TitleBar } from "@app/components";
+import { OfflineAlert, PrivateRoute, TitleBar } from "@app/components";
 import {
   Home,
   Login,
@@ -20,6 +20,7 @@ import "./styles/all.scss";
 export const App: React.FC = () => {
   const [platform, setPlatform] = useState<string | undefined>();
   const [[hidden, instant], setHidden] = useState([true, false]);
+
   useEffect(() => {
     // Platform
     window.electron
@@ -53,6 +54,7 @@ export const App: React.FC = () => {
       <StoreProvider>
         <Router>
           <TitleBar />
+          <OfflineAlert />
           <Route
             render={({ location }) => (
               <AnimatePresence initial={false} exitBeforeEnter>
