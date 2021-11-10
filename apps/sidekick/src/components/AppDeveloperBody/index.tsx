@@ -9,5 +9,13 @@ interface Props {
 }
 
 export const AppDeveloperBody: React.FC<Props> = ({ isLoading }) => {
-  return <div className={BASE_CLASS}>{isLoading && <SkLoader />}</div>;
+  return (
+    <div className={BASE_CLASS}>
+      {isLoading && (
+        <div data-testid="loader">
+          <SkLoader />
+        </div>
+      )}
+    </div>
+  );
 };
