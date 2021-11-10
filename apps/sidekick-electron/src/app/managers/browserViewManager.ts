@@ -63,6 +63,11 @@ class BrowserViewManager {
     }
   }
 
+  // Set the browser vie bounds manually
+  setBounds(bounds: Rectangle) {
+    this.currentView?.browserView.setBounds(bounds);
+  }
+
   // Opens developer tools for the current BrowserView (if any)
   openDevTools() {
     this.view?.webContents.openDevTools({ mode: "undocked" });

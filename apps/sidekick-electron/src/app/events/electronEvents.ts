@@ -15,7 +15,7 @@ import {
   StoreKey,
   UpdateOpenChannelUser
 } from "@commure/sidekick-utils";
-import { app, dialog, ipcMain, Notification, shell } from "electron";
+import { app, dialog, ipcMain, Notification, Rectangle, shell } from "electron";
 import { v4 as uuidv4 } from "uuid";
 
 import * as channels from "../api/channels";
@@ -147,6 +147,10 @@ channels.CloseDevToolsBrowserViewChannel.setHandler(async () =>
 
 channels.SetVisibleBrowserViewChannel.setHandler(async (visible: boolean) =>
   browserViewManager.setVisibility(visible)
+);
+
+channels.SetBoundsBrowserViewChannel.setHandler(async (bounds: Rectangle) =>
+  browserViewManager.setBounds(bounds)
 );
 
 channels.OpenBrowserViewChannel.setHandler(

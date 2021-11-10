@@ -6,6 +6,7 @@ import {
   APP_TRANSITION,
   PROJECT_ERROR
 } from "@app/screens/AppLaunch/constants";
+import { useStore } from "@app/StoreContext";
 import {
   ExpectedLocationState,
   OpenChannelApps
@@ -23,6 +24,7 @@ const checkFolderContents = (folder: string[]) => {
 };
 
 export const SidekickApp: React.FC = () => {
+  const store = useStore();
   const history = useHistory();
   const location = useLocation<ExpectedLocationState>();
   const { path, appInfo, position } = location.state;
@@ -46,6 +48,13 @@ export const SidekickApp: React.FC = () => {
     electronWindow.setVisibleBrowserView(false);
     setAppToUninstall(appToUninstall);
   };
+
+  useEffect(() => {
+    const bounds = createAppViewBoundaries(appRemoteBodyId);
+    if (bounds) {
+      electronWindow?.setBoundsBrowserView(bounds);
+    }
+  }, [store?.isOffline]);
 
   useEffect(() => {
     const validatePath = async () => {

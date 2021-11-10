@@ -13,6 +13,7 @@ import {
   StoredDevelopers,
   UpdateOpenChannelUser
 } from "@commure/sidekick-utils";
+import { Rectangle } from "electron";
 
 import {
   IpcMainInvocationChannel,
@@ -94,6 +95,10 @@ export const CloseDevToolsBrowserViewChannel = new IpcMainInvocationChannel<
 export const SetVisibleBrowserViewChannel = new IpcMainInvocationChannel<
   (visible: boolean) => Promise<void>
 >("setVisibleBrowserView");
+
+export const SetBoundsBrowserViewChannel = new IpcMainInvocationChannel<
+  (bounds: Rectangle) => Promise<void>
+>("setBoundsBrowserView");
 
 export const OpenBrowserViewChannel = new IpcMainInvocationChannel<
   (options: CreateBrowserViewOptions) => Promise<void>

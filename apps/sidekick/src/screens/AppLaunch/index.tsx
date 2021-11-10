@@ -20,6 +20,8 @@ import { useHistory, useLocation } from "react-router-dom";
 
 import { createAppViewBoundaries, readSidekickInfo } from "../helpers";
 
+const electronWindow = window?.electron;
+
 export const AppLaunch: React.FC = () => {
   const store = useStore();
   const { state: { paths, position } = { paths: store?.localApps[0].path } } =
@@ -38,7 +40,7 @@ export const AppLaunch: React.FC = () => {
       return;
     }
 
-    window.electron.openBrowserView({
+    electronWindow?.openBrowserView({
       type: "app",
       url: `http://localhost:${port}`,
       devTools: true,
@@ -83,7 +85,7 @@ export const AppLaunch: React.FC = () => {
         addError(ERROR_FOLDER);
         return;
       }
-      const folderContents = await window.electron?.readDirectoryContents(path);
+      const folderContents = await electronWindow?.readDirectoryContents(path);
 
       if (!validateProject(folderContents)) {
         addError(PROJECT_ERROR);
@@ -101,9 +103,16 @@ export const AppLaunch: React.FC = () => {
   );
 
   useEffect(() => {
+    const bounds = createAppViewBoundaries(appLocalBodyId);
+    if (bounds) {
+      electronWindow?.setBoundsBrowserView(bounds);
+    }
+  }, [store?.isOffline]);
+
+  useEffect(() => {
     if (paths) {
       onFolderSelected(paths).catch(e => console.error(e));
-      window.electron?.setListenerForDevServerUp(log => {
+      electronWindow?.setListenerForDevServerUp(log => {
         setLoading(!isServerUp.current);
         if (log) preloadPage(log);
       });
@@ -112,10 +121,10 @@ export const AppLaunch: React.FC = () => {
     // This is the component cleanup.
     return () => {
       if (isServerUp.current) {
-        window.electron?.closeDevToolsBrowserView();
-        window.electron?.closeBrowserView();
+        electronWindow?.closeDevToolsBrowserView();
+        electronWindow?.closeBrowserView();
       }
-      window.electron?.killDevServer().then(() => (isServerUp.current = false));
+      electronWindow?.killDevServer().then(() => (isServerUp.current = false));
     };
   }, [onFolderSelected, paths, preloadPage, retryToggle]);
 
@@ -134,7 +143,7 @@ export const AppLaunch: React.FC = () => {
   };
 
   const startServer = (path: string) => {
-    window.electron?.startLocalServer(["npm", "run", "dev"], {
+    electronWindow?.startLocalServer(["npm", "run", "dev"], {
       cwd: path
     });
   };
@@ -145,11 +154,11 @@ export const AppLaunch: React.FC = () => {
 
   const handleOpenDevTools = () => {
     if (!isServerUp.current) return;
-    window.electron?.openDevToolsBrowserView();
+    electronWindow?.openDevToolsBrowserView();
   };
 
   const handleReload = () => {
-    window.electron?.reloadBrowserView();
+    electronWindow?.reloadBrowserView();
   };
 
   const handleTryAgain = () => {
