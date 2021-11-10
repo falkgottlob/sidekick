@@ -1,4 +1,4 @@
-.login-wrapper {
+.sk-login {
   box-sizing: border-box;
   text-align: center;
   display: flex;
@@ -12,38 +12,38 @@
   font-weight: 600;
   line-height: 18px;
   letter-spacing: 0.2px;
-  color: #ffffff;
-  .welcome-text {
+  color: color(neutral, white);
+
+  &__text {
     font-size: 18px;
     line-height: 24px;
   }
 
-  &-loading {
+  &__loading {
     display: flex;
     align-items: center;
     justify-content: center;
     height: 100%;
   }
 
-  .login-button {
-    &_google {
-      cursor: pointer;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      justify-content: center;
-      height: 40px;
-      margin-top: 10px;
-      border: none;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 0.2px;
-      background-color: #ffffff;
-      color: color(neutral, 800);
-      .google-logo {
-        padding-right: 10px;
-      }
+  &__button {
+    cursor: pointer;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+    background-color: color(neutral, white);
+    color: color(neutral, 800);
+
+    &-logo {
+      padding-right: 10px;
     }
   }
 }

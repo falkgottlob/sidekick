@@ -41,10 +41,10 @@ export const App: React.FC = () => {
   const isWindows = platform !== "darwin" && platform?.includes("win");
 
   const baseClassNames = [
-    "sidekick-body",
-    hidden && "sidekick-body-hidden",
-    instant && "sidekick-instant-transistion",
-    isWindows && "is-windows"
+    "sk-body",
+    hidden && "sk-body--hidden",
+    instant && "sk-body--instant-transition",
+    isWindows && "sk-body--windows"
   ]
     .filter(name => Boolean(name)) // Remove falsy values
     .join(" ");

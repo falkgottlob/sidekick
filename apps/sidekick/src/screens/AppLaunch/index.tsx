@@ -18,7 +18,7 @@ import { AppInfo } from "@commure/sidekick-utils";
 import { motion } from "framer-motion";
 import { useHistory, useLocation } from "react-router-dom";
 
-import { readSidekickInfo } from "../helpers";
+import { createAppViewBoundaries, readSidekickInfo } from "../helpers";
 
 export const AppLaunch: React.FC = () => {
   const store = useStore();
@@ -30,6 +30,7 @@ export const AppLaunch: React.FC = () => {
   const [appInfo, setAppInfo] = useState<AppInfo | undefined>();
   const [retryToggle, setRetryToggle] = useState<boolean>(false);
   const isServerUp = useRef<boolean>(false);
+  const appLocalBodyId = "sk-app-local-body";
 
   const loadServedPage = useCallback((port: string) => {
     if (!port) {
@@ -40,7 +41,8 @@ export const AppLaunch: React.FC = () => {
     window.electron.openBrowserView({
       type: "app",
       url: `http://localhost:${port}`,
-      devTools: true
+      devTools: true,
+      viewBounds: createAppViewBoundaries(appLocalBodyId)
     });
   }, []);
 
@@ -174,11 +176,11 @@ export const AppLaunch: React.FC = () => {
     <motion.div
       className="sk-app-local"
       initial={{
-        height: 99,
+        flex: 0,
         y: position?.y || 0
       }}
       animate={{
-        height: "calc(100vh - 48px)",
+        flex: 1,
         y: 0,
         transition: APP_TRANSITION
       }}
@@ -190,7 +192,10 @@ export const AppLaunch: React.FC = () => {
         onOpenDevTools={handleOpenDevTools}
         hideRuntimeActions={loading === undefined || loading || !!errorMessage}
       />
-      <AppDeveloperBody isLoading={loading === undefined || loading} />
+      <AppDeveloperBody
+        identifier={appLocalBodyId}
+        isLoading={loading === undefined || loading}
+      />
     </motion.div>
   );
 };

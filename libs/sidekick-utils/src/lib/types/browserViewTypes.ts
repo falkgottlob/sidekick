@@ -1,3 +1,5 @@
+import type { Rectangle } from "electron";
+
 export type CreateBrowserViewOptions = {
   // Determines which preload script (if any) should be used
   // as well as the BrowserView's dimensions
@@ -8,4 +10,7 @@ export type CreateBrowserViewOptions = {
 
   // Enable developer tools?
   devTools?: boolean;
+
+  // Optional view bounds for browser view creation
+  viewBounds?: Rectangle;
 };

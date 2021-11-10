@@ -4,7 +4,7 @@ import { OfflineCard } from "@app/components/OfflineCard";
 import { useStore } from "@app/StoreContext";
 
 export const OfflineAlert: React.FC = () => {
-  const [cardVisible, setCardVisible] = useState(true);
+  const [cardVisible, setCardVisible] = useState(false);
   const store = useStore();
 
   const handleDismiss = () => {
