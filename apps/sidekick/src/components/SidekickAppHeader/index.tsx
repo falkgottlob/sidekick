@@ -15,7 +15,9 @@ interface Props {
   popover?: Popover;
   onRemove?: () => void;
 }
-const BASE_CLASS = "sidekick-app-header";
+
+const BASE_CLASS = "sk-app-remote__header";
+
 export const SidekickAppHeader: React.FC<Props> = ({
   onClose,
   headerInfo,
@@ -36,27 +38,27 @@ export const SidekickAppHeader: React.FC<Props> = ({
 
   return (
     <div className={BASE_CLASS} data-testid={BASE_CLASS}>
-      <div className={`${BASE_CLASS}__header`}>
+      <div className={`${BASE_CLASS}-wrapper`}>
         {icon && (
-          <div className={`${BASE_CLASS}__icon`}>
+          <div className={`${BASE_CLASS}-icon`}>
             {icon === "default" ? (
-              <IconApp className={`${BASE_CLASS}__icon-image`} />
+              <IconApp className={`${BASE_CLASS}-icon-image`} />
             ) : (
               <img
-                className={`${BASE_CLASS}__icon-image`}
+                className={`${BASE_CLASS}-icon-image`}
                 src={icon}
                 alt="App card icon"
               />
             )}
           </div>
         )}
-        <div className={`${BASE_CLASS}__content`}>
-          <div className={`${BASE_CLASS}__content-main`}>
-            <div className={`${BASE_CLASS}__info`}>
-              <p className={`${BASE_CLASS}__name`}>{name}</p>
+        <div className={`${BASE_CLASS}-content`}>
+          <div className={`${BASE_CLASS}-content-main`}>
+            <div className={`${BASE_CLASS}-info`}>
+              <p className={`${BASE_CLASS}-name`}>{name}</p>
               <p
-                className={`${BASE_CLASS}__category`}
-                data-testid={`${BASE_CLASS}__category`}
+                className={`${BASE_CLASS}-category`}
+                data-testid={`${BASE_CLASS}-category`}
               >
                 {category}
               </p>
@@ -64,7 +66,7 @@ export const SidekickAppHeader: React.FC<Props> = ({
           </div>
         </div>
 
-        <div className={`${BASE_CLASS}__icons`}>
+        <div className={`${BASE_CLASS}-icons`}>
           <CardMenu
             onAbout={aboutApp && handleAboutInfo}
             id={appId}
@@ -73,8 +75,8 @@ export const SidekickAppHeader: React.FC<Props> = ({
             popover={popover}
           />
           <SkButton
-            className={`${BASE_CLASS}__close-icon`}
-            ariaLabel={`${BASE_CLASS}__close-icon`}
+            className={`${BASE_CLASS}-close-icon`}
+            ariaLabel={`${BASE_CLASS}-close-icon`}
             onClick={onClose}
             isIconOnly
             icon="CLOSE"

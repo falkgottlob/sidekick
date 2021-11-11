@@ -65,7 +65,8 @@ describe("Setting page", () => {
             localApps: [],
             installedApps: [],
             installLocations: {},
-            updateUserTerms: false
+            updateUserTerms: false,
+            execOfflineAction: false
           }}
         >
           <Settings />
