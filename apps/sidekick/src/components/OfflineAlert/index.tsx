@@ -10,13 +10,9 @@ export const OfflineAlert: React.FC = () => {
   const store = useStore();
 
   useEffect(() => {
-    if (store?.execOfflineAction) {
-      setExecOfflineAction(store?.execOfflineAction);
-    }
-    if (store?.isOffline) {
-      setIsOffline(store?.isOffline);
-    }
-  }, [store]);
+    setExecOfflineAction(store?.execOfflineAction || false);
+    setIsOffline(store?.isOffline || false);
+  }, [store?.isOffline, store?.execOfflineAction]);
 
   const handleDismiss = () => {
     setExecOfflineAction(false);

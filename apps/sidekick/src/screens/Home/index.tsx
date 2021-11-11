@@ -17,14 +17,20 @@ import {
 } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
-const handleOpenAppStore = () => window.electron.openAppStore();
-
 export const Home: React.FC = () => {
   const [userInfo, setUserInfo] = useState<OpenChannelUserObject>({});
   const [loading, setLoading] = useState(true);
   const [updateTerms, setUpdateTerms] = useState(false);
   const store = useStore();
   const history = useHistory();
+
+  const handleOpenAppStore = () => {
+    if (store?.isOffline) {
+      window.electron.updateReactStoreValue(StoreKey.EXEC_OFFLINE_ACTION, true);
+    } else {
+      window.electron.openAppStore();
+    }
+  };
 
   useEffect(() => {
     if (!store?.authenticatedWithGoogle) {
