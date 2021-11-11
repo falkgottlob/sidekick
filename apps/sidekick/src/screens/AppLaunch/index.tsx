@@ -107,7 +107,7 @@ export const AppLaunch: React.FC = () => {
     if (bounds) {
       electronWindow?.setBoundsBrowserView(bounds);
     }
-  }, [store?.isOffline]);
+  }, [store?.isOffline, store?.execOfflineAction]);
 
   useEffect(() => {
     if (paths) {

@@ -54,7 +54,7 @@ export const SidekickApp: React.FC = () => {
     if (bounds) {
       electronWindow?.setBoundsBrowserView(bounds);
     }
-  }, [store?.isOffline]);
+  }, [store?.isOffline, store?.execOfflineAction]);
 
   useEffect(() => {
     const validatePath = async () => {

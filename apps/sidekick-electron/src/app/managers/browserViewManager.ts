@@ -65,7 +65,7 @@ class BrowserViewManager {
 
   // Set the browser vie bounds manually
   setBounds(bounds: Rectangle) {
-    this.currentView?.browserView.setBounds(bounds);
+    this.view?.setBounds(bounds);
   }
 
   // Opens developer tools for the current BrowserView (if any)
@@ -86,7 +86,7 @@ class BrowserViewManager {
 
   // Reloads the page in the current BrowserView (if any)
   reload() {
-    this.currentView?.browserView.webContents.reload();
+    this.view?.webContents.reload();
   }
 }
 
