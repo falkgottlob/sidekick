@@ -14,13 +14,14 @@ jest.mock("react-router-dom", () => ({
 const appInfo = {
   app: {
     appId: "1232323",
-    name: "testingApp",
+    name: "Testing App",
     customData: {
       categories: ["Productivity", "Development"]
     }
   },
   aboutApp: jest.fn()
 };
+
 beforeEach(async () => {
   await act(async () => {
     render(
@@ -52,7 +53,7 @@ describe("Sidekick app menu display", (): void => {
 
   it("should display app name", () => {
     const { getByText } = screen;
-    expect(getByText("testingApp")).toBeInTheDocument();
+    expect(getByText("Testing App")).toBeInTheDocument();
   });
 
   it("should display the first app category only", () => {

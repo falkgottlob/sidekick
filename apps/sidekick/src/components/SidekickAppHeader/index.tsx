@@ -18,17 +18,16 @@ interface Props {
 const BASE_CLASS = "sidekick-app-header";
 export const SidekickAppHeader: React.FC<Props> = ({
   onClose,
-  headerInfo = {},
+  headerInfo,
   popover = Popover.LEFT,
   onRemove
 }) => {
   const { aboutApp, app } = headerInfo;
   const location = useLocation();
+  const { name, appId, customData } = app || {};
 
-  const icon = app?.customData?.icon
-    ? `https:${app?.customData?.icon}`
-    : undefined;
-  const category = app?.customData?.categories?.[0] || "";
+  const icon = customData?.icon && `https:${customData?.icon}`;
+  const category = customData?.categories?.[0] || "";
 
   const handleAboutInfo = () => {
     window.electron.setVisibleBrowserView(false);
@@ -54,7 +53,7 @@ export const SidekickAppHeader: React.FC<Props> = ({
         <div className={`${BASE_CLASS}__content`}>
           <div className={`${BASE_CLASS}__content-main`}>
             <div className={`${BASE_CLASS}__info`}>
-              <p className={`${BASE_CLASS}__name`}>{app?.name}</p>
+              <p className={`${BASE_CLASS}__name`}>{name}</p>
               <p
                 className={`${BASE_CLASS}__category`}
                 data-testid={`${BASE_CLASS}__category`}
@@ -68,7 +67,7 @@ export const SidekickAppHeader: React.FC<Props> = ({
         <div className={`${BASE_CLASS}__icons`}>
           <CardMenu
             onAbout={aboutApp && handleAboutInfo}
-            id={app?.appId}
+            id={appId}
             onRemove={onRemove}
             removalType={AppRemovalType.UNINSTALL}
             popover={popover}
