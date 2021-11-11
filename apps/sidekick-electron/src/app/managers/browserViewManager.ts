@@ -63,7 +63,7 @@ class BrowserViewManager {
     }
   }
 
-  // Set the browser vie bounds manually
+  // Set the browser view bounds manually
   setBounds(bounds: Rectangle) {
     this.view?.setBounds(bounds);
   }
