@@ -85,7 +85,7 @@ export const AboutApp = () => {
       <div className={`${BASE_CLASS}__footer`}>
         <SkButton
           // TODO - WHEN EVERYTHING IS LIKE THIS
-          onClick={() => history.push("/home")}
+          onClick={() => history.goBack()}
           fit="loose"
           variant="secondary"
           data-testid="sk-settings-quit"

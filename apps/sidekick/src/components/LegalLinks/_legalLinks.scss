@@ -1,0 +1,19 @@
+%common-link-properties {
+  cursor: pointer;
+  text-decoration: none;
+  color: color(primary, 400);
+  border: none;
+  background: transparent;
+  padding-left: 1px;
+  padding-right: 0;
+}
+.terms-link {
+  &--link-small {
+    @extend %common-link-properties;
+    @extend %body-semibold-12-16;
+  }
+  &--link-large {
+    @extend %common-link-properties;
+    @extend %body-semibold-14-18;
+  }
+}

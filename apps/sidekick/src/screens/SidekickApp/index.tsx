@@ -55,15 +55,13 @@ export const SidekickApp: React.FC = () => {
           ? pathInput.split("file://")[1]
           : pathInput.split("file:///")[1];
       try {
-        const folderContents = await electronWindow?.ipcRendererInvoke(
-          "readDirectoryContents",
+        const folderContents = await electronWindow?.readDirectoryContents(
           pathToValidate
         );
-        const verifiedHash = await electronWindow?.ipcRendererInvoke(
-          "checkHashedValue",
+        const verifiedHash = await electronWindow?.checkHashedValue(
           pathToValidate,
           appDetails.safeName?.[0],
-          appDetails.version
+          String(appDetails.version)
         );
         if (verifiedHash.status !== "200") {
           addError(
@@ -105,17 +103,17 @@ export const SidekickApp: React.FC = () => {
         validatePath(pathToInstalledApp, installedApp).catch(e =>
           console.error(e)
         );
-        electronWindow?.receiveMessage("did-finish-load", () => {
+        electronWindow?.setListenerForDidFinishLoad(() => {
           setLoading(false);
         });
-        electronWindow?.receiveMessage("did-fail-load", (error: unknown[]) => {
+        electronWindow?.setListenerForDidFailLoad((error: unknown[]) => {
           const [[errorMessage]] = error as [string[], string];
           addError(errorMessage);
         });
       }
       return () => {
-        electronWindow?.unsubscribeIpc("did-finish-load");
-        electronWindow?.unsubscribeIpc("did-fail-load");
+        electronWindow?.removeListenerForDidFinishLoad();
+        electronWindow?.removeListenerForDidFailLoad();
       };
     })();
   }, [store, validatePath, appId, addError, retryToggle]);

@@ -9,7 +9,8 @@ const NOT_AUTHENTICATED: ReactStore = {
   installLocations: {},
   installedApps: [],
   localApps: [],
-  authenticatedWithOpenChannel: false
+  authenticatedWithOpenChannel: false,
+  updateUserTerms: false
 };
 
 const AUTHENTICATED: ReactStore = {
@@ -18,17 +19,22 @@ const AUTHENTICATED: ReactStore = {
   openChannelUserInfo: {}
 };
 
-let updateStoreCallback: (store: unknown[]) => void;
+const UPDATE_TERMS: ReactStore = {
+  ...NOT_AUTHENTICATED,
+  updateUserTerms: true
+};
+
+let updateStoreCallback: (newStoreValues: ReactStore | undefined) => void;
 
 beforeAll(() => {
   window.electron = {
     ...window.electron,
     openAppStore: jest.fn(),
+    logout: jest.fn(),
     fetchReactStore: jest.fn(async () => NOT_AUTHENTICATED),
-    electronToReact: jest.fn(
-      (_event, callback) =>
-        (updateStoreCallback = callback as typeof updateStoreCallback)
-    )
+    setListenerForUpdateStore: jest.fn(listener => {
+      updateStoreCallback = listener;
+    })
   };
 });
 
@@ -50,10 +56,29 @@ describe("Home", (): void => {
 
   it("should click Explore Sidekick Apps button opens app store", () => {
     act(() => {
-      updateStoreCallback([AUTHENTICATED]);
+      updateStoreCallback(AUTHENTICATED);
     });
     const { getByText } = render(<Home />);
     fireEvent.click(getByText("Explore Sidekick Apps"));
     expect(window.electron.openAppStore).toHaveBeenCalled();
+  });
+});
+
+describe("When updateUserTerms is true", () => {
+  beforeEach(() => {
+    act(() => {
+      updateStoreCallback(UPDATE_TERMS);
+    });
+  });
+
+  it("should render TermsModal if updateUserTerms is true", () => {
+    const { getByTestId } = render(<Home />);
+    expect(getByTestId("terms-modal")).toBeInTheDocument();
+  });
+
+  it("should logout if updateUserTerms is true and Cancel is pressed", () => {
+    const { getByText } = render(<Home />);
+    fireEvent.click(getByText("Cancel"));
+    expect(window.electron.logout).toHaveBeenCalled();
   });
 });

@@ -6,6 +6,7 @@ import { ElectronEvents, SquirrelEvents } from "./app/events";
 // App depends on ElectronEvents
 // eslint-disable-next-line import/order
 import { App } from "./app/app";
+import * as OfflineChecker from "./app/utils/helpers/offlineChecker";
 // import { fibonacci } from "@commure/bluejay";
 
 export class Main {
@@ -18,6 +19,9 @@ export class Main {
 
   static bootstrapApp() {
     App.main();
+
+    OfflineChecker.checkOfflineStatus();
+    setInterval(() => OfflineChecker.checkOfflineStatus(), 1000 * 60);
   }
 
   static bootstrapAppEvents() {

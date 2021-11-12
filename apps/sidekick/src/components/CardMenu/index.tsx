@@ -2,29 +2,25 @@ import React, { useEffect, useState, useRef } from "react";
 
 import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 import { AppRemovalType, Popover } from "@commure/sidekick-utils";
-import { useHistory } from "react-router-dom";
 
 const BASE_CLASS = "card-menu";
 
 interface CardMenuProps {
   onAbout?: () => void;
-  id: string;
   removalType?: AppRemovalType;
   popover?: Popover;
   displayAbout?: boolean;
-  onDeleteLocalApp?: (appId: string) => void;
+  onRemovalActionClicked?: () => void;
 }
 export const CardMenu: React.FC<CardMenuProps> = ({
   onAbout,
-  id,
   displayAbout,
   removalType = AppRemovalType.DELETE,
   popover = Popover.BOTTOM,
-  onDeleteLocalApp
+  onRemovalActionClicked
 }) => {
   const node = useRef<HTMLDivElement>(null);
   const [menuState, setMenuState] = useState(false);
-  const history = useHistory();
 
   const getToggleButtonClass = () => {
     const toggleButtonClass = `${BASE_CLASS}__action`;
@@ -41,17 +37,12 @@ export const CardMenu: React.FC<CardMenuProps> = ({
   const handleRemove = (e: React.MouseEvent) => {
     e.stopPropagation();
     setMenuState(!menuState);
-    if (removalType === AppRemovalType.UNINSTALL) {
-      history.push(`/app/${id}/uninstall`);
-    } else {
-      onDeleteLocalApp?.(id);
-    }
+    onRemovalActionClicked?.();
   };
 
   const handleAboutClick = (e: React.MouseEvent) => {
     e.stopPropagation();
     onAbout?.();
-    history.push(`/app/${id}/about`);
   };
 
   const handleOutsideClick = (e: Event) => {

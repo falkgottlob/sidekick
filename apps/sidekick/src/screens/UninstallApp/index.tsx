@@ -8,6 +8,16 @@ import { useHistory, useParams } from "react-router-dom";
 
 const BASE_CLASS = "sk-uninstall-app";
 
+function isRecord(val: unknown): val is Record<string, unknown> {
+  return typeof val === "object" && val !== null;
+}
+
+function hasErrors(
+  val: unknown
+): val is { errors: Array<Record<string, unknown>> } {
+  return isRecord(val) && "errors" in val && Array.isArray(val.errors);
+}
+
 export const UninstallApp = () => {
   const [uninstalling, setUninstalling] = useState(false);
   const [error, setError] = useState("");
@@ -21,7 +31,6 @@ export const UninstallApp = () => {
     const app = store?.installedApps.filter(appDetails => {
       return appDetails.appId === appId;
     });
-
     if (app) {
       setBetaAppToUninstall(app[0]);
     }
@@ -29,17 +38,26 @@ export const UninstallApp = () => {
 
   const handleUninstall = async () => {
     setUninstalling(true);
-    const response = await window.electron?.ipcRendererInvoke(
-      "uninstallApp",
-      betaAppToUninstall
-    );
+    let response;
+    if (betaAppToUninstall)
+      response = await window.electron?.uninstallApp(betaAppToUninstall);
     window.electron.closeBrowserView();
     setUninstalling(false);
+    if (!isRecord(response)) {
+      throw new Error("Uninstall App response was not an object, ABORT!");
+    }
     if (response.ownershipId) {
-      window.electron?.ipcRendererInvoke("reloadAppStore");
+      window.electron?.reloadAppStore();
       history.push("/home");
-    } else if (response?.errors[0]?.message || response?.status !== 200) {
-      setError(response?.errors[0]?.message || "No additional information");
+    } else if (
+      (hasErrors(response) && response?.errors[0]?.message) ||
+      response?.status !== 200
+    ) {
+      setError(
+        (hasErrors(response) &&
+          (response?.errors[0]?.message as string | undefined)) ||
+          "No additional information"
+      );
     }
   };
 

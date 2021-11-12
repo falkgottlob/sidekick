@@ -1,10 +1,20 @@
 import React, { useEffect, useState } from "react";
 
-import { InstalledApps, LocalApps } from "@app/components";
+import {
+  InstalledApps,
+  LocalApps,
+  TermsModal,
+  NewTermsAndConditions
+} from "@app/components";
 import { EmptyState } from "@app/components/EmptyState";
+import { AGREE_TO_TERMS } from "@app/static";
 import { useStore } from "@app/StoreContext";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
-import { OpenChannelUserObject, UserRole } from "@commure/sidekick-utils";
+import {
+  OpenChannelUserObject,
+  UserRole,
+  StoreKey
+} from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
 const handleOpenAppStore = () => window.electron.openAppStore();
@@ -12,6 +22,7 @@ const handleOpenAppStore = () => window.electron.openAppStore();
 export const Home: React.FC = () => {
   const [userInfo, setUserInfo] = useState<OpenChannelUserObject>({});
   const [loading, setLoading] = useState(true);
+  const [updateTerms, setUpdateTerms] = useState(false);
   const store = useStore();
   const history = useHistory();
 
@@ -19,7 +30,10 @@ export const Home: React.FC = () => {
     if (!store?.authenticatedWithGoogle) {
       history?.replace("/");
     }
-
+    if (store?.updateUserTerms) {
+      setUpdateTerms(true);
+      setLoading(false);
+    }
     if (store?.authenticatedWithOpenChannel && store?.openChannelUserInfo) {
       setLoading(false);
       setUserInfo(store.openChannelUserInfo as OpenChannelUserObject);
@@ -31,6 +45,32 @@ export const Home: React.FC = () => {
       <div className="sk-home--loading" data-testid="loader">
         <SkLoader />
       </div>
+    );
+  }
+  const onCloseTerms = () => {
+    setLoading(true);
+    window.electron.logout();
+    setUpdateTerms(false);
+  };
+
+  const acceptNewTerms = async () => {
+    try {
+      // TODO: determine if we will use window.electron?.updateOpenChannelUserData or another method blocked by PLAT2-9700
+      window.electron.updateReactStoreValue(StoreKey.UPDATE_TERMS, false);
+      setUpdateTerms(false);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  if (updateTerms) {
+    return (
+      <TermsModal
+        acceptAction={acceptNewTerms}
+        acceptButtonText={AGREE_TO_TERMS}
+        closeModal={onCloseTerms}
+        modalContents={NewTermsAndConditions}
+      />
     );
   }
 

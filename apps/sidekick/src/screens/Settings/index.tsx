@@ -1,7 +1,13 @@
 import React, { useLayoutEffect, useState, useEffect } from "react";
 
-import { SettingsBlurb, LogOutCard, DeveloperProgram } from "@app/components";
 import {
+  SettingsBlurb,
+  LogOutCard,
+  TermsModal,
+  DeveloperProgram
+} from "@app/components";
+import {
+  DEVELOPER_AGREEMENT_TEXT,
   PRIVACY_POLICY_URL,
   SIDEKICK_VERSION,
   TERMS_AND_CONDITIONS_URL,
@@ -95,8 +101,28 @@ export const Settings: React.FC = () => {
     history.replace("/");
   };
 
+  const changeToDeveloperRole = async () => {
+    try {
+      await window.electron?.updateOpenChannelUserData({
+        sidekickRole: UserRole.DEVELOPER,
+        // TODO: PLAT2-7752 store data on a per device basis
+        acceptedDeveloperTos: true
+      });
+      onCloseDeveloperModal();
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   if (developerModal) {
-    return <DeveloperProgram closeModal={onCloseDeveloperModal} />;
+    return (
+      <TermsModal
+        acceptAction={changeToDeveloperRole}
+        acceptButtonText={DEVELOPER_AGREEMENT_TEXT}
+        closeModal={onCloseDeveloperModal}
+        modalContents={DeveloperProgram}
+      />
+    );
   }
 
   return (

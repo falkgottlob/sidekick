@@ -34,6 +34,11 @@ export const SidekickAppHeader: React.FC<SidekickAppHeaderProps> = ({
     history.push(`/app/${id}/about`);
   };
 
+  const goToUninstall = () => {
+    window.electron.setVisibleBrowserView(false);
+    history.push(`/app/${id}/uninstall`);
+  };
+
   return (
     <div className={BASE_CLASS}>
       <div className={`${BASE_CLASS}__header`}>
@@ -62,9 +67,9 @@ export const SidekickAppHeader: React.FC<SidekickAppHeaderProps> = ({
         <div className={`${BASE_CLASS}__icons`}>
           <CardMenu
             onAbout={handleAboutInfo}
-            id={id}
             displayAbout={displayAbout}
             removalType={AppRemovalType.UNINSTALL}
+            onRemovalActionClicked={goToUninstall}
             popover={popover}
           />
           <SkButton

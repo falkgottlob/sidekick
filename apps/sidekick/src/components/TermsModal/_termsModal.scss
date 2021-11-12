@@ -1,0 +1,44 @@
+$terms-modal-margin: 16px;
+
+.terms-modal {
+  background: white;
+  margin: $terms-modal-margin;
+  height: calc(100vh - #{$title-bar-height} - #{$terms-modal-margin * 2});
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  padding-top: 36px;
+
+  &__footer {
+    border-top: 1px solid #ecf0fe;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px;
+
+    sk-button {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+
+    &-section {
+      @extend %body-regular-12-16;
+      display: flex;
+      align-items: flex-start;
+      padding: 16px 0;
+      width: 100%;
+
+      &--text {
+        @extend %body-regular-12-16;
+        margin: 0;
+        padding-left: 5px;
+      }
+      input {
+        margin-top: 18px;
+      }
+    }
+  }
+}

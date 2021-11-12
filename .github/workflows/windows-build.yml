@@ -1,9 +1,27 @@
-name: Windows Build
+name: Build Windows
 on:
   # Allow manual trigger
   workflow_dispatch:
   # Allow execution from another workflow
   workflow_call:
+    inputs:
+      cache-key:
+        description: Identifier for the cached artifact
+        type: string
+        required: true
+      cache-path:
+        description: Path for the cached artifact
+        type: string
+        required: true
+    secrets:
+      google-client-id:
+        required: true
+      google-client-secret:
+        required: true
+      sumo-log-endpoint:
+        required: true
+      cloudsmith-entitlement-token:
+        required: true
 
 jobs:
   build:
@@ -11,6 +29,39 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v2
-
-      - name: Run a one-line script
-        run: echo Hello, windows world!
+      - uses: actions/setup-node@master
+        with:
+          node-version: 14
+          cache: "yarn"
+      - name: Get yarn cache directory path
+        id: yarn-cache-dir-path
+        run: echo "::set-output name=dir::$(yarn cache dir)"
+      - uses: actions/cache@v2
+        id: yarn-cache # use this to check for `cache-hit` (`steps.yarn-cache.outputs.cache-hit != 'true'`)
+        with:
+          path: ${{ steps.yarn-cache-dir-path.outputs.dir }}
+          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-yarn-
+      - name: Install dependencies
+        run: yarn --froze-lockfile
+      - name: Update envs
+        run: yarn update:envs
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.google-client-id}}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.google-client-secret }}
+          SUMO_LOG_ENDPOINT: ${{ secrets.sumo-log-endpoint }}
+          CLOUDSMITH_ENTITLEMENT_TOKEN: ${{ secrets.cloudsmith-entitlement-token }}
+      - name: Build
+        run: yarn make
+      # This step is needed to enable the Linux job (cloudsmith-windows-upload)
+      # to access this cache created on Windows.
+      # Issue: https://github.com/actions/cache/issues/576#issuecomment-830796954
+      - name: Use GNU tar instead BSD tar
+        shell: cmd
+        run: echo C:\Program Files\Git\usr\bin>>"%GITHUB_PATH%"
+      - name: Cache Artifacts
+        uses: actions/cache@v2
+        with:
+          path: ${{ inputs.cache-path }}
+          key: ${{ inputs.cache-key }}

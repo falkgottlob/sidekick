@@ -38,6 +38,14 @@ export const InstalledApps: React.FC = () => {
     routeToInstalledApp(pathToInstalledApp, app, position);
   };
 
+  const showUninstall = (appId: string) => {
+    history.push(`/app/${appId}/uninstall`);
+  };
+
+  const goToAbout = (appId: string) => {
+    history.push(`/app/${appId}/about`);
+  };
+
   const GetInstalledAppView = () => {
     const apps: { appName: string; card: JSX.Element }[] = (
       store?.installedApps ?? []
@@ -46,8 +54,8 @@ export const InstalledApps: React.FC = () => {
       card: (
         <AppCard
           key={installedApp.appId}
-          id={installedApp.appId}
           displayAbout
+          onAboutClicked={() => goToAbout(installedApp.appId)}
           category={installedApp.customData?.categories?.[0] || ""}
           name={installedApp.name}
           icon={
@@ -57,6 +65,7 @@ export const InstalledApps: React.FC = () => {
           }
           onSelect={position => onSelect(installedApp, position)}
           removalType={AppRemovalType.UNINSTALL}
+          onRemovalActionClicked={() => showUninstall(installedApp.appId)}
         />
       )
     }));

@@ -4,7 +4,6 @@ import { IconApp, AppStatusTag, CardMenu } from "@app/components";
 import { AppStatus, AppRemovalType } from "@commure/sidekick-utils";
 
 interface AppCardProps {
-  id: string;
   name: string;
   category?: string;
   description?: string;
@@ -12,16 +11,16 @@ interface AppCardProps {
   iconNotify?: boolean;
   version?: string;
   status?: AppStatus;
-  onDeleteLocalApp?: (appId: string) => void;
+  onRemovalActionClicked?: () => void;
   onSelect?: (position: DOMRect) => void;
   removalType?: AppRemovalType;
   displayAbout?: boolean;
+  onAboutClicked?: () => void;
 }
 
 const BASE_CLASS = "app-card";
 
 export const AppCard: React.FC<AppCardProps> = ({
-  id,
   name,
   category,
   description,
@@ -31,8 +30,9 @@ export const AppCard: React.FC<AppCardProps> = ({
   status,
   onSelect,
   removalType,
-  onDeleteLocalApp,
-  displayAbout
+  onRemovalActionClicked,
+  displayAbout,
+  onAboutClicked
 }) => {
   const handleSelect = (e: React.MouseEvent<HTMLElement>) => {
     e.preventDefault();
@@ -70,10 +70,10 @@ export const AppCard: React.FC<AppCardProps> = ({
         </div>
 
         <CardMenu
+          onAbout={onAboutClicked}
           displayAbout={displayAbout}
-          id={id}
           removalType={removalType}
-          onDeleteLocalApp={onDeleteLocalApp}
+          onRemovalActionClicked={onRemovalActionClicked}
         />
       </div>
       {(version || status) && (
