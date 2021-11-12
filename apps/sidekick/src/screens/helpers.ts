@@ -21,3 +21,14 @@ export const createBrowserViewBoundaries = (
   width: window.outerWidth - baseBoundaries.width,
   height: window.innerHeight - baseBoundaries.height
 });
+
+export const createAppViewBoundaries = (containerId: string) => {
+  const elementBounds = document
+    .getElementById(containerId)
+    ?.getBoundingClientRect();
+  if (elementBounds) {
+    const { x, y, height, width } = elementBounds;
+    return { x, y, width, height: height - 10 };
+  }
+  return undefined;
+};

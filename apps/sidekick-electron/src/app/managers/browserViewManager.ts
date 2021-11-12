@@ -23,8 +23,13 @@ class BrowserViewManager {
   }
 
   // Creates a new browser view, closing any existing view first
-  create({ type, url, devTools }: CreateBrowserViewOptions) {
+  create({ type, url, devTools, viewBounds }: CreateBrowserViewOptions) {
     this.close();
+
+    const defaultViewBounds =
+      type === "app" ? getAppViewBounds : getAuthViewBounds;
+
+    const boundsCalculator = viewBounds ? () => viewBounds : defaultViewBounds;
 
     this.currentView = {
       browserView: new BrowserView({
@@ -34,7 +39,7 @@ class BrowserViewManager {
           devTools
         }
       }),
-      boundsCalculator: type === "app" ? getAppViewBounds : getAuthViewBounds
+      boundsCalculator
     };
 
     this.view?.setAutoResize({ width: false, height: true });
@@ -58,6 +63,11 @@ class BrowserViewManager {
     }
   }
 
+  // Set the browser view bounds manually
+  setBounds(bounds: Rectangle) {
+    this.view?.setBounds(bounds);
+  }
+
   // Opens developer tools for the current BrowserView (if any)
   openDevTools() {
     this.view?.webContents.openDevTools({ mode: "undocked" });
@@ -76,7 +86,7 @@ class BrowserViewManager {
 
   // Reloads the page in the current BrowserView (if any)
   reload() {
-    this.currentView?.browserView.webContents.reload();
+    this.view?.webContents.reload();
   }
 }
 

@@ -22,7 +22,8 @@ export enum StoreKey {
   REACT_STORE = "reactStore",
   TOKEN_EXPIRY = "tokenExpiry",
   UNIQUE_DEVICE_ID = "uniqueDeviceID",
-  UPDATE_TERMS = "updateUserTerms"
+  UPDATE_TERMS = "updateUserTerms",
+  EXEC_OFFLINE_ACTION = "execOfflineAction"
 }
 
 export type ElectronStore = {
@@ -44,4 +45,5 @@ export type ReactStore = {
   [StoreKey.NEW_APP_LOADING]?: string;
   [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
   [StoreKey.UPDATE_TERMS]: boolean;
+  [StoreKey.EXEC_OFFLINE_ACTION]: boolean;
 };

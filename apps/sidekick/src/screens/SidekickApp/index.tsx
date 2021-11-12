@@ -6,12 +6,15 @@ import {
   APP_TRANSITION,
   PROJECT_ERROR
 } from "@app/screens/AppLaunch/constants";
+import { useStore } from "@app/StoreContext";
 import {
   ExpectedLocationState,
   OpenChannelApps
 } from "@commure/sidekick-utils";
 import { motion } from "framer-motion";
 import { useHistory, useLocation } from "react-router-dom";
+
+import { createAppViewBoundaries } from "../helpers";
 
 const electronWindow = window?.electron;
 
@@ -20,11 +23,8 @@ const checkFolderContents = (folder: string[]) => {
   return mandatoryFiles.every(file => folder.includes(file));
 };
 
-const launchBrowserView = (path: string) => {
-  electronWindow?.openBrowserView({ type: "app", url: path });
-};
-
 export const SidekickApp: React.FC = () => {
+  const store = useStore();
   const history = useHistory();
   const location = useLocation<ExpectedLocationState>();
   const { path, appInfo, position } = location.state;
@@ -34,6 +34,7 @@ export const SidekickApp: React.FC = () => {
     OpenChannelApps | undefined
   >(undefined);
   const [retryToggle, setRetryToggle] = useState<boolean>(false);
+  const appRemoteBodyId = "sk-app-remote-body";
 
   const addError = useCallback(
     (error: string) => {
@@ -44,9 +45,16 @@ export const SidekickApp: React.FC = () => {
   );
 
   const uninstall = (appToUninstall: OpenChannelApps) => {
-    window.electron.setVisibleBrowserView(false);
+    electronWindow.setVisibleBrowserView(false);
     setAppToUninstall(appToUninstall);
   };
+
+  useEffect(() => {
+    const bounds = createAppViewBoundaries(appRemoteBodyId);
+    if (bounds) {
+      electronWindow?.setBoundsBrowserView(bounds);
+    }
+  }, [store?.isOffline, store?.execOfflineAction]);
 
   useEffect(() => {
     const validatePath = async () => {
@@ -82,7 +90,11 @@ export const SidekickApp: React.FC = () => {
           addError(PROJECT_ERROR);
           return;
         }
-        launchBrowserView(`${path}/index.html`);
+        electronWindow?.openBrowserView({
+          type: "app",
+          url: `${path}/index.html`,
+          viewBounds: createAppViewBoundaries(appRemoteBodyId)
+        });
       } catch (error) {
         addError(
           `We couldn’t load ${appInfo.app.name}. It may have an unexpected bundle type.`
@@ -131,12 +143,12 @@ export const SidekickApp: React.FC = () => {
   }
 
   const onCancelUninstall = () => {
-    window.electron.setVisibleBrowserView(true);
+    electronWindow.setVisibleBrowserView(true);
     setAppToUninstall(undefined);
   };
   const onUninstall = () => {
     setAppToUninstall(undefined);
-    window.electron.closeBrowserView();
+    electronWindow.closeBrowserView();
     history.push("app-view");
   };
 
@@ -152,11 +164,11 @@ export const SidekickApp: React.FC = () => {
         <motion.div
           className="sk-app-remote"
           initial={{
-            height: 64,
+            flex: 0,
             y: position?.y || 0
           }}
           animate={{
-            height: "calc(100vh - 48px)",
+            flex: 1,
             y: 0,
             transition: APP_TRANSITION
           }}
@@ -166,7 +178,7 @@ export const SidekickApp: React.FC = () => {
             headerInfo={appInfo}
             onRemove={() => uninstall(appInfo.app)}
           />
-          <AppDeveloperBody isLoading={loading} />
+          <AppDeveloperBody identifier={appRemoteBodyId} isLoading={loading} />
         </motion.div>
       )}
     </>

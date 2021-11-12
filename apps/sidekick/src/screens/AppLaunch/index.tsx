@@ -18,7 +18,9 @@ import { AppInfo } from "@commure/sidekick-utils";
 import { motion } from "framer-motion";
 import { useHistory, useLocation } from "react-router-dom";
 
-import { readSidekickInfo } from "../helpers";
+import { createAppViewBoundaries, readSidekickInfo } from "../helpers";
+
+const electronWindow = window?.electron;
 
 export const AppLaunch: React.FC = () => {
   const store = useStore();
@@ -30,6 +32,7 @@ export const AppLaunch: React.FC = () => {
   const [appInfo, setAppInfo] = useState<AppInfo | undefined>();
   const [retryToggle, setRetryToggle] = useState<boolean>(false);
   const isServerUp = useRef<boolean>(false);
+  const appLocalBodyId = "sk-app-local-body";
 
   const loadServedPage = useCallback((port: string) => {
     if (!port) {
@@ -37,10 +40,11 @@ export const AppLaunch: React.FC = () => {
       return;
     }
 
-    window.electron.openBrowserView({
+    electronWindow?.openBrowserView({
       type: "app",
       url: `http://localhost:${port}`,
-      devTools: true
+      devTools: true,
+      viewBounds: createAppViewBoundaries(appLocalBodyId)
     });
   }, []);
 
@@ -81,7 +85,7 @@ export const AppLaunch: React.FC = () => {
         addError(ERROR_FOLDER);
         return;
       }
-      const folderContents = await window.electron?.readDirectoryContents(path);
+      const folderContents = await electronWindow?.readDirectoryContents(path);
 
       if (!validateProject(folderContents)) {
         addError(PROJECT_ERROR);
@@ -99,9 +103,16 @@ export const AppLaunch: React.FC = () => {
   );
 
   useEffect(() => {
+    const bounds = createAppViewBoundaries(appLocalBodyId);
+    if (bounds) {
+      electronWindow?.setBoundsBrowserView(bounds);
+    }
+  }, [store?.isOffline, store?.execOfflineAction]);
+
+  useEffect(() => {
     if (paths) {
       onFolderSelected(paths).catch(e => console.error(e));
-      window.electron?.setListenerForDevServerUp(log => {
+      electronWindow?.setListenerForDevServerUp(log => {
         setLoading(!isServerUp.current);
         if (log) preloadPage(log);
       });
@@ -110,10 +121,10 @@ export const AppLaunch: React.FC = () => {
     // This is the component cleanup.
     return () => {
       if (isServerUp.current) {
-        window.electron?.closeDevToolsBrowserView();
-        window.electron?.closeBrowserView();
+        electronWindow?.closeDevToolsBrowserView();
+        electronWindow?.closeBrowserView();
       }
-      window.electron?.killDevServer().then(() => (isServerUp.current = false));
+      electronWindow?.killDevServer().then(() => (isServerUp.current = false));
     };
   }, [onFolderSelected, paths, preloadPage, retryToggle]);
 
@@ -132,7 +143,7 @@ export const AppLaunch: React.FC = () => {
   };
 
   const startServer = (path: string) => {
-    window.electron?.startLocalServer(["npm", "run", "dev"], {
+    electronWindow?.startLocalServer(["npm", "run", "dev"], {
       cwd: path
     });
   };
@@ -143,11 +154,11 @@ export const AppLaunch: React.FC = () => {
 
   const handleOpenDevTools = () => {
     if (!isServerUp.current) return;
-    window.electron?.openDevToolsBrowserView();
+    electronWindow?.openDevToolsBrowserView();
   };
 
   const handleReload = () => {
-    window.electron?.reloadBrowserView();
+    electronWindow?.reloadBrowserView();
   };
 
   const handleTryAgain = () => {
@@ -174,11 +185,11 @@ export const AppLaunch: React.FC = () => {
     <motion.div
       className="sk-app-local"
       initial={{
-        height: 99,
+        flex: 0,
         y: position?.y || 0
       }}
       animate={{
-        height: "calc(100vh - 48px)",
+        flex: 1,
         y: 0,
         transition: APP_TRANSITION
       }}
@@ -190,7 +201,10 @@ export const AppLaunch: React.FC = () => {
         onOpenDevTools={handleOpenDevTools}
         hideRuntimeActions={loading === undefined || loading || !!errorMessage}
       />
-      <AppDeveloperBody isLoading={loading === undefined || loading} />
+      <AppDeveloperBody
+        identifier={appLocalBodyId}
+        isLoading={loading === undefined || loading}
+      />
     </motion.div>
   );
 };

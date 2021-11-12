@@ -35,7 +35,7 @@ beforeEach(async () => {
 describe("SidekickApp render", (): void => {
   it("should render the app header", () => {
     const { getByTestId } = screen;
-    expect(getByTestId("sidekick-app-header")).toBeInTheDocument();
+    expect(getByTestId("sk-app-remote__header")).toBeInTheDocument();
   });
 
   it("should show loader if app is not yet loaded", () => {
@@ -47,7 +47,7 @@ describe("SidekickApp render", (): void => {
 describe("Sidekick app menu display", (): void => {
   it("should attempt to route to app-view when close is pressed", () => {
     const { getByLabelText } = screen;
-    fireEvent.click(getByLabelText("sidekick-app-header__close-icon"));
+    fireEvent.click(getByLabelText("sk-app-remote__header-close-icon"));
     expect(mockHistoryPush).toHaveBeenCalledWith("/app-view");
   });
 
@@ -58,7 +58,7 @@ describe("Sidekick app menu display", (): void => {
 
   it("should display the first app category only", () => {
     const { getByTestId } = screen;
-    expect(getByTestId("sidekick-app-header__category").innerHTML).toBe(
+    expect(getByTestId("sk-app-remote__header-category").innerHTML).toBe(
       appInfo.app.customData.categories[0]
     );
   });

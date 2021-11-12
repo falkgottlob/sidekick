@@ -3,7 +3,7 @@
   overflow: hidden;
 }
 
-.sidekick-body {
+.sk-body {
   transition: transform 0.5s ease-out;
   will-change: transform;
   border-radius: 10px;
@@ -16,7 +16,15 @@
   align-content: flex-start;
   background-image: $sidecarGradient;
 
-  .is-windows {
+  &--hidden {
+    transform: translateX(100%);
+  }
+
+  &--instant-transition {
+    transition: none;
+  }
+
+  &--windows {
     ::-webkit-scrollbar {
       width: 5px;
       background-color: transparent; /* or add it to the track */
@@ -26,12 +34,4 @@
       border-radius: 500px;
     }
   }
-}
-
-.sidekick-body-hidden {
-  transform: translateX(100%);
-}
-
-.sidekick-instant-transistion {
-  transition: none;
 }

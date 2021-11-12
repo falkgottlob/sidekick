@@ -24,6 +24,7 @@ const exposedMethods = {
   openDevToolsBrowserView: channels.OpenDevToolsBrowserViewChannel.invoke,
   closeDevToolsBrowserView: channels.CloseDevToolsBrowserViewChannel.invoke,
   setVisibleBrowserView: channels.SetVisibleBrowserViewChannel.invoke,
+  setBoundsBrowserView: channels.SetBoundsBrowserViewChannel.invoke,
 
   openBrowserView: channels.OpenBrowserViewChannel.invoke,
 
