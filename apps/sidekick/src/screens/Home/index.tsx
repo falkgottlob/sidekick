@@ -55,11 +55,16 @@ export const Home: React.FC = () => {
 
   const acceptNewTerms = async () => {
     try {
-      // TODO: determine if we will use window.electron?.updateOpenChannelUserData or another method blocked by PLAT2-9700
+      const currentTermsSha: string = store?.updateUserTerms.sha || "";
+      // update openChannel with most recent sha
       window.electron.updateOpenChannelUserData({
-        legalAgreementSha: store?.updateUserTerms.sha
+        legalAgreementSha: currentTermsSha
       });
-      console.log(store?.updateUserTerms.sha);
+      // update store to remove prompt to update terms
+      window.electron.updateReactStoreValue(StoreKey.UPDATE_TERMS, {
+        shouldUpdate: false,
+        sha: currentTermsSha
+      });
       setUpdateTerms(false);
     } catch (e) {
       console.error(e);

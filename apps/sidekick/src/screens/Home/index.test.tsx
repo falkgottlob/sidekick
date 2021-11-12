@@ -3,27 +3,16 @@ import { act, screen, render, fireEvent } from "@testing-library/react";
 
 import { Home } from ".";
 import { StoreProvider } from "../../StoreContext";
-
-const NOT_AUTHENTICATED: ReactStore = {
-  authenticatedWithGoogle: false,
-  installLocations: {},
-  installedApps: [],
-  localApps: [],
-  authenticatedWithOpenChannel: false,
-  updateUserTerms: {
-    shouldUpdate: false,
-    sha: "randomString"
-  }
-};
+import { DEFAULT_UNAUTHENTICATED_STORE } from "@app/static";
 
 const AUTHENTICATED: ReactStore = {
-  ...NOT_AUTHENTICATED,
+  ...DEFAULT_UNAUTHENTICATED_STORE,
   authenticatedWithOpenChannel: true,
   openChannelUserInfo: {}
 };
 
 const UPDATE_TERMS: ReactStore = {
-  ...NOT_AUTHENTICATED,
+  ...DEFAULT_UNAUTHENTICATED_STORE,
   updateUserTerms: {
     shouldUpdate: true,
     sha: "randomString"
@@ -37,7 +26,7 @@ beforeAll(() => {
     ...window.electron,
     openAppStore: jest.fn(),
     logout: jest.fn(),
-    fetchReactStore: jest.fn(async () => NOT_AUTHENTICATED),
+    fetchReactStore: jest.fn(async () => DEFAULT_UNAUTHENTICATED_STORE),
     setListenerForUpdateStore: jest.fn(listener => {
       updateStoreCallback = listener;
     })

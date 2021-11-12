@@ -3,6 +3,7 @@ import { act, screen, render, fireEvent } from "@testing-library/react";
 
 import { Login } from ".";
 import { StoreProvider } from "../../StoreContext";
+import { DEFAULT_UNAUTHENTICATED_STORE } from "@app/static";
 
 const mockHistoryReplace = jest.fn();
 
@@ -13,20 +14,8 @@ jest.mock("react-router-dom", () => ({
   })
 }));
 
-const NOT_AUTHENTICATED: ReactStore = {
-  authenticatedWithGoogle: false,
-  installLocations: {},
-  installedApps: [],
-  localApps: [],
-  authenticatedWithOpenChannel: false,
-  updateUserTerms: {
-    shouldUpdate: false,
-    sha: ""
-  }
-};
-
 const AUTHENTICATED: ReactStore = {
-  ...NOT_AUTHENTICATED,
+  ...DEFAULT_UNAUTHENTICATED_STORE,
   authenticatedWithGoogle: true
 };
 
@@ -36,7 +25,7 @@ beforeAll(() => {
   window.electron = {
     ...window.electron,
     openGoogleAuthView: jest.fn(),
-    fetchReactStore: jest.fn(async () => NOT_AUTHENTICATED),
+    fetchReactStore: jest.fn(async () => DEFAULT_UNAUTHENTICATED_STORE),
     setListenerForUpdateStore: jest.fn(listener => {
       updateStoreCallback = listener;
     })

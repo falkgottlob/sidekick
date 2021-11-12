@@ -22,3 +22,15 @@ export const SIDEKICK_VERSION = "DEV-VERSION"; // Sidekick version replace durin
 // HELP AND SUPPORT
 export const HELP_AND_SUPPORT_TEXT = "Help and Support";
 export const SUPPORT_EMAIL_TEXT = "support@commure.com";
+
+export const DEFAULT_UNAUTHENTICATED_STORE = {
+  authenticatedWithGoogle: false,
+  installLocations: {},
+  installedApps: [],
+  localApps: [],
+  authenticatedWithOpenChannel: false,
+  updateUserTerms: {
+    shouldUpdate: false,
+    sha: ""
+  }
+};
