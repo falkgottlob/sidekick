@@ -24,11 +24,10 @@ export const SidekickAppHeader: React.FC<Props> = ({
 }) => {
   const { aboutApp, app } = headerInfo;
   const location = useLocation();
+  const { name, appId, customData } = app || {};
 
-  const icon = app.customData?.icon
-    ? `https:${app.customData?.icon}`
-    : undefined;
-  const category = app.customData?.categories?.[0] || "";
+  const icon = customData?.icon && `https:${customData?.icon}`;
+  const category = customData?.categories?.[0] || "";
 
   const handleAboutInfo = () => {
     window.electron.setVisibleBrowserView(false);
@@ -36,7 +35,7 @@ export const SidekickAppHeader: React.FC<Props> = ({
   };
 
   return (
-    <div className={BASE_CLASS}>
+    <div className={BASE_CLASS} data-testid={BASE_CLASS}>
       <div className={`${BASE_CLASS}__header`}>
         {icon && (
           <div className={`${BASE_CLASS}__icon`}>
@@ -54,8 +53,13 @@ export const SidekickAppHeader: React.FC<Props> = ({
         <div className={`${BASE_CLASS}__content`}>
           <div className={`${BASE_CLASS}__content-main`}>
             <div className={`${BASE_CLASS}__info`}>
-              <p className={`${BASE_CLASS}__name`}>{app.name}</p>
-              <p className={`${BASE_CLASS}__category`}>{category}</p>
+              <p className={`${BASE_CLASS}__name`}>{name}</p>
+              <p
+                className={`${BASE_CLASS}__category`}
+                data-testid={`${BASE_CLASS}__category`}
+              >
+                {category}
+              </p>
             </div>
           </div>
         </div>
@@ -63,13 +67,14 @@ export const SidekickAppHeader: React.FC<Props> = ({
         <div className={`${BASE_CLASS}__icons`}>
           <CardMenu
             onAbout={aboutApp && handleAboutInfo}
-            id={app.appId}
+            id={appId}
             onRemove={onRemove}
             removalType={AppRemovalType.UNINSTALL}
             popover={popover}
           />
           <SkButton
             className={`${BASE_CLASS}__close-icon`}
+            ariaLabel={`${BASE_CLASS}__close-icon`}
             onClick={onClose}
             isIconOnly
             icon="CLOSE"
