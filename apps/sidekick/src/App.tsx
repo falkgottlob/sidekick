@@ -13,6 +13,7 @@ import { UserRole } from "@commure/sidekick-utils";
 import { AnimatePresence } from "framer-motion";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
 
+import { useListener } from "./screens/helpers";
 import { StoreProvider } from "./StoreContext";
 
 import "./styles/all.scss";
@@ -30,13 +31,13 @@ export const App: React.FC = () => {
       })
       .catch(e => console.error(e));
 
-    // Hidden state
-    window.electron.setListenerForSetHidden((hidden, instant) =>
-      setHidden([hidden, instant])
-    );
-
     window.electron.getHidden().then(hidden => setHidden([hidden, false]));
   }, []);
+
+  // Hidden state
+  useListener(window.electron.SetHiddenChannel, (hidden, instant) =>
+    setHidden([hidden, instant])
+  );
 
   const isWindows = platform !== "darwin" && platform?.includes("win");
 

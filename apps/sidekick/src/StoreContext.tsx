@@ -2,6 +2,8 @@ import React, { createContext, useState, useEffect, useContext } from "react";
 
 import { ReactStore } from "@commure/sidekick-utils";
 
+import { useListener } from "./screens/helpers";
+
 export const StoreContext = createContext<ReactStore | undefined>(undefined);
 
 const StoreProvider: React.FC<{
@@ -11,7 +13,7 @@ const StoreProvider: React.FC<{
 
   useEffect(() => {
     async function fetchInitialStoreValues(): Promise<ReactStore> {
-      return await window.electron.fetchReactStore();
+      return await window.electron.getReactStoreValues();
     }
     fetchInitialStoreValues()
       .then((store: ReactStore) => {
@@ -22,11 +24,9 @@ const StoreProvider: React.FC<{
       });
   }, []);
 
-  useEffect(() => {
-    window.electron?.setListenerForUpdateStore(newStoreValues => {
-      setStore(newStoreValues);
-    });
-  }, []);
+  useListener(window.electron.UpdateStoreChannel, newStoreValues => {
+    setStore(newStoreValues);
+  });
 
   return (
     <StoreContext.Provider value={store}>{children}</StoreContext.Provider>

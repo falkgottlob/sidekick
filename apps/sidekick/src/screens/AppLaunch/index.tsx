@@ -112,7 +112,7 @@ export const AppLaunch: React.FC = () => {
   useEffect(() => {
     if (paths) {
       onFolderSelected(paths).catch(e => console.error(e));
-      electronWindow?.setListenerForDevServerUp(log => {
+      electronWindow?.DevServerUpChannel.setListener(log => {
         setLoading(!isServerUp.current);
         if (log) preloadPage(log);
       });

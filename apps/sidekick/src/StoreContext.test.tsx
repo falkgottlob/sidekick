@@ -4,6 +4,7 @@ import { ReactStore } from "@commure/sidekick-utils";
 import { act, render, screen } from "@testing-library/react";
 
 import { StoreProvider, useStore } from "./StoreContext";
+import { assertNotUndefined } from "./testUtils/asserts";
 
 const StoreConsumer: React.FC = () => {
   const store = useStore();
@@ -26,15 +27,25 @@ const UPDATED_STORE: ReactStore = {
 };
 
 describe("StoreProvider", () => {
-  let updateStoreCallback: (newStoreValues: ReactStore | undefined) => void;
+  let updateStoreCallback:
+    | ((newStoreValues: ReactStore | undefined) => void)
+    | undefined;
 
   beforeAll(() => {
     window.electron = {
       ...window.electron,
-      fetchReactStore: jest.fn(async () => INITIAL_STORE),
-      setListenerForUpdateStore: jest.fn(listener => {
-        updateStoreCallback = listener;
-      })
+      getReactStoreValues: jest.fn(async () => INITIAL_STORE),
+      UpdateStoreChannel: {
+        setListener: jest.fn(listener => {
+          updateStoreCallback = listener;
+        }),
+        removeListener: jest.fn(() => {
+          updateStoreCallback = undefined;
+        }),
+        createSender: jest.fn(() => newStoreValues => {
+          updateStoreCallback?.(newStoreValues);
+        })
+      }
     };
   });
 
@@ -56,7 +67,9 @@ describe("StoreProvider", () => {
 
   it("should provide a new store when updated", async () => {
     act(() => {
-      updateStoreCallback(UPDATED_STORE);
+      if (assertNotUndefined(updateStoreCallback)) {
+        updateStoreCallback(UPDATED_STORE);
+      }
     });
 
     expect(screen.getByTestId("store")).toHaveTextContent(

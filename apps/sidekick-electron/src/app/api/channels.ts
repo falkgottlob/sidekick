@@ -16,159 +16,160 @@ import {
 import { Rectangle } from "electron";
 
 import {
-  IpcMainInvocationChannel,
-  IpcRendererListenerChannel
+  createIpcMainInvocationChannel,
+  createIpcRendererListenerChannel
 } from "../utils/crossProcess/ipc";
 
 // IpcMainInvocationChannels
-export const GetReactStoreValuesChannel = new IpcMainInvocationChannel<
+export const getReactStoreValues = createIpcMainInvocationChannel<
   () => Promise<ReactStore>
 >("getReactStoreValues");
 
-export const UpdateReactStoreValueChannel = new IpcMainInvocationChannel<
+export const updateReactStoreValue = createIpcMainInvocationChannel<
   <Key extends keyof ReactStore>(
     key: Key,
     value: ReactStore[Key]
   ) => Promise<void>
 >("updateReactStoreValue");
 
-export const FolderSelectorChannel = new IpcMainInvocationChannel<
-  () => Promise<string[] | undefined>
->("folderSelector");
+export const folderSelector =
+  createIpcMainInvocationChannel<() => Promise<string[] | undefined>>(
+    "folderSelector"
+  );
 
-export const ReadDirectoryContentsChannel = new IpcMainInvocationChannel<
+export const readDirectoryContents = createIpcMainInvocationChannel<
   (path: string) => Promise<string[]>
 >("readDirectoryContents");
 
-export const ReadDirectoryStatChannel = new IpcMainInvocationChannel<
-  (path: string) => Promise<Stats>
->("readDirectoryStat");
+export const readDirectoryStat =
+  createIpcMainInvocationChannel<(path: string) => Promise<Stats>>(
+    "readDirectoryStat"
+  );
 
-export const ReadFileChannel = new IpcMainInvocationChannel<
-  (
-    fileName: string,
-    filePath?: string,
-    options?: { encoding: BufferEncoding; flag?: string } | BufferEncoding
-  ) => Promise<string>
->("readFile");
+export const readFile =
+  createIpcMainInvocationChannel<
+    (
+      fileName: string,
+      filePath?: string,
+      options?: { encoding: BufferEncoding; flag?: string } | BufferEncoding
+    ) => Promise<string>
+  >("readFile");
 
-export const StartLocalServerChannel = new IpcMainInvocationChannel<
-  (args?: string[], options?: Record<string, unknown>) => Promise<boolean>
->("startLocalServer");
+export const startLocalServer =
+  createIpcMainInvocationChannel<
+    (args?: string[], options?: Record<string, unknown>) => Promise<boolean>
+  >("startLocalServer");
 
-export const KillDevServerChannel = new IpcMainInvocationChannel<
-  () => Promise<boolean>
->("killDevServer");
+export const killDevServer =
+  createIpcMainInvocationChannel<() => Promise<boolean>>("killDevServer");
 
-export const GetOpenChannelCredsChannel = new IpcMainInvocationChannel<
+export const getOpenChannelCreds = createIpcMainInvocationChannel<
   () => Promise<OpenChannelCredentials>
 >("getOpenChannelCreds");
 
-export const GetDeveloperInfoChannel = new IpcMainInvocationChannel<
-  () => Promise<StoredDevelopers>
->("getDeveloperInfo");
+export const getDeveloperInfo =
+  createIpcMainInvocationChannel<() => Promise<StoredDevelopers>>(
+    "getDeveloperInfo"
+  );
 
-export const DownloadAppZipChannel = new IpcMainInvocationChannel<
-  (bundle: string, appId: string, version: number) => Promise<boolean>
->("downloadAppZip");
+export const downloadAppZip =
+  createIpcMainInvocationChannel<
+    (bundle: string, appId: string, version: number) => Promise<boolean>
+  >("downloadAppZip");
 
-export const GetPlatformChannel = new IpcMainInvocationChannel<
-  () => Promise<string>
->("getPlatform");
+export const getPlatform =
+  createIpcMainInvocationChannel<() => Promise<string>>("getPlatform");
 
-export const CloseBrowserViewChannel = new IpcMainInvocationChannel<
-  () => Promise<void>
->("closeBrowserView");
+export const closeBrowserView =
+  createIpcMainInvocationChannel<() => Promise<void>>("closeBrowserView");
 
-export const ReloadBrowserViewChannel = new IpcMainInvocationChannel<
-  () => Promise<void>
->("reloadBrowserView");
+export const reloadBrowserView =
+  createIpcMainInvocationChannel<() => Promise<void>>("reloadBrowserView");
 
-export const OpenDevToolsBrowserViewChannel = new IpcMainInvocationChannel<
+export const openDevToolsBrowserView = createIpcMainInvocationChannel<
   () => Promise<void>
 >("openDevToolsBrowserView");
 
-export const CloseDevToolsBrowserViewChannel = new IpcMainInvocationChannel<
+export const closeDevToolsBrowserView = createIpcMainInvocationChannel<
   () => Promise<void>
 >("closeDevToolsBrowserView");
 
-export const SetVisibleBrowserViewChannel = new IpcMainInvocationChannel<
+export const setVisibleBrowserView = createIpcMainInvocationChannel<
   (visible: boolean) => Promise<void>
 >("setVisibleBrowserView");
 
-export const SetBoundsBrowserViewChannel = new IpcMainInvocationChannel<
+export const setBoundsBrowserView = createIpcMainInvocationChannel<
   (bounds: Rectangle) => Promise<void>
 >("setBoundsBrowserView");
 
-export const OpenBrowserViewChannel = new IpcMainInvocationChannel<
-  (options: CreateBrowserViewOptions) => Promise<void>
->("openBrowserView");
+export const openBrowserView =
+  createIpcMainInvocationChannel<
+    (options: CreateBrowserViewOptions) => Promise<void>
+  >("openBrowserView");
 
-export const OpenGoogleAuthViewChannel = new IpcMainInvocationChannel<
-  () => Promise<void>
->("openGoogleAuthView");
+export const openGoogleAuthView =
+  createIpcMainInvocationChannel<() => Promise<void>>("openGoogleAuthView");
 
-export const OpenDocumentLinkChannel = new IpcMainInvocationChannel<
-  (documentLink: string) => Promise<void>
->("openDocumentLink");
+export const openDocumentLink =
+  createIpcMainInvocationChannel<(documentLink: string) => Promise<void>>(
+    "openDocumentLink"
+  );
 
-export const PingChannel = new IpcMainInvocationChannel<
-  (appName: string, message: string) => Promise<void>
->("ping");
+export const ping =
+  createIpcMainInvocationChannel<
+    (appName: string, message: string) => Promise<void>
+  >("ping");
 
-export const ShowNotificationChannel = new IpcMainInvocationChannel<
-  (appName: string, message: string) => Promise<void>
->("showNotification");
+export const showNotification =
+  createIpcMainInvocationChannel<
+    (appName: string, message: string) => Promise<void>
+  >("showNotification");
 
-export const SendEventToElectronChannel = new IpcMainInvocationChannel<
+export const sendEventToElectron = createIpcMainInvocationChannel<
   (message: EventToApp) => Promise<void>
 >("sendEventToElectron");
 
-export const ToggleViewChannel = new IpcMainInvocationChannel<
-  () => Promise<void>
->("toggleView");
+export const toggleView =
+  createIpcMainInvocationChannel<() => Promise<void>>("toggleView");
 
-export const TrackEventChannel = new IpcMainInvocationChannel<
-  (
-    eventName: EventType,
-    screenName: EventScreen,
-    metadata?: EventMetadata
-  ) => Promise<void>
->("trackEvent");
+export const trackEvent =
+  createIpcMainInvocationChannel<
+    (
+      eventName: EventType,
+      screenName: EventScreen,
+      metadata?: EventMetadata
+    ) => Promise<void>
+  >("trackEvent");
 
-export const SendLocalAppToStoreChannel = new IpcMainInvocationChannel<
+export const sendLocalAppToStore = createIpcMainInvocationChannel<
   (localAppDetail: SidekickLocalApp[]) => Promise<void>
 >("sendLocalAppToStore");
 
-export const OpenAppStoreChannel = new IpcMainInvocationChannel<
-  () => Promise<void>
->("openAppStore");
+export const openAppStore =
+  createIpcMainInvocationChannel<() => Promise<void>>("openAppStore");
 
-export const LogoutChannel = new IpcMainInvocationChannel<() => Promise<void>>(
-  "logout"
-);
+export const logout =
+  createIpcMainInvocationChannel<() => Promise<void>>("logout");
 
-export const QuitAppChannel = new IpcMainInvocationChannel<() => Promise<void>>(
-  "quitApp"
-);
+export const quitApp =
+  createIpcMainInvocationChannel<() => Promise<void>>("quitApp");
 
-export const UpdateOpenChannelUserDataChannel = new IpcMainInvocationChannel<
+export const updateOpenChannelUserData = createIpcMainInvocationChannel<
   (updateData: UpdateOpenChannelUser) => Promise<void>
 >("updateOpenChannelUserData");
 
-export const UninstallAppChannel = new IpcMainInvocationChannel<
-  (appToUninstall: OpenChannelApps) => Promise<unknown>
->("uninstallApp");
+export const uninstallApp =
+  createIpcMainInvocationChannel<
+    (appToUninstall: OpenChannelApps) => Promise<unknown>
+  >("uninstallApp");
 
-export const GetHiddenChannel = new IpcMainInvocationChannel<
-  () => Promise<boolean>
->("getHidden");
+export const getHidden =
+  createIpcMainInvocationChannel<() => Promise<boolean>>("getHidden");
 
-export const ReloadAppStoreChannel = new IpcMainInvocationChannel<
-  () => Promise<void>
->("reloadAppStore");
+export const reloadAppStore =
+  createIpcMainInvocationChannel<() => Promise<void>>("reloadAppStore");
 
-export const CheckHashedValueChannel = new IpcMainInvocationChannel<
+export const checkHashedValue = createIpcMainInvocationChannel<
   (
     path: string,
     safeName: string,
@@ -180,22 +181,21 @@ export const CheckHashedValueChannel = new IpcMainInvocationChannel<
 >("checkHashedValue");
 
 // IpcRendererListenerChannels
-export const DevServerUpChannel = new IpcRendererListenerChannel<
-  (log: string) => void
->("devServerUp");
+export const DevServerUpChannel =
+  createIpcRendererListenerChannel<(log: string) => void>("devServerUp");
 
-export const DidFinishLoadChannel = new IpcRendererListenerChannel<() => void>(
-  "did-finish-load"
-);
+export const DidFinishLoadChannel =
+  createIpcRendererListenerChannel<() => void>("did-finish-load");
 
-export const DidFailLoadChannel = new IpcRendererListenerChannel<
-  (error: unknown[]) => void
->("did-fail-load");
+export const DidFailLoadChannel =
+  createIpcRendererListenerChannel<(error: unknown[]) => void>("did-fail-load");
 
-export const SetHiddenChannel = new IpcRendererListenerChannel<
-  (hidden: boolean, instant: boolean) => void
->("setHidden");
+export const SetHiddenChannel =
+  createIpcRendererListenerChannel<(hidden: boolean, instant: boolean) => void>(
+    "setHidden"
+  );
 
-export const UpdateStoreChannel = new IpcRendererListenerChannel<
-  (newStoreValues: ReactStore | undefined) => void
->("updateStore");
+export const UpdateStoreChannel =
+  createIpcRendererListenerChannel<
+    (newStoreValues: ReactStore | undefined) => void
+  >("updateStore");

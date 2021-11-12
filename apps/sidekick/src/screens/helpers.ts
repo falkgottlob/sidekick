@@ -1,4 +1,7 @@
+import { useEffect } from "react";
+
 import { AppInfo } from "@commure/sidekick-utils";
+import type { IpcRendererListenerChannel } from "apps/sidekick-electron/src/app/utils/crossProcess/ipc";
 import { Rectangle } from "electron";
 
 export const readSidekickInfo = async (path: string) => {
@@ -32,3 +35,13 @@ export const createAppViewBoundaries = (containerId: string) => {
   }
   return undefined;
 };
+
+export function useListener<Cb extends (...args: never[]) => void>(
+  listener: IpcRendererListenerChannel<Cb>,
+  cb: Cb
+) {
+  useEffect(() => {
+    listener.setListener(cb);
+    return () => listener.removeListener();
+  }, [listener, cb]);
+}

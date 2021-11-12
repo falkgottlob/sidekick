@@ -104,17 +104,17 @@ export const SidekickApp: React.FC = () => {
 
     if (path) {
       validatePath().catch(e => console.error(e));
-      electronWindow?.setListenerForDidFinishLoad(() => {
+      electronWindow?.DidFinishLoadChannel.setListener(() => {
         setLoading(false);
       });
-      electronWindow?.setListenerForDidFailLoad((error: unknown[]) => {
+      electronWindow?.DidFailLoadChannel.setListener((error: unknown[]) => {
         const [[errorMessage]] = error as [string[], string];
         addError(errorMessage);
       });
     }
     return () => {
-      electronWindow?.removeListenerForDidFinishLoad();
-      electronWindow?.removeListenerForDidFailLoad();
+      electronWindow?.DidFinishLoadChannel.removeListener();
+      electronWindow?.DidFailLoadChannel.removeListener();
     };
   }, [path, appInfo, addError, retryToggle]);
 

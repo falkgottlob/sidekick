@@ -89,39 +89,37 @@ export class ElectronEvents {
   }
 }
 
-channels.GetDeveloperInfoChannel.setHandler(async () =>
+channels.getDeveloperInfo.setHandler(async () =>
   StoreManager.getElectronStoreValue(StoreKey.DEVELOPER_INFO)
 );
 
-channels.GetPlatformChannel.setHandler(() => Promise.resolve(process.platform));
+channels.getPlatform.setHandler(() => Promise.resolve(process.platform));
 
-channels.GetReactStoreValuesChannel.setHandler(async () =>
+channels.getReactStoreValues.setHandler(async () =>
   StoreManager.getReactStore()
 );
 
-channels.GetOpenChannelCredsChannel.setHandler(async () =>
+channels.getOpenChannelCreds.setHandler(async () =>
   StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
 );
 
-channels.DownloadAppZipChannel.setHandler((bundle, appId, version) =>
+channels.downloadAppZip.setHandler((bundle, appId, version) =>
   downloadZip(bundle, appId, version)
 );
 
-channels.PingChannel.setHandler(async (appName, message) =>
+channels.ping.setHandler(async (appName, message) =>
   console.log("Ping From: ", appName, " - ", message)
 );
 
-channels.ShowNotificationChannel.setHandler(
-  async (appName: string, message) => {
-    const notification = {
-      title: `${appName} Notification`,
-      body: message
-    };
-    new Notification(notification).show();
-  }
-);
+channels.showNotification.setHandler(async (appName: string, message) => {
+  const notification = {
+    title: `${appName} Notification`,
+    body: message
+  };
+  new Notification(notification).show();
+});
 
-channels.SendEventToElectronChannel.setHandler(async (action: EventToApp) =>
+channels.sendEventToElectron.setHandler(async (action: EventToApp) =>
   windowManager.handleActions(action)
 );
 
@@ -129,49 +127,45 @@ channels.SendEventToElectronChannel.setHandler(async (action: EventToApp) =>
  * Browser View Controls
  */
 
-channels.CloseBrowserViewChannel.setHandler(async () =>
-  browserViewManager.close()
-);
+channels.closeBrowserView.setHandler(async () => browserViewManager.close());
 
-channels.ReloadBrowserViewChannel.setHandler(async () =>
-  browserViewManager.reload()
-);
+channels.reloadBrowserView.setHandler(async () => browserViewManager.reload());
 
-channels.OpenDevToolsBrowserViewChannel.setHandler(async () =>
+channels.openDevToolsBrowserView.setHandler(async () =>
   browserViewManager.openDevTools()
 );
 
-channels.CloseDevToolsBrowserViewChannel.setHandler(async () =>
+channels.closeDevToolsBrowserView.setHandler(async () =>
   browserViewManager.closeDevTools()
 );
 
-channels.SetVisibleBrowserViewChannel.setHandler(async (visible: boolean) =>
+channels.setVisibleBrowserView.setHandler(async (visible: boolean) =>
   browserViewManager.setVisibility(visible)
 );
 
-channels.SetBoundsBrowserViewChannel.setHandler(async (bounds: Rectangle) =>
+channels.setBoundsBrowserView.setHandler(async (bounds: Rectangle) =>
   browserViewManager.setBounds(bounds)
 );
 
-channels.OpenBrowserViewChannel.setHandler(
+channels.openBrowserView.setHandler(
   async (options: CreateBrowserViewOptions) => {
     browserViewManager.create(options);
   }
 );
 
-channels.OpenGoogleAuthViewChannel.setHandler(async () => {
+channels.openGoogleAuthView.setHandler(async () => {
   googleClientManager.openAuthView();
 });
 
-channels.OpenDocumentLinkChannel.setHandler(async documentLink =>
+channels.openDocumentLink.setHandler(async documentLink =>
   shell.openExternal(documentLink)
 );
 
-channels.ToggleViewChannel.setHandler(async () =>
+channels.toggleView.setHandler(async () =>
   ElectronEvents.toggleWindowVisibility()
 );
 
-channels.TrackEventChannel.setHandler(
+channels.trackEvent.setHandler(
   async (
     eventName: EventType,
     screenName: EventScreen,
@@ -180,28 +174,26 @@ channels.TrackEventChannel.setHandler(
 );
 
 // sends app detail to the store
-channels.SendLocalAppToStoreChannel.setHandler(async localAppDetail => {
+channels.sendLocalAppToStore.setHandler(async localAppDetail => {
   StoreManager.setReactStoreValue(StoreKey.LOCAL_APPS, localAppDetail);
 });
 
 // updates react store based give a key/value
-channels.UpdateReactStoreValueChannel.setHandler(async (key, value) => {
+channels.updateReactStoreValue.setHandler(async (key, value) => {
   StoreManager.setReactStoreValue(key, value);
 });
 
-channels.FolderSelectorChannel.setHandler(async () =>
-  ElectronEvents.folderSelector()
-);
+channels.folderSelector.setHandler(async () => ElectronEvents.folderSelector());
 
-channels.ReadDirectoryContentsChannel.setHandler(async (path: string) =>
+channels.readDirectoryContents.setHandler(async (path: string) =>
   fs.readdirSync(path)
 );
 
-channels.ReadDirectoryStatChannel.setHandler(async (path: string) =>
+channels.readDirectoryStat.setHandler(async (path: string) =>
   fs.statSync(path)
 );
 
-channels.ReadFileChannel.setHandler(
+channels.readFile.setHandler(
   async (
     fileName: string,
     filePath = __dirname,
@@ -209,13 +201,13 @@ channels.ReadFileChannel.setHandler(
   ) => fs.readFileSync(path.resolve(filePath, fileName), options)
 );
 
-channels.CheckHashedValueChannel.setHandler(
+channels.checkHashedValue.setHandler(
   async (path: string, safeName: string, appVersion: string) => {
     return verifyCurrentApp(path, safeName, appVersion);
   }
 );
 
-channels.StartLocalServerChannel.setHandler(
+channels.startLocalServer.setHandler(
   async (args?: string[], options?: Record<string, unknown>) => {
     const process = terminalManager.startNewPtyProcess(args, options);
     terminalManager.onData(
@@ -225,20 +217,18 @@ channels.StartLocalServerChannel.setHandler(
   }
 );
 
-channels.KillDevServerChannel.setHandler(async () =>
-  terminalManager.killProcess()
-);
+channels.killDevServer.setHandler(async () => terminalManager.killProcess());
 
-channels.OpenAppStoreChannel.setHandler(async () => {
+channels.openAppStore.setHandler(async () => {
   appStoreWindowManager.openWindow();
 });
 
-channels.LogoutChannel.setHandler(async () => {
+channels.logout.setHandler(async () => {
   appStoreWindowManager.closeWindow();
   windowManager?.logout();
 });
 
-channels.QuitAppChannel.setHandler(async () => {
+channels.quitApp.setHandler(async () => {
   // authenticated developers can choose to persist current credentials on app quit by avoiding logout
   if (!anAuthenticatedDeveloper()) {
     windowManager?.logout();
@@ -247,18 +237,18 @@ channels.QuitAppChannel.setHandler(async () => {
   app.quit();
 });
 
-channels.UpdateOpenChannelUserDataChannel.setHandler(
+channels.updateOpenChannelUserData.setHandler(
   async (updateData: UpdateOpenChannelUser) => {
     await openChannelManager.updateOpenChannelUser(updateData);
   }
 );
 
-channels.UninstallAppChannel.setHandler(async appToUninstall =>
+channels.uninstallApp.setHandler(async appToUninstall =>
   openChannelManager.uninstallApp(appToUninstall)
 );
 
-channels.GetHiddenChannel.setHandler(async () => windowManager.isWindowHidden);
+channels.getHidden.setHandler(async () => windowManager.isWindowHidden);
 
-channels.ReloadAppStoreChannel.setHandler(async () => {
+channels.reloadAppStore.setHandler(async () => {
   appStoreWindowManager?.refresh();
 });

@@ -1,3 +1,4 @@
+import { assertNotUndefined } from "@app/testUtils/asserts";
 import { ReactStore } from "@commure/sidekick-utils";
 import { act, screen, render, fireEvent } from "@testing-library/react";
 
@@ -28,16 +29,26 @@ const AUTHENTICATED: ReactStore = {
   authenticatedWithGoogle: true
 };
 
-let updateStoreCallback: (newStoreValues: ReactStore | undefined) => void;
+let updateStoreCallback:
+  | ((newStoreValues: ReactStore | undefined) => void)
+  | undefined;
 
 beforeAll(() => {
   window.electron = {
     ...window.electron,
     openGoogleAuthView: jest.fn(),
-    fetchReactStore: jest.fn(async () => NOT_AUTHENTICATED),
-    setListenerForUpdateStore: jest.fn(listener => {
-      updateStoreCallback = listener;
-    })
+    getReactStoreValues: jest.fn(async () => NOT_AUTHENTICATED),
+    UpdateStoreChannel: {
+      setListener: jest.fn(listener => {
+        updateStoreCallback = listener;
+      }),
+      removeListener: jest.fn(() => {
+        updateStoreCallback = undefined;
+      }),
+      createSender: jest.fn(() => newStoreValues => {
+        updateStoreCallback?.(newStoreValues);
+      })
+    }
   };
 });
 
@@ -72,7 +83,9 @@ describe("Login", (): void => {
 
   it("should redirect to home screen automatically if authenticated", () => {
     act(() => {
-      updateStoreCallback(AUTHENTICATED);
+      if (assertNotUndefined(updateStoreCallback)) {
+        updateStoreCallback(AUTHENTICATED);
+      }
     });
     expect(mockHistoryReplace).toHaveBeenCalledWith("/app-view");
   });
