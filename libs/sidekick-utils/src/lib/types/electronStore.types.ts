@@ -43,5 +43,5 @@ export type ReactStore = {
   [StoreKey.LOCAL_APPS]: SidekickLocalApp[];
   [StoreKey.NEW_APP_LOADING]?: string;
   [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
-  [StoreKey.UPDATE_TERMS]: boolean;
+  [StoreKey.UPDATE_TERMS]: { shouldUpdate: boolean; sha: string };
 };

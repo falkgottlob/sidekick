@@ -15,7 +15,10 @@ const INITIAL_STORE: ReactStore = {
   installLocations: {},
   installedApps: [],
   localApps: [],
-  updateUserTerms: false
+  updateUserTerms: {
+    shouldUpdate: false,
+    sha: ""
+  }
 };
 
 const UPDATED_STORE: ReactStore = {

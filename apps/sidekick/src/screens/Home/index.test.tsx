@@ -10,7 +10,10 @@ const NOT_AUTHENTICATED: ReactStore = {
   installedApps: [],
   localApps: [],
   authenticatedWithOpenChannel: false,
-  updateUserTerms: false
+  updateUserTerms: {
+    shouldUpdate: false,
+    sha: "randomString"
+  }
 };
 
 const AUTHENTICATED: ReactStore = {
@@ -21,7 +24,10 @@ const AUTHENTICATED: ReactStore = {
 
 const UPDATE_TERMS: ReactStore = {
   ...NOT_AUTHENTICATED,
-  updateUserTerms: true
+  updateUserTerms: {
+    shouldUpdate: true,
+    sha: "randomString"
+  }
 };
 
 let updateStoreCallback: (newStoreValues: ReactStore | undefined) => void;

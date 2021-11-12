@@ -19,7 +19,11 @@ import {
 import { app } from "electron";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
-import { HTTP_OK, verifyInstallOrDownload } from "../utils";
+import {
+  HTTP_OK,
+  verifyInstallOrDownload,
+  fetchLegalShaFromAzure
+} from "../utils";
 import { StoreManager } from "./storeManager";
 
 type ArrayType<T> = T extends ReadonlyArray<infer R> ? R : never;
@@ -87,12 +91,21 @@ class OpenChannelManager {
     StoreManager.deleteFromReactStore(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL);
   }
 
-  checkCurrentTerms(_user: OpenChannelUserObject) {
-    // TODO: check user data for acceptedCurrentTos & or generalTosAgreements blocked by PLAT2-9700
+  checkCurrentTerms(user: OpenChannelUserObject) {
+    // const legalShaFetched = fetchLegalShaFromAzure(user.customData?.legalAgreementSha)
+    // if (!legalShaFetched.upToDate) {
+    //   StoreManager.setReactStoreValue(StoreKey.UPDATE_TERMS, {
+    //   shouldUpdate: true,
+    //   sha: legalShaFetched.sha
+    // });
+    // }
     const areCurrentTermsAccepted = true; // to be changed to useful logic
     if (!areCurrentTermsAccepted) {
       // set updateTerms to true to display TermsModal
-      StoreManager.setReactStoreValue(StoreKey.UPDATE_TERMS, true);
+      StoreManager.setReactStoreValue(StoreKey.UPDATE_TERMS, {
+        shouldUpdate: true,
+        sha: "testing this"
+      });
     }
   }
 

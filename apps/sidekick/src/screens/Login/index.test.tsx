@@ -19,7 +19,10 @@ const NOT_AUTHENTICATED: ReactStore = {
   installedApps: [],
   localApps: [],
   authenticatedWithOpenChannel: false,
-  updateUserTerms: false
+  updateUserTerms: {
+    shouldUpdate: false,
+    sha: ""
+  }
 };
 
 const AUTHENTICATED: ReactStore = {

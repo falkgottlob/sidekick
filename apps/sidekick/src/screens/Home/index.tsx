@@ -30,7 +30,7 @@ export const Home: React.FC = () => {
     if (!store?.authenticatedWithGoogle) {
       history?.replace("/");
     }
-    if (store?.updateUserTerms) {
+    if (store?.updateUserTerms.shouldUpdate) {
       setUpdateTerms(true);
       setLoading(false);
     }
@@ -56,7 +56,10 @@ export const Home: React.FC = () => {
   const acceptNewTerms = async () => {
     try {
       // TODO: determine if we will use window.electron?.updateOpenChannelUserData or another method blocked by PLAT2-9700
-      window.electron.updateReactStoreValue(StoreKey.UPDATE_TERMS, false);
+      window.electron.updateOpenChannelUserData({
+        legalAgreementSha: store?.updateUserTerms.sha
+      });
+      console.log(store?.updateUserTerms.sha);
       setUpdateTerms(false);
     } catch (e) {
       console.error(e);

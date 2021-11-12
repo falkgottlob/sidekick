@@ -65,7 +65,10 @@ describe("Setting page", () => {
             localApps: [],
             installedApps: [],
             installLocations: {},
-            updateUserTerms: false
+            updateUserTerms: {
+              shouldUpdate: false,
+              sha: ""
+            }
           }}
         >
           <Settings />
