@@ -8,7 +8,7 @@ import {
   EventType,
   OpenChannelApps,
   OpenChannelCredentials,
-  ReactStore,
+  ElectronStore,
   SidekickLocalApp,
   StoredDevelopers,
   UpdateOpenChannelUser
@@ -21,16 +21,16 @@ import {
 } from "../utils/crossProcess/ipc";
 
 // IpcMainInvocationChannels
-export const getReactStoreValues = createIpcMainInvocationChannel<
-  () => Promise<ReactStore>
->("getReactStoreValues");
+export const getElectronStoreValues = createIpcMainInvocationChannel<
+  () => Promise<ElectronStore>
+>("getElectronStoreValues");
 
-export const updateReactStoreValue = createIpcMainInvocationChannel<
-  <Key extends keyof ReactStore>(
+export const updateElectronStoreValue = createIpcMainInvocationChannel<
+  <Key extends keyof ElectronStore>(
     key: Key,
-    value: ReactStore[Key]
+    value: ElectronStore[Key]
   ) => Promise<void>
->("updateReactStoreValue");
+>("updateElectronStoreValue");
 
 export const folderSelector =
   createIpcMainInvocationChannel<() => Promise<string[] | undefined>>(
@@ -64,11 +64,11 @@ export const killDevServer =
   createIpcMainInvocationChannel<() => Promise<boolean>>("killDevServer");
 
 export const getOpenChannelCreds = createIpcMainInvocationChannel<
-  () => Promise<OpenChannelCredentials>
+  () => Promise<OpenChannelCredentials | undefined>
 >("getOpenChannelCreds");
 
 export const getDeveloperInfo =
-  createIpcMainInvocationChannel<() => Promise<StoredDevelopers>>(
+  createIpcMainInvocationChannel<() => Promise<StoredDevelopers | undefined>>(
     "getDeveloperInfo"
   );
 
@@ -197,5 +197,5 @@ export const SetHiddenChannel =
 
 export const UpdateStoreChannel =
   createIpcRendererListenerChannel<
-    (newStoreValues: ReactStore | undefined) => void
+    (newStoreValues: ElectronStore | undefined) => void
   >("updateStore");

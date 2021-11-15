@@ -2,7 +2,7 @@ import { isDevBypassLoginFeatureFlag, StoreKey } from "@commure/sidekick-utils";
 import { Rectangle } from "electron";
 
 import { App } from "../../app";
-import { StoreManager } from "../../managers";
+import { storeManager } from "../../managers";
 import {
   APP_BROWSER_VIEW_BOUNDARIES,
   DEFAULT_INACTIVE_LOGOUT_SECONDS,
@@ -64,7 +64,7 @@ export function getAppStoreBounds(workArea: Rectangle): Rectangle {
 
 export const anAuthenticatedDeveloper = () => {
   // if token_expiry exist from previous authentication, return true if feature flag enabled and in development mode
-  if (StoreManager.getElectronStoreValue(StoreKey.TOKEN_EXPIRY)) {
+  if (storeManager.get(StoreKey.TOKEN_EXPIRY)) {
     return isDevBypassLoginFeatureFlag && App.isDevelopmentMode();
   } else {
     return false;
