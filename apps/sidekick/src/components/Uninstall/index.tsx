@@ -32,23 +32,19 @@ export const Uninstall: React.FC<UninstallProps> = ({
 
   const handleUninstall = async (appToUninstall: OpenChannelApps) => {
     setUninstalling(true);
-    const response = await window.electron?.uninstallApp(appToUninstall);
-    setUninstalling(false);
-    if (!isRecord(response)) {
-      throw new Error("Uninstall App response was not an object, ABORT!");
-    }
-    if (response.ownershipId) {
-      window.electron?.reloadAppStore();
-      onUninstall();
-    } else if (
-      (hasErrors(response) && response?.errors[0]?.message) ||
-      response?.status !== 200
-    ) {
-      setError(
-        (hasErrors(response) &&
-          (response?.errors[0]?.message as string | undefined)) ||
-          "No additional information"
-      );
+    try {
+      const response = await window.electron?.uninstallApp(appToUninstall);
+      if (response?.status === 200) {
+        setUninstalling(false);
+        window.electron?.reloadAppStore();
+        onUninstall();
+      } else {
+        setError(
+          response?.statusText || "There was an unknown error uninstalling"
+        );
+      }
+    } catch (e) {
+      console.error(e);
     }
   };
 
@@ -71,14 +67,30 @@ export const Uninstall: React.FC<UninstallProps> = ({
         {appToUninstall && (
           <div className={`${BASE_CLASS}__logo`}>{<AppIcon />}</div>
         )}
-        <h2 className={`${BASE_CLASS}__title`}>Uninstall</h2>
+        <h2
+          className={`${BASE_CLASS}__title`}
+          data-testid={`${BASE_CLASS}__title`}
+        >
+          Uninstall
+        </h2>
         <p className={`${BASE_CLASS}__desc`}>
           Are you sure you want to uninstall {appToUninstall.name}?
         </p>
-        <SkButton fit="loose" onClick={() => handleUninstall(appToUninstall)}>
-          {uninstalling ? <SkLoader size={12} /> : "Uninstall"}
+        <SkButton
+          ariaLabel={`${BASE_CLASS}__uninstall-button`}
+          fit="loose"
+          onClick={() => handleUninstall(appToUninstall)}
+        >
+          {uninstalling ? (
+            <div data-testid={`${BASE_CLASS}__loader`}>
+              <SkLoader size={12} />
+            </div>
+          ) : (
+            "Uninstall"
+          )}
         </SkButton>
         <SkButton
+          ariaLabel={`${BASE_CLASS}__cancel-button`}
           isDisabled={uninstalling}
           fit="loose"
           variant="secondary"
