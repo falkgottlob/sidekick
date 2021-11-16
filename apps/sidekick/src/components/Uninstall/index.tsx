@@ -12,16 +12,6 @@ interface UninstallProps {
   onUninstall: () => void;
 }
 
-function isRecord(val: unknown): val is Record<string, unknown> {
-  return typeof val === "object" && val !== null;
-}
-
-function hasErrors(
-  val: unknown
-): val is { errors: Array<Record<string, unknown>> } {
-  return isRecord(val) && "errors" in val && Array.isArray(val.errors);
-}
-
 export const Uninstall: React.FC<UninstallProps> = ({
   appToUninstall,
   onCancel,
@@ -33,9 +23,9 @@ export const Uninstall: React.FC<UninstallProps> = ({
   const handleUninstall = async (appToUninstall: OpenChannelApps) => {
     setUninstalling(true);
     try {
-      const response = await window.electron?.uninstallApp(appToUninstall);
+      const response = await window.electron.uninstallApp(appToUninstall);
+      setUninstalling(false);
       if (response?.status === 200) {
-        setUninstalling(false);
         window.electron?.reloadAppStore();
         onUninstall();
       } else {

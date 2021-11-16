@@ -1,4 +1,4 @@
-import { StoreContext } from "@app/StoreContext";
+import { sampleApp } from "@app/static";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 
@@ -6,13 +6,6 @@ import { Uninstall } from ".";
 
 const mockCancle = jest.fn();
 const mockUninstall = jest.fn();
-const sampleApp = {
-  appId: "1232323",
-  name: "Testing App",
-  customData: {
-    categories: ["Productivity", "Development"]
-  }
-};
 
 beforeAll(() => {
   window.electron = {
