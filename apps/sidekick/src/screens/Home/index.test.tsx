@@ -1,17 +1,18 @@
-import { ReactStore } from "@commure/sidekick-utils";
+import { assertNotUndefined } from "@app/testUtils/asserts";
+import { ElectronStore } from "@commure/sidekick-utils";
 import { act, screen, render, fireEvent } from "@testing-library/react";
 
 import { Home } from ".";
 import { StoreProvider } from "../../StoreContext";
 import { DEFAULT_UNAUTHENTICATED_STORE } from "@app/static";
 
-const AUTHENTICATED: ReactStore = {
+const AUTHENTICATED: ElectronStore = {
   ...DEFAULT_UNAUTHENTICATED_STORE,
   authenticatedWithOpenChannel: true,
   openChannelUserInfo: {}
 };
 
-const UPDATE_TERMS: ReactStore = {
+const UPDATE_TERMS: ElectronStore = {
   ...DEFAULT_UNAUTHENTICATED_STORE,
   updateUserTerms: {
     shouldUpdate: true,
@@ -19,17 +20,27 @@ const UPDATE_TERMS: ReactStore = {
   }
 };
 
-let updateStoreCallback: (newStoreValues: ReactStore | undefined) => void;
+let updateStoreCallback:
+  | ((newStoreValues: ElectronStore | undefined) => void)
+  | undefined;
 
 beforeAll(() => {
   window.electron = {
     ...window.electron,
     openAppStore: jest.fn(),
     logout: jest.fn(),
-    fetchReactStore: jest.fn(async () => DEFAULT_UNAUTHENTICATED_STORE),
-    setListenerForUpdateStore: jest.fn(listener => {
-      updateStoreCallback = listener;
-    })
+    getElectronStoreValues: jest.fn(async () => DEFAULT_UNAUTHENTICATED_STORE),
+    UpdateStoreChannel: {
+      setListener: jest.fn(listener => {
+        updateStoreCallback = listener;
+      }),
+      removeListener: jest.fn(() => {
+        updateStoreCallback = undefined;
+      }),
+      createSender: () => newStoreValues => {
+        updateStoreCallback?.(newStoreValues);
+      }
+    }
   };
 });
 
@@ -51,7 +62,9 @@ describe("Home", (): void => {
 
   it("should click Explore Sidekick Apps button opens app store", () => {
     act(() => {
-      updateStoreCallback(AUTHENTICATED);
+      if (assertNotUndefined(updateStoreCallback)) {
+        updateStoreCallback(AUTHENTICATED);
+      }
     });
     const { getByText } = render(<Home />);
     fireEvent.click(getByText("Explore Sidekick Apps"));
@@ -62,7 +75,9 @@ describe("Home", (): void => {
 describe("When updateUserTerms is true", () => {
   beforeEach(() => {
     act(() => {
-      updateStoreCallback(UPDATE_TERMS);
+      if (assertNotUndefined(updateStoreCallback)) {
+        updateStoreCallback(UPDATE_TERMS);
+      }
     });
   });
 

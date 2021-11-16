@@ -13,7 +13,7 @@ import { v4 as uuidv4 } from "uuid";
 
 import { environment } from "../../environments/environment";
 import { App } from "../app";
-import { StoreManager } from "./storeManager";
+import { storeManager } from "./storeManager";
 
 export class EventManager {
   static async sendSumoEvent(eventObject: AnalyticsEvent) {
@@ -36,12 +36,10 @@ export class EventManager {
       const platform = OS.platform();
       const timestamp = Date.now();
       const eventId = `${uuidv4()}-${Date.now()}`;
-      const deviceId = StoreManager.getElectronStoreValue(
-        StoreKey.UNIQUE_DEVICE_ID
-      );
-      const { userId } =
-        StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS) ||
-        {};
+      const deviceId = storeManager.get(StoreKey.UNIQUE_DEVICE_ID) || "unknown";
+      const { userId } = storeManager.get(
+        StoreKey.OPEN_CHANNEL_CREDENTIALS
+      ) || { userId: "unknown" };
       // TODO: Hardcoded until we implement user roles inside the app
       const userRole = UserRole.CLINICIAN;
 

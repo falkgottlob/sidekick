@@ -1,6 +1,5 @@
 import { PRIVACY_POLICY_URL, TERMS_AND_CONDITIONS_URL } from "@app/static";
 import { StoreContext } from "@app/StoreContext";
-import { SIDEKICK_DEV_USER_INFO } from "@commure/sidekick-utils";
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 
@@ -37,21 +36,21 @@ describe("Setting page", () => {
     });
 
     it("should click on Privacy Policy opens webpage for privacy policy", () => {
-      fireEvent.click(screen.getByTestId("sk-settings-privacy")!);
+      fireEvent.click(screen.getByTestId("sk-settings-privacy"));
       expect(window.electron.openDocumentLink).toHaveBeenCalledWith(
         PRIVACY_POLICY_URL
       );
     });
 
     it("should click on Terms & Conditions opens web page", () => {
-      fireEvent.click(screen.getByTestId("sk-settings-terms")!);
+      fireEvent.click(screen.getByTestId("sk-settings-terms"));
       expect(window.electron.openDocumentLink).toHaveBeenCalledWith(
         TERMS_AND_CONDITIONS_URL
       );
     });
 
     it("should click on Quit Sidekick quits the application", () => {
-      fireEvent.click(screen.getByTestId("sk-settings-quit")!);
+      fireEvent.click(screen.getByTestId("sk-settings-quit"));
       expect(window.electron.quitApp).toHaveBeenCalled();
     });
   });
@@ -68,7 +67,8 @@ describe("Setting page", () => {
             updateUserTerms: {
               shouldUpdate: false,
               sha: ""
-            }
+            },
+            execOfflineAction: false
           }}
         >
           <Settings />

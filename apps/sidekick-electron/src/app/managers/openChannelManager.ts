@@ -19,12 +19,8 @@ import {
 import { app } from "electron";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
-import {
-  HTTP_OK,
-  verifyInstallOrDownload,
-  fetchLegalShaFromAzure
-} from "../utils";
-import { StoreManager } from "./storeManager";
+import { HTTP_OK, verifyInstallOrDownload, fetchLegalShaFromAzure } from "../utils";
+import { storeManager } from "./storeManager";
 
 type ArrayType<T> = T extends ReadonlyArray<infer R> ? R : never;
 class OpenChannelManager {
@@ -86,9 +82,9 @@ class OpenChannelManager {
   clearAuthTokens() {
     this.openChannelAccessToken = undefined;
     this.openChannelCsrfToken = undefined;
-    StoreManager.deleteFromElectronStore(StoreKey.OPEN_CHANNEL_CREDENTIALS);
-    StoreManager.deleteFromReactStore(StoreKey.OPEN_CHANNEL_USER_INFO);
-    StoreManager.deleteFromReactStore(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL);
+    storeManager.delete(StoreKey.OPEN_CHANNEL_CREDENTIALS);
+    storeManager.delete(StoreKey.OPEN_CHANNEL_USER_INFO);
+    storeManager.delete(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL);
   }
 
   checkCurrentTerms(user: OpenChannelUserObject) {
@@ -102,7 +98,7 @@ class OpenChannelManager {
     const areCurrentTermsAccepted = true; // to be changed to useful logic
     if (!areCurrentTermsAccepted) {
       // set updateTerms to true to display TermsModal
-      StoreManager.setReactStoreValue(StoreKey.UPDATE_TERMS, {
+      storeManager.set(StoreKey.UPDATE_TERMS, {
         shouldUpdate: true,
         sha: "testing this"
       });
@@ -142,7 +138,7 @@ class OpenChannelManager {
       const user = await this.getUser();
 
       if (user?.userId && this.openChannelAccessToken) {
-        StoreManager.setElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS, {
+        storeManager.set(StoreKey.OPEN_CHANNEL_CREDENTIALS, {
           accessToken: this.openChannelAccessToken,
           userId: user.userId,
           csrfToken
@@ -174,10 +170,7 @@ class OpenChannelManager {
       });
       this.saveUserToStore(await response.json());
       // Successfully authenticated with Open Channel
-      StoreManager.setReactStoreValue(
-        StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL,
-        true
-      );
+      storeManager.set(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL, true);
     } catch (error) {
       console.error(error);
     }
@@ -195,12 +188,12 @@ class OpenChannelManager {
   }
 
   private getUserFromStore(): OpenChannelUserObject | undefined {
-    return StoreManager.getReactStoreValue(StoreKey.OPEN_CHANNEL_USER_INFO);
+    return storeManager.get(StoreKey.OPEN_CHANNEL_USER_INFO);
   }
 
   private saveUserToStore(user: OpenChannelUserObject) {
     this.checkCurrentTerms(user);
-    StoreManager.setReactStoreValue(StoreKey.OPEN_CHANNEL_USER_INFO, user);
+    storeManager.set(StoreKey.OPEN_CHANNEL_USER_INFO, user);
   }
 
   private async getOpenChannelCsrf(): Promise<OpenChannelCsrfItems> {
@@ -303,13 +296,9 @@ class OpenChannelManager {
       }
     );
     const developerProfile = await response.json();
-    const currentDevelopers =
-      StoreManager.getElectronStoreValue(StoreKey.DEVELOPER_INFO) || {};
+    const currentDevelopers = storeManager.get(StoreKey.DEVELOPER_INFO) || {};
     currentDevelopers[app.developerId] = developerProfile;
-    StoreManager.setElectronStoreValue(
-      StoreKey.DEVELOPER_INFO,
-      currentDevelopers
-    );
+    storeManager.set(StoreKey.DEVELOPER_INFO, currentDevelopers);
   }
 
   async updateInstalledApps() {
@@ -323,8 +312,8 @@ class OpenChannelManager {
     );
     const ownedApps: OpenChannelAppResponse = await response.json();
     const installedApps = ownedApps?.list || [];
-    StoreManager.deleteFromReactStore(StoreKey.NEW_APP_LOADING);
-    StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, installedApps);
+    storeManager.delete(StoreKey.NEW_APP_LOADING);
+    storeManager.set(StoreKey.INSTALLED_APPS, installedApps);
     // make sure apps are actually installed
     installedApps.forEach((app: OpenChannelApps) => {
       verifyInstallOrDownload(app);
@@ -348,18 +337,16 @@ class OpenChannelManager {
   }
 
   cleanUp(appToUninstall: OpenChannelApps) {
-    const installedApps = StoreManager.getReactStoreValue(
-      StoreKey.INSTALLED_APPS
-    );
+    const installedApps = storeManager.get(StoreKey.INSTALLED_APPS);
+    if (!installedApps) return;
     const updatedApps = installedApps.filter(
       installedApp =>
         installedApp.ownership.ownershipId !==
         appToUninstall.ownership.ownershipId
     );
-    StoreManager.setReactStoreValue(StoreKey.INSTALLED_APPS, updatedApps);
-    const installLocations = StoreManager.getReactStoreValue(
-      StoreKey.INSTALL_LOCATIONS
-    );
+    storeManager.set(StoreKey.INSTALLED_APPS, updatedApps);
+    const installLocations = storeManager.get(StoreKey.INSTALL_LOCATIONS);
+    if (!installLocations) return;
     const pathToUserData = app.getPath("userData");
     const pathToDelete = pathToUserData + "/" + appToUninstall.appId;
     try {
@@ -373,10 +360,7 @@ class OpenChannelManager {
       )
     );
 
-    StoreManager.setReactStoreValue(
-      StoreKey.INSTALL_LOCATIONS,
-      updatedLocations
-    );
+    storeManager.set(StoreKey.INSTALL_LOCATIONS, updatedLocations);
   }
 }
 

@@ -1,5 +1,6 @@
 .sk-app-local {
   display: flex;
   flex-direction: column;
-  height: calc(100vh - #{$title-bar-height});
+  padding: 0 16px 16px;
+  flex: 1;
 }
