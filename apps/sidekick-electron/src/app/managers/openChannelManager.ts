@@ -19,7 +19,11 @@ import {
 import { app } from "electron";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
-import { HTTP_OK, verifyInstallOrDownload, fetchLegalShaFromAzure } from "../utils";
+import {
+  HTTP_OK,
+  verifyInstallOrDownload,
+  fetchLegalShaFromAzure
+} from "../utils";
 import { storeManager } from "./storeManager";
 
 type ArrayType<T> = T extends ReadonlyArray<infer R> ? R : never;

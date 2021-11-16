@@ -25,5 +25,4 @@ export const fetchLegalShaFromAzure = async (
     }
   }
   return dataToReturn;
-  //what cases when response.status is not 200 do we not want to allow users to proceed?
 };

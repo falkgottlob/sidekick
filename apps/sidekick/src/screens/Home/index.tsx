@@ -13,7 +13,9 @@ import { SkButton, SkLoader } from "@commure/sidekick-components-react";
 import {
   OpenChannelUserObject,
   UserRole,
-  StoreKey
+  StoreKey,
+  EventType,
+  EventScreen
 } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
@@ -39,7 +41,7 @@ export const Home: React.FC = () => {
     if (!store?.authenticatedWithGoogle) {
       history?.replace("/");
     }
-    if (store?.updateUserTerms.shouldUpdate) {
+    if (store?.updateUserTerms?.shouldUpdate) {
       setUpdateTerms(true);
       setLoading(false);
     }
@@ -70,9 +72,12 @@ export const Home: React.FC = () => {
         legalAgreementSha: currentTermsSha
       });
       // update store to remove prompt to update terms
-      window.electron.updateReactStoreValue(StoreKey.UPDATE_TERMS, {
+      window.electron.updateElectronStoreValue(StoreKey.UPDATE_TERMS, {
         shouldUpdate: false,
         sha: currentTermsSha
+      });
+      window.electron.trackEvent(EventType.ACCEPTED_TERMS, EventScreen.MAIN, {
+        legalTermsSha: currentTermsSha
       });
       setUpdateTerms(false);
     } catch (e) {
