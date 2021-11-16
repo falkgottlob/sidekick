@@ -1,4 +1,8 @@
-import { PRIVACY_POLICY_URL, TERMS_AND_CONDITIONS_URL } from "@app/static";
+import {
+  DEFAULT_UNAUTHENTICATED_STORE,
+  PRIVACY_POLICY_URL,
+  TERMS_AND_CONDITIONS_URL
+} from "@app/static";
 import { StoreContext } from "@app/StoreContext";
 import { fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
@@ -60,15 +64,8 @@ describe("Setting page", () => {
       render(
         <StoreContext.Provider
           value={{
-            authenticatedWithGoogle: true,
-            localApps: [],
-            installedApps: [],
-            installLocations: {},
-            updateUserTerms: {
-              shouldUpdate: false,
-              sha: ""
-            },
-            execOfflineAction: false
+            ...DEFAULT_UNAUTHENTICATED_STORE,
+            authenticatedWithGoogle: true
           }}
         >
           <Settings />

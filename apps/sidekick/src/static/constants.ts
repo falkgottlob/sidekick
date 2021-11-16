@@ -32,5 +32,6 @@ export const DEFAULT_UNAUTHENTICATED_STORE = {
   updateUserTerms: {
     shouldUpdate: false,
     sha: ""
-  }
+  },
+  execOfflineAction: false
 };
