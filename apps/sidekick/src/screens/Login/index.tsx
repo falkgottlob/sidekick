@@ -11,7 +11,10 @@ export const Login: React.FC = () => {
 
   const handleOpenGoogleAuth = () => {
     if (store?.isOffline) {
-      window.electron.updateReactStoreValue(StoreKey.EXEC_OFFLINE_ACTION, true);
+      window.electron.updateElectronStoreValue(
+        StoreKey.EXEC_OFFLINE_ACTION,
+        true
+      );
     } else {
       window.electron.openGoogleAuthView();
     }
