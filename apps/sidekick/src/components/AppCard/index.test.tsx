@@ -5,8 +5,6 @@ import { AppCard } from ".";
 
 describe("App Card", () => {
   const mockhandleSelect = jest.fn();
-  const mockOnAbout = jest.fn();
-  const mockOnRemove = jest.fn();
 
   describe("Only required props", () => {
     const { container } = render(<AppCard id="125652953" name="Testing App" />);
