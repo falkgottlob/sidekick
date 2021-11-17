@@ -1,3 +1,4 @@
+import { DEFAULT_UNAUTHENTICATED_STORE } from "@app/static";
 import { assertNotUndefined } from "@app/testUtils/asserts";
 import { ElectronStore } from "@commure/sidekick-utils";
 import { act, screen, render, fireEvent } from "@testing-library/react";
@@ -5,25 +6,18 @@ import { act, screen, render, fireEvent } from "@testing-library/react";
 import { Home } from ".";
 import { StoreProvider } from "../../StoreContext";
 
-const NOT_AUTHENTICATED: ElectronStore = {
-  authenticatedWithGoogle: false,
-  installLocations: {},
-  installedApps: [],
-  localApps: [],
-  authenticatedWithOpenChannel: false,
-  updateUserTerms: false,
-  execOfflineAction: false
-};
-
 const AUTHENTICATED: ElectronStore = {
-  ...NOT_AUTHENTICATED,
+  ...DEFAULT_UNAUTHENTICATED_STORE,
   authenticatedWithOpenChannel: true,
   openChannelUserInfo: {}
 };
 
 const UPDATE_TERMS: ElectronStore = {
-  ...NOT_AUTHENTICATED,
-  updateUserTerms: true
+  ...DEFAULT_UNAUTHENTICATED_STORE,
+  updateUserTerms: {
+    shouldUpdate: true,
+    sha: ""
+  }
 };
 
 let updateStoreCallback:
@@ -35,7 +29,7 @@ beforeAll(() => {
     ...window.electron,
     openAppStore: jest.fn(),
     logout: jest.fn(),
-    getElectronStoreValues: jest.fn(async () => NOT_AUTHENTICATED),
+    getElectronStoreValues: jest.fn(async () => DEFAULT_UNAUTHENTICATED_STORE),
     UpdateStoreChannel: {
       setListener: jest.fn(listener => {
         updateStoreCallback = listener;
