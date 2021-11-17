@@ -24,6 +24,7 @@ export const LegalLink: React.FC<LinkProps> = ({ type, size = "small" }) => {
   return (
     <button
       className={`${BASE_CLASS}--link-${size}`}
+      role={`link-to-terms-${type}__${size}`}
       onClick={() => {
         openWindow(link);
       }}
