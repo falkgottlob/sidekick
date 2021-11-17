@@ -48,7 +48,7 @@ export const AppCard: React.FC<AppCardProps> = ({
   };
 
   return (
-    <div className={BASE_CLASS} onClick={handleSelect}>
+    <div className={BASE_CLASS} onClick={handleSelect} data-testid={BASE_CLASS}>
       <div className={`${BASE_CLASS}__main`}>
         {icon && (
           <div className={getIconNotifyButtonClass()}>

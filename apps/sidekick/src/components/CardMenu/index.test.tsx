@@ -1,0 +1,62 @@
+import { AppRemovalType } from "@commure/sidekick-utils";
+import {
+  fireEvent,
+  render,
+  screen,
+  act,
+  waitFor
+} from "@testing-library/react";
+import "@testing-library/jest-dom";
+
+import { CardMenu } from ".";
+
+describe("CardMenu", () => {
+  const mockOnAbout = jest.fn();
+  const mockOnRemove = jest.fn();
+  const handleMenuState = jest.fn();
+
+  beforeEach(() => {
+    render(
+      <CardMenu
+        onAbout={mockOnAbout}
+        id="4585468"
+        onRemove={mockOnRemove}
+        removalType={AppRemovalType.DELETE}
+      />
+    );
+  });
+
+  it("should change menuState when clicked", () => {
+    act(() => {
+      fireEvent.click(screen.getByLabelText("card-menu__kebab-menu"));
+    });
+    expect(handleMenuState).toBeTruthy();
+  });
+
+  it("should contain menu items when clicked", async () => {
+    act(() => {
+      fireEvent.click(screen.getByLabelText("card-menu__kebab-menu"));
+    });
+    await waitFor(() => expect(screen.getByText("Delete")).toBeInTheDocument());
+  });
+  it("should attempt to remove when Delete is clicked", async () => {
+    act(() => {
+      fireEvent.click(screen.getByLabelText("card-menu__kebab-menu"));
+    });
+    await waitFor(() => expect(screen.getByText("Delete")).toBeInTheDocument());
+    act(() => {
+      fireEvent.click(screen.getByText("Delete"));
+    });
+    expect(mockOnRemove).toBeTruthy();
+  });
+  it("should attempt to render about info when about is clicked", async () => {
+    act(() => {
+      fireEvent.click(screen.getByLabelText("card-menu__kebab-menu"));
+    });
+    await waitFor(() => expect(screen.getByText("About")).toBeInTheDocument());
+    act(() => {
+      fireEvent.click(screen.getByText("About"));
+    });
+    expect(mockOnAbout).toBeTruthy();
+  });
+});
