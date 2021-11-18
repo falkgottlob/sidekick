@@ -8,7 +8,7 @@ import {
   EventType,
   EventScreen,
   EventMetadata,
-  ReactStore
+  ElectronStore
 } from "@commure/sidekick-utils";
 import { BrowserView, BrowserWindow, screen, app, Rectangle } from "electron";
 
@@ -33,7 +33,7 @@ import { browserViewManager } from "./browserViewManager";
 import { EventManager } from "./eventManager";
 import { googleClientManager } from "./googleClientManager";
 import { openChannelManager } from "./openChannelManager";
-import { StoreManager } from "./storeManager";
+import { storeManager } from "./storeManager";
 
 class WindowManager {
   private window?: BrowserWindow;
@@ -74,13 +74,8 @@ class WindowManager {
     screen.on("display-metrics-changed", this.refreshPosition);
     // default to login screen if not an authenticated developer
     if (!anAuthenticatedDeveloper()) {
-      StoreManager.setReactStoreValue(
-        StoreKey.AUTHENTICATED_WITH_GOOGLE,
-        false
-      );
-      StoreManager.deleteFromReactStore(
-        StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL
-      );
+      storeManager.set(StoreKey.AUTHENTICATED_WITH_GOOGLE, false);
+      storeManager.delete(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL);
     }
   }
 
@@ -126,14 +121,13 @@ class WindowManager {
         acceptFirstMouse: true
       });
       this.window.once("ready-to-show", () => {
-        const notifyReact = (newValue?: ReactStore) => {
+        const notifyReact = (newValue?: ElectronStore) => {
           if (this.window) {
             UpdateStoreChannel.createSender(this.window.webContents)(newValue);
           }
         };
-        StoreManager.getStoreObject().onDidChange(
-          StoreKey.REACT_STORE,
-          newValue => notifyReact(newValue)
+        storeManager.registerOnChangeCallback(newValue =>
+          notifyReact(newValue)
         );
       });
       this.isFocused = this.window.isFocused();
@@ -149,18 +143,15 @@ class WindowManager {
       this.window.on("focus", () => {
         if (this.isWindowHidden) this.toggleWindowVisibility();
         this.isFocused = true;
-        const inactiveTime = StoreManager.getElectronStoreValue(
-          StoreKey.INACTIVE_TIME
-        );
-        const tokenExpiry = StoreManager.getElectronStoreValue(
-          StoreKey.TOKEN_EXPIRY
-        );
-        if (shouldForceLogout(inactiveTime)) {
+        const inactiveTime = storeManager.get(StoreKey.INACTIVE_TIME);
+        const tokenExpiry = storeManager.get(StoreKey.TOKEN_EXPIRY);
+        if (inactiveTime && shouldForceLogout(inactiveTime)) {
           browserViewManager.close();
           this.logout().catch(e => console.error(e));
         }
         if (
-          StoreManager.getReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE) &&
+          tokenExpiry &&
+          storeManager.get(StoreKey.AUTHENTICATED_WITH_GOOGLE) &&
           shouldRefreshTokens(tokenExpiry)
         ) {
           googleClientManager.refreshTokens();
@@ -183,10 +174,7 @@ class WindowManager {
           return;
 
         this.isFocused = false;
-        StoreManager.setElectronStoreValue(
-          StoreKey.INACTIVE_TIME,
-          new Date().toUTCString()
-        );
+        storeManager.set(StoreKey.INACTIVE_TIME, new Date().toUTCString());
       });
 
       this.window.on("closed", () => app.quit());
@@ -363,10 +351,7 @@ class WindowManager {
 
   handleActions(message: EventToApp) {
     if (message.type === Actions.NEW_APP_INSTALL) {
-      StoreManager.setReactStoreValue(
-        StoreKey.NEW_APP_LOADING,
-        message.payload as string
-      );
+      storeManager.set(StoreKey.NEW_APP_LOADING, message.payload as string);
     }
     if (message.type === Actions.APP_INSTALLED) {
       EventManager.track(

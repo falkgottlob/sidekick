@@ -24,7 +24,7 @@ const electronWindow = window?.electron;
 
 export const AppLaunch: React.FC = () => {
   const store = useStore();
-  const { state: { paths, position } = { paths: store?.localApps[0].path } } =
+  const { state: { paths, position } = { paths: store?.localApps?.[0].path } } =
     useLocation<{ paths: string[]; position: DOMRect }>();
   const history = useHistory();
   const [errorMessage, setErrorMessage] = useState("");

@@ -24,7 +24,7 @@ import {
   windowManager,
   appStoreWindowManager,
   terminalManager,
-  StoreManager,
+  storeManager,
   openChannelManager,
   googleClientManager,
   browserViewManager
@@ -68,9 +68,9 @@ export class ElectronEvents {
   private static initEventTrackingId() {
     // If it's the first time opening the app, a new device id is assigned
     // and the INSTALLATION event is triggered
-    if (!StoreManager.getElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID)) {
+    if (!storeManager.get(StoreKey.UNIQUE_DEVICE_ID)) {
       const uniqueId = `${uuidv4()}-${Date.now()}`;
-      StoreManager.setElectronStoreValue(StoreKey.UNIQUE_DEVICE_ID, uniqueId);
+      storeManager.set(StoreKey.UNIQUE_DEVICE_ID, uniqueId);
       EventManager.track(EventType.INSTALL_SIDEKICK);
     }
   }
@@ -90,17 +90,17 @@ export class ElectronEvents {
 }
 
 channels.getDeveloperInfo.setHandler(async () =>
-  StoreManager.getElectronStoreValue(StoreKey.DEVELOPER_INFO)
+  storeManager.get(StoreKey.DEVELOPER_INFO)
 );
 
 channels.getPlatform.setHandler(() => Promise.resolve(process.platform));
 
-channels.getReactStoreValues.setHandler(async () =>
-  StoreManager.getReactStore()
+channels.getElectronStoreValues.setHandler(async () =>
+  storeManager.getElectronStore()
 );
 
 channels.getOpenChannelCreds.setHandler(async () =>
-  StoreManager.getElectronStoreValue(StoreKey.OPEN_CHANNEL_CREDENTIALS)
+  storeManager.get(StoreKey.OPEN_CHANNEL_CREDENTIALS)
 );
 
 channels.downloadAppZip.setHandler((bundle, appId, version) =>
@@ -175,12 +175,12 @@ channels.trackEvent.setHandler(
 
 // sends app detail to the store
 channels.sendLocalAppToStore.setHandler(async localAppDetail => {
-  StoreManager.setReactStoreValue(StoreKey.LOCAL_APPS, localAppDetail);
+  storeManager.set(StoreKey.LOCAL_APPS, localAppDetail);
 });
 
-// updates react store based give a key/value
-channels.updateReactStoreValue.setHandler(async (key, value) => {
-  StoreManager.setReactStoreValue(key, value);
+// updates electron store based give a key/value
+channels.updateElectronStoreValue.setHandler(async (key, value) => {
+  storeManager.set(key, value);
 });
 
 channels.folderSelector.setHandler(async () => ElectronEvents.folderSelector());

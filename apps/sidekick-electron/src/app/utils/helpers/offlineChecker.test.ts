@@ -6,7 +6,7 @@ import {
 import fetch from "node-fetch";
 import { mocked } from "ts-jest/utils";
 
-import { StoreManager } from "../../managers/storeManager";
+import { storeManager } from "../../managers/storeManager";
 import * as OfflineChecker from "./offlineChecker";
 
 const mockedFetch = mocked(fetch);
@@ -17,9 +17,9 @@ const MOCK_ABORT_CONTROLLER = {
 };
 
 jest.mock("../../managers/storeManager", () => ({
-  StoreManager: {
-    getReactStoreValue: jest.fn(() => true),
-    setReactStoreValue: jest.fn()
+  storeManager: {
+    get: jest.fn(() => true),
+    set: jest.fn()
   }
 }));
 
@@ -69,10 +69,7 @@ describe("OfflineChecker", () => {
       it("should set is offline to false if a request to OpenChannel succeeds", async () => {
         await OfflineChecker.checkOfflineStatus();
 
-        expect(StoreManager.setReactStoreValue).toBeCalledWith(
-          StoreKey.IS_OFFLINE,
-          false
-        );
+        expect(storeManager.set).toBeCalledWith(StoreKey.IS_OFFLINE, false);
       });
     });
 
@@ -86,10 +83,7 @@ describe("OfflineChecker", () => {
       it("should set is offline to false if a request to OpenChannel succeeds", async () => {
         await OfflineChecker.checkOfflineStatus();
 
-        expect(StoreManager.setReactStoreValue).toBeCalledWith(
-          StoreKey.IS_OFFLINE,
-          true
-        );
+        expect(storeManager.set).toBeCalledWith(StoreKey.IS_OFFLINE, true);
       });
     });
 

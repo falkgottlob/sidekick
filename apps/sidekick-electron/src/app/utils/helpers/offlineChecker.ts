@@ -6,11 +6,11 @@ import {
 import AbortController from "abort-controller";
 import fetch from "node-fetch";
 
-import { StoreManager } from "../../managers/storeManager";
+import { storeManager } from "../../managers/storeManager";
 
-const getIsOffline = () => StoreManager.getReactStoreValue(StoreKey.IS_OFFLINE);
+const getIsOffline = () => storeManager.get(StoreKey.IS_OFFLINE);
 const setIsOffline = (offline: boolean) =>
-  StoreManager.setReactStoreValue(StoreKey.IS_OFFLINE, offline);
+  storeManager.set(StoreKey.IS_OFFLINE, offline);
 
 // If we're able to successfully ping OpenChannel, we can assume that the
 // user is online. If not, then it's possible the user is still online,

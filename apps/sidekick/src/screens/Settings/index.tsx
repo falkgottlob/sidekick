@@ -93,7 +93,10 @@ export const Settings: React.FC = () => {
 
   const handleDeveloperRole = () => {
     if (store?.isOffline) {
-      window.electron.updateReactStoreValue(StoreKey.EXEC_OFFLINE_ACTION, true);
+      window.electron.updateElectronStoreValue(
+        StoreKey.EXEC_OFFLINE_ACTION,
+        true
+      );
     } else {
       acceptedDevTos
         ? changeUserRole(UserRole.DEVELOPER)

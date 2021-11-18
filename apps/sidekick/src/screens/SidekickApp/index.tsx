@@ -11,7 +11,7 @@ import {
   ExpectedLocationState,
   OpenChannelApps
 } from "@commure/sidekick-utils";
-import { motion } from "framer-motion";
+import { motion, useAnimation } from "framer-motion";
 import { useHistory, useLocation } from "react-router-dom";
 
 import { createAppViewBoundaries } from "../helpers";
@@ -56,8 +56,17 @@ export const SidekickApp: React.FC = () => {
     }
   }, [store?.isOffline, store?.execOfflineAction]);
 
+  const controls = useAnimation();
+
   useEffect(() => {
+    let canceled = false;
     const validatePath = async () => {
+      const animation = controls.start({
+        flex: 1,
+        y: 0,
+        transition: APP_TRANSITION
+      });
+
       const currentPlatform = await electronWindow
         ?.getPlatform()
         .catch(err => console.error(err));
@@ -90,11 +99,14 @@ export const SidekickApp: React.FC = () => {
           addError(PROJECT_ERROR);
           return;
         }
-        electronWindow?.openBrowserView({
-          type: "app",
-          url: `${path}/index.html`,
-          viewBounds: createAppViewBoundaries(appRemoteBodyId)
-        });
+        if (!canceled) {
+          await animation;
+          electronWindow?.openBrowserView({
+            type: "app",
+            url: `${path}/index.html`,
+            viewBounds: createAppViewBoundaries(appRemoteBodyId)
+          });
+        }
       } catch (error) {
         addError(
           `We couldn’t load ${appInfo.app.name}. It may have an unexpected bundle type.`
@@ -115,8 +127,10 @@ export const SidekickApp: React.FC = () => {
     return () => {
       electronWindow?.DidFinishLoadChannel.removeListener();
       electronWindow?.DidFailLoadChannel.removeListener();
+      canceled = true;
+      controls.stop();
     };
-  }, [path, appInfo, addError, retryToggle]);
+  }, [path, appInfo, addError, retryToggle, controls]);
 
   const handleClose = async () => {
     electronWindow?.closeBrowserView();
@@ -167,11 +181,7 @@ export const SidekickApp: React.FC = () => {
             flex: 0,
             y: position?.y || 0
           }}
-          animate={{
-            flex: 1,
-            y: 0,
-            transition: APP_TRANSITION
-          }}
+          animate={controls}
         >
           <SidekickAppHeader
             onClose={() => handleClose()}

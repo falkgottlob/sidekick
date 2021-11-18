@@ -16,7 +16,10 @@ export const OfflineAlert: React.FC = () => {
 
   const handleDismiss = () => {
     setExecOfflineAction(false);
-    window.electron.updateReactStoreValue(StoreKey.EXEC_OFFLINE_ACTION, false);
+    window.electron.updateElectronStoreValue(
+      StoreKey.EXEC_OFFLINE_ACTION,
+      false
+    );
   };
 
   return (

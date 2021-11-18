@@ -1,6 +1,6 @@
 import React from "react";
 
-import { ReactStore } from "@commure/sidekick-utils";
+import { ElectronStore } from "@commure/sidekick-utils";
 import { act, render, screen } from "@testing-library/react";
 
 import { StoreProvider, useStore } from "./StoreContext";
@@ -11,30 +11,23 @@ const StoreConsumer: React.FC = () => {
   return <div data-testid="store">{JSON.stringify(store)}</div>;
 };
 
-const INITIAL_STORE: ReactStore = {
-  authenticatedWithGoogle: false,
-  installLocations: {},
-  installedApps: [],
-  localApps: [],
-  updateUserTerms: false,
-  execOfflineAction: false
-};
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore Mock data!
+const INITIAL_STORE: ElectronStore = { step: "initial store" };
 
-const UPDATED_STORE: ReactStore = {
-  ...INITIAL_STORE,
-  authenticatedWithGoogle: true,
-  authenticatedWithOpenChannel: true
-};
+// eslint-disable-next-line @typescript-eslint/ban-ts-comment
+// @ts-ignore Mock data!
+const UPDATED_STORE: ElectronStore = { step: "updated store" };
 
 describe("StoreProvider", () => {
   let updateStoreCallback:
-    | ((newStoreValues: ReactStore | undefined) => void)
+    | ((newStoreValues: ElectronStore | undefined) => void)
     | undefined;
 
   beforeAll(() => {
     window.electron = {
       ...window.electron,
-      getReactStoreValues: jest.fn(async () => INITIAL_STORE),
+      getElectronStoreValues: jest.fn(async () => INITIAL_STORE),
       UpdateStoreChannel: {
         setListener: jest.fn(listener => {
           updateStoreCallback = listener;

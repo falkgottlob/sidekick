@@ -17,7 +17,7 @@ import {
   extractUserInfo,
   sendAuthEvent
 } from "../utils";
-import { openChannelManager, StoreManager } from "./";
+import { openChannelManager, storeManager } from "./";
 import { browserViewManager } from "./browserViewManager";
 
 class GoogleClientManager {
@@ -59,9 +59,7 @@ class GoogleClientManager {
         if (result?.status === HTTP_OK && result?.data) {
           const userInfo: DisplayUserInfo = extractUserInfo(result.data);
 
-          const uniqueDeviceId = StoreManager.getElectronStoreValue(
-            StoreKey.UNIQUE_DEVICE_ID
-          );
+          const uniqueDeviceId = storeManager.get(StoreKey.UNIQUE_DEVICE_ID);
           try {
             const currentUser = await openChannelManager.user;
             await openChannelManager.updateOpenChannelUser({
@@ -84,7 +82,7 @@ class GoogleClientManager {
 
   private setTokenExpiry(expiryDate: number | null | undefined) {
     if (expiryDate) {
-      StoreManager.setElectronStoreValue(
+      storeManager.set(
         StoreKey.TOKEN_EXPIRY,
         new Date(expiryDate).toUTCString()
       );
@@ -129,17 +127,17 @@ class GoogleClientManager {
   }
 
   private clearAuthStoreValues() {
-    StoreManager.setReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE, false);
-    StoreManager.deleteFromElectronStore(StoreKey.TOKEN_EXPIRY);
-    StoreManager.deleteFromElectronStore(StoreKey.INACTIVE_TIME);
-    StoreManager.deleteFromReactStore(StoreKey.INSTALLED_APPS);
+    storeManager.set(StoreKey.AUTHENTICATED_WITH_GOOGLE, false);
+    storeManager.delete(StoreKey.TOKEN_EXPIRY);
+    storeManager.delete(StoreKey.INACTIVE_TIME);
+    storeManager.delete(StoreKey.INSTALLED_APPS);
   }
 
   private async getTokens(authRedirectUri: string) {
     const queryParams = new URL(authRedirectUri).searchParams;
     const code = queryParams.get("code");
     if (code && this.oAuthClient && this.codeChallengeObject) {
-      StoreManager.setReactStoreValue(StoreKey.AUTHENTICATED_WITH_GOOGLE, true);
+      storeManager.set(StoreKey.AUTHENTICATED_WITH_GOOGLE, true);
       browserViewManager.close();
       try {
         const tokenObject = await this.oAuthClient.getToken({
@@ -156,10 +154,7 @@ class GoogleClientManager {
         sendAuthEvent();
       } catch (error) {
         console.error(error);
-        StoreManager.setReactStoreValue(
-          StoreKey.AUTHENTICATED_WITH_GOOGLE,
-          false
-        );
+        storeManager.set(StoreKey.AUTHENTICATED_WITH_GOOGLE, false);
         browserViewManager.close();
       }
     } else if (authRedirectUri.includes("error=access_denied#")) {
