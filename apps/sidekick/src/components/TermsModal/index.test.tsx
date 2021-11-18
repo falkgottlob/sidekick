@@ -11,6 +11,7 @@ const mockCancel = jest.fn();
 
 describe("Terms Modal", () => {
   beforeAll(() => {
+    // eslint-disable-next-line
     // @ts-ignore: ignore mock types
     window.electron = {
       openDocumentLink: jest.fn()
@@ -46,15 +47,6 @@ describe("Terms Modal", () => {
     fireEvent.click(screen.getByText("Cancel"));
     expect(mockCancel).toHaveBeenCalled();
   });
-  // Any ideas to make the following work?
-  // it("should not allow accept without a selected checkbox", () =>{
-  //     const node = screen.getByText("Hello Button Text")
-  //     const myEvent = createEvent.click(node)
-  //     act(async()=>{
-  //       await  fireEvent(node, myEvent)
-  //     })
-  //     expect(myEvent.defaultPrevented).toBeTruthy();
-  // });
 });
 describe("Modal contents is interchangeable", () => {
   beforeEach(() => {
