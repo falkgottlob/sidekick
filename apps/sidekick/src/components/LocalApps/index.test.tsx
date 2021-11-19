@@ -1,6 +1,5 @@
 import { ElectronStore } from "@commure/sidekick-utils";
 import { fireEvent, render, screen, act } from "@testing-library/react";
-import "@testing-library/jest-dom";
 
 import { StoreProvider } from "../../StoreContext";
 import { LocalApps } from "./";
@@ -42,7 +41,10 @@ const BASE_STORE: ElectronStore = {
     }
   ],
   authenticatedWithOpenChannel: false,
-  updateUserTerms: false,
+  userTermsStatus: {
+    shouldUpdate: false,
+    sha: ""
+  },
   execOfflineAction: false
 };
 
@@ -69,6 +71,7 @@ beforeAll(() => {
     }
   };
 });
+
 beforeEach(async () => {
   await act(async () => {
     render(
@@ -81,7 +84,7 @@ beforeEach(async () => {
 
 describe("Local Apps", () => {
   it("should render the correct amount of apps", () => {
-    expect(screen.getAllByRole("app-card")).toHaveLength(3);
+    expect(screen.getAllByTestId("app-card__main")).toHaveLength(3);
   });
   it("should allow user to select a local app by plus icon", () => {
     fireEvent.click(screen.getByLabelText("local-apps-upload-icon"));
