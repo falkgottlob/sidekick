@@ -13,7 +13,6 @@ import { CardMenu } from ".";
 describe("CardMenu", () => {
   const mockOnAbout = jest.fn();
   const mockOnRemove = jest.fn();
-  const handleMenuState = jest.fn();
 
   beforeEach(() => {
     render(
@@ -26,11 +25,11 @@ describe("CardMenu", () => {
     );
   });
 
-  it("should change menuState when clicked", () => {
+  it("should change menuState when clicked", async () => {
     act(() => {
       fireEvent.click(screen.getByLabelText("card-menu__kebab-menu"));
     });
-    expect(handleMenuState).toBeTruthy();
+    await waitFor(() => expect(screen.getByText("About")).toBeInTheDocument());
   });
 
   it("should contain menu items when clicked", async () => {
@@ -47,7 +46,7 @@ describe("CardMenu", () => {
     act(() => {
       fireEvent.click(screen.getByText("Delete"));
     });
-    expect(mockOnRemove).toBeTruthy();
+    expect(mockOnRemove).toBeCalled();
   });
   it("should attempt to render about info when about is clicked", async () => {
     act(() => {
@@ -57,6 +56,6 @@ describe("CardMenu", () => {
     act(() => {
       fireEvent.click(screen.getByText("About"));
     });
-    expect(mockOnAbout).toBeTruthy();
+    expect(mockOnAbout).toBeCalled();
   });
 });
