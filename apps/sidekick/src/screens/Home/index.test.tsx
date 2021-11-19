@@ -1,3 +1,4 @@
+import { DEFAULT_UNAUTHENTICATED_STORE } from "@app/static";
 import { assertNotUndefined } from "@app/testUtils/asserts";
 import { ElectronStore } from "@commure/sidekick-utils";
 import { act, screen, render, fireEvent } from "@testing-library/react";
@@ -5,25 +6,18 @@ import { act, screen, render, fireEvent } from "@testing-library/react";
 import { Home } from ".";
 import { StoreProvider } from "../../StoreContext";
 
-const NOT_AUTHENTICATED: ElectronStore = {
-  authenticatedWithGoogle: false,
-  installLocations: {},
-  installedApps: [],
-  localApps: [],
-  authenticatedWithOpenChannel: false,
-  updateUserTerms: false,
-  execOfflineAction: false
-};
-
 const AUTHENTICATED: ElectronStore = {
-  ...NOT_AUTHENTICATED,
+  ...DEFAULT_UNAUTHENTICATED_STORE,
   authenticatedWithOpenChannel: true,
   openChannelUserInfo: {}
 };
 
-const UPDATE_TERMS: ElectronStore = {
-  ...NOT_AUTHENTICATED,
-  updateUserTerms: true
+const TERMS_STATUS: ElectronStore = {
+  ...DEFAULT_UNAUTHENTICATED_STORE,
+  userTermsStatus: {
+    shouldUpdate: true,
+    sha: ""
+  }
 };
 
 let updateStoreCallback:
@@ -35,7 +29,7 @@ beforeAll(() => {
     ...window.electron,
     openAppStore: jest.fn(),
     logout: jest.fn(),
-    getElectronStoreValues: jest.fn(async () => NOT_AUTHENTICATED),
+    getElectronStoreValues: jest.fn(async () => DEFAULT_UNAUTHENTICATED_STORE),
     UpdateStoreChannel: {
       setListener: jest.fn(listener => {
         updateStoreCallback = listener;
@@ -78,21 +72,21 @@ describe("Home", (): void => {
   });
 });
 
-describe("When updateUserTerms is true", () => {
+describe("When userTermsStatus is true", () => {
   beforeEach(() => {
     act(() => {
       if (assertNotUndefined(updateStoreCallback)) {
-        updateStoreCallback(UPDATE_TERMS);
+        updateStoreCallback(TERMS_STATUS);
       }
     });
   });
 
-  it("should render TermsModal if updateUserTerms is true", () => {
+  it("should render TermsModal if userTermsStatus is true", () => {
     const { getByTestId } = render(<Home />);
     expect(getByTestId("terms-modal")).toBeInTheDocument();
   });
 
-  it("should logout if updateUserTerms is true and Cancel is pressed", () => {
+  it("should logout if userTermsStatus is true and Cancel is pressed", () => {
     const { getByText } = render(<Home />);
     fireEvent.click(getByText("Cancel"));
     expect(window.electron.logout).toHaveBeenCalled();

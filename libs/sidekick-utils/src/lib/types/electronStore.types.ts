@@ -21,7 +21,7 @@ export enum StoreKey {
   OPEN_CHANNEL_USER_INFO = "openChannelUserInfo",
   TOKEN_EXPIRY = "tokenExpiry",
   UNIQUE_DEVICE_ID = "uniqueDeviceID",
-  UPDATE_TERMS = "updateUserTerms",
+  TERMS_STATUS = "userTermsStatus",
   EXEC_OFFLINE_ACTION = "execOfflineAction"
 }
 
@@ -41,6 +41,6 @@ export type ElectronStore = {
   [StoreKey.LOCAL_APPS]?: SidekickLocalApp[];
   [StoreKey.NEW_APP_LOADING]?: string;
   [StoreKey.OPEN_CHANNEL_USER_INFO]?: OpenChannelUserObject;
-  [StoreKey.UPDATE_TERMS]?: boolean;
+  [StoreKey.TERMS_STATUS]?: { shouldUpdate: boolean; sha: string };
   [StoreKey.EXEC_OFFLINE_ACTION]?: boolean;
 };

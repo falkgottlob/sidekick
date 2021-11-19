@@ -92,7 +92,10 @@ class OpenChannelManager {
     const areCurrentTermsAccepted = true; // to be changed to useful logic
     if (!areCurrentTermsAccepted) {
       // set updateTerms to true to display TermsModal
-      storeManager.set(StoreKey.UPDATE_TERMS, true);
+      storeManager.set(StoreKey.TERMS_STATUS, {
+        shouldUpdate: true,
+        sha: "" // FIX in this pr: https://github.com/commure/sidekick/pull/302
+      });
     }
   }
 

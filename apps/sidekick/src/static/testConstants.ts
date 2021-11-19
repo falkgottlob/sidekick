@@ -1,3 +1,15 @@
+export const DEFAULT_UNAUTHENTICATED_STORE = {
+  authenticatedWithGoogle: false,
+  installLocations: {},
+  installedApps: [],
+  localApps: [],
+  authenticatedWithOpenChannel: false,
+  userTermsStatus: {
+    shouldUpdate: false,
+    sha: ""
+  },
+  execOfflineAction: false
+};
 export const sampleApp = {
   appId: "1232323",
   name: "Testing App",
