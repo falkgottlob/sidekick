@@ -65,7 +65,12 @@ export const CardMenu: React.FC<CardMenuProps> = ({
 
   return (
     <div className={getToggleButtonClass()} ref={node}>
-      <SkButton onClick={handleMenuState} isIconOnly icon="KEBAB_MENU" />
+      <SkButton
+        ariaLabel={`${BASE_CLASS}__kebab-menu`}
+        onClick={handleMenuState}
+        isIconOnly
+        icon="KEBAB_MENU"
+      />
       {menuState && (
         <ul className={`${BASE_CLASS}__container__${popover}`}>
           <li
