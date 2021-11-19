@@ -41,7 +41,7 @@ export const Home: React.FC = () => {
     if (!store?.authenticatedWithGoogle) {
       history?.replace("/");
     }
-    if (store?.updateUserTerms?.shouldUpdate) {
+    if (store?.userTermsStatus?.shouldUpdate) {
       setUpdateTerms(true);
       setLoading(false);
     }
@@ -67,7 +67,7 @@ export const Home: React.FC = () => {
   const acceptNewTerms = async () => {
     try {
       // TODO: determine if we will use window.electron?.updateOpenChannelUserData or another method blocked by PLAT2-9700
-      window.electron.updateElectronStoreValue(StoreKey.UPDATE_TERMS, {
+      window.electron.updateElectronStoreValue(StoreKey.TERMS_STATUS, {
         shouldUpdate: false,
         sha: "" // Fix in this pr: https://github.com/commure/sidekick/pull/302
       });

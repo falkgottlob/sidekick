@@ -4,7 +4,7 @@ export const DEFAULT_UNAUTHENTICATED_STORE = {
   installedApps: [],
   localApps: [],
   authenticatedWithOpenChannel: false,
-  updateUserTerms: {
+  userTermsStatus: {
     shouldUpdate: false,
     sha: ""
   },

@@ -12,9 +12,9 @@ const AUTHENTICATED: ElectronStore = {
   openChannelUserInfo: {}
 };
 
-const UPDATE_TERMS: ElectronStore = {
+const TERMS_STATUS: ElectronStore = {
   ...DEFAULT_UNAUTHENTICATED_STORE,
-  updateUserTerms: {
+  userTermsStatus: {
     shouldUpdate: true,
     sha: ""
   }
@@ -72,21 +72,21 @@ describe("Home", (): void => {
   });
 });
 
-describe("When updateUserTerms is true", () => {
+describe("When userTermsStatus is true", () => {
   beforeEach(() => {
     act(() => {
       if (assertNotUndefined(updateStoreCallback)) {
-        updateStoreCallback(UPDATE_TERMS);
+        updateStoreCallback(TERMS_STATUS);
       }
     });
   });
 
-  it("should render TermsModal if updateUserTerms is true", () => {
+  it("should render TermsModal if userTermsStatus is true", () => {
     const { getByTestId } = render(<Home />);
     expect(getByTestId("terms-modal")).toBeInTheDocument();
   });
 
-  it("should logout if updateUserTerms is true and Cancel is pressed", () => {
+  it("should logout if userTermsStatus is true and Cancel is pressed", () => {
     const { getByText } = render(<Home />);
     fireEvent.click(getByText("Cancel"));
     expect(window.electron.logout).toHaveBeenCalled();
