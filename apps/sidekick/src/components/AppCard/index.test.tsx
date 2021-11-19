@@ -49,7 +49,7 @@ describe("App Card", () => {
       expect(screen.getByText("A short description")).toBeInTheDocument();
     });
     it("should be clickable", () => {
-      fireEvent.click(screen.getByTestId("app-card"));
+      fireEvent.click(screen.getByTestId("app-card__125652953"));
       expect(mockhandleSelect).toHaveBeenCalled();
     });
     it("should render the version", () => {
