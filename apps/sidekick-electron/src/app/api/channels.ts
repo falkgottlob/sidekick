@@ -14,7 +14,6 @@ import {
   UpdateOpenChannelUser
 } from "@commure/sidekick-utils";
 import { Rectangle } from "electron";
-import { Response } from "node-fetch";
 
 import {
   createIpcMainInvocationChannel,
@@ -161,7 +160,7 @@ export const updateOpenChannelUserData = createIpcMainInvocationChannel<
 
 export const uninstallApp =
   createIpcMainInvocationChannel<
-    (appToUninstall: OpenChannelApps) => Promise<Response>
+    (appToUninstall: OpenChannelApps) => Promise<unknown>
   >("uninstallApp");
 
 export const getHidden =

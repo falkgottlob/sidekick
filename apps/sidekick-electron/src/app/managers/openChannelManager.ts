@@ -17,7 +17,7 @@ import {
   DeveloperTosAgreements
 } from "@commure/sidekick-utils";
 import { app } from "electron";
-import fetch, { Headers, HeadersInit, Response } from "node-fetch";
+import fetch, { Headers, HeadersInit } from "node-fetch";
 
 import { HTTP_OK, verifyInstallOrDownload } from "../utils";
 import { storeManager } from "./storeManager";
@@ -312,7 +312,7 @@ class OpenChannelManager {
     });
   }
 
-  async uninstallApp(app: OpenChannelApps): Promise<Response> {
+  async uninstallApp(app: OpenChannelApps) {
     const headers = this.generateHeaders();
     const uninstallUrl =
       OWNERSHIP_ENDPOINT + "/uninstall/" + app.ownership.ownershipId;
@@ -323,7 +323,7 @@ class OpenChannelManager {
     if (response.status === HTTP_OK) {
       this.cleanUp(app);
     }
-    return response;
+    return await response.json();
   }
 
   cleanUp(appToUninstall: OpenChannelApps) {

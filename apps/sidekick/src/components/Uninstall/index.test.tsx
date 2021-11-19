@@ -37,6 +37,9 @@ describe("Uninstall view", () => {
         screen.getByLabelText("sk-uninstall-app__uninstall-button")
       );
     });
+    // second act is needed because of the multiple state updates that occur when uninstalling
+    // eslint-disable-next-line
+    await act(async () => {});
     expect(window.electron.uninstallApp).toHaveBeenCalled();
   });
   it("should render loader when uninstalling", () => {

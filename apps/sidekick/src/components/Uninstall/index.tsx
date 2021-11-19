@@ -3,6 +3,8 @@ import React, { useState } from "react";
 import { ErrorAlert, IconApp } from "@app/components";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
 import { OpenChannelApps } from "@commure/sidekick-utils";
+import { OwnershipModelResponse } from "@openchannel/angular-common-services";
+import { Response } from "node-fetch";
 
 const BASE_CLASS = "sk-uninstall-app";
 
@@ -10,6 +12,16 @@ interface UninstallProps {
   appToUninstall: OpenChannelApps;
   onCancel: () => void;
   onUninstall: () => void;
+}
+
+function isRecord(val: unknown): val is Record<string, unknown> {
+  return typeof val === "object" && val !== null;
+}
+
+function hasErrors(
+  val: unknown
+): val is { errors: Array<Record<string, unknown>> } {
+  return isRecord(val) && "errors" in val && Array.isArray(val.errors);
 }
 
 export const Uninstall: React.FC<UninstallProps> = ({
@@ -25,13 +37,20 @@ export const Uninstall: React.FC<UninstallProps> = ({
     try {
       const response = await window.electron.uninstallApp(appToUninstall);
       setUninstalling(false);
-      if (response?.status === 200) {
+      if ((response as OwnershipModelResponse)?.ownershipId) {
         window.electron?.reloadAppStore();
         onUninstall();
       } else {
-        setError(
-          response?.statusText || "There was an unknown error uninstalling"
-        );
+        if (
+          (hasErrors(response) && response?.errors[0]?.message) ||
+          (response as Response)?.status !== 200
+        ) {
+          setError(
+            (hasErrors(response) &&
+              (response?.errors[0]?.message as string | undefined)) ||
+              "No additional information"
+          );
+        }
       }
     } catch (e) {
       console.error(e);
