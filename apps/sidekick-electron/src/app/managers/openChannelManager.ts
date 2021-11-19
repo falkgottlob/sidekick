@@ -323,11 +323,10 @@ class OpenChannelManager {
       method: "POST",
       headers
     });
-    const uninstallResponse = await response.json();
     if (response.status === HTTP_OK) {
       this.cleanUp(app);
     }
-    return uninstallResponse;
+    return await response.json();
   }
 
   cleanUp(appToUninstall: OpenChannelApps) {
