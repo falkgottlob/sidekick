@@ -33,11 +33,11 @@
 #     "any.go":
 #       runner: go run
 
-pre-push:
-  commands:
-    format:
-      run: yarn format
-    test:
-      run: yarn affected:test
+#pre-push:
+#  commands:
+#    format:
+#      run: yarn format
+#    test:
+#      run: yarn affected:test
     # scan:
     #   run: yarn scan

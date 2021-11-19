@@ -53,13 +53,6 @@ export const AboutApp = () => {
     return <div>uh oh</div>;
   }
 
-/*   const headerDetails = {
-    name: appDetails.name,
-    category: appDetails.customData.categories?.[0] || "",
-    id: appDetails.appId,
-    icon: appDetails.customData.icon
-  }; */
-
   return (
     <div className={BASE_CLASS}>
       <div className={`${BASE_CLASS}__header`}>

@@ -16,7 +16,7 @@ export const InstalledApps: React.FC = () => {
     position?: DOMRect
   ) => {
     history.push({
-      pathname: `/app/${app.appId}`,
+      pathname: `/app/${app.appId}/${position}`,
       state: {
         position
       }
