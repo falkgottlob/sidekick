@@ -33,10 +33,10 @@ export interface Location {
   pathname: string;
   state?: unknown;
 }
-export interface SidekickAppInfo {
+/* export interface SidekickAppInfo {
   aboutApp?: (app: OpenChannelApps, location: Location) => void;
   app: OpenChannelApps;
-}
+} */
 export interface EventToApp {
   type: string;
   payload?: unknown;
@@ -74,6 +74,6 @@ export interface StoredAppObject {
 
 export interface ExpectedLocationState {
   path: string;
-  appInfo: SidekickAppInfo;
+  appInfo: OpenChannelApps;
   position?: DOMRect;
 }

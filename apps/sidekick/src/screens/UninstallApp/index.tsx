@@ -28,7 +28,7 @@ export const UninstallApp = () => {
     useState<OpenChannelApps>();
 
   useEffect(() => {
-    const app = store?.installedApps.filter(appDetails => {
+    const app = store?.installedApps?.filter(appDetails => {
       return appDetails.appId === appId;
     });
     if (app) {

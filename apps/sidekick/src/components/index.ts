@@ -13,6 +13,8 @@ export * from "./PrivateRoute";
 export * from "./SettingsBlurb";
 export * from "./SidekickAppHeader";
 export * from "./NewTermsAndConditions";
+export * from "./OfflineAlert";
+export * from "./OfflineCard";
 export * from "./TermsModal";
 export * from "./TitleBar";
 export * from "./ToolTip";

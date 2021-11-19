@@ -18,7 +18,7 @@ import {
 } from "@app/static";
 import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
-import { UserRole } from "@commure/sidekick-utils";
+import { StoreKey, UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";
@@ -91,10 +91,18 @@ export const Settings: React.FC = () => {
 
   const handleClinicianRole = () => changeUserRole(UserRole.CLINICIAN);
 
-  const handleDeveloperRole = () =>
-    acceptedDevTos
-      ? changeUserRole(UserRole.DEVELOPER)
-      : setDeveloperModal(true);
+  const handleDeveloperRole = () => {
+    if (store?.isOffline) {
+      window.electron.updateElectronStoreValue(
+        StoreKey.EXEC_OFFLINE_ACTION,
+        true
+      );
+    } else {
+      acceptedDevTos
+        ? changeUserRole(UserRole.DEVELOPER)
+        : setDeveloperModal(true);
+    }
+  };
 
   const onCloseDeveloperModal = () => {
     setDeveloperModal(false);

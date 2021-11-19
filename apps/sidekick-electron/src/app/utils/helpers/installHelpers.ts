@@ -6,16 +6,15 @@ import admZip from "adm-zip";
 import { app } from "electron";
 import fetch from "node-fetch";
 
-import { StoreManager } from "../../managers/storeManager";
+import { storeManager } from "../../managers/storeManager";
 
 const saveInstallLocation = (url: string, appId: string, version: number) => {
-  const installLocation =
-    StoreManager.getReactStoreValue(StoreKey.INSTALL_LOCATIONS) || {};
+  const installLocation = storeManager.get(StoreKey.INSTALL_LOCATIONS) || {};
   installLocation[appId] = {
     location: url,
     version
   };
-  StoreManager.setReactStoreValue(StoreKey.INSTALL_LOCATIONS, installLocation);
+  storeManager.set(StoreKey.INSTALL_LOCATIONS, installLocation);
 };
 
 export const downloadZip = async (
@@ -46,7 +45,7 @@ export const downloadZip = async (
 
 export const verifyInstallOrDownload = (app: OpenChannelApps) => {
   const appInstallLocations =
-    StoreManager.getReactStoreValue(StoreKey.INSTALL_LOCATIONS) || {};
+    storeManager.get(StoreKey.INSTALL_LOCATIONS) || {};
   const installedApp = appInstallLocations[app.appId];
   if (installedApp && installedApp.version === app.version) return;
   if (!app.customData?.bundle) {

@@ -2,78 +2,86 @@ import React from "react";
 
 import { CardMenu, IconApp } from "@app/components";
 import { SkButton } from "@commure/sidekick-components-react";
-import { AppRemovalType, Popover } from "@commure/sidekick-utils";
+import {
+  AppRemovalType,
+  OpenChannelApps,
+  Popover
+  //SidekickAppInfo
+} from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
-interface SidekickAppHeaderProps {
+interface Props {
   onClose: () => void;
+  appInfo: OpenChannelApps;
   popover?: Popover;
   displayAbout?: boolean;
-  headerDetails: {
-    name: string;
-    category: string;
-    icon?: string;
-    id: string;
-  };
 }
 
-const BASE_CLASS = "sidekick-app-header";
+const BASE_CLASS = "sk-app-remote__header";
 
-export const SidekickAppHeader: React.FC<SidekickAppHeaderProps> = ({
+export const SidekickAppHeader: React.FC<Props> = ({
   onClose,
+  appInfo,
   popover = Popover.LEFT,
-  displayAbout,
-  headerDetails
+  displayAbout
 }) => {
-  const history = useHistory();
-  const { name, category, icon, id } = headerDetails;
-  const appIcon = icon ? `https:${icon}` : undefined;
+  const { name, appId, customData } = appInfo || {};
 
-  const handleAboutInfo = () => {
+  const icon = customData?.icon && `https:${customData?.icon}`;
+  const category = customData?.categories?.[0] || "";
+  const history = useHistory();
+
+  const goToAbout = () => {
     window.electron.setVisibleBrowserView(false);
-    history.push(`/app/${id}/about`);
+    history.push(`/app/${appId}/about`);
   };
 
   const goToUninstall = () => {
     window.electron.setVisibleBrowserView(false);
-    history.push(`/app/${id}/uninstall`);
+    history.push(`/app/${appId}/uninstall`);
   };
 
   return (
-    <div className={BASE_CLASS}>
-      <div className={`${BASE_CLASS}__header`}>
-        {appIcon && (
-          <div className={`${BASE_CLASS}__icon`}>
-            {appIcon === "default" ? (
-              <IconApp className={`${BASE_CLASS}__icon-image`} />
+    <div className={BASE_CLASS} data-testid={BASE_CLASS}>
+      <div className={`${BASE_CLASS}-wrapper`}>
+        {icon && (
+          <div className={`${BASE_CLASS}-icon`}>
+            {icon === "default" ? (
+              <IconApp className={`${BASE_CLASS}-icon-image`} />
             ) : (
               <img
-                className={`${BASE_CLASS}__icon-image`}
+                className={`${BASE_CLASS}-icon-image`}
                 src={icon}
                 alt="App card icon"
               />
             )}
           </div>
         )}
-        <div className={`${BASE_CLASS}__content`}>
-          <div className={`${BASE_CLASS}__content-main`}>
-            <div className={`${BASE_CLASS}__info`}>
-              <p className={`${BASE_CLASS}__name`}>{name}</p>
-              <p className={`${BASE_CLASS}__category`}>{category}</p>
+        <div className={`${BASE_CLASS}-content`}>
+          <div className={`${BASE_CLASS}-content-main`}>
+            <div className={`${BASE_CLASS}-info`}>
+              <p className={`${BASE_CLASS}-name`}>{name}</p>
+              <p
+                className={`${BASE_CLASS}-category`}
+                data-testid={`${BASE_CLASS}-category`}
+              >
+                {category}
+              </p>
             </div>
           </div>
         </div>
 
-        <div className={`${BASE_CLASS}__icons`}>
+        <div className={`${BASE_CLASS}-icons`}>
           <CardMenu
-            onAbout={handleAboutInfo}
-            displayAbout={displayAbout}
+            onAbout={goToAbout}
             removalType={AppRemovalType.UNINSTALL}
+            displayAbout={displayAbout}
             onRemovalActionClicked={goToUninstall}
             popover={popover}
           />
           <SkButton
-            className={`${BASE_CLASS}__close-icon`}
+            className={`${BASE_CLASS}-close-icon`}
+            ariaLabel={`${BASE_CLASS}-close-icon`}
             onClick={onClose}
             isIconOnly
             icon="CLOSE"

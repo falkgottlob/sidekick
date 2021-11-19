@@ -1,5 +1,9 @@
 import { ipcMain, ipcRenderer } from "electron";
 
+const existingInvocationChannelWrappedEventNames: Set<string> = new Set();
+
+const existingListenerChannelWrappedEventNames: Set<string> = new Set();
+
 /**
  * A Renderer-To-Main ipc channel
  *
@@ -10,11 +14,11 @@ import { ipcMain, ipcRenderer } from "electron";
  *   b: string;
  * }
  *
- * export const getter = new IpcMainInvocationChannel<
+ * export const getter = createIpcMainInvocationChannel<
  *   <K extends keyof Example>(key: K) => Promise<Example[K]>
  * >("getter");
  *
- * export const setter = new IpcMainInvocationChannel<
+ * export const setter = createIpcMainInvocationChannel<
  *   <K extends keyof Example>(key: K, value: Example[K]) => Promise<void>
  * >("setter");
  *
@@ -44,48 +48,43 @@ import { ipcMain, ipcRenderer } from "electron";
  * res = await getter.invoke('a')
  *
  */
-export class IpcMainInvocationChannel<
+export type IpcMainInvocationChannel<
   Handler extends (...args: never[]) => Promise<unknown>
-> {
-  private static readonly existingChannelWrappedEventNames: Set<string> =
-    new Set();
+> = Handler & {
+  setHandler: (handler: Handler) => void;
+};
 
-  private readonly wrappedEventName: string;
-  constructor(eventName: string) {
-    const wrappedEventName = `IpcMainInvocationChannel(${eventName})`;
-    if (
-      IpcMainInvocationChannel.existingChannelWrappedEventNames.has(
-        wrappedEventName
-      )
-    ) {
-      throw new Error(
-        `Attempted to create a second IpcMainInvocationChannel with the event name "${eventName}".`
-      );
-    }
-    IpcMainInvocationChannel.existingChannelWrappedEventNames.add(
-      wrappedEventName
+export function createIpcMainInvocationChannel<
+  Handler extends (...args: never[]) => Promise<unknown>
+>(eventName: string): IpcMainInvocationChannel<Handler> {
+  const wrappedEventName = `IpcMainInvocationChannel(${eventName})`;
+  if (existingInvocationChannelWrappedEventNames.has(wrappedEventName)) {
+    throw new Error(
+      `Attempted to create a second IpcMainInvocationChannel with the event name "${eventName}".`
     );
-    this.wrappedEventName = wrappedEventName;
   }
-
-  setHandler = (handler: Handler) => {
-    if (ipcMain === undefined) {
-      throw new Error(
-        "Attempted to set an IpcMainInvocationChannel handler outside of the main process."
-      );
+  existingInvocationChannelWrappedEventNames.add(wrappedEventName);
+  return Object.assign(
+    ((...args) => {
+      if (ipcRenderer === undefined) {
+        throw new Error("Attempted to invoke outside of a renderer process.");
+      }
+      return ipcRenderer.invoke(wrappedEventName, ...args);
+    }) as Handler,
+    {
+      setHandler: (handler: Handler) => {
+        if (ipcMain === undefined) {
+          throw new Error(
+            "Attempted to set an IpcMainInvocationChannel handler outside of the main process."
+          );
+        }
+        ipcMain.removeHandler(wrappedEventName);
+        ipcMain.handle(wrappedEventName, (_event, ...args) => {
+          return handler(...(args as never[]));
+        });
+      }
     }
-    ipcMain.removeHandler(this.wrappedEventName);
-    ipcMain.handle(this.wrappedEventName, (_event, ...args) => {
-      return handler(...(args as never[]));
-    });
-  };
-
-  readonly invoke = ((...args) => {
-    if (ipcRenderer === undefined) {
-      throw new Error("Attempted to invoke outside of a renderer process.");
-    }
-    return ipcRenderer.invoke(this.wrappedEventName, ...args);
-  }) as Handler;
+  );
 }
 
 /**
@@ -98,7 +97,7 @@ export class IpcMainInvocationChannel<
  *   b: string;
  * }
  *
- * export const channel = new IpcRendererListenerChannel<
+ * export const channel = createIpcRendererListenerChannel<
  *   <K extends keyof Example>(key: K, value: Example[K]) => void
  * >("channel");
  *
@@ -120,53 +119,49 @@ export class IpcMainInvocationChannel<
  * channel.createSender(someBrowserWindow.webContents)('a', 1)
  *
  */
-export class IpcRendererListenerChannel<
+export interface IpcRendererListenerChannel<
   Listener extends (...args: never[]) => void
 > {
-  private static readonly existingChannelWrappedEventNames: Set<string> =
-    new Set();
+  setListener: (listener: Listener) => void;
+  removeListener: () => void;
+  createSender: (webContents: Electron.WebContents) => Listener;
+}
 
-  private readonly wrappedEventName: string;
-  constructor(eventName: string) {
-    const wrappedEventName = `IpcRendererListenerChannel(${eventName})`;
-    if (
-      IpcRendererListenerChannel.existingChannelWrappedEventNames.has(
-        wrappedEventName
-      )
-    ) {
-      throw new Error(
-        `Attempted to create a second IpcRendererListenerChannel with the event name "${eventName}".`
-      );
-    }
-    IpcRendererListenerChannel.existingChannelWrappedEventNames.add(
-      wrappedEventName
+export function createIpcRendererListenerChannel<
+  Listener extends (...args: never[]) => void
+>(eventName: string): IpcRendererListenerChannel<Listener> {
+  const wrappedEventName = `IpcRendererListenerChannel(${eventName})`;
+  if (existingListenerChannelWrappedEventNames.has(wrappedEventName)) {
+    throw new Error(
+      `Attempted to create a second IpcRendererListenerChannel with the event name "${eventName}".`
     );
-    this.wrappedEventName = wrappedEventName;
   }
-
-  setListener = (listener: Listener) => {
-    if (ipcRenderer === undefined) {
-      throw new Error(
-        "Attempted to set an IpcRendererListenerChannel listener outside of a renderer process."
+  existingListenerChannelWrappedEventNames.add(wrappedEventName);
+  return {
+    setListener: (listener: Listener) => {
+      if (ipcRenderer === undefined) {
+        throw new Error(
+          "Attempted to set an IpcRendererListenerChannel listener outside of a renderer process."
+        );
+      }
+      ipcRenderer.removeAllListeners(wrappedEventName);
+      ipcRenderer.on(wrappedEventName, (_event, ...args) =>
+        listener(...(args as never[]))
       );
-    }
-    ipcRenderer.removeAllListeners(this.wrappedEventName);
-    ipcRenderer.on(this.wrappedEventName, (_event, ...args) =>
-      listener(...(args as never[]))
-    );
-  };
+    },
 
-  removeListener = () => {
-    if (ipcRenderer === undefined) {
-      throw new Error(
-        "Attempted to remove an IpcRendererListenerChannel listener outside of a renderer process."
-      );
-    }
-    ipcRenderer.removeAllListeners(this.wrappedEventName);
-  };
+    removeListener: () => {
+      if (ipcRenderer === undefined) {
+        throw new Error(
+          "Attempted to remove an IpcRendererListenerChannel listener outside of a renderer process."
+        );
+      }
+      ipcRenderer.removeAllListeners(wrappedEventName);
+    },
 
-  createSender = (webContents: Electron.WebContents) => {
-    return ((...args) =>
-      webContents.send(this.wrappedEventName, ...args)) as Listener;
+    createSender: (webContents: Electron.WebContents) => {
+      return ((...args) =>
+        webContents.send(wrappedEventName, ...args)) as Listener;
+    }
   };
 }

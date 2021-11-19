@@ -1,4 +1,7 @@
+import { useEffect } from "react";
+
 import { AppInfo } from "@commure/sidekick-utils";
+import type { IpcRendererListenerChannel } from "apps/sidekick-electron/src/app/utils/crossProcess/ipc";
 import { Rectangle } from "electron";
 
 export const readSidekickInfo = async (path: string) => {
@@ -21,3 +24,24 @@ export const createBrowserViewBoundaries = (
   width: window.outerWidth - baseBoundaries.width,
   height: window.innerHeight - baseBoundaries.height
 });
+
+export const createAppViewBoundaries = (containerId: string) => {
+  const elementBounds = document
+    .getElementById(containerId)
+    ?.getBoundingClientRect();
+  if (elementBounds) {
+    const { x, y, height, width } = elementBounds;
+    return { x, y, width, height: height - 10 };
+  }
+  return undefined;
+};
+
+export function useListener<Cb extends (...args: never[]) => void>(
+  listener: IpcRendererListenerChannel<Cb>,
+  cb: Cb
+) {
+  useEffect(() => {
+    listener.setListener(cb);
+    return () => listener.removeListener();
+  }, [listener, cb]);
+}

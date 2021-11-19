@@ -17,14 +17,23 @@ import {
 } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
-const handleOpenAppStore = () => window.electron.openAppStore();
-
 export const Home: React.FC = () => {
   const [userInfo, setUserInfo] = useState<OpenChannelUserObject>({});
   const [loading, setLoading] = useState(true);
   const [updateTerms, setUpdateTerms] = useState(false);
   const store = useStore();
   const history = useHistory();
+
+  const handleOpenAppStore = () => {
+    if (store?.isOffline) {
+      window.electron.updateElectronStoreValue(
+        StoreKey.EXEC_OFFLINE_ACTION,
+        true
+      );
+    } else {
+      window.electron.openAppStore();
+    }
+  };
 
   useEffect(() => {
     if (!store?.authenticatedWithGoogle) {
@@ -56,7 +65,7 @@ export const Home: React.FC = () => {
   const acceptNewTerms = async () => {
     try {
       // TODO: determine if we will use window.electron?.updateOpenChannelUserData or another method blocked by PLAT2-9700
-      window.electron.updateReactStoreValue(StoreKey.UPDATE_TERMS, false);
+      window.electron.updateElectronStoreValue(StoreKey.UPDATE_TERMS, false);
       setUpdateTerms(false);
     } catch (e) {
       console.error(e);
@@ -80,7 +89,7 @@ export const Home: React.FC = () => {
     isClinician && store?.installedApps?.length === 0 && !store?.newAppLoading;
   const isValidAppsHeader =
     !isClinician ||
-    (store && store?.installedApps?.length > 0) ||
+    (store?.installedApps && store.installedApps.length > 0) ||
     store?.newAppLoading;
 
   return (

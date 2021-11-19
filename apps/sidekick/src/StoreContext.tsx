@@ -1,20 +1,22 @@
 import React, { createContext, useState, useEffect, useContext } from "react";
 
-import { ReactStore } from "@commure/sidekick-utils";
+import { ElectronStore } from "@commure/sidekick-utils";
 
-export const StoreContext = createContext<ReactStore | undefined>(undefined);
+import { useListener } from "./screens/helpers";
+
+export const StoreContext = createContext<ElectronStore | undefined>(undefined);
 
 const StoreProvider: React.FC<{
   children: React.ReactChild;
 }> = ({ children }) => {
-  const [store, setStore] = useState<ReactStore>();
+  const [store, setStore] = useState<ElectronStore>();
 
   useEffect(() => {
-    async function fetchInitialStoreValues(): Promise<ReactStore> {
-      return await window.electron.fetchReactStore();
+    async function fetchInitialStoreValues(): Promise<ElectronStore> {
+      return await window.electron.getElectronStoreValues();
     }
     fetchInitialStoreValues()
-      .then((store: ReactStore) => {
+      .then((store: ElectronStore) => {
         setStore(store);
       })
       .catch((error: Error) => {
@@ -22,18 +24,16 @@ const StoreProvider: React.FC<{
       });
   }, []);
 
-  useEffect(() => {
-    window.electron?.setListenerForUpdateStore(newStoreValues => {
-      setStore(newStoreValues);
-    });
-  }, []);
+  useListener(window.electron.UpdateStoreChannel, newStoreValues => {
+    setStore(newStoreValues);
+  });
 
   return (
     <StoreContext.Provider value={store}>{children}</StoreContext.Provider>
   );
 };
 
-const useStore = (): ReactStore | undefined => {
+const useStore = (): ElectronStore | undefined => {
   return useContext(StoreContext);
 };
 

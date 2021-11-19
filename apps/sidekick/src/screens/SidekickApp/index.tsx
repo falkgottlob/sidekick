@@ -10,9 +10,12 @@ import { useStore } from "@app/StoreContext";
 import {
   ExpectedLocationState,
   OpenChannelApps
+  //SidekickAppInfo
 } from "@commure/sidekick-utils";
 import { motion } from "framer-motion";
 import { useHistory, useLocation, useParams } from "react-router-dom";
+
+import { createAppViewBoundaries } from "../helpers";
 
 const electronWindow = window?.electron;
 
@@ -21,21 +24,19 @@ const checkFolderContents = (folder: string[]) => {
   return mandatoryFiles.every(file => folder.includes(file));
 };
 
-const launchBrowserView = (path: string) => {
-  electronWindow?.openBrowserView({ type: "app", url: path });
-};
-
 export const SidekickApp: React.FC = () => {
+  const store = useStore();
   const history = useHistory();
   const { appId } = useParams<{ appId: string }>();
 
   const location = useLocation<ExpectedLocationState>();
-  const store = useStore();
+
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
 
   const [retryToggle, setRetryToggle] = useState<boolean>(false);
   const [appDetails, setAppDetails] = useState<OpenChannelApps>();
+  const appRemoteBodyId = "sk-app-remote-body";
 
   const addError = useCallback(
     (error: string) => {
@@ -45,15 +46,22 @@ export const SidekickApp: React.FC = () => {
     [setErrorMessage, setLoading]
   );
 
+  useEffect(() => {
+    const bounds = createAppViewBoundaries(appRemoteBodyId);
+    if (bounds) {
+      electronWindow?.setBoundsBrowserView(bounds);
+    }
+  }, [store?.isOffline, store?.execOfflineAction]);
+
   const validatePath = useCallback(
-    async (pathInput: string, appDetails: OpenChannelApps) => {
+    async (path: string, appDetails: OpenChannelApps) => {
       const currentPlatform = await electronWindow
         ?.getPlatform()
         .catch(err => console.error(err));
       const pathToValidate =
         currentPlatform === "darwin"
-          ? pathInput.split("file://")[1]
-          : pathInput.split("file:///")[1];
+          ? path.split("file://")[1]
+          : path.split("file:///")[1];
       try {
         const folderContents = await electronWindow?.readDirectoryContents(
           pathToValidate
@@ -79,7 +87,11 @@ export const SidekickApp: React.FC = () => {
           addError(PROJECT_ERROR);
           return;
         }
-        launchBrowserView(`${pathInput}/index.html`);
+        electronWindow?.openBrowserView({
+          type: "app",
+          url: `${path}/index.html`,
+          viewBounds: createAppViewBoundaries(appRemoteBodyId)
+        });
       } catch (error) {
         addError(
           `We couldn’t load ${appDetails.name}. It may have an unexpected bundle type.`
@@ -92,7 +104,7 @@ export const SidekickApp: React.FC = () => {
   useEffect(() => {
     (async () => {
       const [installedApp] =
-        store?.installedApps.filter(apps => apps.appId === appId) || [];
+        store?.installedApps?.filter(apps => apps.appId === appId) || [];
 
       setAppDetails(installedApp);
 
@@ -103,18 +115,35 @@ export const SidekickApp: React.FC = () => {
         validatePath(pathToInstalledApp, installedApp).catch(e =>
           console.error(e)
         );
-        electronWindow?.setListenerForDidFinishLoad(() => {
+        electronWindow?.DidFinishLoadChannel.setListener(() => {
           setLoading(false);
         });
-        electronWindow?.setListenerForDidFailLoad((error: unknown[]) => {
+        electronWindow?.DidFailLoadChannel.setListener((error: unknown[]) => {
           const [[errorMessage]] = error as [string[], string];
           addError(errorMessage);
         });
       }
       return () => {
-        electronWindow?.removeListenerForDidFinishLoad();
-        electronWindow?.removeListenerForDidFailLoad();
+        electronWindow?.DidFinishLoadChannel.removeListener();
+        electronWindow?.DidFailLoadChannel.removeListener();
       };
+      /* 
+          if (path) {
+      validatePath().catch(e => console.error(e));
+      electronWindow?.DidFinishLoadChannel.setListener(() => {
+        setLoading(false);
+      });
+      electronWindow?.DidFailLoadChannel.setListener((error: unknown[]) => {
+        const [[errorMessage]] = error as [string[], string];
+        addError(errorMessage);
+      });
+    }
+    return () => {
+      electronWindow?.DidFinishLoadChannel.removeListener();
+      electronWindow?.DidFailLoadChannel.removeListener();
+    };
+  }, [path, appInfo, addError, retryToggle]);
+      */
     })();
   }, [store, validatePath, appId, addError, retryToggle]);
 
@@ -146,12 +175,20 @@ export const SidekickApp: React.FC = () => {
     return <div>uh oh </div>;
   }
 
-  const headerDetails = {
-    name: appDetails.name,
-    category: appDetails.customData.categories?.[0] || "",
-    id: appDetails.appId,
-    icon: appDetails.customData.icon
+  /*   const appInfo: SidekickAppInfo = {
+    app: appDetails,
+    aboutApp: () => {}
+  }; */
+  /* 
+  const onCancelUninstall = () => {
+    electronWindow.setVisibleBrowserView(true);
+    setAppToUninstall(undefined);
   };
+  const onUninstall = () => {
+    setAppToUninstall(undefined);
+    electronWindow.closeBrowserView();
+    history.push("app-view");
+  }; */
 
   return (
     <motion.div
@@ -168,7 +205,7 @@ export const SidekickApp: React.FC = () => {
     >
       <SidekickAppHeader
         onClose={() => handleClose()}
-        headerDetails={headerDetails}
+        appInfo={appDetails}
         displayAbout
       />
       <AppDeveloperBody isLoading={loading} />

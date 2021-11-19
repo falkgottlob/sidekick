@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-import { PrivateRoute, TitleBar } from "@app/components";
+import { OfflineAlert, PrivateRoute, TitleBar } from "@app/components";
 import {
   Home,
   Login,
@@ -14,6 +14,7 @@ import { UserRole } from "@commure/sidekick-utils";
 import { AnimatePresence } from "framer-motion";
 import { HashRouter as Router, Route, Switch } from "react-router-dom";
 
+import { useListener } from "./screens/helpers";
 import { StoreProvider } from "./StoreContext";
 
 import "./styles/all.scss";
@@ -21,6 +22,7 @@ import "./styles/all.scss";
 export const App: React.FC = () => {
   const [platform, setPlatform] = useState<string | undefined>();
   const [[hidden, instant], setHidden] = useState([true, false]);
+  const [toggleSettings, setToggleSettings] = useState(false);
   useEffect(() => {
     // Platform
     window.electron
@@ -30,53 +32,67 @@ export const App: React.FC = () => {
       })
       .catch(e => console.error(e));
 
-    // Hidden state
-    window.electron.setListenerForSetHidden((hidden, instant) =>
-      setHidden([hidden, instant])
-    );
-
     window.electron.getHidden().then(hidden => setHidden([hidden, false]));
   }, []);
+
+  // Hidden state
+  useListener(window.electron.SetHiddenChannel, (hidden, instant) =>
+    setHidden([hidden, instant])
+  );
 
   const isWindows = platform !== "darwin" && platform?.includes("win");
 
   const baseClassNames = [
-    "sidekick-body",
-    hidden && "sidekick-body-hidden",
-    instant && "sidekick-instant-transistion",
-    isWindows && "is-windows"
+    "sk-body",
+    hidden && "sk-body--hidden",
+    instant && "sk-body--instant-transition",
+    isWindows && "sk-body--windows"
   ]
     .filter(name => Boolean(name)) // Remove falsy values
     .join(" ");
+
+  const onSettingsToggle = () => {
+    setToggleSettings(!toggleSettings);
+    window.electron.setVisibleBrowserView(false);
+  };
+
+  const GetRouterView = () => {
+    return (
+      <Route
+        render={({ location }) => (
+          <AnimatePresence initial={false} exitBeforeEnter>
+            <Switch location={location} key={location.pathname}>
+              <Route path="/home" component={Home} />
+              <Route path="/app/:appId" exact component={SidekickApp} />
+              <Route path="/app/:appId/about" exact component={AboutApp} />
+              <Route
+                path="/app/:appId/uninstall"
+                exact
+                component={UninstallApp}
+              />
+              <PrivateRoute
+                path="/app-launch"
+                roles={[UserRole.DEVELOPER]}
+                component={AppLaunch}
+              />
+              <Route path="/" component={Login} />
+            </Switch>
+          </AnimatePresence>
+        )}
+      />
+    );
+  };
 
   return (
     <div className={baseClassNames}>
       <StoreProvider>
         <Router>
-          <TitleBar />
-          <Route
-            render={({ location }) => (
-              <AnimatePresence initial={false} exitBeforeEnter>
-                <Switch location={location} key={location.pathname}>
-                  <Route path="/home" component={Home} />
-                  <Route path="/app/:appId" exact component={SidekickApp} />
-                  <Route path="/app/:appId/about" exact component={AboutApp} />
-                  <Route
-                    path="/app/:appId/uninstall"
-                    exact
-                    component={UninstallApp}
-                  />
-                  <Route path="/settings" component={Settings} />
-                  <PrivateRoute
-                    path="/app-launch"
-                    roles={[UserRole.DEVELOPER]}
-                    component={AppLaunch}
-                  />
-                  <Route path="/" component={Login} />
-                </Switch>
-              </AnimatePresence>
-            )}
+          <TitleBar
+            onSettingsToggle={onSettingsToggle}
+            settingsActive={toggleSettings}
           />
+          <OfflineAlert />
+          {toggleSettings ? <Settings /> : GetRouterView()}
         </Router>
       </StoreProvider>
     </div>
