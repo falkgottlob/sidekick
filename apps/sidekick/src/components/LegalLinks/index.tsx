@@ -1,4 +1,5 @@
 import { PRIVACY_POLICY_URL, TERMS_AND_CONDITIONS_URL } from "@app/static";
+import { EventScreen, EventType } from "@commure/sidekick-utils";
 
 const BASE_CLASS = "terms-link";
 interface LinkProps {
@@ -7,6 +8,7 @@ interface LinkProps {
 }
 const openWindow = (url: string) => {
   window.electron.openDocumentLink(url);
+  window.electron.trackEvent(EventType.OPEN_LEGAL_LINK, EventScreen.MAIN);
 };
 
 export const LegalLink: React.FC<LinkProps> = ({ type, size = "small" }) => {

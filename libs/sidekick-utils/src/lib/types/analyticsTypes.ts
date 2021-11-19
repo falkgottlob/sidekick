@@ -7,7 +7,9 @@ export enum EventType {
   OPEN_SETTINGS = "openSettings",
   OPEN_APPS = "openApps",
   OPEN_TEST_APPS = "openTestApps",
-  INSTALL_APP = "installApp"
+  INSTALL_APP = "installApp",
+  ACCEPTED_TERMS = "acceptedLegalTerms",
+  OPEN_LEGAL_LINK = "openLegalTermsLink"
 }
 
 export enum EventScreen {

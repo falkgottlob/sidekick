@@ -1,4 +1,4 @@
-import { HttpClient, HttpParams } from "@angular/common/http";
+import { HttpClient, HttpParams, HttpHeaders } from "@angular/common/http";
 import { Component, OnDestroy, OnInit } from "@angular/core";
 import { Router } from "@angular/router";
 import { OpenChannelCredentials } from "@commure/sidekick-utils";
@@ -184,9 +184,15 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   fetchOwnedOpenChannelApps() {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        "Cache-Control": "no-cache"
+      })
+    };
     return this.http
       .get(
-        `${environment.apiUrl}v2/apps?isOwner=true&userId=${this.openChannelCredentials.userId}`
+        `${environment.apiUrl}v2/apps?isOwner=true&userId=${this.openChannelCredentials.userId}`,
+        httpOptions
       )
       .pipe(
         catchError(

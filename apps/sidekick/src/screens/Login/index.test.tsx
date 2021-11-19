@@ -1,3 +1,4 @@
+import { DEFAULT_UNAUTHENTICATED_STORE } from "@app/static";
 import { assertNotUndefined } from "@app/testUtils/asserts";
 import { ElectronStore } from "@commure/sidekick-utils";
 import { act, screen, render, fireEvent } from "@testing-library/react";
@@ -14,18 +15,8 @@ jest.mock("react-router-dom", () => ({
   })
 }));
 
-const NOT_AUTHENTICATED: ElectronStore = {
-  authenticatedWithGoogle: false,
-  installLocations: {},
-  installedApps: [],
-  localApps: [],
-  authenticatedWithOpenChannel: false,
-  updateUserTerms: false,
-  execOfflineAction: false
-};
-
 const AUTHENTICATED: ElectronStore = {
-  ...NOT_AUTHENTICATED,
+  ...DEFAULT_UNAUTHENTICATED_STORE,
   authenticatedWithGoogle: true
 };
 
@@ -37,7 +28,7 @@ beforeAll(() => {
   window.electron = {
     ...window.electron,
     openGoogleAuthView: jest.fn(),
-    getElectronStoreValues: jest.fn(async () => NOT_AUTHENTICATED),
+    getElectronStoreValues: jest.fn(async () => DEFAULT_UNAUTHENTICATED_STORE),
     UpdateStoreChannel: {
       setListener: jest.fn(listener => {
         updateStoreCallback = listener;
