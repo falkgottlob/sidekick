@@ -1,3 +1,4 @@
+import { sampleApp } from "@app/static";
 import { act, screen, render, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
@@ -12,13 +13,7 @@ jest.mock("react-router-dom", () => ({
   })
 }));
 const appInfo = {
-  app: {
-    appId: "1232323",
-    name: "Testing App",
-    customData: {
-      categories: ["Productivity", "Development"]
-    }
-  },
+  app: sampleApp,
   aboutApp: jest.fn()
 };
 
