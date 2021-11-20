@@ -99,7 +99,7 @@ class OpenChannelManager {
         user.customData?.legalAgreementSha
       );
       if (!legalShaFetched.upToDate) {
-        storeManager.set(StoreKey.UPDATE_TERMS, {
+        storeManager.set(StoreKey.TERMS_STATUS, {
           shouldUpdate: true,
           sha: legalShaFetched.sha
         });

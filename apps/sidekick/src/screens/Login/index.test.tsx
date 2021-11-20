@@ -5,7 +5,6 @@ import { act, screen, render, fireEvent } from "@testing-library/react";
 
 import { Login } from ".";
 import { StoreProvider } from "../../StoreContext";
-import { DEFAULT_UNAUTHENTICATED_STORE } from "@app/static";
 
 const mockHistoryReplace = jest.fn();
 

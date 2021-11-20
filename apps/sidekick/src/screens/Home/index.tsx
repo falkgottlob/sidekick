@@ -66,7 +66,7 @@ export const Home: React.FC = () => {
 
   const acceptNewTerms = async () => {
     try {
-      const currentTermsSha: string = store?.updateUserTerms.sha || "";
+      const currentTermsSha: string = store?.userTermsStatus?.sha || "";
       // update openChannel with most recent sha
       window.electron.updateOpenChannelUserData({
         legalAgreementSha: currentTermsSha
