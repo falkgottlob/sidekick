@@ -76,10 +76,10 @@ export const Home: React.FC = () => {
         shouldUpdate: false,
         sha: currentTermsSha
       });
+      setUpdateTerms(false);
       window.electron.trackEvent(EventType.ACCEPTED_TERMS, EventScreen.MAIN, {
         legalTermsSha: currentTermsSha
       });
-      setUpdateTerms(false);
     } catch (e) {
       console.error(e);
     }

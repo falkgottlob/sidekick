@@ -91,21 +91,19 @@ class OpenChannelManager {
     storeManager.delete(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL);
   }
 
-  checkCurrentTerms(user: OpenChannelUserObject) {
-    // const legalShaFetched = fetchLegalShaFromAzure(user.customData?.legalAgreementSha)
-    // if (!legalShaFetched.upToDate) {
-    //   StoreManager.setReactStoreValue(StoreKey.UPDATE_TERMS, {
-    //   shouldUpdate: true,
-    //   sha: legalShaFetched.sha
-    // });
-    // }
-    const areCurrentTermsAccepted = true; // to be changed to useful logic
-    if (!areCurrentTermsAccepted) {
-      // set updateTerms to true to display TermsModal
-      storeManager.set(StoreKey.UPDATE_TERMS, {
-        shouldUpdate: true,
-        sha: "testing this"
-      });
+  async checkCurrentTerms(user: OpenChannelUserObject) {
+    // prevent this from running again after user is authenticated
+    // open channel does not always immediately return the updated response
+    if (!storeManager.get(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL)) {
+      const legalShaFetched = await fetchLegalShaFromAzure(
+        user.customData?.legalAgreementSha
+      );
+      if (!legalShaFetched.upToDate) {
+        storeManager.set(StoreKey.UPDATE_TERMS, {
+          shouldUpdate: true,
+          sha: legalShaFetched.sha
+        });
+      }
     }
   }
 
@@ -264,7 +262,9 @@ class OpenChannelManager {
         developerTosAgreements: customData?.developerTosAgreements,
         acceptedDeveloperTos:
           updateData.acceptedDeveloperTos ?? customData?.acceptedDeveloperTos,
-        sidekickRole: updateData.sidekickRole ?? customData?.sidekickRole
+        sidekickRole: updateData.sidekickRole ?? customData?.sidekickRole,
+        legalAgreementSha:
+          updateData.legalAgreementSha ?? customData?.legalAgreementSha
       }
     };
   }
@@ -279,11 +279,13 @@ class OpenChannelManager {
       ...newUser.customData
     };
     if (
-      customData.developerTosAgreements.some(info => info.deviceId === deviceId)
+      customData.developerTosAgreements?.some(
+        info => info.deviceId === deviceId
+      )
     ) {
       return newUser;
     }
-    customData.developerTosAgreements.push({
+    customData.developerTosAgreements?.push({
       deviceId,
       timestamp: Date.now()
     });

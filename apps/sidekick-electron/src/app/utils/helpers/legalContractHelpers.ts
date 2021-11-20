@@ -1,15 +1,17 @@
+import fetch from "node-fetch";
+
 const LEGAL_CONTRACTS_ENDPOINT =
-  "https://sidekicklegalcontractmetadata.blob.core.windows.net/sidekick-legal-contract-metadata";
+  "https://termsandpolicymetadata.blob.core.windows.net/terms-and-policy-metadata";
 
 export const fetchLegalShaFromAzure = async (
-  storedAgreementSha: string
-): Promise<{ upToDate: boolean; sha: string }> => {
+  storedAgreementSha: string | undefined
+): Promise<{ upToDate: boolean; sha: string | undefined }> => {
   const dataToReturn = {
     upToDate: false,
     sha: storedAgreementSha
   };
   const azureResponse = await fetch(
-    `${LEGAL_CONTRACTS_ENDPOINT}/sidekick-legal-contract-metadata.json`,
+    `${LEGAL_CONTRACTS_ENDPOINT}/terms-and-policy-metadata.json`,
     {
       method: "GET"
     }
