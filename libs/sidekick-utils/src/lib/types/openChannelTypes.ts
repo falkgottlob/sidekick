@@ -71,6 +71,7 @@ interface OpenChannelRestrictResponse {
   };
 }
 type OpenChannelAppStatus =
+  | string
   | "pending"
   | "inReview"
   | "inDevelopment"

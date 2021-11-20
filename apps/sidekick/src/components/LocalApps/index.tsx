@@ -99,6 +99,7 @@ export const LocalApps: React.FC = () => {
         <h4 className="sk-home__title">Local Apps</h4>
         <SkButton
           onClick={handleUploadLocalApp}
+          ariaLabel="local-apps-upload-icon"
           isIconOnly
           isOnPrimary
           icon="PLUS"
@@ -120,7 +121,12 @@ export const LocalApps: React.FC = () => {
         ))}
       </div>
 
-      <SkButton fit="loose" onClick={handleUploadLocalApp} isOnPrimary>
+      <SkButton
+        ariaLabel="local-apps-upload-button"
+        fit="loose"
+        onClick={handleUploadLocalApp}
+        isOnPrimary
+      >
         Choose an app to test
       </SkButton>
     </div>

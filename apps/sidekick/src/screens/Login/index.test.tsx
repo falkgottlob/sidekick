@@ -1,3 +1,4 @@
+import { DEFAULT_UNAUTHENTICATED_STORE } from "@app/static";
 import { assertNotUndefined } from "@app/testUtils/asserts";
 import { ElectronStore } from "@commure/sidekick-utils";
 import { act, screen, render, fireEvent } from "@testing-library/react";

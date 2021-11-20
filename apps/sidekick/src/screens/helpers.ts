@@ -25,13 +25,21 @@ export const createBrowserViewBoundaries = (
   height: window.innerHeight - baseBoundaries.height
 });
 
-export const createAppViewBoundaries = (containerId: string) => {
+export const createAppViewBoundaries = (
+  containerId: string
+): Rectangle | undefined => {
   const elementBounds = document
     .getElementById(containerId)
     ?.getBoundingClientRect();
   if (elementBounds) {
     const { x, y, height, width } = elementBounds;
-    return { x, y, width, height: height - 10 };
+    // A Rectangle can only have integer components
+    return {
+      x: Math.round(x),
+      y: Math.round(y),
+      width: Math.round(width),
+      height: Math.round(height - 10)
+    };
   }
   return undefined;
 };

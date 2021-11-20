@@ -41,7 +41,7 @@ export const Home: React.FC = () => {
     if (!store?.authenticatedWithGoogle) {
       history?.replace("/");
     }
-    if (store?.updateUserTerms?.shouldUpdate) {
+    if (store?.userTermsStatus?.shouldUpdate) {
       setUpdateTerms(true);
       setLoading(false);
     }
@@ -72,7 +72,7 @@ export const Home: React.FC = () => {
         legalAgreementSha: currentTermsSha
       });
       // update store to remove prompt to update terms
-      window.electron.updateElectronStoreValue(StoreKey.UPDATE_TERMS, {
+      window.electron.updateElectronStoreValue(StoreKey.TERMS_STATUS, {
         shouldUpdate: false,
         sha: currentTermsSha
       });

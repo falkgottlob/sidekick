@@ -2,14 +2,19 @@ $terms-modal-margin: 16px;
 
 .terms-modal {
   background: white;
-  margin: $terms-modal-margin;
-  height: calc(100vh - #{$title-bar-height} - #{$terms-modal-margin * 2});
+  margin: 0 $terms-modal-margin $terms-modal-margin;
+  min-height: 0;
   border-radius: 4px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow-y: auto;
-  padding-top: 36px;
+  flex-grow: 1;
+
+  &__values {
+    flex-shrink: 1;
+    overflow-y: auto;
+    padding-top: 36px;
+  }
 
   &__footer {
     border-top: 1px solid #ecf0fe;
