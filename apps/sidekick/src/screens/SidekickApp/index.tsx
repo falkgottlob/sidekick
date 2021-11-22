@@ -7,13 +7,9 @@ import {
   PROJECT_ERROR
 } from "@app/screens/AppLaunch/constants";
 import { useStore } from "@app/StoreContext";
-import {
-  ExpectedLocationState,
-  OpenChannelApps
-  //SidekickAppInfo
-} from "@commure/sidekick-utils";
+import { OpenChannelApps } from "@commure/sidekick-utils";
 import { motion, useAnimation } from "framer-motion";
-import { useHistory, useLocation, useParams } from "react-router-dom";
+import { useHistory, useParams } from "react-router-dom";
 
 import { createAppViewBoundaries } from "../helpers";
 
@@ -27,10 +23,7 @@ const checkFolderContents = (folder: string[]) => {
 export const SidekickApp: React.FC = () => {
   const store = useStore();
   const history = useHistory();
-  const { appId } = useParams<{ appId: string }>();
-
-  const location = useLocation<ExpectedLocationState>();
-  const { position } = location.state;
+  const { appId, position } = useParams<{ appId: string; position: string }>();
 
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
@@ -140,7 +133,7 @@ export const SidekickApp: React.FC = () => {
         electronWindow?.DidFailLoadChannel.removeListener();
       };
     })();
-  }, [store, validatePath, appId, addError, retryToggle, controls]);
+  }, [appId]);
 
   const handleClose = async () => {
     electronWindow?.closeBrowserView();
@@ -166,24 +159,22 @@ export const SidekickApp: React.FC = () => {
     );
   }
 
-  if (appDetails === undefined) {
-    return <div>uh oh </div>;
-  }
-
   return (
     <motion.div
       className="sk-app-remote"
       initial={{
         flex: 0,
-        y: position?.y || 0
+        y: position || 0
       }}
       animate={controls}
     >
-      <SidekickAppHeader
-        onClose={() => handleClose()}
-        appInfo={appDetails}
-        displayAbout
-      />
+      {appDetails && (
+        <SidekickAppHeader
+          onClose={() => handleClose()}
+          appInfo={appDetails}
+          displayAbout
+        />
+      )}
       <AppDeveloperBody identifier={appRemoteBodyId} isLoading={loading} />
     </motion.div>
   );

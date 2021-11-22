@@ -16,10 +16,7 @@ export const InstalledApps: React.FC = () => {
     position?: DOMRect
   ) => {
     history.push({
-      pathname: `/app/${app.appId}/${position}`,
-      state: {
-        position
-      }
+      pathname: `/app/${app.appId}/${position?.y}`
     });
   };
   const onSelect = async (app: OpenChannelApps, position?: DOMRect) => {
