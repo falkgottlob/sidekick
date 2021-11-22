@@ -22,6 +22,7 @@ export interface UpdateOpenChannelUser
   sidekickRole?: UserRole;
   // TODO: PLAT2-7752 store data on a per device basis
   acceptedDeveloperTos?: boolean;
+  legalAgreementSha?: string;
 }
 
 export interface OpenChannelUserObject {
@@ -41,6 +42,7 @@ interface UserObjectCustomData {
   sidekickRole?: UserRole;
   // TODO: PLAT2-7752 store data on a per device basis
   acceptedDeveloperTos?: boolean;
+  legalAgreementSha?: string;
 }
 
 export interface DeveloperTosAgreements {

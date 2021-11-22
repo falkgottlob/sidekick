@@ -66,14 +66,19 @@ export const Home: React.FC = () => {
 
   const acceptNewTerms = async () => {
     try {
-      // TODO: determine if we will use window.electron?.updateOpenChannelUserData or another method blocked by PLAT2-9700
+      const currentTermsSha: string = store?.userTermsStatus?.sha || "";
+      // update openChannel with most recent sha
+      window.electron.updateOpenChannelUserData({
+        legalAgreementSha: currentTermsSha
+      });
+      // update store to remove prompt to update terms
       window.electron.updateElectronStoreValue(StoreKey.TERMS_STATUS, {
         shouldUpdate: false,
-        sha: "" // Fix in this pr: https://github.com/commure/sidekick/pull/302
+        sha: currentTermsSha
       });
       setUpdateTerms(false);
       window.electron.trackEvent(EventType.ACCEPTED_TERMS, EventScreen.MAIN, {
-        legalTermsSha: "" // Fix in this pr: https://github.com/commure/sidekick/pull/302
+        legalTermsSha: currentTermsSha
       });
     } catch (e) {
       console.error(e);
