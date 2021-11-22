@@ -15,7 +15,7 @@ jest.mock("react-router-dom", () => ({
 beforeEach(async () => {
   await act(async () => {
     render(
-      <MemoryRouter initialEntries={[{ pathname: "/" }]}>
+      <MemoryRouter initialEntries={[{ pathname: "/about-app" }]}>
         <AboutApp />
       </MemoryRouter>
     );

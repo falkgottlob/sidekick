@@ -4,7 +4,7 @@ import "@testing-library/jest-dom";
 
 import { Uninstall } from ".";
 
-const mockCancle = jest.fn();
+const mockCancel = jest.fn();
 const mockUninstall = jest.fn();
 
 beforeAll(() => {
@@ -19,7 +19,7 @@ beforeEach(async () => {
     render(
       <Uninstall
         appToUninstall={sampleApp}
-        onCancel={mockCancle}
+        onCancel={mockCancel}
         onUninstall={mockUninstall}
       />
     );
@@ -53,6 +53,6 @@ describe("Uninstall view", () => {
   });
   it("should attempt to cancel when cancel button is clicked", () => {
     fireEvent.click(screen.getByLabelText("sk-uninstall-app__cancel-button"));
-    expect(mockCancle).toHaveBeenCalled();
+    expect(mockCancel).toHaveBeenCalled();
   });
 });
