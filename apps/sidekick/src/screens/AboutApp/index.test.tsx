@@ -1,4 +1,12 @@
-import { act, screen, render, fireEvent } from "@testing-library/react";
+import { sampleApp } from "@app/static";
+import {
+  act,
+  screen,
+  render,
+  fireEvent,
+  within,
+  waitFor
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
 import { AboutApp } from ".";
@@ -12,10 +20,30 @@ jest.mock("react-router-dom", () => ({
   })
 }));
 
+const displayInfo = {
+  categories: sampleApp.customData.categories[0],
+  version: sampleApp.version,
+  lastUpdated: sampleApp.lastUpdated,
+  developerName: "Commure Test"
+};
+
+const state = {
+  appInfo: { app: sampleApp },
+  displayInfo,
+  requestingLocation: { pathname: "/" }
+};
+
 beforeEach(async () => {
   await act(async () => {
     render(
-      <MemoryRouter initialEntries={[{ pathname: "/about-app" }]}>
+      <MemoryRouter
+        initialEntries={[
+          {
+            pathname: "/about-app",
+            state
+          }
+        ]}
+      >
         <AboutApp />
       </MemoryRouter>
     );
@@ -23,31 +51,46 @@ beforeEach(async () => {
 });
 
 describe("AboutApp render", (): void => {
-  it("should render app developer menu", () => {
+  it("should display details about the app", () => {
     const { getByTestId } = screen;
-    expect(getByTestId("app-developer-menu")).toBeInTheDocument();
+
+    const appBody = getByTestId("about-app__body");
+
+    const appVersion = within(appBody).getByText(displayInfo.version);
+    const appLastUpdated = within(appBody).getByText(displayInfo.lastUpdated);
+    const developerName = within(appBody).getByText(displayInfo.developerName);
+
+    expect(appVersion).toBeInTheDocument();
+    expect(appLastUpdated).toBeInTheDocument();
+    expect(developerName).toBeInTheDocument();
   });
 
-  it("should show loader if app is not yet loaded", () => {
-    const { getByTestId } = screen;
-    expect(getByTestId("loader")).toBeInTheDocument();
+  it("should route user to previous page on 'Back to App'", async () => {
+    act(() => {
+      fireEvent.click(screen.getByText("Back to App"));
+    });
+
+    await waitFor(() => {
+      expect(mockHistoryPush).toBeCalledWith(state.requestingLocation);
+    });
   });
 });
 
-describe("AppDeveloperMenu", (): void => {
-  it("should attempt to route to app-view when close is pressed", () => {
-    const { getByLabelText } = screen;
-    fireEvent.click(getByLabelText("app-developer-menu__close-icon"));
-    expect(mockHistoryPush).toHaveBeenCalledWith("/app-view");
-  });
+describe("appToUninstall is true", (): void => {
+  it("should route to uninstall screen", async () => {
+    act(() => {
+      fireEvent.click(screen.getByLabelText("card-menu__kebab-menu"));
+    });
 
-  it("should display created on date", () => {
-    const { getByText } = screen;
-    expect(getByText("Created on")).toBeInTheDocument();
-  });
+    await waitFor(() =>
+      expect(screen.getByText("Uninstall")).toBeInTheDocument()
+    );
+    act(() => {
+      fireEvent.click(screen.getByText("Uninstall"));
+    });
 
-  it("should display version number", () => {
-    const { getByText } = screen;
-    expect(getByText("Version")).toBeInTheDocument();
+    expect(
+      screen.getByText(`Are you sure you want to uninstall ${sampleApp.name}?`)
+    ).toBeInTheDocument();
   });
 });

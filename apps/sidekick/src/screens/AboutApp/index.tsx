@@ -71,7 +71,10 @@ export const AboutApp = () => {
           onRemove={() => setAppToUninstall(location?.state.appInfo.app)}
         />
       </div>
-      <div className={`${BASE_CLASS}__body`}>
+      <div
+        className={`${BASE_CLASS}__body`}
+        data-testid={`${BASE_CLASS}__body`}
+      >
         {Object.entries(developerInfo).map(([key, value]) => (
           <div className={`${BASE_CLASS}__item`} key={key}>
             <p className={`${BASE_CLASS}__item-title`}>
