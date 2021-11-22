@@ -24,8 +24,13 @@ export const InstalledApps: React.FC = () => {
         path: pathToInstalledApp,
         appInfo: {
           app,
-          aboutApp: (app: OpenChannelApps, requestingLocation: any) =>
-            displayAboutInfo(app, requestingLocation)
+          aboutApp: (
+            app: OpenChannelApps,
+            requestingLocation: {
+              pathname: string;
+              state?: unknown;
+            }
+          ) => displayAboutInfo(app, requestingLocation)
         },
         position
       }
@@ -69,7 +74,10 @@ export const InstalledApps: React.FC = () => {
 
   const displayAboutInfo = async (
     app: OpenChannelApps,
-    requestingLocation: any
+    requestingLocation: {
+      pathname: string;
+      state?: unknown;
+    }
   ) => {
     const displayInfo = await formatDeveloperInfo(app);
     history.push({
@@ -138,17 +146,15 @@ export const InstalledApps: React.FC = () => {
     );
   };
 
-  return (
-    <>
-      {appToUninstall ? (
-        <Uninstall
-          appToUninstall={appToUninstall}
-          onCancel={onFinish}
-          onUninstall={onFinish}
-        />
-      ) : (
-        <GetInstalledAppView />
-      )}
-    </>
-  );
+  if (appToUninstall) {
+    return (
+      <Uninstall
+        appToUninstall={appToUninstall}
+        onCancel={onFinish}
+        onUninstall={onFinish}
+      />
+    );
+  }
+
+  return <GetInstalledAppView />;
 };

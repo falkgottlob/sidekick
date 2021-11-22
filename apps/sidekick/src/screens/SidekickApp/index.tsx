@@ -166,31 +166,30 @@ export const SidekickApp: React.FC = () => {
     history.push("app-view");
   };
 
+  if (appToUninstall) {
+    return (
+      <Uninstall
+        appToUninstall={appToUninstall}
+        onCancel={onCancelUninstall}
+        onUninstall={onUninstall}
+      />
+    );
+  }
   return (
-    <>
-      {appToUninstall ? (
-        <Uninstall
-          appToUninstall={appToUninstall}
-          onCancel={onCancelUninstall}
-          onUninstall={onUninstall}
-        />
-      ) : (
-        <motion.div
-          className="sk-app-remote"
-          initial={{
-            flex: 0,
-            y: position?.y || 0
-          }}
-          animate={controls}
-        >
-          <SidekickAppHeader
-            onClose={() => handleClose()}
-            headerInfo={appInfo}
-            onRemove={() => uninstall(appInfo.app)}
-          />
-          <AppDeveloperBody identifier={appRemoteBodyId} isLoading={loading} />
-        </motion.div>
-      )}
-    </>
+    <motion.div
+      className="sk-app-remote"
+      initial={{
+        flex: 0,
+        y: position?.y || 0
+      }}
+      animate={controls}
+    >
+      <SidekickAppHeader
+        onClose={() => handleClose()}
+        headerInfo={appInfo}
+        onRemove={() => uninstall(appInfo.app)}
+      />
+      <AppDeveloperBody identifier={appRemoteBodyId} isLoading={loading} />
+    </motion.div>
   );
 };
