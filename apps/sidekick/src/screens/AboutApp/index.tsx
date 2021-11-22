@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 import { SidekickAppHeader, Uninstall } from "@app/components";
 import { SkButton } from "@commure/sidekick-components-react";
@@ -12,7 +12,7 @@ interface ExpectedLocation {
       categories: string;
       version: number;
       lastUpdated: string;
-      devloperName: string | undefined;
+      developerName: string | undefined;
     };
     requestingLocation: {
       pathname: string;
@@ -42,64 +42,58 @@ export const AboutApp = () => {
   };
   const backToList = () => {
     window.electron.closeBrowserView();
-    history.push("/appView");
-  };
-
-  const GetAboutAppView = () => {
-    return (
-      <div className={BASE_CLASS}>
-        <div className={`${BASE_CLASS}__header`}>
-          <SidekickAppHeader
-            onClose={backToList}
-            headerInfo={location?.state.appInfo}
-            popover={Popover.BOTTOM}
-            onRemove={() => setAppToUninstall(location?.state.appInfo.app)}
-          />
-        </div>
-        <div className={`${BASE_CLASS}__body`}>
-          {Object.entries(developerInfo).map(([key, value]) => (
-            <div className={`${BASE_CLASS}__item`} key={key}>
-              <p className={`${BASE_CLASS}__item-title`}>
-                {key === "Created by" ? value && key : key}
-              </p>
-              <p className={`${BASE_CLASS}__item-info`}>
-                {key === "Created by" ? value && value : value || "-"}
-              </p>
-            </div>
-          ))}
-        </div>
-        <div className={`${BASE_CLASS}__footer`}>
-          <SkButton
-            onClick={backToApp}
-            fit="loose"
-            variant="secondary"
-            data-testid="sk-settings-quit"
-            isOnPrimary
-          >
-            Back to App
-          </SkButton>
-        </div>
-      </div>
-    );
+    history.push("/app-view");
   };
 
   const onUninstall = () => {
     setAppToUninstall(undefined);
     window.electron.closeBrowserView();
-    history.push("app-view");
+    history.push("/app-view");
   };
 
+  if (appToUninstall) {
+    return (
+      <Uninstall
+        appToUninstall={location.state.appInfo.app}
+        onCancel={() => setAppToUninstall(undefined)}
+        onUninstall={onUninstall}
+      />
+    );
+  }
+
   return (
-    <>
-      {appToUninstall ? (
-        <Uninstall
-          appToUninstall={location.state.appInfo.app}
-          onCancel={() => setAppToUninstall(undefined)}
-          onUninstall={onUninstall}
+    <div className={BASE_CLASS}>
+      <div className={`${BASE_CLASS}__header`}>
+        <SidekickAppHeader
+          onClose={backToList}
+          headerInfo={location?.state.appInfo}
+          popover={Popover.BOTTOM}
+          onRemove={() => setAppToUninstall(location?.state.appInfo.app)}
         />
-      ) : (
-        <GetAboutAppView />
-      )}
-    </>
+      </div>
+      <div className={`${BASE_CLASS}__body`}>
+        {Object.entries(developerInfo).map(([key, value]) => (
+          <div className={`${BASE_CLASS}__item`} key={key}>
+            <p className={`${BASE_CLASS}__item-title`}>
+              {key === "Created by" ? value && key : key}
+            </p>
+            <p className={`${BASE_CLASS}__item-info`}>
+              {key === "Created by" ? value && value : value || "-"}
+            </p>
+          </div>
+        ))}
+      </div>
+      <div className={`${BASE_CLASS}__footer`}>
+        <SkButton
+          onClick={backToApp}
+          fit="loose"
+          variant="secondary"
+          data-testid="sk-settings-quit"
+          isOnPrimary
+        >
+          Back to App
+        </SkButton>
+      </div>
+    </div>
   );
 };
