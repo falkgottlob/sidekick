@@ -25,22 +25,19 @@ const OfflineBaseCard: React.FC<{
 export const OfflineCard: React.FC<{
   isOffline?: boolean;
   onDismiss?: () => void;
-}> = ({ isOffline, onDismiss }) => (
-  <>
-    {isOffline ? (
-      <OfflineBaseCard
-        title="You are currently working offline"
-        text="Some of the actions might be restricted"
-        icon="CLOUD_CROSSED"
-        onDismiss={onDismiss}
-      />
-    ) : (
-      <OfflineBaseCard
-        title="You are back online"
-        text="Explore all that Sidekick has to offer"
-        icon="CHECK"
-        onDismiss={onDismiss}
-      />
-    )}
-  </>
-);
+}> = ({ isOffline, onDismiss }) =>
+  isOffline ? (
+    <OfflineBaseCard
+      title="You are currently working offline"
+      text="Some of the actions might be restricted"
+      icon="CLOUD_CROSSED"
+      onDismiss={onDismiss}
+    />
+  ) : (
+    <OfflineBaseCard
+      title="You are back online"
+      text="Explore all that Sidekick has to offer"
+      icon="CHECK"
+      onDismiss={onDismiss}
+    />
+  );
