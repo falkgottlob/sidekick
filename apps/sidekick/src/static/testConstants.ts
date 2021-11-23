@@ -8,7 +8,8 @@ export const DEFAULT_UNAUTHENTICATED_STORE = {
     shouldUpdate: false,
     sha: ""
   },
-  execOfflineAction: false
+  execOfflineAction: false,
+  isOffline: false
 };
 export const sampleApp = {
   appId: "1232323",

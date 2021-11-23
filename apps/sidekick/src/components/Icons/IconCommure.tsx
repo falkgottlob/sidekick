@@ -12,6 +12,7 @@ export const IconCommure: React.FC<SvgProps> = ({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
+      data-testid={className}
     >
       <path
         fillRule="evenodd"
