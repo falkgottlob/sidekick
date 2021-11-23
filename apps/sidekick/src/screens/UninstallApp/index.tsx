@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { ErrorAlert, IconApp } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
-import { OpenChannelApps } from "@commure/sidekick-utils";
+import { OpenChannelApps, UninstallResponse } from "@commure/sidekick-utils";
 import { useHistory, useParams } from "react-router-dom";
 
 const BASE_CLASS = "sk-uninstall-app";
@@ -38,14 +38,16 @@ export const UninstallApp = () => {
 
   const handleUninstall = async () => {
     setUninstalling(true);
-    let response;
-    if (betaAppToUninstall)
-      response = await window.electron?.uninstallApp(betaAppToUninstall);
+    let response: UninstallResponse;
+    if (!betaAppToUninstall) return;
+    response = await window.electron?.uninstallApp(betaAppToUninstall);
     window.electron.closeBrowserView();
     setUninstalling(false);
+
     if (!isRecord(response)) {
       throw new Error("Uninstall App response was not an object, ABORT!");
     }
+
     if (response.ownershipId) {
       window.electron?.reloadAppStore();
       history.push("/home");
@@ -75,7 +77,6 @@ export const UninstallApp = () => {
   };
 
   const handleCancel = () => {
-    // TODO - WHEN EVERYTHING IS LIKE THIS
     history.goBack();
   };
 
@@ -105,7 +106,13 @@ export const UninstallApp = () => {
         onClick={handleUninstall}
         data-testid={`${BASE_CLASS}__uninstall`}
       >
-        {uninstalling ? <SkLoader size={12} /> : "Uninstall"}
+        {uninstalling ? (
+          <div data-testid={`${BASE_CLASS}__loader`}>
+            <SkLoader size={12} />
+          </div>
+        ) : (
+          "Uninstall"
+        )}
       </SkButton>
       <SkButton
         isDisabled={uninstalling}

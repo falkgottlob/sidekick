@@ -33,12 +33,12 @@ export const SidekickAppHeader: React.FC<Props> = ({
 
   const goToAbout = () => {
     window.electron.setVisibleBrowserView(false);
-    history.push(`/app/${appId}/about`);
+    history.push(`/about/${appId}`);
   };
 
   const goToUninstall = () => {
     window.electron.setVisibleBrowserView(false);
-    history.push(`/app/${appId}/uninstall`);
+    history.push(`/uninstall/${appId}`);
   };
 
   return (

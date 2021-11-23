@@ -19,7 +19,11 @@ import {
 import { app } from "electron";
 import fetch, { Headers, HeadersInit } from "node-fetch";
 
-import { HTTP_OK, verifyInstallOrDownload } from "../utils";
+import {
+  HTTP_OK,
+  verifyInstallOrDownload,
+  fetchLegalShaFromAzure
+} from "../utils";
 import { storeManager } from "./storeManager";
 
 type ArrayType<T> = T extends ReadonlyArray<infer R> ? R : never;
@@ -87,12 +91,19 @@ class OpenChannelManager {
     storeManager.delete(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL);
   }
 
-  checkCurrentTerms(_user: OpenChannelUserObject) {
-    // TODO: check user data for acceptedCurrentTos & or generalTosAgreements blocked by PLAT2-9700
-    const areCurrentTermsAccepted = true; // to be changed to useful logic
-    if (!areCurrentTermsAccepted) {
-      // set updateTerms to true to display TermsModal
-      storeManager.set(StoreKey.UPDATE_TERMS, true);
+  async checkCurrentTerms(user: OpenChannelUserObject) {
+    // prevent this from running again after user is authenticated
+    // open channel does not always immediately return the updated response
+    if (!storeManager.get(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL)) {
+      const legalShaFetched = await fetchLegalShaFromAzure(
+        user.customData?.legalAgreementSha
+      );
+      if (!legalShaFetched.upToDate) {
+        storeManager.set(StoreKey.TERMS_STATUS, {
+          shouldUpdate: true,
+          sha: legalShaFetched.sha
+        });
+      }
     }
   }
 
@@ -251,7 +262,9 @@ class OpenChannelManager {
         developerTosAgreements: customData?.developerTosAgreements,
         acceptedDeveloperTos:
           updateData.acceptedDeveloperTos ?? customData?.acceptedDeveloperTos,
-        sidekickRole: updateData.sidekickRole ?? customData?.sidekickRole
+        sidekickRole: updateData.sidekickRole ?? customData?.sidekickRole,
+        legalAgreementSha:
+          updateData.legalAgreementSha ?? customData?.legalAgreementSha
       }
     };
   }
@@ -266,11 +279,13 @@ class OpenChannelManager {
       ...newUser.customData
     };
     if (
-      customData.developerTosAgreements.some(info => info.deviceId === deviceId)
+      customData.developerTosAgreements?.some(
+        info => info.deviceId === deviceId
+      )
     ) {
       return newUser;
     }
-    customData.developerTosAgreements.push({
+    customData.developerTosAgreements?.push({
       deviceId,
       timestamp: Date.now()
     });
@@ -320,11 +335,10 @@ class OpenChannelManager {
       method: "POST",
       headers
     });
-    const uninstallResponse = await response.json();
     if (response.status === HTTP_OK) {
       this.cleanUp(app);
     }
-    return uninstallResponse;
+    return await response.json();
   }
 
   cleanUp(appToUninstall: OpenChannelApps) {

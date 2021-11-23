@@ -11,7 +11,8 @@ import {
   ElectronStore,
   SidekickLocalApp,
   StoredDevelopers,
-  UpdateOpenChannelUser
+  UpdateOpenChannelUser,
+  UninstallResponse
 } from "@commure/sidekick-utils";
 import { Rectangle } from "electron";
 
@@ -160,7 +161,7 @@ export const updateOpenChannelUserData = createIpcMainInvocationChannel<
 
 export const uninstallApp =
   createIpcMainInvocationChannel<
-    (appToUninstall: OpenChannelApps) => Promise<unknown>
+    (appToUninstall: OpenChannelApps) => Promise<UninstallResponse>
   >("uninstallApp");
 
 export const getHidden =

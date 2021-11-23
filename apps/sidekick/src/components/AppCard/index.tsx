@@ -4,6 +4,7 @@ import { IconApp, AppStatusTag, CardMenu } from "@app/components";
 import { AppStatus, AppRemovalType } from "@commure/sidekick-utils";
 
 interface AppCardProps {
+  id: string,
   name: string;
   category?: string;
   description?: string;
@@ -21,6 +22,7 @@ interface AppCardProps {
 const BASE_CLASS = "app-card";
 
 export const AppCard: React.FC<AppCardProps> = ({
+  id,
   name,
   category,
   description,
@@ -48,8 +50,15 @@ export const AppCard: React.FC<AppCardProps> = ({
   };
 
   return (
-    <div className={BASE_CLASS} onClick={handleSelect}>
-      <div className={`${BASE_CLASS}__main`}>
+    <div
+      className={BASE_CLASS}
+      onClick={handleSelect}
+      data-testid={`${BASE_CLASS}__${id}`}
+    >
+      <div
+        className={`${BASE_CLASS}__main`}
+        data-testid={`${BASE_CLASS}__main`}
+      >
         {icon && (
           <div className={getIconNotifyButtonClass()}>
             {icon === "default" ? (

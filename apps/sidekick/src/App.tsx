@@ -68,12 +68,8 @@ export const App: React.FC = () => {
                 exact
                 component={SidekickApp}
               />
-              <Route path="/app/:appId/about" exact component={AboutApp} />
-              <Route
-                path="/app/:appId/uninstall"
-                exact
-                component={UninstallApp}
-              />
+              <Route path="/about/:appId" exact component={AboutApp} />
+              <Route path="/uninstall/:appId" exact component={UninstallApp} />
               <PrivateRoute
                 path="/app-launch"
                 roles={[UserRole.DEVELOPER]}

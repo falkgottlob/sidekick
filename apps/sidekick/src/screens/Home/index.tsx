@@ -13,7 +13,9 @@ import { SkButton, SkLoader } from "@commure/sidekick-components-react";
 import {
   OpenChannelUserObject,
   UserRole,
-  StoreKey
+  StoreKey,
+  EventType,
+  EventScreen
 } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 
@@ -39,7 +41,7 @@ export const Home: React.FC = () => {
     if (!store?.authenticatedWithGoogle) {
       history?.replace("/");
     }
-    if (store?.updateUserTerms) {
+    if (store?.userTermsStatus?.shouldUpdate) {
       setUpdateTerms(true);
       setLoading(false);
     }
@@ -64,9 +66,20 @@ export const Home: React.FC = () => {
 
   const acceptNewTerms = async () => {
     try {
-      // TODO: determine if we will use window.electron?.updateOpenChannelUserData or another method blocked by PLAT2-9700
-      window.electron.updateElectronStoreValue(StoreKey.UPDATE_TERMS, false);
+      const currentTermsSha: string = store?.userTermsStatus?.sha || "";
+      // update openChannel with most recent sha
+      window.electron.updateOpenChannelUserData({
+        legalAgreementSha: currentTermsSha
+      });
+      // update store to remove prompt to update terms
+      window.electron.updateElectronStoreValue(StoreKey.TERMS_STATUS, {
+        shouldUpdate: false,
+        sha: currentTermsSha
+      });
       setUpdateTerms(false);
+      window.electron.trackEvent(EventType.ACCEPTED_TERMS, EventScreen.MAIN, {
+        legalTermsSha: currentTermsSha
+      });
     } catch (e) {
       console.error(e);
     }

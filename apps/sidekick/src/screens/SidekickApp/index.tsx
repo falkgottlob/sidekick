@@ -102,6 +102,9 @@ export const SidekickApp: React.FC = () => {
           `We couldn’t load ${appDetails.name}. It may have an unexpected bundle type.`
         );
       }
+      return () => {
+        canceled = true;
+      };
     },
     [addError]
   );
@@ -114,7 +117,8 @@ export const SidekickApp: React.FC = () => {
       setAppDetails(installedApp);
 
       const savedInstalled = store?.installLocations || {};
-      const pathToInstalledApp = savedInstalled[appId].location;
+
+      const pathToInstalledApp = savedInstalled[appId]?.location;
 
       if (pathToInstalledApp) {
         validatePath(pathToInstalledApp, installedApp).catch(e =>
@@ -131,9 +135,10 @@ export const SidekickApp: React.FC = () => {
       return () => {
         electronWindow?.DidFinishLoadChannel.removeListener();
         electronWindow?.DidFailLoadChannel.removeListener();
+        controls.stop();
       };
     })();
-  }, [appId]);
+  }, [appId, store]);
 
   const handleClose = async () => {
     electronWindow?.closeBrowserView();

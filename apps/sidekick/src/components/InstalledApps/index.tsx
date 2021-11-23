@@ -20,6 +20,7 @@ export const InstalledApps: React.FC = () => {
     });
   };
   const onSelect = async (app: OpenChannelApps, position?: DOMRect) => {
+    console.log("onselect");
     const savedInstalled = store?.installLocations || {};
     const pathToInstalledApp = savedInstalled[app.appId].location;
     if (!pathToInstalledApp) {
@@ -36,11 +37,12 @@ export const InstalledApps: React.FC = () => {
   };
 
   const showUninstall = (appId: string) => {
-    history.push(`/app/${appId}/uninstall`);
+    console.log("unins", appId);
+    history.push(`/uninstall/${appId}`);
   };
 
   const goToAbout = (appId: string) => {
-    history.push(`/app/${appId}/about`);
+    history.push(`/about/${appId}`);
   };
 
   const GetInstalledAppView = () => {
@@ -50,6 +52,7 @@ export const InstalledApps: React.FC = () => {
       appName: installedApp.name,
       card: (
         <AppCard
+          id={installedApp.appId}
           key={installedApp.appId}
           displayAbout
           onAboutClicked={() => goToAbout(installedApp.appId)}
