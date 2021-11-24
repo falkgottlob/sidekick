@@ -106,7 +106,7 @@ export const SidekickApp: React.FC = () => {
         canceled = true;
       };
     },
-    [addError]
+    [addError, controls]
   );
 
   useEffect(() => {

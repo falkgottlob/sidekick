@@ -6,7 +6,6 @@ import {
   AppRemovalType,
   OpenChannelApps,
   Popover
-  //SidekickAppInfo
 } from "@commure/sidekick-utils";
 import { useHistory } from "react-router-dom";
 

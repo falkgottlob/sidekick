@@ -3,12 +3,13 @@ import {
   sampleApp,
   uninstallResponse
 } from "@app/static";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { StoreProvider } from "@app/StoreContext";
+import { ElectronStore } from "@commure/sidekick-utils";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
 
 import { UninstallApp } from ".";
-import { StoreProvider } from "@app/StoreContext";
-import { ElectronStore } from "@commure/sidekick-utils";
+
 
 const mockHistoryPush = jest.fn();
 const mockHistoryBack = jest.fn();
@@ -78,18 +79,6 @@ describe("Uninstall view", () => {
     await act(async () => {});
 
     expect(window.electron.uninstallApp).toHaveBeenCalled();
-  });
-
-  it("should render loader when uninstalling", async () => {
-    const { getByTestId } = screen;
-    await act(async () => {
-      fireEvent.click(getByTestId("sk-uninstall-app__uninstall"));
-    });
-    await act(async () => {});
-
-    await waitFor(() => expect(getByTestId("sk-uninstall-app__loader")).toBeInTheDocument());
-
-    //expect(getByTestId("sk-uninstall-app__loader")).toBeInTheDocument();
   });
 
   it("should attempt to cancel when cancel button is clicked", async () => {

@@ -90,6 +90,7 @@ describe("Local Apps", () => {
     act(() => {
       fireEvent.click(screen.getByLabelText("local-apps-upload-icon"));
     });
+    
     await act(async () => {});
 
     expect(window.electron.folderSelector).toHaveBeenCalled();

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 import { IconCommure, IconOfflineState, ToolTip } from "@app/components";
 import { useStore } from "@app/StoreContext";

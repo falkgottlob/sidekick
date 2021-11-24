@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { ErrorAlert, IconApp } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
-import { OpenChannelApps, UninstallResponse } from "@commure/sidekick-utils";
+import { OpenChannelApps } from "@commure/sidekick-utils";
 import { useHistory, useParams } from "react-router-dom";
 
 const BASE_CLASS = "sk-uninstall-app";
@@ -38,9 +38,8 @@ export const UninstallApp = () => {
 
   const handleUninstall = async () => {
     setUninstalling(true);
-    let response: UninstallResponse;
     if (!betaAppToUninstall) return;
-    response = await window.electron?.uninstallApp(betaAppToUninstall);
+    const response = await window.electron?.uninstallApp(betaAppToUninstall);
     window.electron.closeBrowserView();
     setUninstalling(false);
 
