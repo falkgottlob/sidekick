@@ -1,4 +1,7 @@
+import { StoreKey } from "@commure/sidekick-utils";
 import { contextBridge, ipcRenderer } from "electron";
+
+import { updateElectronStoreValue } from "./channels";
 
 const exposedMethods = {
   ping: (appName: string, message: string) => {
@@ -10,6 +13,9 @@ const exposedMethods = {
   },
   showNotification: (appName: string, message: string) => {
     ipcRenderer.send("showNotification", appName, message);
+  },
+  notifyOfflineStatus: () => {
+    updateElectronStoreValue(StoreKey.EXEC_OFFLINE_ACTION, true);
   }
 };
 
