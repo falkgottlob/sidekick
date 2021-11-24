@@ -77,3 +77,23 @@ export const uninstallResponse: UninstallResponse = {
   uninstallDate: 1637641426760,
   userId: "28288849"
 };
+
+export const developerInfo = {
+  "654684651": {
+    developerId: "654684651",
+    accountCount: 0,
+    appCount: 2,
+    created: 1632252368421,
+    customData: {},
+    name: "Commure Inc.",
+    type: "default"
+  },
+  "fuel-crm": {
+    developerId: "fuel-crm",
+    accountCount: 2,
+    appCount: 2,
+    created: 1620264847671,
+    customData: {},
+    name: "Fuel CRM"
+  }
+};

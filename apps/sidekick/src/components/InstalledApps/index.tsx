@@ -20,7 +20,6 @@ export const InstalledApps: React.FC = () => {
     });
   };
   const onSelect = async (app: OpenChannelApps, position?: DOMRect) => {
-    console.log("onselect");
     const savedInstalled = store?.installLocations || {};
     const pathToInstalledApp = savedInstalled[app.appId].location;
     if (!pathToInstalledApp) {
@@ -37,7 +36,6 @@ export const InstalledApps: React.FC = () => {
   };
 
   const showUninstall = (appId: string) => {
-    console.log("unins", appId);
     history.push(`/uninstall/${appId}`);
   };
 

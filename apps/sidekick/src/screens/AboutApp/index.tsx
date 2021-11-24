@@ -14,7 +14,7 @@ export const AboutApp = () => {
 
   const { appId } = useParams<{ appId: string }>();
 
-  const [appDetails, setAppDetails] = useState<OpenChannelApps>();
+  const [installedApp, setInstalledApp] = useState<OpenChannelApps>();
 
   const [appDisplayInfo, setAppDisplayInfo] = useState<{
     "Other categories": string;
@@ -23,33 +23,38 @@ export const AboutApp = () => {
     "Created by": string | undefined;
   }>();
 
+  const setDisplayInfo = async (installedApp: OpenChannelApps) => {
+    const date = new Date(installedApp.lastUpdated);
+    const [month, day, year] = [
+      date.getMonth(),
+      date.getDate(),
+      date.getFullYear()
+    ];
+    const developers = (await window.electron.getDeveloperInfo()) || {};
+
+    const displayInfo = {
+      "Other categories":
+        installedApp.customData["other-categories"]?.join(", ") || "",
+      Version: installedApp.version,
+      "Last updated on": `${month}/${day}/${year}`,
+      "Created by": developers[installedApp.developerId]?.name
+    };
+
+    setAppDisplayInfo(displayInfo);
+  };
+
   useEffect(() => {
-    (async () => {
-      const [installedApp] =
-        store?.installedApps?.filter(apps => apps.appId === appId) || [];
+    const [app] =
+      store?.installedApps?.filter(apps => apps.appId === appId) || [];
+    if (app) {
+      setInstalledApp(app);
+      (async () => {
+        await setDisplayInfo(app);
+      })();
+    }
+  }, [store, appId]);
 
-      setAppDetails(installedApp);
-
-      const developers = (await window.electron.getDeveloperInfo()) || {};
-      const date = new Date(installedApp.lastUpdated);
-      const [month, day, year] = [
-        date.getMonth(),
-        date.getDate(),
-        date.getFullYear()
-      ];
-      const displayInfo = {
-        "Other categories":
-          installedApp.customData["other-categories"]?.join(", ") || "",
-        Version: installedApp.version,
-        "Last updated on": `${month}/${day}/${year}`,
-        "Created by": developers[installedApp.developerId]?.name
-      };
-
-      setAppDisplayInfo(displayInfo);
-    })();
-  }, [store?.installedApps, appId]);
-
-  if (appDetails === undefined || appDisplayInfo === undefined) {
+  if (installedApp === undefined || appDisplayInfo === undefined) {
     return <div>uh oh</div>;
   }
 
@@ -59,10 +64,13 @@ export const AboutApp = () => {
         <SidekickAppHeader
           onClose={() => history.push("/home")}
           popover={Popover.BOTTOM}
-          appInfo={appDetails}
+          appInfo={installedApp}
         />
       </div>
-      <div className={`${BASE_CLASS}__body`}>
+      <div
+        className={`${BASE_CLASS}__body`}
+        data-testid={`${BASE_CLASS}__body`}
+      >
         {Object.entries(appDisplayInfo).map(([key, value]) => (
           <div className={`${BASE_CLASS}__item`} key={key}>
             <p className={`${BASE_CLASS}__item-title`}>
@@ -76,7 +84,6 @@ export const AboutApp = () => {
       </div>
       <div className={`${BASE_CLASS}__footer`}>
         <SkButton
-          // TODO - WHEN EVERYTHING IS LIKE THIS
           onClick={() => history.goBack()}
           fit="loose"
           variant="secondary"

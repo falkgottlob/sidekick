@@ -103,10 +103,12 @@ export const AppLaunch: React.FC = () => {
   );
 
   useEffect(() => {
-    const bounds = createAppViewBoundaries(appLocalBodyId);
-    if (bounds) {
-      electronWindow?.setBoundsBrowserView(bounds);
-    }
+    setTimeout(() => {
+      const bounds = createAppViewBoundaries(appLocalBodyId);
+      if (bounds) {
+        electronWindow?.setBoundsBrowserView(bounds);
+      }
+    }, 100);
   }, [store?.isOffline, store?.execOfflineAction]);
 
   useEffect(() => {

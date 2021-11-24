@@ -41,10 +41,12 @@ export const SidekickApp: React.FC = () => {
   );
 
   useEffect(() => {
-    const bounds = createAppViewBoundaries(appRemoteBodyId);
-    if (bounds) {
-      electronWindow?.setBoundsBrowserView(bounds);
-    }
+    setTimeout(() => {
+      const bounds = createAppViewBoundaries(appRemoteBodyId);
+      if (bounds) {
+        electronWindow?.setBoundsBrowserView(bounds);
+      }
+    }, 100);
   }, [store?.isOffline, store?.execOfflineAction]);
 
   const controls = useAnimation();
