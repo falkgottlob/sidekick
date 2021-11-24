@@ -16,13 +16,14 @@ import {
 
 import { AboutApp } from ".";
 
-const mockFunction = jest.fn();
+const mockPush = jest.fn();
+const mockBack = jest.fn();
 
 jest.mock("react-router-dom", () => ({
   ...jest.requireActual("react-router-dom"),
   useHistory: () => ({
-    push: mockFunction,
-    goBack: mockFunction
+    push: mockPush,
+    goBack: mockBack
   }),
   useParams: () => ({
     appId: "1232323"
@@ -92,7 +93,25 @@ describe("AboutApp render", (): void => {
     });
 
     await waitFor(() => {
-      expect(mockFunction).toBeCalled();
+      expect(mockBack).toBeCalled();
     });
+  });
+});
+
+describe("appToUninstall is true", (): void => {
+  it("should route to uninstall screen", async () => {
+    act(() => {
+      fireEvent.click(screen.getByLabelText("card-menu__kebab-menu"));
+    });
+
+    await waitFor(() =>
+      expect(screen.getByText("Uninstall")).toBeInTheDocument()
+    );
+    act(() => {
+      fireEvent.click(screen.getByText("Uninstall"));
+    });
+
+    await act(async () => {});
+    expect(mockPush).toHaveBeenCalledWith("/uninstall/1232323");
   });
 });

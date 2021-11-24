@@ -10,7 +10,6 @@ import "@testing-library/jest-dom";
 
 import { UninstallApp } from ".";
 
-
 const mockHistoryPush = jest.fn();
 const mockHistoryBack = jest.fn();
 

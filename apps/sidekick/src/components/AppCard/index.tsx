@@ -4,7 +4,7 @@ import { IconApp, AppStatusTag, CardMenu } from "@app/components";
 import { AppStatus, AppRemovalType } from "@commure/sidekick-utils";
 
 interface AppCardProps {
-  id: string,
+  id: string;
   name: string;
   category?: string;
   description?: string;
