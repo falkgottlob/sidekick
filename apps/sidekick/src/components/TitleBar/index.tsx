@@ -40,7 +40,7 @@ export const TitleBar: React.FC<Props> = ({
       <div className={`${BASE_CLASS}__right-icons`}>
         {store?.isOffline && (
           <ToolTip message={OFFLINE_MESSAGE}>
-            <IconOfflineState />
+            <IconOfflineState className={`${BASE_CLASS}__offline__logo`} />
           </ToolTip>
         )}
         <SkButton
