@@ -55,7 +55,12 @@ export const AboutApp = () => {
   }, [store, appId]);
 
   if (installedApp === undefined || appDisplayInfo === undefined) {
-    return <div>uh oh</div>;
+    return (
+      <div>
+        Unexpected error, some of the values needed to load this page are not
+        available.
+      </div>
+    );
   }
 
   return (

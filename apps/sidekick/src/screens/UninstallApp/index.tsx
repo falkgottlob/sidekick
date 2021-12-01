@@ -1,22 +1,13 @@
 import { useState, useEffect } from "react";
 
 import { ErrorAlert, IconApp } from "@app/components";
+import { isRecord, hasErrors } from "@app/screens/helpers";
 import { useStore } from "@app/StoreContext";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
 import { OpenChannelApps } from "@commure/sidekick-utils";
 import { useHistory, useParams } from "react-router-dom";
 
 const BASE_CLASS = "sk-uninstall-app";
-
-function isRecord(val: unknown): val is Record<string, unknown> {
-  return typeof val === "object" && val !== null;
-}
-
-function hasErrors(
-  val: unknown
-): val is { errors: Array<Record<string, unknown>> } {
-  return isRecord(val) && "errors" in val && Array.isArray(val.errors);
-}
 
 export const UninstallApp = () => {
   const [uninstalling, setUninstalling] = useState(false);

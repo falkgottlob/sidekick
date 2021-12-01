@@ -8,12 +8,12 @@ const BASE_CLASS = "sk-title-bar";
 const OFFLINE_MESSAGE =
   " You are currently working offline, some of the actions might be restricted.";
 
-interface Props {
+interface TitleBarProps {
   onSettingsToggle: () => void;
   settingsActive: boolean;
 }
 
-export const TitleBar: React.FC<Props> = ({
+export const TitleBar: React.FC<TitleBarProps> = ({
   onSettingsToggle,
   settingsActive
 }) => {
