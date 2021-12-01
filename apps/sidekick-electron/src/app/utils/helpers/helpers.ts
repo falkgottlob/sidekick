@@ -17,7 +17,7 @@ export function shouldForceLogout(inactiveTime: string): boolean {
   return timeElapsedSinceLastMovement >= 1000 * DEFAULT_INACTIVE_LOGOUT_SECONDS;
 }
 
-export function shouldRefreshTokens(tokenExpiry: string): boolean {
+export function shouldRefreshTokens(tokenExpiry: string | number): boolean {
   const currentDateMs = new Date().getTime();
   const tokenExpiryMs = new Date(tokenExpiry).getTime();
   return currentDateMs >= tokenExpiryMs;

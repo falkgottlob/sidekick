@@ -1,17 +1,21 @@
 import path, { join } from "path";
 import { format } from "url";
 
-import { EventType } from "@commure/sidekick-utils";
+import { EventType, StoreKey } from "@commure/sidekick-utils";
 import { BrowserWindow, screen, Rectangle, app } from "electron";
+import jwtTokenDecode from "jwt-decode";
 
 import { App } from "../app";
 import {
   APP_STORE_NAME,
   APP_STORE_URL,
   DEFAULT_WEB_PREFERENCES,
-  getAppStoreBounds
+  getAppStoreBounds,
+  shouldRefreshTokens
 } from "../utils";
 import { EventManager } from "./eventManager";
+import { googleClientManager } from "./googleClientManager";
+import { storeManager } from "./storeManager";
 
 class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
@@ -78,6 +82,16 @@ class AppStoreWindowManager {
 
       const focus = () => {
         this.isFocused = true;
+
+        const credentials = storeManager.get(StoreKey.OPEN_CHANNEL_CREDENTIALS);
+        if (credentials?.accessToken) {
+          const { exp } = jwtTokenDecode<{ exp: number }>(
+            credentials.accessToken
+          );
+          if (exp && shouldRefreshTokens(exp * 1000)) {
+            googleClientManager.refreshTokens();
+          }
+        }
       };
 
       const blur = () => {
