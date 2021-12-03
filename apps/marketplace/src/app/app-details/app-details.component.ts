@@ -8,8 +8,8 @@ import {
   OwnershipModelResponse,
   AppModelResponse
 } from "@openchannel/angular-common-services";
-import { Observable, of } from "rxjs";
-import { catchError } from "rxjs/operators";
+import { Observable, of, from } from "rxjs";
+import { catchError, switchMap } from "rxjs/operators";
 
 export interface AppDisplayDetails {
   id: string;
@@ -32,25 +32,19 @@ export interface AppDisplayDetails {
 export class AppDetailsComponent {
   @Input() apps: AppDisplayDetails[];
 
-  openChannelCredentials?: OpenChannelCredentials;
-
   constructor(
     private electronService: ElectronService,
     private eventService: EventService,
     private ownershipService: OwnershipService
-  ) {
-    electronService
-      .getOpenChannelCredentials()
-      .then(res => {
-        this.openChannelCredentials = res;
-      })
-      .catch(e => console.error(e));
-  }
+  ) {}
 
   private handleInstallError<T>(app: AppDisplayDetails, result?: T) {
     return (error: any): Observable<T> => {
       if (error) {
         app.isLoading = false;
+      }
+      if (error.status === 401) {
+        console.error("Install failed: Missing openChannel credentials");
       }
       if (error.status === 409) {
         console.error(
@@ -69,18 +63,18 @@ export class AppDetailsComponent {
       appId: app.id,
       modelId: app.model.modelId
     };
-    if (!this.openChannelCredentials) {
-      throw new Error("missing openChannel credentials");
-    }
-    return this.ownershipService
-      .installOwnership(
-        body,
-        new HttpHeaders({
-          "x-handle-error": "403, 500",
-          Authorization: `Bearer ${this.openChannelCredentials.accessToken}`
-        })
-      )
-      .pipe(catchError(this.handleInstallError(app, [])));
+    return from(this.electronService.getOpenChannelCredentials()).pipe(
+      switchMap((credentials: OpenChannelCredentials) =>
+        this.ownershipService.installOwnership(
+          body,
+          new HttpHeaders({
+            "x-handle-error": "403, 500",
+            Authorization: `Bearer ${credentials.accessToken}`
+          })
+        )
+      ),
+      catchError(this.handleInstallError(app, []))
+    );
   }
 
   install(app: AppDisplayDetails) {
