@@ -44,7 +44,7 @@ export class AppDetailsComponent {
         app.isLoading = false;
       }
       if (error.status === 401) {
-        throw new Error("missing openChannel credentials");
+        console.error("Install failed: Missing openChannel credentials");
       }
       if (error.status === 409) {
         console.error(
