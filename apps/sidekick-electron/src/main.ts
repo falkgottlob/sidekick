@@ -7,6 +7,8 @@ import { ElectronEvents, SquirrelEvents } from "./app/events";
 // eslint-disable-next-line import/order
 import { App } from "./app/app";
 import * as OfflineChecker from "./app/utils/helpers/offlineChecker";
+import { storeManager, windowManager } from "./app/managers";
+import { StoreKey } from "@commure/sidekick-utils";
 // import { fibonacci } from "@commure/bluejay";
 
 export class Main {
@@ -21,7 +23,24 @@ export class Main {
     App.main();
 
     OfflineChecker.checkOfflineStatus();
-    setInterval(() => OfflineChecker.checkOfflineStatus(), 1000 * 60);
+
+    // Check offline status on an interval
+    // If Sidekick is closed, skip all checks
+    // If Sidekick is open, check every 60 seconds
+    // If Sidekick is open, and we're currently offline, check every 10 seconds instead
+    let offlineCheckCount = 0;
+    setInterval(() => {
+      offlineCheckCount++;
+      if (offlineCheckCount > 6) offlineCheckCount = 0;
+
+      if (windowManager.isWindowHidden) return;
+
+      if (storeManager.get(StoreKey.IS_OFFLINE)) {
+        OfflineChecker.checkOfflineStatus();
+      } else if (offlineCheckCount === 6) {
+        OfflineChecker.checkOfflineStatus();
+      }
+    }, 1000 * 10);
   }
 
   static bootstrapAppEvents() {
