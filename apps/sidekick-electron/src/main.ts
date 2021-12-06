@@ -1,14 +1,14 @@
 import "source-map-support/register";
 
+import { StoreKey } from "@commure/sidekick-utils";
 import { app } from "electron";
 
 import { ElectronEvents, SquirrelEvents } from "./app/events";
 // App depends on ElectronEvents
 // eslint-disable-next-line import/order
 import { App } from "./app/app";
-import * as OfflineChecker from "./app/utils/helpers/offlineChecker";
 import { storeManager, windowManager } from "./app/managers";
-import { StoreKey } from "@commure/sidekick-utils";
+import * as OfflineChecker from "./app/utils/helpers/offlineChecker";
 // import { fibonacci } from "@commure/bluejay";
 
 export class Main {
