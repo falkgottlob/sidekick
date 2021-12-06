@@ -157,6 +157,9 @@ class WindowManager {
         if (shouldRefreshTokens()) {
           googleClientManager.refreshTokens();
         }
+
+        // When the Sidecar is focused, check if we're offline
+        OfflineChecker.checkOfflineStatus();
       });
 
       this.window.on("blur", () => {
@@ -249,9 +252,6 @@ class WindowManager {
       } else {
         this.window?.restore();
       }
-
-      // When the Sidecar is opened, check if we're offline
-      OfflineChecker.checkOfflineStatus();
     } else {
       this.window?.setBrowserView(null);
     }
