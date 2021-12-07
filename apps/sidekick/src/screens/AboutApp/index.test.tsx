@@ -110,8 +110,7 @@ describe("appToUninstall is true", (): void => {
     await act(async () => {
       fireEvent.click(screen.getByText("Uninstall"));
     });
-
-    //await act(async () => {});
+    act(() => {});
     expect(mockPush).toHaveBeenCalledWith("/uninstall/1232323");
   });
 });

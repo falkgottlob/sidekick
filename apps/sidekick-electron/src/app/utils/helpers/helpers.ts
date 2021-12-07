@@ -1,5 +1,6 @@
 import { isDevBypassLoginFeatureFlag, StoreKey } from "@commure/sidekick-utils";
 import { Rectangle } from "electron";
+import jwtTokenDecode from "jwt-decode";
 
 import { App } from "../../app";
 import { storeManager } from "../../managers";
@@ -17,7 +18,7 @@ export function shouldForceLogout(inactiveTime: string): boolean {
   return timeElapsedSinceLastMovement >= 1000 * DEFAULT_INACTIVE_LOGOUT_SECONDS;
 }
 
-export function shouldRefreshTokens(tokenExpiry: string): boolean {
+export function isTokenExpired(tokenExpiry: string | number): boolean {
   const currentDateMs = new Date().getTime();
   const tokenExpiryMs = new Date(tokenExpiry).getTime();
   return currentDateMs >= tokenExpiryMs;
@@ -70,3 +71,27 @@ export const anAuthenticatedDeveloper = () => {
     return false;
   }
 };
+
+export function getTokenExpiryDate(accessToken: string): number {
+  const { exp } = jwtTokenDecode<{ exp: number }>(accessToken);
+  return exp * 1000;
+}
+
+export function shouldRefreshTokens(): boolean {
+  const tokenExpiry = storeManager.get(StoreKey.TOKEN_EXPIRY);
+  const googleTokenExpired =
+    tokenExpiry &&
+    storeManager.get(StoreKey.AUTHENTICATED_WITH_GOOGLE) &&
+    isTokenExpired(tokenExpiry);
+
+  const credentials = storeManager.get(StoreKey.OPEN_CHANNEL_CREDENTIALS);
+  const expiryDate = credentials?.accessToken
+    ? getTokenExpiryDate(credentials.accessToken)
+    : null;
+  const openChannelTokenExpired =
+    expiryDate &&
+    storeManager.get(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL) &&
+    isTokenExpired(expiryDate);
+
+  return !!(googleTokenExpired || openChannelTokenExpired);
+}

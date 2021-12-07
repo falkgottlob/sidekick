@@ -141,19 +141,20 @@ class WindowManager {
       }
 
       this.window.on("focus", () => {
-        if (this.isWindowHidden) this.toggleWindowVisibility();
         this.isFocused = true;
+
+        if (this.isWindowHidden) {
+          this.toggleWindowVisibility();
+        }
+
         const inactiveTime = storeManager.get(StoreKey.INACTIVE_TIME);
-        const tokenExpiry = storeManager.get(StoreKey.TOKEN_EXPIRY);
+
         if (inactiveTime && shouldForceLogout(inactiveTime)) {
           browserViewManager.close();
           this.logout().catch(e => console.error(e));
         }
-        if (
-          tokenExpiry &&
-          storeManager.get(StoreKey.AUTHENTICATED_WITH_GOOGLE) &&
-          shouldRefreshTokens(tokenExpiry)
-        ) {
+
+        if (shouldRefreshTokens()) {
           googleClientManager.refreshTokens();
         }
       });

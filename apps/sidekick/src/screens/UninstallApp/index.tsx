@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
 
 import { ErrorAlert, IconApp } from "@app/components";
 import { isRecord, hasErrors } from "@app/screens/helpers";
@@ -18,14 +18,14 @@ export const UninstallApp = () => {
   const [betaAppToUninstall, setBetaAppToUninstall] =
     useState<OpenChannelApps>();
 
-  useEffect(() => {
+  useMemo(() => {
     const app = store?.installedApps?.filter(appDetails => {
       return appDetails.appId === appId;
     });
     if (app) {
       setBetaAppToUninstall(app[0]);
     }
-  }, [store, appId, betaAppToUninstall]);
+  }, [store, appId]);
 
   const handleUninstall = async () => {
     setUninstalling(true);

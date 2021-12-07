@@ -9,9 +9,11 @@ import {
   APP_STORE_NAME,
   APP_STORE_URL,
   DEFAULT_WEB_PREFERENCES,
-  getAppStoreBounds
+  getAppStoreBounds,
+  shouldRefreshTokens
 } from "../utils";
 import { EventManager } from "./eventManager";
+import { googleClientManager } from "./googleClientManager";
 
 class AppStoreWindowManager {
   private appStoreWindow: BrowserWindow | undefined;
@@ -78,6 +80,10 @@ class AppStoreWindowManager {
 
       const focus = () => {
         this.isFocused = true;
+
+        if (shouldRefreshTokens()) {
+          googleClientManager.refreshTokens();
+        }
       };
 
       const blur = () => {
