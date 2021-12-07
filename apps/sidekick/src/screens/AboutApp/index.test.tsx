@@ -107,11 +107,11 @@ describe("appToUninstall is true", (): void => {
     await waitFor(() =>
       expect(screen.getByText("Uninstall")).toBeInTheDocument()
     );
-    act(() => {
+    await act(async () => {
       fireEvent.click(screen.getByText("Uninstall"));
     });
 
-    await act(async () => {});
+    //await act(async () => {});
     expect(mockPush).toHaveBeenCalledWith("/uninstall/1232323");
   });
 });

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-import { SidekickAppHeader } from "@app/components";
+import { ErrorAlert, SidekickAppHeader } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
 import { OpenChannelApps, Popover } from "@commure/sidekick-utils";
@@ -48,18 +48,16 @@ export const AboutApp = () => {
       store?.installedApps?.filter(apps => apps.appId === appId) || [];
     if (app) {
       setInstalledApp(app);
-      (async () => {
-        await setDisplayInfo(app);
-      })();
+      setDisplayInfo(app);
     }
   }, [store, appId]);
 
   if (installedApp === undefined || appDisplayInfo === undefined) {
     return (
-      <div>
-        Unexpected error, some of the values needed to load this page are not
-        available.
-      </div>
+      <ErrorAlert
+        errorMessage="Unexpected error, some of the values needed to load this page are not
+    available."
+      />
     );
   }
 
