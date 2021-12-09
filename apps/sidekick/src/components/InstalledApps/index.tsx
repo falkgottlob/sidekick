@@ -1,6 +1,7 @@
 import React from "react";
 
 import { AppCard } from "@app/components";
+import { useOfflineAction } from "@app/screens/helpers";
 import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
 import { AppRemovalType, OpenChannelApps } from "@commure/sidekick-utils";
@@ -9,6 +10,9 @@ import { useHistory } from "react-router-dom";
 export const InstalledApps: React.FC = () => {
   const store = useStore();
   const history = useHistory();
+
+  // eslint-disable-next-line
+  const [_, canRunOnline] = useOfflineAction();
 
   const routeToInstalledApp = (
     _pathToInstalledApp: string,
@@ -36,6 +40,9 @@ export const InstalledApps: React.FC = () => {
   };
 
   const showUninstall = (appId: string) => {
+    if (!canRunOnline()) {
+      return;
+    }
     history.push(`/app/${appId}/uninstall`);
   };
 
