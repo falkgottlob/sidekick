@@ -36,11 +36,11 @@ export const InstalledApps: React.FC = () => {
   };
 
   const showUninstall = (appId: string) => {
-    history.push(`/uninstall/${appId}`);
+    history.push(`/app/${appId}/uninstall`);
   };
 
   const goToAbout = (appId: string) => {
-    history.push(`/about/${appId}`);
+    history.push(`/app/${appId}/about`);
   };
 
   const GetInstalledAppView = () => {
