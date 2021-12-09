@@ -53,3 +53,13 @@ export function useListener<Cb extends (...args: never[]) => void>(
     return () => listener.removeListener();
   }, [listener, cb]);
 }
+
+export function isRecord(val: unknown): val is Record<string, unknown> {
+  return typeof val === "object" && val !== null;
+}
+
+export function hasErrors(
+  val: unknown
+): val is { errors: Array<Record<string, unknown>> } {
+  return isRecord(val) && "errors" in val && Array.isArray(val.errors);
+}

@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React from "react";
 
-import { AppCard, Uninstall } from "@app/components";
+import { AppCard } from "@app/components";
 import { useStore } from "@app/StoreContext";
 import { SkLoader } from "@commure/sidekick-components-react";
 import { AppRemovalType, OpenChannelApps } from "@commure/sidekick-utils";
@@ -9,31 +9,14 @@ import { useHistory } from "react-router-dom";
 export const InstalledApps: React.FC = () => {
   const store = useStore();
   const history = useHistory();
-  const [appToUninstall, setAppToUninstall] = useState<
-    OpenChannelApps | undefined
-  >(undefined);
 
   const routeToInstalledApp = (
-    pathToInstalledApp: string,
+    _pathToInstalledApp: string,
     app: OpenChannelApps,
     position?: DOMRect
   ) => {
     history.push({
-      pathname: "sidekick-app",
-      state: {
-        path: pathToInstalledApp,
-        appInfo: {
-          app,
-          aboutApp: (
-            app: OpenChannelApps,
-            requestingLocation: {
-              pathname: string;
-              state?: unknown;
-            }
-          ) => displayAboutInfo(app, requestingLocation)
-        },
-        position
-      }
+      pathname: `/app/${app.appId}/${position?.y}`
     });
   };
   const onSelect = async (app: OpenChannelApps, position?: DOMRect) => {
@@ -52,49 +35,12 @@ export const InstalledApps: React.FC = () => {
     routeToInstalledApp(pathToInstalledApp, app, position);
   };
 
-  const uninstallApp = (installedApp: OpenChannelApps) => {
-    setAppToUninstall(installedApp);
+  const showUninstall = (appId: string) => {
+    history.push(`/app/${appId}/uninstall`);
   };
 
-  const formatDeveloperInfo = async (app: OpenChannelApps) => {
-    const developers = (await window.electron.getDeveloperInfo()) || {};
-    const date = new Date(app.lastUpdated);
-    const [month, day, year] = [
-      date.getMonth(),
-      date.getDate(),
-      date.getFullYear()
-    ];
-    return {
-      "Other categories": app.customData["other-categories"]?.join(", ") || "",
-      Version: app.version,
-      "Last updated on": `${month}/${day}/${year}`,
-      "Created by": developers[app.developerId]?.name
-    };
-  };
-
-  const displayAboutInfo = async (
-    app: OpenChannelApps,
-    requestingLocation: {
-      pathname: string;
-      state?: unknown;
-    }
-  ) => {
-    const displayInfo = await formatDeveloperInfo(app);
-    history.push({
-      pathname: "about-app",
-      state: {
-        displayInfo,
-        requestingLocation,
-        appInfo: {
-          app,
-          uninstall: uninstallApp
-        }
-      }
-    });
-  };
-
-  const onFinish = () => {
-    setAppToUninstall(undefined);
+  const goToAbout = (appId: string) => {
+    history.push(`/app/${appId}/about`);
   };
 
   const GetInstalledAppView = () => {
@@ -104,11 +50,10 @@ export const InstalledApps: React.FC = () => {
       appName: installedApp.name,
       card: (
         <AppCard
-          key={installedApp.appId}
           id={installedApp.appId}
-          onAbout={() =>
-            displayAboutInfo(installedApp, { pathname: "/app-view" })
-          }
+          key={installedApp.appId}
+          displayAbout
+          onAboutClicked={() => goToAbout(installedApp.appId)}
           category={installedApp.customData?.categories?.[0] || ""}
           name={installedApp.name}
           icon={
@@ -117,8 +62,8 @@ export const InstalledApps: React.FC = () => {
               : "default"
           }
           onSelect={position => onSelect(installedApp, position)}
-          onRemove={() => uninstallApp(installedApp)}
           removalType={AppRemovalType.UNINSTALL}
+          onRemovalActionClicked={() => showUninstall(installedApp.appId)}
         />
       )
     }));
@@ -145,16 +90,6 @@ export const InstalledApps: React.FC = () => {
       <div className="sk-home__apps">{sortedApps.map(({ card }) => card)}</div>
     );
   };
-
-  if (appToUninstall) {
-    return (
-      <Uninstall
-        appToUninstall={appToUninstall}
-        onCancel={onFinish}
-        onUninstall={onFinish}
-      />
-    );
-  }
 
   return <GetInstalledAppView />;
 };

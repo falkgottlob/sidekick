@@ -7,17 +7,17 @@ const BASE_CLASS = "card-menu";
 
 interface CardMenuProps {
   onAbout?: () => void;
-  id: string;
-  onRemove?: (appId: string) => void;
   removalType?: AppRemovalType;
   popover?: Popover;
+  displayAbout?: boolean;
+  onRemovalActionClicked?: () => void;
 }
 export const CardMenu: React.FC<CardMenuProps> = ({
   onAbout,
-  id,
-  onRemove,
+  displayAbout,
   removalType = AppRemovalType.DELETE,
-  popover = Popover.BOTTOM
+  popover = Popover.BOTTOM,
+  onRemovalActionClicked
 }) => {
   const node = useRef<HTMLDivElement>(null);
   const [menuState, setMenuState] = useState(false);
@@ -36,8 +36,8 @@ export const CardMenu: React.FC<CardMenuProps> = ({
 
   const handleRemove = (e: React.MouseEvent) => {
     e.stopPropagation();
-    onRemove?.(id);
     setMenuState(!menuState);
+    onRemovalActionClicked?.();
   };
 
   const handleAboutClick = (e: React.MouseEvent) => {
@@ -82,7 +82,7 @@ export const CardMenu: React.FC<CardMenuProps> = ({
               {removalType}
             </span>
           </li>
-          {onAbout && (
+          {displayAbout && (
             <li
               className={`${BASE_CLASS}__container-item`}
               onClick={handleAboutClick}

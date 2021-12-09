@@ -4,36 +4,40 @@ import { CardMenu, IconApp } from "@app/components";
 import { SkButton } from "@commure/sidekick-components-react";
 import {
   AppRemovalType,
-  Popover,
-  SidekickAppInfo
+  OpenChannelApps,
+  Popover
 } from "@commure/sidekick-utils";
-import { useLocation } from "react-router-dom";
+import { useHistory } from "react-router-dom";
 
 interface Props {
   onClose: () => void;
-  headerInfo: SidekickAppInfo;
+  appInfo: OpenChannelApps;
   popover?: Popover;
-  onRemove?: () => void;
+  displayAbout?: boolean;
 }
 
 const BASE_CLASS = "sk-app-remote__header";
 
 export const SidekickAppHeader: React.FC<Props> = ({
   onClose,
-  headerInfo,
+  appInfo,
   popover = Popover.LEFT,
-  onRemove
+  displayAbout
 }) => {
-  const { aboutApp, app } = headerInfo;
-  const location = useLocation();
-  const { name, appId, customData } = app || {};
+  const { name, appId, customData } = appInfo || {};
 
   const icon = customData?.icon && `https:${customData?.icon}`;
   const category = customData?.categories?.[0] || "";
+  const history = useHistory();
 
-  const handleAboutInfo = () => {
+  const goToAbout = () => {
     window.electron.setVisibleBrowserView(false);
-    aboutApp?.(app, location);
+    history.push(`/app/${appId}/about`);
+  };
+
+  const goToUninstall = () => {
+    window.electron.setVisibleBrowserView(false);
+    history.push(`/app/${appId}/uninstall`);
   };
 
   return (
@@ -68,10 +72,10 @@ export const SidekickAppHeader: React.FC<Props> = ({
 
         <div className={`${BASE_CLASS}-icons`}>
           <CardMenu
-            onAbout={aboutApp && handleAboutInfo}
-            id={appId}
-            onRemove={onRemove}
+            onAbout={goToAbout}
             removalType={AppRemovalType.UNINSTALL}
+            displayAbout={displayAbout}
+            onRemovalActionClicked={goToUninstall}
             popover={popover}
           />
           <SkButton

@@ -146,3 +146,25 @@ export interface OpenChannelDeveloper {
 export interface StoredDevelopers {
   [developerId: string]: OpenChannelDeveloper;
 }
+
+export interface UninstallResponse {
+  appId: string;
+  date: number;
+  developerId: string;
+  status: number;
+  model?: {
+    type: string;
+    price: number;
+    trial: number;
+    currency: string;
+    modelId: string;
+  };
+  ownershipId: string;
+  ownershipStatus: string;
+  ownershipType: string;
+  productKey: string;
+  trialType?: string;
+  type?: string;
+  uninstallDate: number;
+  userId: string;
+}

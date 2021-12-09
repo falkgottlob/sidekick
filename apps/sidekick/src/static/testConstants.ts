@@ -1,3 +1,5 @@
+import { UninstallResponse } from "@commure/sidekick-utils";
+
 export const DEFAULT_UNAUTHENTICATED_STORE = {
   authenticatedWithGoogle: false,
   installLocations: {},
@@ -53,4 +55,46 @@ export const sampleApp = {
     reason: "go live"
   },
   isLive: true
+};
+
+export const uninstallResponse: UninstallResponse = {
+  appId: "1232323",
+  date: 1634762007015,
+  developerId: "654684651",
+  status: 200,
+  model: {
+    type: "free",
+    price: 0,
+    trial: 0,
+    currency: "USD",
+    modelId: "99383840"
+  },
+  ownershipId: "99991727",
+  ownershipStatus: "uninstalled",
+  ownershipType: "full",
+  productKey: "123123-1231-1231-12311-12342",
+  trialType: undefined,
+  type: undefined,
+  uninstallDate: 1637641426760,
+  userId: "28288849"
+};
+
+export const developerInfo = {
+  "654684651": {
+    developerId: "654684651",
+    accountCount: 0,
+    appCount: 2,
+    created: 1632252368421,
+    customData: {},
+    name: "Commure Inc.",
+    type: "default"
+  },
+  "fuel-crm": {
+    developerId: "fuel-crm",
+    accountCount: 2,
+    appCount: 2,
+    created: 1620264847671,
+    customData: {},
+    name: "Fuel CRM"
+  }
 };

@@ -1,4 +1,10 @@
-import { sampleApp } from "@app/static";
+import {
+  DEFAULT_UNAUTHENTICATED_STORE,
+  developerInfo,
+  sampleApp
+} from "@app/static";
+import { StoreProvider } from "@app/StoreContext";
+import { ElectronStore } from "@commure/sidekick-utils";
 import {
   act,
   screen,
@@ -7,16 +13,20 @@ import {
   within,
   waitFor
 } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
 
 import { AboutApp } from ".";
 
-const mockHistoryPush = jest.fn();
+const mockPush = jest.fn();
+const mockBack = jest.fn();
 
 jest.mock("react-router-dom", () => ({
   ...jest.requireActual("react-router-dom"),
   useHistory: () => ({
-    push: mockHistoryPush
+    push: mockPush,
+    goBack: mockBack
+  }),
+  useParams: () => ({
+    appId: "1232323"
   })
 }));
 
@@ -24,28 +34,42 @@ const displayInfo = {
   categories: sampleApp.customData.categories[0],
   version: sampleApp.version,
   lastUpdated: sampleApp.lastUpdated,
-  developerName: "Commure Test"
+  developerName: "Commure Inc."
 };
 
-const state = {
-  appInfo: { app: sampleApp },
-  displayInfo,
-  requestingLocation: { pathname: "/" }
-};
+let updateStoreCallback:
+  | ((newStoreValues: ElectronStore | undefined) => void)
+  | undefined;
+
+beforeAll(() => {
+  window.electron = {
+    ...window.electron,
+    getElectronStoreValues: jest.fn(async () => {
+      return { ...DEFAULT_UNAUTHENTICATED_STORE, installedApps: [sampleApp] };
+    }),
+    getDeveloperInfo: jest.fn(async () => developerInfo),
+    closeBrowserView: jest.fn(),
+    setVisibleBrowserView: jest.fn(),
+    UpdateStoreChannel: {
+      setListener: jest.fn(listener => {
+        updateStoreCallback = listener;
+      }),
+      removeListener: jest.fn(() => {
+        updateStoreCallback = undefined;
+      }),
+      createSender: jest.fn(() => newStoreValues => {
+        updateStoreCallback?.(newStoreValues);
+      })
+    }
+  };
+});
 
 beforeEach(async () => {
   await act(async () => {
     render(
-      <MemoryRouter
-        initialEntries={[
-          {
-            pathname: "/about-app",
-            state
-          }
-        ]}
-      >
+      <StoreProvider>
         <AboutApp />
-      </MemoryRouter>
+      </StoreProvider>
     );
   });
 });
@@ -57,11 +81,9 @@ describe("AboutApp render", (): void => {
     const appBody = getByTestId("about-app__body");
 
     const appVersion = within(appBody).getByText(displayInfo.version);
-    const appLastUpdated = within(appBody).getByText(displayInfo.lastUpdated);
     const developerName = within(appBody).getByText(displayInfo.developerName);
 
     expect(appVersion).toBeInTheDocument();
-    expect(appLastUpdated).toBeInTheDocument();
     expect(developerName).toBeInTheDocument();
   });
 
@@ -71,7 +93,7 @@ describe("AboutApp render", (): void => {
     });
 
     await waitFor(() => {
-      expect(mockHistoryPush).toBeCalledWith(state.requestingLocation);
+      expect(mockBack).toBeCalled();
     });
   });
 });
@@ -85,12 +107,10 @@ describe("appToUninstall is true", (): void => {
     await waitFor(() =>
       expect(screen.getByText("Uninstall")).toBeInTheDocument()
     );
-    act(() => {
+    await act(async () => {
       fireEvent.click(screen.getByText("Uninstall"));
     });
-
-    expect(
-      screen.getByText(`Are you sure you want to uninstall ${sampleApp.name}?`)
-    ).toBeInTheDocument();
+    act(() => {});
+    expect(mockPush).toHaveBeenCalledWith("/app/1232323/uninstall");
   });
 });

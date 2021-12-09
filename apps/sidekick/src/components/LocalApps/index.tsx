@@ -60,9 +60,13 @@ export const LocalApps: React.FC = () => {
   };
 
   const handleUploadLocalApp = async () => {
-    const paths = await window.electron?.folderSelector();
-    setCachedPaths(paths);
-    uploadLocalApp(paths);
+    try {
+      const paths = await window.electron?.folderSelector();
+      setCachedPaths(paths);
+      uploadLocalApp(paths);
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   const handleDeleteLocalApp = (id: string) => {
@@ -109,12 +113,12 @@ export const LocalApps: React.FC = () => {
       <div className="sk-home__apps">
         {localApps.map(localApp => (
           <AppCard
-            key={localApp.id}
             id={localApp.id}
+            key={localApp.id}
             name={localApp.name}
             description={`Created on ${localApp.description}`}
             onSelect={position => routeToLaunchApp(localApp.path, position)}
-            onRemove={() => handleDeleteLocalApp(localApp.id)}
+            onRemovalActionClicked={() => handleDeleteLocalApp(localApp.id)}
             status={AppStatus.DRAFT}
             version={localApp.version}
           />

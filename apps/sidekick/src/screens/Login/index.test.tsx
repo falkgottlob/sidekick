@@ -78,6 +78,6 @@ describe("Login", (): void => {
         updateStoreCallback(AUTHENTICATED);
       }
     });
-    expect(mockHistoryReplace).toHaveBeenCalledWith("/app-view");
+    expect(mockHistoryReplace).toHaveBeenCalledWith("/home");
   });
 });

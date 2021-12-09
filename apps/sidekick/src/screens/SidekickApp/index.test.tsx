@@ -1,6 +1,11 @@
-import { sampleApp } from "@app/static";
+import {
+  DEFAULT_UNAUTHENTICATED_STORE,
+  sampleApp,
+  uninstallResponse
+} from "@app/static";
+import { StoreProvider } from "@app/StoreContext";
+import { ElectronStore } from "@commure/sidekick-utils";
 import { act, screen, render, fireEvent } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
 
 import { SidekickApp } from ".";
 
@@ -10,6 +15,10 @@ jest.mock("react-router-dom", () => ({
   ...jest.requireActual("react-router-dom"),
   useHistory: () => ({
     push: mockHistoryPush
+  }),
+  useParams: () => ({
+    appId: "1232323",
+    position: "103"
   })
 }));
 const appInfo = {
@@ -17,12 +26,41 @@ const appInfo = {
   aboutApp: jest.fn()
 };
 
+let updateStoreCallback:
+  | ((newStoreValues: ElectronStore | undefined) => void)
+  | undefined;
+
+beforeAll(() => {
+  window.electron = {
+    ...window.electron,
+    openGoogleAuthView: jest.fn(),
+    uninstallApp: jest.fn(async () => {
+      return uninstallResponse;
+    }),
+    getElectronStoreValues: jest.fn(async () => {
+      return { ...DEFAULT_UNAUTHENTICATED_STORE, installedApps: [sampleApp] };
+    }),
+    closeBrowserView: jest.fn(),
+    UpdateStoreChannel: {
+      setListener: jest.fn(listener => {
+        updateStoreCallback = listener;
+      }),
+      removeListener: jest.fn(() => {
+        updateStoreCallback = undefined;
+      }),
+      createSender: jest.fn(() => newStoreValues => {
+        updateStoreCallback?.(newStoreValues);
+      })
+    }
+  };
+});
+
 beforeEach(async () => {
   await act(async () => {
     render(
-      <MemoryRouter initialEntries={[{ pathname: "/", state: { appInfo } }]}>
+      <StoreProvider>
         <SidekickApp />
-      </MemoryRouter>
+      </StoreProvider>
     );
   });
 });
@@ -40,10 +78,10 @@ describe("SidekickApp render", (): void => {
 });
 
 describe("Sidekick app menu display", (): void => {
-  it("should attempt to route to app-view when close is pressed", () => {
+  it("should attempt to route to home when close is pressed", () => {
     const { getByLabelText } = screen;
     fireEvent.click(getByLabelText("sk-app-remote__header-close-icon"));
-    expect(mockHistoryPush).toHaveBeenCalledWith("/app-view");
+    expect(mockHistoryPush).toHaveBeenCalledWith("/home");
   });
 
   it("should display app name", () => {

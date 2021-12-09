@@ -4,6 +4,7 @@ export type SvgProps = {
   fill?: string;
   className?: string;
 };
+
 export type DisplayUserInfo = {
   userName: string;
   userEmail: string;
@@ -33,10 +34,7 @@ export interface Location {
   pathname: string;
   state?: unknown;
 }
-export interface SidekickAppInfo {
-  aboutApp?: (app: OpenChannelApps, location: Location) => void;
-  app: OpenChannelApps;
-}
+
 export interface EventToApp {
   type: string;
   payload?: unknown;
@@ -74,6 +72,6 @@ export interface StoredAppObject {
 
 export interface ExpectedLocationState {
   path: string;
-  appInfo: SidekickAppInfo;
+  appInfo: OpenChannelApps;
   position?: DOMRect;
 }

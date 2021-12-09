@@ -1,62 +1,62 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-import { SidekickAppHeader, Uninstall } from "@app/components";
+import { ErrorAlert, SidekickAppHeader } from "@app/components";
+import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
 import { OpenChannelApps, Popover } from "@commure/sidekick-utils";
-import { useHistory, useLocation } from "react-router-dom";
+import { useHistory, useParams } from "react-router-dom";
 
-interface ExpectedLocation {
-  pathname: string;
-  state: {
-    displayInfo: {
-      categories: string;
-      version: number;
-      lastUpdated: string;
-      developerName: string | undefined;
-    };
-    requestingLocation: {
-      pathname: string;
-      state?: unknown;
-    };
-    appInfo: {
-      app: OpenChannelApps;
-    };
-  };
-}
 const BASE_CLASS = "about-app";
 
 export const AboutApp = () => {
   const history = useHistory();
-  const location: ExpectedLocation = useLocation();
-  const developerInfo = location?.state.displayInfo;
-  const [appToUninstall, setAppToUninstall] = useState<
-    OpenChannelApps | undefined
-  >(undefined);
+  const store = useStore();
 
-  const backToApp = () => {
-    const stateToPush = location?.state.requestingLocation;
-    if (stateToPush.pathname === "/sidekick-app") {
-      window.electron.setVisibleBrowserView(true);
+  const { appId } = useParams<{ appId: string }>();
+
+  const [installedApp, setInstalledApp] = useState<OpenChannelApps>();
+
+  const [appDisplayInfo, setAppDisplayInfo] = useState<{
+    "Other categories": string;
+    Version: number;
+    "Last updated on": string;
+    "Created by": string | undefined;
+  }>();
+
+  const setDisplayInfo = async (installedApp: OpenChannelApps) => {
+    const date = new Date(installedApp.lastUpdated);
+    const [month, day, year] = [
+      date.getMonth(),
+      date.getDate(),
+      date.getFullYear()
+    ];
+    const developers = (await window.electron.getDeveloperInfo()) || {};
+
+    const displayInfo = {
+      "Other categories":
+        installedApp.customData["other-categories"]?.join(", ") || "",
+      Version: installedApp.version,
+      "Last updated on": `${month}/${day}/${year}`,
+      "Created by": developers[installedApp.developerId]?.name
+    };
+
+    setAppDisplayInfo(displayInfo);
+  };
+
+  useEffect(() => {
+    const [app] =
+      store?.installedApps?.filter(apps => apps.appId === appId) || [];
+    if (app) {
+      setInstalledApp(app);
+      setDisplayInfo(app);
     }
-    history.push(stateToPush);
-  };
-  const backToList = () => {
-    window.electron.closeBrowserView();
-    history.push("/app-view");
-  };
+  }, [store, appId]);
 
-  const onUninstall = () => {
-    setAppToUninstall(undefined);
-    window.electron.closeBrowserView();
-    history.push("/app-view");
-  };
-
-  if (appToUninstall) {
+  if (installedApp === undefined || appDisplayInfo === undefined) {
     return (
-      <Uninstall
-        appToUninstall={location.state.appInfo.app}
-        onCancel={() => setAppToUninstall(undefined)}
-        onUninstall={onUninstall}
+      <ErrorAlert
+        errorMessage="Unexpected error, some of the values needed to load this page are not
+    available."
       />
     );
   }
@@ -65,17 +65,16 @@ export const AboutApp = () => {
     <div className={BASE_CLASS}>
       <div className={`${BASE_CLASS}__header`}>
         <SidekickAppHeader
-          onClose={backToList}
-          headerInfo={location?.state.appInfo}
+          onClose={() => history.push("/home")}
           popover={Popover.BOTTOM}
-          onRemove={() => setAppToUninstall(location?.state.appInfo.app)}
+          appInfo={installedApp}
         />
       </div>
       <div
         className={`${BASE_CLASS}__body`}
         data-testid={`${BASE_CLASS}__body`}
       >
-        {Object.entries(developerInfo).map(([key, value]) => (
+        {Object.entries(appDisplayInfo).map(([key, value]) => (
           <div className={`${BASE_CLASS}__item`} key={key}>
             <p className={`${BASE_CLASS}__item-title`}>
               {key === "Created by" ? value && key : key}
@@ -88,7 +87,7 @@ export const AboutApp = () => {
       </div>
       <div className={`${BASE_CLASS}__footer`}>
         <SkButton
-          onClick={backToApp}
+          onClick={() => history.goBack()}
           fit="loose"
           variant="secondary"
           data-testid="sk-settings-quit"

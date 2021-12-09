@@ -86,16 +86,26 @@ describe("Local Apps", () => {
   it("should render the correct amount of apps", () => {
     expect(screen.getAllByTestId("app-card__main")).toHaveLength(3);
   });
-  it("should allow user to select a local app by plus icon", () => {
-    fireEvent.click(screen.getByLabelText("local-apps-upload-icon"));
+  it("should allow user to select a local app by plus icon", async () => {
+    act(() => {
+      fireEvent.click(screen.getByLabelText("local-apps-upload-icon"));
+    });
+
+    await act(async () => {});
+
     expect(window.electron.folderSelector).toHaveBeenCalled();
   });
-  it("should allow user to select a local app by Choose app button", () => {
-    fireEvent.click(screen.getByLabelText("local-apps-upload-button"));
+  it("should allow user to select a local app by Choose app button", async () => {
+    act(() => {
+      fireEvent.click(screen.getByLabelText("local-apps-upload-button"));
+    });
+    await act(async () => {});
     expect(window.electron.folderSelector).toHaveBeenCalled();
   });
   it("should attempt to open correct app", () => {
-    fireEvent.click(screen.getByTestId("app-card__0283r02730"));
+    act(() => {
+      fireEvent.click(screen.getByTestId("app-card__0283r02730"));
+    });
     expect(mockHistoryPush).toHaveBeenCalledWith({
       pathname: "app-launch",
       state: {
