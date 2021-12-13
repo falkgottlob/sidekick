@@ -7,6 +7,7 @@ import {
   NewTermsAndConditions
 } from "@app/components";
 import { EmptyState } from "@app/components/EmptyState";
+import { useOfflineAction } from "@app/screens/helpers";
 import { AGREE_TO_TERMS } from "@app/static";
 import { useStore } from "@app/StoreContext";
 import { SkButton, SkLoader } from "@commure/sidekick-components-react";
@@ -25,17 +26,9 @@ export const Home: React.FC = () => {
   const [updateTerms, setUpdateTerms] = useState(false);
   const store = useStore();
   const history = useHistory();
-
-  const handleOpenAppStore = () => {
-    if (store?.isOffline) {
-      window.electron.updateElectronStoreValue(
-        StoreKey.EXEC_OFFLINE_ACTION,
-        true
-      );
-    } else {
-      window.electron.openAppStore();
-    }
-  };
+  const [offlineProps, canRunOnline] = useOfflineAction(() =>
+    window.electron.openAppStore()
+  );
 
   useEffect(() => {
     if (!store?.authenticatedWithGoogle) {
@@ -65,6 +58,9 @@ export const Home: React.FC = () => {
   };
 
   const acceptNewTerms = async () => {
+    if (!canRunOnline()) {
+      return;
+    }
     try {
       const currentTermsSha: string = store?.userTermsStatus?.sha || "";
       // update openChannel with most recent sha
@@ -111,17 +107,12 @@ export const Home: React.FC = () => {
         {isValidAppsHeader && (
           <div className="sk-home__header">
             <h4 className="sk-home__title">Sidekick Apps</h4>
-            <SkButton
-              onClick={handleOpenAppStore}
-              isIconOnly
-              isOnPrimary
-              icon="PLUS"
-            />
+            <SkButton {...offlineProps} isIconOnly isOnPrimary icon="PLUS" />
           </div>
         )}
         {isValidEmptyState && <EmptyState />}
         <InstalledApps />
-        <SkButton fit="loose" onClick={handleOpenAppStore} isOnPrimary>
+        <SkButton fit="loose" {...offlineProps} isOnPrimary>
           Explore Sidekick Apps
         </SkButton>
       </div>

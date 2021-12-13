@@ -1,4 +1,4 @@
-import React, { ComponentProps } from "react";
+import React, { ComponentProps, MouseEvent } from "react";
 
 import { SkIcon, SkLoader } from "@commure/sidekick-components-react";
 
@@ -8,7 +8,7 @@ interface SettingsBlurbProps {
   header: string;
   subText?: string;
   icon: ComponentProps<typeof SkIcon>["icon"];
-  onClick: () => void;
+  onClick: (event: MouseEvent) => void;
   isLoading?: boolean;
 }
 

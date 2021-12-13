@@ -100,9 +100,10 @@ export const SidekickApp: React.FC = () => {
           });
         }
       } catch (error) {
-        addError(
-          `We couldn’t load ${appDetails.name}. It may have an unexpected bundle type.`
-        );
+        const message = store?.isOffline
+          ? "You are currently working offline."
+          : "It may have an unexpected bundle type.";
+        addError(`We couldn’t load ${appDetails.name}. ${message}`);
       }
       return () => {
         canceled = true;
