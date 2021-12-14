@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useState, useEffect } from "react";
+import React, { useLayoutEffect, useState, useMemo } from "react";
 
 import {
   SettingsBlurb,
@@ -34,6 +34,7 @@ export const Settings: React.FC = () => {
   const [userRole, setUserRole] = useState<UserRole>(UserRole.CLINICIAN);
   const [acceptedDevTos, setAcceptedDevTos] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [updateTerms, setUpdateTerms] = useState(false);
 
   const changeUserRole = async (userRole: UserRole) => {
     setIsLoading(true);
@@ -56,7 +57,7 @@ export const Settings: React.FC = () => {
     }
   });
 
-  useEffect(() => {
+  useMemo(() => {
     setUserRole(
       store?.openChannelUserInfo?.customData?.sidekickRole || UserRole.CLINICIAN
     );
@@ -64,6 +65,7 @@ export const Settings: React.FC = () => {
     setAcceptedDevTos(
       store?.openChannelUserInfo?.customData?.acceptedDeveloperTos || false
     );
+    setUpdateTerms(store?.userTermsStatus?.shouldUpdate || false);
   }, [store]);
 
   useLayoutEffect(() => {
@@ -81,7 +83,7 @@ export const Settings: React.FC = () => {
   };
 
   const signInOption = () => {
-    return isAuthenticated ? (
+    return isAuthenticated && !updateTerms ? (
       <LogOutCard
         className={`${BASE_CLASS}__logout-card`}
         onLogOutClick={() => {
