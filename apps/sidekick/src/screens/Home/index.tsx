@@ -74,8 +74,7 @@ export const Home: React.FC = () => {
       });
       setUpdateTerms(false);
       window.electron.trackEvent(EventType.ACCEPTED_TERMS, EventScreen.MAIN, {
-        legalTermsSha: currentTermsSha,
-        target: "Terms and conditions"
+        legalTermsSha: currentTermsSha
       });
     } catch (e) {
       console.error(e);

@@ -6,9 +6,11 @@ interface LinkProps {
   type: "PRIVACY" | "TERMS";
   size?: "small" | "large";
 }
-const openWindow = (url: string) => {
+const openWindow = (url: string, type: string) => {
   window.electron.openDocumentLink(url);
-  window.electron.trackEvent(EventType.OPEN_LEGAL_LINK, EventScreen.MAIN);
+  window.electron.trackEvent(EventType.OPEN_LEGAL_LINK, EventScreen.MAIN, {
+    type
+  });
 };
 
 export const LegalLink: React.FC<LinkProps> = ({ type, size = "small" }) => {
@@ -28,7 +30,7 @@ export const LegalLink: React.FC<LinkProps> = ({ type, size = "small" }) => {
       className={`${BASE_CLASS}--link-${size}`}
       data-testid={`link-to-terms-${type}__${size}`}
       onClick={() => {
-        openWindow(link);
+        openWindow(link, type);
       }}
     >
       {text}
