@@ -35,10 +35,10 @@ describe("AppLaunch render", (): void => {
 });
 
 describe("AppDeveloperMenu", (): void => {
-  it("should attempt to route to app-view when close is pressed", () => {
+  it("should attempt to route to home when close is pressed", () => {
     const { getByLabelText } = screen;
     fireEvent.click(getByLabelText("app-developer-menu__close-icon"));
-    expect(mockHistoryPush).toHaveBeenCalledWith("/app-view");
+    expect(mockHistoryPush).toHaveBeenCalledWith("/home");
   });
 
   it("should display created on date", () => {

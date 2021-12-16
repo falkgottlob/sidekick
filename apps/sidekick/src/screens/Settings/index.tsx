@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useState, useEffect } from "react";
+import React, { useLayoutEffect, useState, useMemo } from "react";
 
 import {
   SettingsBlurb,
@@ -6,6 +6,7 @@ import {
   TermsModal,
   DeveloperProgram
 } from "@app/components";
+import { useOfflineAction } from "@app/screens/helpers";
 import {
   DEVELOPER_AGREEMENT_TEXT,
   PRIVACY_POLICY_URL,
@@ -18,7 +19,7 @@ import {
 } from "@app/static";
 import { useStore } from "@app/StoreContext";
 import { SkButton } from "@commure/sidekick-components-react";
-import { StoreKey, UserRole } from "@commure/sidekick-utils";
+import { UserRole } from "@commure/sidekick-utils";
 import { useHistory } from "react-router";
 
 const BASE_CLASS = "sk-settings";
@@ -33,8 +34,30 @@ export const Settings: React.FC = () => {
   const [userRole, setUserRole] = useState<UserRole>(UserRole.CLINICIAN);
   const [acceptedDevTos, setAcceptedDevTos] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [updateTerms, setUpdateTerms] = useState(false);
 
-  useEffect(() => {
+  const changeUserRole = async (userRole: UserRole) => {
+    setIsLoading(true);
+    await window.electron?.updateOpenChannelUserData({
+      sidekickRole: userRole
+    });
+    setIsLoading(false);
+    setUserRole(userRole);
+    history.replace("/");
+  };
+
+  const [offlineProps, canRunOnline] = useOfflineAction(() => {
+    if (userRole === UserRole.CLINICIAN) {
+      acceptedDevTos
+        ? changeUserRole(UserRole.DEVELOPER)
+        : setDeveloperModal(true);
+    }
+    if (userRole === UserRole.DEVELOPER) {
+      changeUserRole(UserRole.CLINICIAN);
+    }
+  });
+
+  useMemo(() => {
     setUserRole(
       store?.openChannelUserInfo?.customData?.sidekickRole || UserRole.CLINICIAN
     );
@@ -42,6 +65,7 @@ export const Settings: React.FC = () => {
     setAcceptedDevTos(
       store?.openChannelUserInfo?.customData?.acceptedDeveloperTos || false
     );
+    setUpdateTerms(store?.userTermsStatus?.shouldUpdate || false);
   }, [store]);
 
   useLayoutEffect(() => {
@@ -52,11 +76,14 @@ export const Settings: React.FC = () => {
   }, [store, history, logOutAttempt]);
 
   const openWindow = (url: string) => {
+    if (!canRunOnline()) {
+      return;
+    }
     window.electron.openDocumentLink(url);
   };
 
   const signInOption = () => {
-    return isAuthenticated ? (
+    return isAuthenticated && !updateTerms ? (
       <LogOutCard
         className={`${BASE_CLASS}__logout-card`}
         onLogOutClick={() => {
@@ -79,37 +106,15 @@ export const Settings: React.FC = () => {
     window.location.href = `mailto:${SUPPORT_EMAIL_TEXT}`;
   };
 
-  const changeUserRole = async (userRole: UserRole) => {
-    setIsLoading(true);
-    await window.electron?.updateOpenChannelUserData({
-      sidekickRole: userRole
-    });
-    setIsLoading(false);
-    setUserRole(userRole);
-    history.replace("/");
-  };
-
-  const handleClinicianRole = () => changeUserRole(UserRole.CLINICIAN);
-
-  const handleDeveloperRole = () => {
-    if (store?.isOffline) {
-      window.electron.updateElectronStoreValue(
-        StoreKey.EXEC_OFFLINE_ACTION,
-        true
-      );
-    } else {
-      acceptedDevTos
-        ? changeUserRole(UserRole.DEVELOPER)
-        : setDeveloperModal(true);
-    }
-  };
-
   const onCloseDeveloperModal = () => {
     setDeveloperModal(false);
     history.replace("/");
   };
 
   const changeToDeveloperRole = async () => {
+    if (!canRunOnline()) {
+      return;
+    }
     try {
       await window.electron?.updateOpenChannelUserData({
         sidekickRole: UserRole.DEVELOPER,
@@ -146,19 +151,19 @@ export const Settings: React.FC = () => {
         />
         {isAuthenticated && userRole === UserRole.CLINICIAN && (
           <SettingsBlurb
+            {...offlineProps}
             icon="TABLE"
             header={"Are you a developer?"}
             subText={"Build your first Sidekick App"}
-            onClick={handleDeveloperRole}
             isLoading={isLoading}
           />
         )}
         {isAuthenticated && userRole === UserRole.DEVELOPER && (
           <SettingsBlurb
+            {...offlineProps}
             icon="TABLE"
             header={"Are you a clinician?"}
             subText={"Explore the Clinician Experience"}
-            onClick={handleClinicianRole}
             isLoading={isLoading}
           />
         )}

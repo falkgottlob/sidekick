@@ -1,18 +1,15 @@
 import React, { useState, useEffect, useCallback } from "react";
 
-import { ErrorAlert, SidekickAppHeader, Uninstall } from "@app/components";
+import { ErrorAlert, SidekickAppHeader } from "@app/components";
 import { AppDeveloperBody } from "@app/components/AppDeveloperBody";
 import {
   APP_TRANSITION,
   PROJECT_ERROR
 } from "@app/screens/AppLaunch/constants";
 import { useStore } from "@app/StoreContext";
-import {
-  ExpectedLocationState,
-  OpenChannelApps
-} from "@commure/sidekick-utils";
+import { OpenChannelApps } from "@commure/sidekick-utils";
 import { motion, useAnimation } from "framer-motion";
-import { useHistory, useLocation } from "react-router-dom";
+import { useHistory, useParams } from "react-router-dom";
 
 import { createAppViewBoundaries } from "../helpers";
 
@@ -26,14 +23,13 @@ const checkFolderContents = (folder: string[]) => {
 export const SidekickApp: React.FC = () => {
   const store = useStore();
   const history = useHistory();
-  const location = useLocation<ExpectedLocationState>();
-  const { path, appInfo, position } = location.state;
+  const { appId, position } = useParams<{ appId: string; position: string }>();
+
   const [loading, setLoading] = useState<boolean>(true);
   const [errorMessage, setErrorMessage] = useState<string | undefined>();
-  const [appToUninstall, setAppToUninstall] = useState<
-    OpenChannelApps | undefined
-  >(undefined);
+
   const [retryToggle, setRetryToggle] = useState<boolean>(false);
+  const [appDetails, setAppDetails] = useState<OpenChannelApps>();
   const appRemoteBodyId = "sk-app-remote-body";
 
   const addError = useCallback(
@@ -43,11 +39,6 @@ export const SidekickApp: React.FC = () => {
     },
     [setErrorMessage, setLoading]
   );
-
-  const uninstall = (appToUninstall: OpenChannelApps) => {
-    electronWindow.setVisibleBrowserView(false);
-    setAppToUninstall(appToUninstall);
-  };
 
   useEffect(() => {
     setTimeout(() => {
@@ -60,15 +51,14 @@ export const SidekickApp: React.FC = () => {
 
   const controls = useAnimation();
 
-  useEffect(() => {
-    let canceled = false;
-    const validatePath = async () => {
+  const validatePath = useCallback(
+    async (path: string, appDetails: OpenChannelApps) => {
+      let canceled = false;
       const animation = controls.start({
         flex: 1,
         y: 0,
         transition: APP_TRANSITION
       });
-
       const currentPlatform = await electronWindow
         ?.getPlatform()
         .catch(err => console.error(err));
@@ -82,8 +72,8 @@ export const SidekickApp: React.FC = () => {
         );
         const verifiedHash = await electronWindow?.checkHashedValue(
           pathToValidate,
-          appInfo.app.safeName?.[0],
-          String(appInfo.app.version)
+          appDetails.safeName?.[0],
+          String(appDetails.version)
         );
         if (verifiedHash.status !== "200") {
           addError(
@@ -110,36 +100,55 @@ export const SidekickApp: React.FC = () => {
           });
         }
       } catch (error) {
-        addError(
-          `We couldn’t load ${appInfo.app.name}. It may have an unexpected bundle type.`
-        );
+        const message = store?.isOffline
+          ? "You are currently working offline."
+          : "It may have an unexpected bundle type.";
+        addError(`We couldn’t load ${appDetails.name}. ${message}`);
       }
-    };
+      return () => {
+        canceled = true;
+      };
+    },
+    [addError, controls]
+  );
 
-    if (path) {
-      validatePath().catch(e => console.error(e));
-      electronWindow?.DidFinishLoadChannel.setListener(() => {
-        setLoading(false);
-      });
-      electronWindow?.DidFailLoadChannel.setListener((error: unknown[]) => {
-        const [[errorMessage]] = error as [string[], string];
-        addError(errorMessage);
-      });
-    }
-    return () => {
-      electronWindow?.DidFinishLoadChannel.removeListener();
-      electronWindow?.DidFailLoadChannel.removeListener();
-      canceled = true;
-      controls.stop();
-    };
-  }, [path, appInfo, addError, retryToggle, controls]);
+  useEffect(() => {
+    (async () => {
+      const [installedApp] =
+        store?.installedApps?.filter(apps => apps.appId === appId) || [];
+
+      setAppDetails(installedApp);
+
+      const savedInstalled = store?.installLocations || {};
+
+      const pathToInstalledApp = savedInstalled[appId]?.location;
+
+      if (pathToInstalledApp) {
+        validatePath(pathToInstalledApp, installedApp).catch(e =>
+          console.error(e)
+        );
+        electronWindow?.DidFinishLoadChannel.setListener(() => {
+          setLoading(false);
+        });
+        electronWindow?.DidFailLoadChannel.setListener((error: unknown[]) => {
+          const [[errorMessage]] = error as [string[], string];
+          addError(errorMessage);
+        });
+      }
+      return () => {
+        electronWindow?.DidFinishLoadChannel.removeListener();
+        electronWindow?.DidFailLoadChannel.removeListener();
+        controls.stop();
+      };
+    })();
+  }, [appId, store]);
 
   const handleClose = async () => {
     electronWindow?.closeBrowserView();
     if (errorMessage) {
       setErrorMessage("");
     }
-    history.push("/app-view");
+    history.push("/home");
   };
 
   const handleTryAgain = () => {
@@ -158,39 +167,22 @@ export const SidekickApp: React.FC = () => {
     );
   }
 
-  const onCancelUninstall = () => {
-    electronWindow.setVisibleBrowserView(true);
-    setAppToUninstall(undefined);
-  };
-  const onUninstall = () => {
-    setAppToUninstall(undefined);
-    electronWindow.closeBrowserView();
-    history.push("app-view");
-  };
-
-  if (appToUninstall) {
-    return (
-      <Uninstall
-        appToUninstall={appToUninstall}
-        onCancel={onCancelUninstall}
-        onUninstall={onUninstall}
-      />
-    );
-  }
   return (
     <motion.div
       className="sk-app-remote"
       initial={{
         flex: 0,
-        y: position?.y || 0
+        y: position || 0
       }}
       animate={controls}
     >
-      <SidekickAppHeader
-        onClose={() => handleClose()}
-        headerInfo={appInfo}
-        onRemove={() => uninstall(appInfo.app)}
-      />
+      {appDetails && (
+        <SidekickAppHeader
+          onClose={() => handleClose()}
+          appInfo={appDetails}
+          displayAbout
+        />
+      )}
       <AppDeveloperBody identifier={appRemoteBodyId} isLoading={loading} />
     </motion.div>
   );

@@ -35,12 +35,14 @@ beforeAll(() => {
   };
 });
 
+const onSettingsToggle = jest.fn();
+
 beforeEach(async () => {
   await act(async () => {
     render(
       <MemoryRouter>
         <StoreProvider>
-          <TitleBar />
+          <TitleBar onSettingsToggle={onSettingsToggle} settingsActive />
         </StoreProvider>
       </MemoryRouter>
     );

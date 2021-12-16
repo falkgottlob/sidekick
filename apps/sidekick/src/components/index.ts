@@ -19,4 +19,3 @@ export * from "./TermsModal";
 export * from "./TitleBar";
 export * from "./ToolTip";
 export * from "./UserDisplay";
-export * from "./Uninstall";

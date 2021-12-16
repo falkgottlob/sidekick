@@ -18,9 +18,9 @@ describe("CardMenu", () => {
     render(
       <CardMenu
         onAbout={mockOnAbout}
-        id="4585468"
-        onRemove={mockOnRemove}
+        onRemovalActionClicked={mockOnRemove}
         removalType={AppRemovalType.DELETE}
+        displayAbout
       />
     );
   });

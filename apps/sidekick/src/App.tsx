@@ -7,7 +7,8 @@ import {
   Settings,
   SidekickApp,
   AppLaunch,
-  AboutApp
+  AboutApp,
+  UninstallApp
 } from "@app/screens";
 import { UserRole } from "@commure/sidekick-utils";
 import { AnimatePresence } from "framer-motion";
@@ -21,7 +22,7 @@ import "./styles/all.scss";
 export const App: React.FC = () => {
   const [platform, setPlatform] = useState<string | undefined>();
   const [[hidden, instant], setHidden] = useState([true, false]);
-
+  const [toggleSettings, setToggleSettings] = useState(false);
   useEffect(() => {
     // Platform
     window.electron
@@ -50,30 +51,52 @@ export const App: React.FC = () => {
     .filter(name => Boolean(name)) // Remove falsy values
     .join(" ");
 
+  const onSettingsToggle = () => {
+    setToggleSettings(!toggleSettings);
+    window.electron.setVisibleBrowserView(false);
+  };
+
+  const GetRouterView = () => {
+    return (
+      <Route
+        render={({ location }) => (
+          <AnimatePresence initial={false} exitBeforeEnter>
+            <Switch location={location} key={location.pathname}>
+              <Route path="/home" component={Home} />
+              <Route path="/app/:appId/about" exact component={AboutApp} />
+              <Route
+                path="/app/:appId/uninstall"
+                exact
+                component={UninstallApp}
+              />
+              <Route
+                path="/app/:appId/:position"
+                exact
+                component={SidekickApp}
+              />
+              <PrivateRoute
+                path="/app-launch"
+                roles={[UserRole.DEVELOPER]}
+                component={AppLaunch}
+              />
+              <Route path="/" component={Login} />
+            </Switch>
+          </AnimatePresence>
+        )}
+      />
+    );
+  };
+
   return (
     <div className={baseClassNames}>
       <StoreProvider>
         <Router>
-          <TitleBar />
-          <OfflineAlert />
-          <Route
-            render={({ location }) => (
-              <AnimatePresence initial={false} exitBeforeEnter>
-                <Switch location={location} key={location.pathname}>
-                  <Route path="/app-view" component={Home} />
-                  <Route path="/about-app" component={AboutApp} />
-                  <Route path="/settings" component={Settings} />
-                  <PrivateRoute
-                    path="/app-launch"
-                    roles={[UserRole.DEVELOPER]}
-                    component={AppLaunch}
-                  />
-                  <Route path="/sidekick-app" component={SidekickApp} />
-                  <Route path="/" component={Login} />
-                </Switch>
-              </AnimatePresence>
-            )}
+          <TitleBar
+            onSettingsToggle={onSettingsToggle}
+            settingsActive={toggleSettings}
           />
+          <OfflineAlert />
+          {toggleSettings ? <Settings /> : GetRouterView()}
         </Router>
       </StoreProvider>
     </div>

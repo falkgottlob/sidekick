@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { MouseEvent, useEffect } from "react";
 
-import { AppInfo } from "@commure/sidekick-utils";
+import { useStore } from "@app/StoreContext";
+import { AppInfo, StoreKey } from "@commure/sidekick-utils";
 import type { IpcRendererListenerChannel } from "apps/sidekick-electron/src/app/utils/crossProcess/ipc";
 import { Rectangle } from "electron";
 
@@ -52,4 +53,54 @@ export function useListener<Cb extends (...args: never[]) => void>(
     listener.setListener(cb);
     return () => listener.removeListener();
   }, [listener, cb]);
+}
+
+type OfflineActionProps = {
+  onClick: (event: MouseEvent) => void;
+};
+
+export function useOfflineAction(
+  onClick?: (event: MouseEvent) => void
+): [OfflineActionProps, () => boolean] {
+  const store = useStore();
+  /**
+   * Indicates if onClick callback can be called
+   * by an event.
+   * @returns {boolean} canTriggerClick
+   */
+  const canTriggerClick = () => {
+    if (store?.isOffline) {
+      window.electron.updateElectronStoreValue(
+        StoreKey.EXEC_OFFLINE_ACTION,
+        true
+      );
+      return false;
+    }
+    return true;
+  };
+  /**
+   * @namespace props - Events listeners that must be added to React element.
+   */
+  const props = {
+    /**
+     * Standard click event listener.
+     */
+    onClick: (event: MouseEvent) => {
+      if (canTriggerClick()) {
+        onClick?.(event);
+      }
+    }
+  };
+
+  return [props, canTriggerClick];
+}
+
+export function isRecord(val: unknown): val is Record<string, unknown> {
+  return typeof val === "object" && val !== null;
+}
+
+export function hasErrors(
+  val: unknown
+): val is { errors: Array<Record<string, unknown>> } {
+  return isRecord(val) && "errors" in val && Array.isArray(val.errors);
 }
