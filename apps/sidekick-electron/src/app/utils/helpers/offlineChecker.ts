@@ -45,11 +45,22 @@ const pingOpenChannel = async () => {
   }
 };
 
+// True whenever an offline check is currently ongoing
+// Used to prevent multiple offline checks from being triggered
+// at the same time
+let currentlyCheckingMutex = false;
+
 export const checkOfflineStatus = async () => {
-  const online = await pingOpenChannel();
+  if (currentlyCheckingMutex) return;
+  currentlyCheckingMutex = true;
+  try {
+    const online = await pingOpenChannel();
 
-  if (!online && !getIsOffline())
-    console.info("Sidekick entering offline mode!");
+    if (!online && !getIsOffline())
+      console.info("Sidekick entering offline mode!");
 
-  setIsOffline(!online);
+    setIsOffline(!online);
+  } finally {
+    currentlyCheckingMutex = false;
+  }
 };
