@@ -1,8 +1,8 @@
 import React from "react";
 
-import { IconCommure, IconOfflineState, ToolTip } from "@app/components";
+import { IconCommure, ToolTip } from "@app/components";
 import { useStore } from "@app/StoreContext";
-import { SkButton } from "@commure/sidekick-components-react";
+import { SkButton, SkIcon } from "@commure/sidekick-components-react";
 
 const BASE_CLASS = "sk-title-bar";
 const OFFLINE_MESSAGE =
@@ -40,7 +40,13 @@ export const TitleBar: React.FC<TitleBarProps> = ({
       <div className={`${BASE_CLASS}__right-icons`}>
         {store?.isOffline && (
           <ToolTip message={OFFLINE_MESSAGE}>
-            <IconOfflineState className={`${BASE_CLASS}__offline__logo`} />
+            <SkIcon
+              icon="CLOUD_CROSSED"
+              size={18}
+              color="neutral-white"
+              className={`${BASE_CLASS}__offline-icon`}
+              data-testid={`${BASE_CLASS}__offline-icon`}
+            />
           </ToolTip>
         )}
         <SkButton
