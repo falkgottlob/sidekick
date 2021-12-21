@@ -20,7 +20,7 @@ describe("Setting page", () => {
 
   describe("General", () => {
     beforeEach(() => {
-      render(<Settings />);
+      render(<Settings onLoginClick={jest.fn()}/>);
     });
 
     it("should contain sidekick version text", () => {
@@ -68,7 +68,7 @@ describe("Setting page", () => {
             authenticatedWithGoogle: true
           }}
         >
-          <Settings />
+          <Settings onLoginClick={jest.fn()} />
         </StoreContext.Provider>
       );
     });
@@ -84,7 +84,7 @@ describe("Setting page", () => {
     beforeEach(() => {
       render(
         <StoreContext.Provider value={undefined}>
-          <Settings />
+          <Settings onLoginClick={jest.fn()} />
         </StoreContext.Provider>
       );
     });

@@ -96,7 +96,11 @@ export const App: React.FC = () => {
             settingsActive={toggleSettings}
           />
           <OfflineAlert />
-          {toggleSettings ? <Settings /> : GetRouterView()}
+          {toggleSettings ? (
+            <Settings onLoginClick={() => setToggleSettings(false)} />
+          ) : (
+            GetRouterView()
+          )}
         </Router>
       </StoreProvider>
     </div>
