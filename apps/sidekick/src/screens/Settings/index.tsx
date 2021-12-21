@@ -25,7 +25,11 @@ import { useHistory } from "react-router";
 const BASE_CLASS = "sk-settings";
 const LOG_IN_TEXT = "Log In";
 
-export const Settings: React.FC = () => {
+interface SettingsProps {
+  onLoginClick: () => void;
+}
+
+export const Settings: React.FC<SettingsProps> = ({ onLoginClick }) => {
   const store = useStore();
   const history = useHistory();
   const [isAuthenticated, setIsAuthenticated] = useState<boolean | undefined>();
@@ -95,9 +99,7 @@ export const Settings: React.FC = () => {
       <SettingsBlurb
         icon="LOG_IN"
         header={LOG_IN_TEXT}
-        onClick={() => {
-          history.replace("/");
-        }}
+        onClick={onLoginClick}
       />
     );
   };
@@ -138,6 +140,10 @@ export const Settings: React.FC = () => {
     );
   }
 
+  const isAllowed = (role: UserRole) => {
+    return isAuthenticated && !updateTerms && userRole === role;
+  };
+
   return (
     <div className={BASE_CLASS}>
       <div className={`${BASE_CLASS}__content`}>
@@ -149,7 +155,7 @@ export const Settings: React.FC = () => {
           subText={SUPPORT_EMAIL_TEXT}
           onClick={handleMailTo}
         />
-        {isAuthenticated && userRole === UserRole.CLINICIAN && (
+        {isAllowed(UserRole.CLINICIAN) && (
           <SettingsBlurb
             {...offlineProps}
             icon="TABLE"
@@ -158,7 +164,7 @@ export const Settings: React.FC = () => {
             isLoading={isLoading}
           />
         )}
-        {isAuthenticated && userRole === UserRole.DEVELOPER && (
+        {isAllowed(UserRole.DEVELOPER) && (
           <SettingsBlurb
             {...offlineProps}
             icon="TABLE"
