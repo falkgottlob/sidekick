@@ -36,10 +36,6 @@
     "marketplace": {
       "tags": []
     },
-    "marketplace-e2e": {
-      "tags": [],
-      "implicitDependencies": ["marketplace"]
-    },
     "sidekick": {
       "tags": []
     },
@@ -53,10 +49,6 @@
     "sidekick-components-react": {
       "tags": [],
       "implicitDependencies": ["sidekick-components"]
-    },
-    "sidekick-e2e": {
-      "tags": [],
-      "implicitDependencies": ["sidekick"]
     },
     "sidekick-electron": {
       "tags": []

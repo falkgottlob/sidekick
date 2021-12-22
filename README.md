@@ -54,9 +54,7 @@ yarn start
 ├── .github                            //- Github actions workflows config
 ├── apps                               //- Monorepo apps
 │   ├── marketplace                    //- Angular app for App Marketplace
-│   ├── marketplace-e2e
 │   ├── sidekick                       //- Frontend components for the Electron app
-│   ├── sidekick-e2e
 │   └── sidekick-electron              //- Backend modules for the Electron app
 ├── dist                               //- Generated bundles on build time
 │   ├── apps

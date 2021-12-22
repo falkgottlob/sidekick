@@ -106,31 +106,6 @@
         }
       }
     },
-    "marketplace-e2e": {
-      "root": "apps/marketplace-e2e",
-      "sourceRoot": "apps/marketplace-e2e/src",
-      "projectType": "application",
-      "targets": {
-        "e2e": {
-          "executor": "@nrwl/cypress:cypress",
-          "options": {
-            "cypressConfig": "apps/marketplace-e2e/cypress.json",
-            "devServerTarget": "marketplace:serve:development"
-          },
-          "configurations": {
-            "production": {
-              "devServerTarget": "marketplace:serve:production"
-            }
-          }
-        },
-        "lint": {
-          "executor": "@nrwl/linter:eslint",
-          "options": {
-            "lintFilePatterns": ["apps/marketplace-e2e/**/*.{js,ts}"]
-          }
-        }
-      }
-    },
     "sidekick": {
       "root": "apps/sidekick",
       "sourceRoot": "apps/sidekick/src",
@@ -361,38 +336,6 @@
         }
       }
     },
-    "sidekick-e2e": {
-      "root": "apps/sidekick-e2e",
-      "sourceRoot": "apps/sidekick-e2e/src",
-      "projectType": "application",
-      "targets": {
-        "e2e": {
-          "executor": "@nrwl/cypress:cypress",
-          "options": {
-            "cypressConfig": "apps/sidekick-e2e/cypress.json",
-            "tsConfig": "apps/sidekick-e2e/tsconfig.e2e.json",
-            "devServerTarget": "sidekick:serve"
-          },
-          "configurations": {
-            "production": {
-              "devServerTarget": "sidekick:serve:production"
-            }
-          }
-        },
-        "lint": {
-          "executor": "@nrwl/linter:eslint",
-          "options": {
-            "lintFilePatterns": ["apps/sidekick-e2e/**/*.{js,ts}"]
-          }
-        },
-        "type-check": {
-          "executor": "@nrwl/workspace:run-commands",
-          "options": {
-            "command": "yarn tsc -b ./apps/sidekick-e2e/tsconfig.e2e.json --incremental"
-          }
-        }
-      }
-    },
     "sidekick-electron": {
       "root": "apps/sidekick-electron",
       "sourceRoot": "apps/sidekick-electron/src",
@@ -484,6 +427,13 @@
           "executor": "@nrwl/workspace:run-commands",
           "options": {
             "command": "yarn tsc -b ./apps/sidekick-electron/tsconfig.app.json --incremental"
+          }
+        },
+        "e2e": {
+          "executor": "@nrwl/workspace:run-commands",
+          "options": {
+            "command": "playwright test",
+            "cwd": "apps/sidekick-electron"
           }
         }
       }

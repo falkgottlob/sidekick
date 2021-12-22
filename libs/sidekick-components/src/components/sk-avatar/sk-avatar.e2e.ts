@@ -20,7 +20,7 @@ describe("sk-avatar", () => {
 
     component.setProperty("src", "https://example.com/image2.png");
     await page.waitForChanges();
-    expect(element.getProperty("src")).toEqual(
+    expect(element.getAttribute("src")).toEqual(
       `https://example.com/image2.png`
     );
   });
