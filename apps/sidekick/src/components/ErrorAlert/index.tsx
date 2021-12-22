@@ -1,4 +1,4 @@
-import React from "react";
+import React, { ComponentProps } from "react";
 
 import { IconOfflineError } from "@app/components";
 import { SkButton, SkIcon, SkLoader } from "@commure/sidekick-components-react";
@@ -6,10 +6,11 @@ import { SkButton, SkIcon, SkLoader } from "@commure/sidekick-components-react";
 const BASE_CLASS = "sk-error-boundary";
 const OFFLINE_TITLE = "No connection";
 const OFFLINE_MESSAGE =
-  "We are unable to communicate with your server. Please try again later.";
+  "We are unable to communicate with the server. Please try again later.";
 
 interface ErrorAlertProps {
   errorMessage: string;
+  errorIcon?: ComponentProps<typeof SkIcon>["icon"];
   errorTitle?: string;
   handleCancel?: () => void;
   handleTryAgain?: () => void;
@@ -18,6 +19,7 @@ interface ErrorAlertProps {
 }
 
 export const ErrorAlert: React.FC<ErrorAlertProps> = ({
+  errorIcon = "WARNING",
   errorTitle = "Something went wrong",
   errorMessage,
   handleCancel,
@@ -30,7 +32,7 @@ export const ErrorAlert: React.FC<ErrorAlertProps> = ({
       {isOffline ? (
         <IconOfflineError className={`${BASE_CLASS}__offline-icon`} />
       ) : (
-        <SkIcon icon="WARNING" size={100} color="neutral-white" />
+        <SkIcon icon={errorIcon} size={100} color="neutral-white" />
       )}
 
       <div className={`${BASE_CLASS}__title`}>
