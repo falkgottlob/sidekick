@@ -53,8 +53,8 @@ describe("TitleBar is rendered", () => {
   it("should have commure logo", () => {
     expect(screen.getByTestId("sk-title-bar__logo")).toBeInTheDocument();
   });
-  it("should not have offline logo", () => {
-    expect(screen.queryByTestId("sk-title-bar__offline__logo")).toBeNull();
+  it("should not have offline icon", () => {
+    expect(screen.queryByTestId("sk-title-bar__offline-icon")).toBeNull();
   });
 });
 
@@ -67,7 +67,7 @@ describe("Offline mode", () => {
     });
 
     expect(
-      screen.getByTestId("sk-title-bar__offline__logo")
+      screen.getByTestId("sk-title-bar__offline-icon")
     ).toBeInTheDocument();
   });
 });

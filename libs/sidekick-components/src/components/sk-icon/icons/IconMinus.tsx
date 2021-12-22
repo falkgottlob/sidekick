@@ -16,14 +16,7 @@ export const IconMinus: FunctionalComponent<IconSVGProps> = ({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <rect
-        x="2"
-        y="7.25"
-        width="12"
-        height="1.5"
-        rx="0.75"
-        {...iconAttrs}
-      />
+      <rect x="2" y="7.25" width="12" height="1.5" rx="0.75" {...iconAttrs} />
     </svg>
   );
 };

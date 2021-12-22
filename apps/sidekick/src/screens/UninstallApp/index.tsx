@@ -77,6 +77,7 @@ export const UninstallApp = () => {
         loading={uninstalling}
         handleCancel={handleCancel}
         handleTryAgain={handleUninstall}
+        isOffline={store?.isOffline}
       />
     );
   }

@@ -2,12 +2,10 @@ import React, { ComponentProps } from "react";
 
 import { SkIcon } from "@commure/sidekick-components-react";
 
-type IconName = ComponentProps<typeof SkIcon>["icon"];
-
 const OfflineBaseCard: React.FC<{
   title: string;
   text: string;
-  icon: IconName;
+  icon: ComponentProps<typeof SkIcon>["icon"];
   onDismiss?: () => void;
 }> = ({ title, text, icon, onDismiss }) => (
   <div className="sk-offline-card">

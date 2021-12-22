@@ -97,6 +97,7 @@ export const LocalApps: React.FC = () => {
           errorMessage={errorMessage}
           handleCancel={handleCancel}
           handleTryAgain={handleTryAgain}
+          isOffline={store?.isOffline}
         />
       )}
       <div className="sk-home__header">

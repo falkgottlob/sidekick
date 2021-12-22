@@ -2,10 +2,10 @@
  * this is useful when you want to change the color of the icon from scss
  */
 @mixin setSkIconColor($color) {
-  ::part(stroke){
+  ::part(stroke) {
     stroke: $color;
   }
-  ::part(fill){
+  ::part(fill) {
     fill: $color;
   }
 }

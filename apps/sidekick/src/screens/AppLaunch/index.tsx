@@ -180,6 +180,7 @@ export const AppLaunch: React.FC = () => {
         errorMessage={errorMessage}
         handleTryAgain={handleTryAgain}
         handleCancel={handleCancel}
+        isOffline={store?.isOffline}
       />
     );
   }
