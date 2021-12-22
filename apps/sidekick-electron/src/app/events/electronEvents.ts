@@ -233,7 +233,7 @@ channels.quitApp.setHandler(async () => {
   if (!anAuthenticatedDeveloper()) {
     windowManager?.logout();
   }
-
+  storeManager.set(StoreKey.EXEC_OFFLINE_ACTION, false);
   app.quit();
 });
 

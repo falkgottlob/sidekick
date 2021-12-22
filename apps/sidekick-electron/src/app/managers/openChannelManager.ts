@@ -89,6 +89,7 @@ class OpenChannelManager {
     storeManager.delete(StoreKey.OPEN_CHANNEL_CREDENTIALS);
     storeManager.delete(StoreKey.OPEN_CHANNEL_USER_INFO);
     storeManager.delete(StoreKey.AUTHENTICATED_WITH_OPEN_CHANNEL);
+    storeManager.delete(StoreKey.EXEC_OFFLINE_ACTION);
   }
 
   async checkCurrentTerms(user: OpenChannelUserObject) {

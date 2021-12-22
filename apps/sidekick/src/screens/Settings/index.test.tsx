@@ -20,7 +20,7 @@ describe("Setting page", () => {
 
   describe("General", () => {
     beforeEach(() => {
-      render(<Settings onLoginClick={jest.fn()}/>);
+      render(<Settings onLoginClick={jest.fn()} />);
     });
 
     it("should contain sidekick version text", () => {
