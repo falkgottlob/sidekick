@@ -36,6 +36,7 @@ export const SidekickApp: React.FC = () => {
     (error: string) => {
       setErrorMessage(error);
       setLoading(false);
+      electronWindow?.closeBrowserView();
     },
     [setErrorMessage, setLoading]
   );
@@ -98,6 +99,7 @@ export const SidekickApp: React.FC = () => {
             url: `${path}/index.html`,
             viewBounds: createAppViewBoundaries(appRemoteBodyId)
           });
+          setErrorMessage("");
         }
       } catch (error) {
         addError(
@@ -151,6 +153,9 @@ export const SidekickApp: React.FC = () => {
   };
 
   const handleTryAgain = () => {
+    if (store?.isOffline) {
+      return;
+    }
     setLoading(true);
     setErrorMessage("");
     setRetryToggle(!retryToggle);
